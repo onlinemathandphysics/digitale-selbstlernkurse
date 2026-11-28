@@ -201,7 +201,7 @@ input[type=text].mid{width:10em}
 .klapp .kl-step{display:flex;gap:12px;align-items:baseline;background:#f3f6fc;border-left:4px solid var(--c2);border-radius:10px;padding:12px 14px}
 .klapp .kl-n{flex:0 0 auto;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--c2)}
 .klapp .kl-t{display:grid;flex:1;min-width:0;font-size:16px;line-height:1.55}.klapp .kl-t>p{grid-area:1/1;margin:0;visibility:hidden}.klapp .kl-t>p.on{visibility:visible}
-.klapp .kl-eq{text-align:center;font-size:1.3rem;min-height:1.9em;line-height:1.9}
+.klapp .kl-eq{display:grid;justify-items:center;text-align:center;font-size:1.3rem;min-height:1.9em;line-height:1.9}
 .kb{color:var(--c1);font-weight:700}.ko{color:var(--c2);font-weight:700}
 .mb{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}.mb figure{margin:0;min-width:0}.mb figcaption{font-weight:600;text-align:center;margin-bottom:6px}
 @media (max-width:640px){.klapp canvas{aspect-ratio:4/3}.mb{grid-template-columns:1fr}.klapp .kl-step{flex-direction:column;gap:4px}.klapp .kl-eq{font-size:1.08rem}}
@@ -220,6 +220,9 @@ details.more{background:#fff;border:2px dashed #d5dcec;padding:12px 16px}details
 @container kl (max-width:640px){.kl-bot{grid-template-columns:minmax(0,1fr);grid-template-areas:"eq" "pi" "btn"}.kl-pi{margin:4px 4px 12px;transform:rotate(-1deg);justify-self:end;width:100%;max-width:330px}.kl-sl{left:3%;right:3%;bottom:22px;padding:2px 12px}}
 @media (max-width:640px){.kl-bot{grid-template-columns:minmax(0,1fr);grid-template-areas:"eq" "pi" "btn"}.kl-pi{margin:4px 4px 12px;transform:rotate(-1deg);justify-self:end;width:100%;max-width:330px}.kl-sl{left:3%;right:3%;bottom:22px;padding:2px 12px}}
 .brand small.stand{display:block;margin-top:5px;font-size:11.5px;opacity:.65}
+.kl-bot.b2{grid-template-columns:minmax(0,1fr) auto}.kl-bot.b2 .kl-pi{white-space:nowrap}
+.klapp .kl-eq>p{grid-area:1/1;margin:0;visibility:hidden}.klapp .kl-eq>p.on{visibility:visible}
+.st .imp{display:inline-block;margin:0 .15em}
 #nav .mins{margin-left:auto;font-size:11.5px;opacity:.55;white-space:nowrap;font-weight:400;padding-left:6px}
 </style>
 </head>
@@ -227,7 +230,7 @@ details.more{background:#fff;border:2px dashed #d5dcec;padding:12px 16px}details
 
 <div class="app" id="app">
   <aside>
-    <div class="brand"><div class="brand-logo">sin</div><div><h1>Goniometrische Gleichungen</h1><small>Selbstlernkurs · Mathematik Additum 12</small><small class="stand">Stand: 28.11.2026, 14:52 Uhr</small></div></div>
+    <div class="brand"><div class="brand-logo">sin</div><div><h1>Goniometrische Gleichungen</h1><small>Selbstlernkurs · Mathematik Additum 12</small><small class="stand">Stand: 29.11.2026, 00:02 Uhr</small></div></div>
     <div class="progress"><div class="progress-bar"><span id="pbar"></span></div><small id="ptxt"></small><div class="side-btns"><button id="sb-save">💾 Speichern</button><button id="sb-load">📂 Laden</button><button id="sb-proto">📄 Protokoll</button><button id="sb-reset">🗑️ Zurücksetzen</button></div><a class="sb-imp" href="../../impressum.html" target="_blank" rel="noopener">Impressum und Datenschutz</a></div>
     <nav id="nav" aria-label="Abschnitte"></nav>
     <div class="side-note">Lernbereich 2 · Trigonometrische Funktionen. Dein Fortschritt wird in diesem Browser gespeichert.</div>
@@ -266,10 +269,12 @@ const P=Math.PI,TP=2*P,S_=Math.sin,C_=Math.cos,T_=Math.tan,AS=Math.asin,AC=Math.
 const de=(n,k=2)=>n.toLocaleString('de-DE',{minimumFractionDigits:k,maximumFractionDigits:k}).replace('-','−');
 const fr=(a,b)=>'\u0001'+a+'\u0002'+b+'\u0003';
 const pf=(n,d)=>fr(n===1?'π':n+'π',d);
+/* Klartext (Rückmeldungen, Kommentare): Brüche wie π/6, 2π/3, p/2, 1/2 als echte Brüche setzen; Eingabehinweise bleiben unverändert */
+const tf=s=>{if(!s||typeof s!=='string'||/Brüche wie|Schreibweise|katex/.test(s))return s;return s.replace(/(<[^>]*>)|([^<]+)/g,(m,tg,tx)=>tg||tx.replace(/(\d*π|\d+(?:,\d+)?|\bp)\/(\d+(?:,\d+)?|b)(?!\w)/g,(_,a,b)=>M(fr(a,b))));};
 const rt=s=>'\u0004'+s+'\u0005';
-const zc=s=>'\u000e'+s+'\u000f',xc=s=>'\u0010'+s+'\u0011',Z=zc('z'),bc=s=>'\u0012'+s+'\u0013',oc=s=>'\u0014'+s+'\u0015';
-const SYM={'\u0012':'\\textcolor{#2a6fdb}{','\u0013':'}','\u0014':'\\textcolor{#f07a1a}{','\u0015':'}','\u000e':'\\textcolor{#7b3fe4}{','\u000f':'}','\u0010':'\\textcolor{#14946a}{','\u0011':'}','·':'\\cdot ','²':'^2','⁻¹':'^{-1}','π':'\\pi ','α':'\\alpha ','≈':'\\approx ','±':'\\pm ','−':'-','∈':'\\in ','ℤ':'\\mathbb{Z}','ℝ':'\\mathbb{R}','→':'\\rightarrow ','⇒':'\\Rightarrow ','…':'\\dots ','°':'^\\circ ','\u0001':'\\dfrac{','\u0002':'}{','\u0003':'}','\u0004':'\\sqrt{','\u0005':'}','\u0006':'\\;','\u0007':'{','\u0008':'}'};
-const toTex=s=>s.replace(/&nbsp;/g,'\u0006').replace(/_(\w+(?:,\d)?)/g,'_\u0007$1\u0008').replace(/[A-Za-zäöüÄÖÜß]{2,}/g,w=>/^(sin|cos|tan)$/.test(w)?'\\'+w+' ':'\\text{'+w+'}').replace(/(\d),(\d)/g,'$1{,}$2').replace(/⁻¹|[·²παα≈±−∈ℤℝ→⇒…°\u0001-\u0015]/g,c=>SYM[c]);
+const zc=s=>'\u000e'+s+'\u000f',xc=s=>'\u0010'+s+'\u0011',Z=zc('z'),bc=s=>'\u0012'+s+'\u0013',oc=s=>'\u0014'+s+'\u0015',f1=s=>'\u0016'+s+'\u0017',f2=s=>'\u0018'+s+'\u0019';
+const SYM={'\u0016':'\\colorbox{#ffe873}{$','\u0017':'$}','\u0018':'\\colorbox{#bfe9fb}{$','\u0019':'$}','\u0012':'\\textcolor{#2a6fdb}{','\u0013':'}','\u0014':'\\textcolor{#f07a1a}{','\u0015':'}','\u000e':'\\textcolor{#7b3fe4}{','\u000f':'}','\u0010':'\\textcolor{#14946a}{','\u0011':'}','·':'\\cdot ','²':'^2','⁻¹':'^{-1}','π':'\\pi ','α':'\\alpha ','≈':'\\approx ','±':'\\pm ','−':'-','∈':'\\in ','ℤ':'\\mathbb{Z}','ℝ':'\\mathbb{R}','→':'\\rightarrow ','⇒':'\\Rightarrow ','…':'\\dots ','°':'^\\circ ','\u0001':'\\dfrac{','\u0002':'}{','\u0003':'}','\u0004':'\\sqrt{','\u0005':'}','\u0006':'\\;','\u0007':'{','\u0008':'}'};
+const toTex=s=>s.replace(/&nbsp;/g,'\u0006').replace(/_(\w+(?:,\d)?)/g,'_\u0007$1\u0008').replace(/[A-Za-zäöüÄÖÜß]{2,}/g,w=>/^(sin|cos|tan)$/.test(w)?'\\'+w+' ':'\\text{'+w+'}').replace(/(\d),(\d)/g,'$1{,}$2').replace(/⁻¹|[·²παα≈±−∈ℤℝ→⇒…°\u0001-\u0019]/g,c=>SYM[c]);
 const K=t=>typeof katex==='undefined'?t:katex.renderToString(t,{throwOnError:false,output:'html'});
 const MC=new Map(),M=s=>{let h=MC.get(s);if(h===undefined){h='<span class="m">'+K(toTex(s))+'</span>';if(MC.size<8000)MC.set(s,h);}return h;};
 const gcd=(a,b)=>b?gcd(b,a%b):a;
@@ -301,7 +306,7 @@ fit:{title:'Fit-Check',qs:[
  {t:'mc',q:`Wandle ${M('210°')} ins Bogenmaß um.`,a:1,o:[[M(pf(7,12)),'Du hast durch 360 statt durch 180 geteilt.'],[M(pf(7,6)),''],[M(pf(5,6)),'Das sind 150°.'],[M(pf(6,7)),'Der Bruch steht auf dem Kopf.']],
   e:`${M('210° · '+fr('π','180°')+' = '+pf(7,6))}. Merke: 180° entsprechen π.`},
  {t:'mc',q:`Welche Periodenlänge hat ${M('f(x) = 3·sin(4x)')}?`,a:2,o:[[M('8π'),'Du hast 2π·b gerechnet. Richtig ist 2π geteilt durch b.'],[M('2π'),'Der Faktor b = 4 im Argument verkürzt die Periode.'],[M(pf(1,2)),''],[M(pf(1,4)),'Das wäre π/b. Die Formel lautet p = 2π/b.']],
-  e:`${M('p = '+fr('2π','b')+' = '+fr('2π','4')+' = '+pf(1,2))}.`},
+  e:`Periodenlänge ${M('p = '+fr('2π','b')+' = '+fr('2π','4')+' = '+pf(1,2))}.`},
  {t:'mc',q:`Welchen Wert hat ${M('sin('+pf(1,6)+')')}?`,a:0,o:[[M(fr(1,2)),''],[M(fr(rt(3),2)),'Das ist cos(π/6) bzw. sin(π/3).'],[M(fr(rt(2),2)),'Das ist sin(π/4).'],[M('1'),'Das ist sin(π/2).']],
   e:`${M('sin('+pf(1,6)+') = '+fr(1,2))}. Diese Werte brauchst du ständig, siehe Wiederholungsbaustein „Besondere Werte“.`},
  {t:'num',q:`Löse mit dem Taschenrechner die Gleichung ${M('sin(x) = 0,8')}: Bestimme ${M('x')} im Bogenmaß (3&nbsp;Nachkommastellen).`,f:[{l:'x ≈',a:AS(.8),tol:.002,h:[[53.13,.1,'Das ist der Winkel in Grad. Stelle den Taschenrechner auf RAD.'],[.717,.002,'Du hast sin(0,8) berechnet. Gesucht ist das x, dessen Sinus 0,8 ist: Umkehrfunktion sin⁻¹.']]}],
@@ -337,26 +342,26 @@ a2:{title:'Aufgabe: Riesenrad',app:1,qs:[
  {t:'num',q:`Berechne, zu welchen Zeitpunkten die Gondel bei der ersten Runde die Höhe 40 m erreicht (2&nbsp;Nachkommastellen).`,
   f:[{l:'t₁ ≈',a:AC(-.4)/(P/5),tol:.02,u:'min',h:[[180.8,1.5,'Dein Taschenrechner steht auf DEG.'],[1.98,.01,'Das ist erst das Argument. Teile noch durch π/5.']]},{l:'t₂ ≈',a:10-AC(-.4)/(P/5),tol:.02,u:'min',h:[[TP-AC(-.4)/(P/5),.03,'Die Periodenlänge ist hier 10 (Minuten), nicht 2π.']]}],
   fig:()=>solfig({noax:1,f:t=>30-25*C_(P/5*t),c:40,kind:'cos',b:P/5,x1:AC(-.4)/(P/5),x:[-.9,20.9],y:[-7,66],xt:2,yt:10,stage:2}),
-  e:`${M('−25·cos('+fr('π',5)+'·t) + 30 = 40')} → ${M('cos('+fr('π',5)+'·t) = −0,4')} → ${M(fr('π',5)+'·t = cos⁻¹(−0,4)')} → ${M('t_1 = '+fr('cos⁻¹(−0,4)',fr('π',5))+' ≈ 3,15')}. Symmetrie beim Kosinus mit ${M('p = 10')}: ${M('t_2 = p − t_1 ≈ 6,85')}. Dazwischen, also etwa 3,7 Minuten lang, ist die Gondel über 40 m.`}]},
+  e:`${M('−25·cos('+fr('π',5)+'·t) + 30 = 40')} → ${M('cos('+fr('π',5)+'·t) = −0,4')} → ${M(fr('π',5)+'·t = cos⁻¹(−0,4)')} → ${M('t_1 = '+fr('cos⁻¹(−0,4)',fr('π',5))+' ≈ 3,15')}. Symmetrie beim Kosinus mit Periodenlänge ${M('p = 10')}: ${M('t_2 = p − t_1 ≈ 6,85')}. Dazwischen, also etwa 3,7 Minuten lang, ist die Gondel über 40 m.`}]},
 k2:{title:'Kurztest 2 · Einfache Gleichungen',qs:[
  {t:'mc',q:`Bei ${M('sin(x) = c')} liefert der Taschenrechner ${M('x_1 = 0,5')}. Wo liegt die zweite Lösung ${M('x_2')}?`,a:2,o:[[`von ${M('π')} bis ${M('π + 0,5')}`,'x₂ liegt vor π, nicht dahinter: x₂ = π − x₁.'],[`von ${M('2π − 0,5')} bis ${M('2π')}`,'So ist es beim Kosinus. Beim Sinus gilt x₂ = π − x₁.'],[`von ${M('π − 0,5')} bis ${M('π')}`,''],[`von ${M(fr('π',2)+' − 0,5')} bis ${M(fr('π',2))}`,'Bei π/2 liegt der Hochpunkt. Beim Sinus gilt x₂ = π − x₁.']],
   e:`Symmetrie beim Sinus mit ${M(fr('p',2)+' = π')}: ${M('x_2 = π − 0,5 ≈ 2,64')}.`},
  {t:'num',q:`Forme ${M('−5·sin(3x) = −2')} so um, dass der Sinus allein steht. Gib außerdem die Periodenlänge ${M('p')} an.`,hint:HX,
   f:[{l:'sin(3x) =',a:.4,tol:.001,h:[[-.4,.001,'(−2) : (−5) ergibt eine positive Zahl.'],[2.5,.001,'Du hast (−5) : (−2) gerechnet. Richtig ist (−2) : (−5).']]},{l:'p =',a:TP/3,tol:.012,h:[[6*P,.03,'Es gilt p = 2π geteilt durch b, nicht 2π mal b.'],[TP,.012,'Der Faktor b = 3 verkürzt die Periode: p = 2π/b.']]}],
-  e:`${M('sin(3x) = '+fr(-2,-5)+' = 0,4')} und ${M('p = '+fr('2π','b')+' = '+pf(2,3))}.`},
+  e:`${M('sin(3x) = '+fr(-2,-5)+' = 0,4')} und Periodenlänge ${M('p = '+fr('2π','b')+' = '+pf(2,3))}.`},
  {t:'num',q:`Bei ${M('2·cos(x) + 1 = 0')} liefert der Taschenrechner ${M('x_1 = cos⁻¹(−0,5) = '+pf(2,3))}. Gib die zweite Lösung ${M('x_2')} in der ersten Periode an.`,hint:HX,
   f:[{l:'x₂ =',a:4*P/3,tol:.012,h:[[P/3,.012,'Das ist die Regel für den Sinus (π − x₁). Beim Kosinus gilt 2π − x₁.'],[8*P/3,.012,'Symmetrie beim Kosinus: x₂ = 2π − x₁, nicht 2π + x₁.']]}],
-  e:`Symmetrie beim Kosinus mit ${M('p = 2π')}: ${M('x_2 = 2π − '+pf(2,3)+' = '+pf(4,3))}.`},
+  e:`Symmetrie beim Kosinus mit Periodenlänge ${M('p = 2π')}: ${M('x_2 = 2π − '+pf(2,3)+' = '+pf(4,3))}.`},
  {t:'num',q:`Bei ${M('sin(3x) = 0,5')} liefert der Taschenrechner ${M('3x = '+fr('π',6))}, also ${M('x_1 = '+fr('π',18))}. Bestimme die Periodenlänge ${M('p')} und die zweite Lösung ${M('x_2')}.`,hint:HX,
   f:[{l:'p =',a:TP/3,tol:.012,h:[[6*P,.03,'Es gilt p = 2π geteilt durch b, nicht 2π mal b.'],[TP,.012,'Der Faktor b = 3 verkürzt die Periode: p = 2π/b.']]},{l:'x₂ =',a:5*P/18,tol:.012,h:[[17*P/18,.012,'Beim Sinus gilt x₂ = p/2 − x₁. Hier ist p = 2π/3, also p/2 = π/3, nicht π.'],[11*P/18,.012,'Das ist die Regel für den Kosinus (p − x₁). Beim Sinus gilt p/2 − x₁.']]}],
-  e:`${M('p = '+fr('2π',3))}, also ${M(fr('p',2)+' = '+fr('π',3))}. ${M('x_2 = '+fr('p',2)+' − x_1 = '+fr('π',3)+' − '+fr('π',18)+' = '+fr('5π',18))}.`}]},
-k2b:{title:'Kurztest 3 · Alle Lösungen angeben',qs:[
+  e:`Periodenlänge ${M('p = '+fr('2π',3))}, also ${M(fr('p',2)+' = '+fr('π',3))}. ${M('x_2 = '+fr('p',2)+' − x_1 = '+fr('π',3)+' − '+fr('π',18)+' = '+fr('5π',18))}.`}]},
+k2b:{title:'Kurztest 3 · Alle Lösungen in ℝ',qs:[
  {t:'mc',q:`Welche Angabe beschreibt alle Lösungen von ${M('cos(2x) = 0,5')}? (${M('k ∈ ℤ')})`,a:3,o:[[M('x_1k = '+pf(1,6)+' + k·2π')+' und '+M('x_2k = '+pf(5,6)+' + k·2π'),'Die Periodenlänge von cos(2x) ist π, nicht 2π.'],[M('x_1k = '+pf(1,6)+' + k·π')+' und '+M('x_2k = '+pf(1,3)+' + k·π'),'Du hast die Regel für den Sinus benutzt (p/2 − x₁). Beim Kosinus gilt x₂ = p − x₁.'],[M('x_1k = '+pf(1,3)+' + k·2π')+' und '+M('x_2k = '+pf(5,3)+' + k·2π'),'Das sind die Lösungen für das Argument 2x. Es fehlt die Division durch 2.'],[M('x_1k = '+pf(1,6)+' + k·π')+' und '+M('x_2k = '+pf(5,6)+' + k·π'),'']],
-  e:`${M('2x = '+pf(1,3))} → ${M('x_1 = '+pf(1,6))}. ${M('p = π')}, also ${M('x_2 = p − x_1 = '+pf(5,6))}. Alle weiteren Lösungen im Abstand ${M('p = π')}.`},
+  e:`${M('2x = '+pf(1,3))} → ${M('x_1 = '+pf(1,6))}. Periodenlänge ${M('p = π')}, also ${M('x_2 = p − x_1 = '+pf(5,6))}. Alle weiteren Lösungen im Abstand der Periodenlänge ${M('p = π')}.`},
  {t:'mc',q:`Eine Lösung ist ${M('x_1 = 0,5')}, die Periodenlänge ist ${M('p = 4')}. Welche Zahl ist ebenfalls eine Lösung?`,a:1,o:[[M('2,5'),'Du hast eine halbe Periode addiert. Verschoben wird um ganze Perioden.'],[M('4,5'),''],[M('2'),'Das ist x₁ · p. Verschoben wird, indem man p addiert.'],[M('4'),'Das ist die Periodenlänge selbst. Addiere sie zu x₁.']],
   e:`${M('x_1 + p = 0,5 + 4 = 4,5')}. Ebenso ${M('0,5 + 2·4 = 8,5')} oder ${M('0,5 − 4 = −3,5')}.`},
  {t:'fam',p:P,A:[-P/12,7*P/12],c:x=>4*S_(2*x)+2,q:`${M('4·sin(2x) + 3 = 1')} führt auf ${M('sin(2x) = −0,5')}, und der Taschenrechner liefert ${M('x_1 = −'+pf(1,12))}. Gib alle Lösungen in ${M('ℝ')} an.`,pw:'Die Periodenlänge ist p = 2π/b mit b = 2.',w:'Symmetrie beim Sinus: x₂ = p/2 − x₁.',
-  e:`${M('p = '+fr('2π',2)+' = π')}, also ${M('x_2 = '+fr('p',2)+' − x_1 = '+pf(1,2)+' + '+pf(1,12)+' = '+pf(7,12))}. Alle Lösungen: ${M('x_1k = −'+pf(1,12)+' + k·π')} und ${M('x_2k = '+pf(7,12)+' + k·π')} mit ${M('k ∈ ℤ')}.`},
+  e:`Periodenlänge ${M('p = '+fr('2π',2)+' = π')}, also ${M('x_2 = '+fr('p',2)+' − x_1 = '+pf(1,2)+' + '+pf(1,12)+' = '+pf(7,12))}.<br>Alle Lösungen: ${M('x_1k = −'+pf(1,12)+' + k·π')} und ${M('x_2k = '+pf(7,12)+' + k·π')} mit ${M('k ∈ ℤ')}.`},
  {t:'set',unit:'π',q:`${M('sin(x) = 0,5')} hat in der ersten Periode die Lösungen ${M('x_1 = '+pf(1,6))} und ${M('x_2 = '+pf(5,6))}. Bestimme alle Lösungen im Intervall ${M('[0; 4π]')}.`,A:[P/6,5*P/6,13*P/6,17*P/6],c:x=>S_(x)-.5,w:'Addiere zu beiden Lösungen die Periodenlänge 2π. Im Intervall liegen zwei Perioden.',
   e:`${M(pf(1,6))} und ${M(pf(5,6))}, eine Periode weiter ${M(pf(1,6)+' + 2π = '+pf(13,6))} und ${M(pf(5,6)+' + 2π = '+pf(17,6))}.`}]},
 a3:{title:'Aufgabe: Drehstrom',app:1,qs:[
@@ -365,14 +370,14 @@ a3:{title:'Aufgabe: Drehstrom',app:1,qs:[
   e:`${M('sin(z) = '+fr(230,325)+' ≈ 0,708')} mit ${M('z = 100π·t − '+pf(2,3))}. ${M('z_1 ≈ 0,786')}, ${M('z_2 = π − z_1 ≈ 2,355')}. Rücksubstitution ${M('t = '+fr('z + '+pf(2,3),'100π'))}: ${M('t_1 ≈ 0,00917')} s = 9,17 ms und ${M('t_2 ≈ 0,01416')} s = 14,16 ms.`}]},
 k3:{title:'Kurztest 4 · Substitution des Arguments',qs:[
  {t:'mc',q:`Bei ${M('sin(2x − '+pf(1,3)+') = 0,3')} wird ${M('z = 2x − '+pf(1,3))} gesetzt. Mit welcher Periodenlänge rechnest du bei ${M('sin(z) = 0,3')}?`,a:0,o:[[M('p_z = 2π'),''],[M('p_z = π'),'π ist die Periodenlänge für x. In der Gleichung sin(z) = 0,3 steht z ohne Faktor.'],[M('p_z = '+pf(2,3)),'Die Verschiebung ändert die Periodenlänge nicht.'],[M('p_z = '+pf(1,2)),'Das ist p/2 für x.']],
-  e:`Für ${M('z')} gilt ${M('b = 1')}, also ${M('p_z = 2π')}. Erst nach der Rücksubstitution gilt für ${M('x')} wieder ${M('p_x = π')}.`},
+  e:`Für ${M('z')} gilt ${M('b = 1')}, also Periodenlänge ${M('p_z = 2π')}. Erst nach der Rücksubstitution gilt für ${M('x')} wieder Periodenlänge ${M('p_x = π')}.`},
  {t:'mc',q:`Die Substitution lautet ${M('z = 0,5x − '+pf(1,2))}. Eine Lösung ist ${M('z = '+pf(7,6))}. Welches ${M('x')} gehört dazu?`,a:2,o:[[M(pf(4,3)),'Du hast π/2 abgezogen statt addiert.'],[M(pf(5,6)),'Am Ende musst du mit 2 multiplizieren, nicht durch 2 teilen.'],[M(pf(10,3)),''],[M(pf(7,3)),'Du hast nur mit 2 multipliziert und π/2 vergessen.']],
   e:`${M(pf(7,6)+' = 0,5x − '+pf(1,2))} → ${M('0,5x = '+pf(5,3))} → ${M('x = '+pf(10,3))}.`},
  {t:'num',q:`Bei ${M('sin(x + '+pf(1,4)+') = −0,5')} wird ${M('z = x + '+pf(1,4))} gesetzt. Man erhält ${M('z_1 = −'+pf(1,6))} und ${M('z_2 = '+pf(7,6))}. Berechne die zugehörigen x-Werte.`,hint:'Schreibweise für exakte Werte: <strong>pi/2</strong> oder <strong>-pi/3</strong>. Dezimalzahlen mit 2 Nachkommastellen gehen auch.',
   f:[{l:'x₁ =',a:-5*P/12,tol:.012,h:[[P/12,.012,'Aus z = x + π/4 folgt x = z − π/4. Du hast addiert.']]},{l:'x₂ =',a:11*P/12,tol:.012,h:[[17*P/12,.012,'Aus z = x + π/4 folgt x = z − π/4. Du hast addiert.']]}],
   e:`Rücksubstitution ${M('x = z − '+pf(1,4))}: ${M('x_1 = −'+pf(1,6)+' − '+pf(1,4)+' = −'+pf(5,12))} und ${M('x_2 = '+pf(7,6)+' − '+pf(1,4)+' = '+pf(11,12))}.`},
  {t:'fam',p:TP/3,A:[P/18,P/2],c:x=>C_(3*x+P/6)-.5,q:`Bei ${M('cos(3x + '+pf(1,6)+') = 0,5')} liefert die Rücksubstitution ${M('x_1 = '+pf(1,18))} und ${M('x_2 = '+pf(1,2))}. Gib alle Lösungen in ${M('ℝ')} an.`,pw:'Für x gilt p_x = 2π/b mit b = 3.',w:'Beide Lösungen werden um die Periodenlänge p_x verschoben.',
-  e:`${M('p_x = '+fr('2π',3))}. Alle Lösungen: ${M('x_1k = '+pf(1,18)+' + k·'+pf(2,3))} und ${M('x_2k = '+pf(1,2)+' + k·'+pf(2,3))} mit ${M('k ∈ ℤ')}.`}]},
+  e:`Periodenlänge ${M('p_x = '+fr('2π',3))}.<br>Alle Lösungen: ${M('x_1k = '+pf(1,18)+' + k·'+pf(2,3))} und ${M('x_2k = '+pf(1,2)+' + k·'+pf(2,3))} mit ${M('k ∈ ℤ')}.`}]},
 k4:{title:'Kurztest 5 · Quadratische Gleichungen und Tangens',qs:[
  {t:'mc',q:`Die Substitution ${M('z = cos(x)')} liefert ${M('z_1 = −3')} und ${M('z_2 = 0,5')}. Was folgt daraus?`,a:1,o:[['Beide Werte liefern Lösungen für x.','Der Kosinus nimmt nur Werte von −1 bis 1 an.'],[`Nur ${M('z_2 = 0,5')} liefert Lösungen für ${M('x')}.`,''],['Die Gleichung hat keine Lösung.','0,5 liegt in der Wertemenge des Kosinus.'],[`Nur ${M('z_1 = −3')} liefert Lösungen für ${M('x')}.`,'−3 liegt außerhalb der Wertemenge [−1; 1].']],
   e:`${M('cos(x) = −3')} ${BL} ist unmöglich. ${M('cos(x) = 0,5')} liefert ${M('x = '+pf(1,3))} und ${M('x = '+pf(5,3))}.`},
@@ -383,7 +388,7 @@ k4:{title:'Kurztest 5 · Quadratische Gleichungen und Tangens',qs:[
  {t:'mc',q:`Welche Lösungen hat ${M('tan(x) = 1')} ${IV}?`,a:2,o:[[M(pf(1,4))+' und '+M(pf(3,4)),'So rechnet man beim Sinus (π − x₁). Beim Tangens gibt es pro Periode nur eine Lösung.'],['nur '+M(pf(1,4)),'Die Periodenlänge des Tangens ist π. Im Intervall liegen zwei Perioden.'],[M(pf(1,4))+' und '+M(pf(5,4)),''],[M(pf(1,4))+' und '+M(pf(7,4)),'So rechnet man beim Kosinus (2π − x₁).']],
   e:`${M('x_1 = tan⁻¹(1) = '+pf(1,4))}. Pro Periode gibt es beim Tangens genau eine Lösung, die nächste liegt bei ${M('x_1 + π = '+pf(5,4))}.`},
  {t:'fam',p:P,A:[-P/3],c:x=>T_(x)+q3,q:`Gib alle Lösungen von ${M('tan(x) = −'+rt(3))} in ${M('ℝ')} an.`,pw:'Der Tangens hat die Periodenlänge π.',w:'Eine Lösung pro Periode: x₁k = tan⁻¹(c) + k·π.',
-  e:`${M('x_1 = tan⁻¹(−'+rt(3)+') = −'+pf(1,3))}. Alle Lösungen: ${M('x_1k = −'+pf(1,3)+' + k·π')} mit ${M('k ∈ ℤ')}.`}]},
+  e:`${M('x_1 = tan⁻¹(−'+rt(3)+') = −'+pf(1,3))}.<br>Alle Lösungen: ${M('x_1k = −'+pf(1,3)+' + k·π')} mit ${M('k ∈ ℤ')}.`}]},
 k5:{title:'Kurztest 6 · Nullprodukt',qs:[
  {t:'mc',q:`Was ist der beste erste Schritt bei ${M('2·sin(x)·cos(x) = cos(x)')}?`,a:1,o:[['Beide Seiten durch cos(x) teilen.','Dabei gehen alle Lösungen mit cos(x) = 0 verloren.'],['Alles auf eine Seite bringen und cos(x) ausklammern.',''],[`Die Substitution ${M('z = sin(x)')}.`,'Es kommen zwei verschiedene Winkelfunktionen vor. Eine Substitution allein hilft nicht.'],[`Auf beiden Seiten ${M('cos⁻¹')} anwenden.`,'Die Umkehrfunktion hilft erst, wenn der Kosinus allein steht.']],
   e:`${M('cos(x)·(2·sin(x) − 1) = 0')}. Jetzt jeden Faktor einzeln null setzen.`},
@@ -407,7 +412,7 @@ k6:{title:'Kurztest 7 · Alles zusammen',qs:[
  {t:'set',unit:'π',q:`Bestimme alle Lösungen von ${M('sin(2x) = cos(x)')} ${IV}.`,A:[P/2,1.5*P,P/6,5*P/6],c:x=>S_(2*x)-C_(x),
   e:`${M('2·sin(x)·cos(x) − cos(x) = 0')} → ${M('cos(x)·(2·sin(x) − 1) = 0')}. ${M('cos(x) = 0')}: ${M(pf(1,2))}, ${M(pf(3,2))}. ${M('sin(x) = '+fr(1,2))}: ${M(pf(1,6))}, ${M(pf(5,6))}.`},
  {t:'fam',p:TP,A:[P/3,5*P/3],c:x=>2*C_(x)-1,q:`Aus ${M('sin(2x) − sin(x) = 0')} wird ${M('sin(x)·(2·cos(x) − 1) = 0')}. Gib alle Lösungen in ${M('ℝ')} an, die der Faktor ${M('2·cos(x) − 1')} liefert.`,pw:'Vor x steht kein Faktor.',w:'cos(x) = 1/2. Kosinus: x₂ = p − x₁.',
-  e:`${M('cos(x) = '+fr(1,2))} → ${M('x_1 = '+pf(1,3))}, ${M('x_2 = 2π − x_1 = '+pf(5,3))}. Alle Lösungen: ${M('x_1k = '+pf(1,3)+' + k·2π')} und ${M('x_2k = '+pf(5,3)+' + k·2π')} mit ${M('k ∈ ℤ')}.`}]},
+  e:`${M('cos(x) = '+fr(1,2))} → ${M('x_1 = '+pf(1,3))}, ${M('x_2 = 2π − x_1 = '+pf(5,3))}.<br>Alle Lösungen: ${M('x_1k = '+pf(1,3)+' + k·2π')} und ${M('x_2k = '+pf(5,3)+' + k·2π')} mit ${M('k ∈ ℤ')}.`}]},
 e1:{title:'Schnittstellen bestimmen',ns:1,gate:'g1a',qs:[
  {t:'set',tol:.04,q:'Bestimme die Schnittstellen in der ersten Periode grafisch (auf 0,05 genau).',tip:`Verschiebe die orange Linie mit dem Regler auf ${M('y = 2')}. Die Schnittpunkte mit dem Graphen sind markiert. Lies ihre x-Werte an der x-Achse ab. Die erste Periode endet an der ersten grauen Linie.`,A:[.2517,.5033],c:x=>-4*C_(TP/.755*x)-2,iv:[0,.755],hint:'Trenne die Werte mit Strichpunkt. Schreibweise: <strong>0,15; 0,6</strong>',w:'In der ersten Periode liegen zwei Schnittstellen.',
   e:`Die Schnittstellen liegen ungefähr bei ${M('x ≈ 0,25')} und ${M('x ≈ 0,50')}.`}]},
@@ -430,32 +435,32 @@ u2:{title:'Übungen · Einfache Gleichungen',app:1,qs:[
   e:`${M('sin(x) = 0,7')} → ${M('x_1 = sin⁻¹(0,7) ≈ 0,78')}. Symmetrie beim Sinus: ${M('x_2 = π − 0,78 ≈ 2,37')}.`},
  {t:'num',q:`Bestimme für ${M('4·cos(2x) = 2')} die Periodenlänge und die beiden Lösungen in der ersten Periode.`,hint:HX,f:[{l:'p =',a:P,tol:.012,h:[[4*P,.03,'Es gilt p = 2π/b, nicht 2π·b.'],[TP,.012,'Der Faktor b = 2 verkürzt die Periode: p = 2π/2.']]},{l:'x₁ =',a:P/6,tol:.012,h:[[P/3,.012,'Das ist erst 2x. Teile noch durch 2.'],[30,.2,'Dein Taschenrechner steht auf DEG.']]},{l:'x₂ =',a:5*P/6,tol:.012,h:[[P/3,.012,'Das ist die Regel für den Sinus. Beim Kosinus gilt x₂ = p − x₁.'],[11*P/6,.012,'Die Periodenlänge ist hier π, nicht 2π: x₂ = π − x₁.']]}],
   fig:()=>solfig({f:x=>4*C_(2*x),c:2,kind:'cos',b:2,x1:P/6,x:[-.4,TP+.3],y:[-4.8,4.8],pi:[1,4],xl:2,yt:1,yl:2,stage:2}),
-  e:`${M('cos(2x) = 0,5')} → ${M('2x = '+pf(1,3))} → ${M('x_1 = '+pf(1,6))}. ${M('p = '+fr('2π',2)+' = π')}. Symmetrie beim Kosinus mit ${M('p = π')}: ${M('x_2 = π − '+pf(1,6)+' = '+pf(5,6))}.`}]},
+  e:`${M('cos(2x) = 0,5')} → ${M('2x = '+pf(1,3))} → ${M('x_1 = '+pf(1,6))}. Periodenlänge ${M('p = '+fr('2π',2)+' = π')}. Symmetrie beim Kosinus mit Periodenlänge ${M('p = π')}: ${M('x_2 = π − '+pf(1,6)+' = '+pf(5,6))}.`}]},
 u2w:{title:'Weitere Übungen · Einfache Gleichungen',app:1,qs:[
  {t:'num',q:`Bestimme für ${M('2·sin(0,5x) + 3 = 4')} die Periodenlänge und die beiden Lösungen in der ersten Periode.`,hint:HX,f:[{l:'p =',a:4*P,tol:.012,h:[[P,.012,'Es gilt p = 2π/b. Mit b = 0,5 wird die Periode länger, nicht kürzer.']]},{l:'x₁ =',a:P/3,tol:.012,h:[[P/6,.012,'Das ist erst 0,5x. Multipliziere noch mit 2.'],[P/12,.012,'Aus 0,5x = π/6 folgt x = 2 · π/6, nicht π/6 : 2.']]},{l:'x₂ =',a:5*P/3,tol:.012,h:[[2*P/3,.012,'Beim Sinus gilt x₂ = p/2 − x₁. Hier ist p = 4π, also p/2 = 2π, nicht π.'],[11*P/3,.012,'Das ist die Regel für den Kosinus (p − x₁). Beim Sinus gilt p/2 − x₁.']]}],
   fig:()=>solfig({f:x=>2*S_(x/2)+3,c:4,kind:'sin',b:.5,x1:P/3,x:[-1.2,4*P+1],y:[-.6,5.8],pi:[1,1],yt:1,yl:1,stage:2}),
-  e:`${M('2·sin(0,5x) = 1')} → ${M('sin(0,5x) = 0,5')} → ${M('0,5x = '+pf(1,6))} → ${M('x_1 = '+pf(1,3))}. ${M('p = '+fr('2π','0,5')+' = 4π')}, also ${M(fr('p',2)+' = 2π')}: ${M('x_2 = 2π − '+pf(1,3)+' = '+pf(5,3))}.`},
+  e:`${M('2·sin(0,5x) = 1')} → ${M('sin(0,5x) = 0,5')} → ${M('0,5x = '+pf(1,6))} → ${M('x_1 = '+pf(1,3))}. Periodenlänge ${M('p = '+fr('2π','0,5')+' = 4π')}, also ${M(fr('p',2)+' = 2π')}: ${M('x_2 = 2π − '+pf(1,3)+' = '+pf(5,3))}.`},
  {t:'num',q:`Bei ${M('−4·sin(x) = 2')} liefert der Taschenrechner einen negativen Wert. Bestimme ${M('x_1')} mit dem Taschenrechner und die zweite Lösung ${M('x_2')} über die Symmetrie (2&nbsp;Nachkommastellen).`,f:[{l:'x₁ ≈',a:-P/6,tol:.012,h:[[P/6,.012,'Achte auf das Vorzeichen: sin(x) = 2 : (−4) = −0,5.'],[-30,.2,'Dein Taschenrechner steht auf DEG.']]},{l:'x₂ ≈',a:7*P/6,tol:.012,h:[[5*P/6,.012,'x₁ ist negativ: π − (−0,52) = π + 0,52.'],[TP+P/6,.012,'Das ist die Regel für den Kosinus. Beim Sinus gilt x₂ = π − x₁.']]}],
   fig:()=>solfig({f:x=>-4*S_(x),c:2,kind:'sin',b:1,x1:-P/6,x:[-1,TP+.5],y:[-4.8,4.8],pi:[1,2],yt:1,yl:2,stage:2}),
   e:`${M('sin(x) = −0,5')} → ${M('x_1 = sin⁻¹(−0,5) ≈ −0,52')}. Symmetrie beim Sinus: ${M('x_2 = π − (−0,52) = π + 0,52 ≈ 3,67')}.`}]},
-uk:{title:'Übungen · Alle Lösungen angeben',app:1,qs:[
- {t:'fam',pc:1,p:P,A:[P/3,2*P/3],c:x=>-3*C_(2*x)-1.5,q:`Bestimme alle Lösungen von ${M('−3·cos(2x) = 1,5')} in ${M('ℝ')}. Gib zuerst die Periodenlänge ${M('p')} an und prüfe sie. Gib dann ${M('x_1k')} und ${M('x_2k')} an.`,pw:'Es gilt p = 2π/b mit b = 2.',pe:`${M('p = '+fr('2π','b')+' = '+fr('2π',2)+' = π')}`,w:'Achte auf das Vorzeichen (cos(2x) = −0,5) und auf die Symmetrie beim Kosinus: x₂ = p − x₁.',
+uk:{title:'Übungen · Alle Lösungen in ℝ',app:1,qs:[
+ {t:'fam',pc:1,p:P,A:[P/3,2*P/3],c:x=>-3*C_(2*x)-1.5,q:`Bestimme alle Lösungen von ${M('−3·cos(2x) = 1,5')} in ${M('ℝ')}. Gib zuerst die Periodenlänge ${M('p')} an und prüfe sie. Gib dann ${M('x_1k')} und ${M('x_2k')} an.`,pw:'Es gilt p = 2π/b mit b = 2.',pe:`Periodenlänge ${M('p = '+fr('2π','b')+' = '+fr('2π',2)+' = π')}`,w:'Achte auf das Vorzeichen (cos(2x) = −0,5) und auf die Symmetrie beim Kosinus: x₂ = p − x₁.',
   fig:()=>solfig({noax:1,f:x=>-3*C_(2*x),c:1.5,kind:'cos',b:2,x1:P/3,x:[-.4,TP+.3],y:[-4,4],pi:[1,4],xl:2,yt:1,yl:1}),
-  e:`${M('cos(2x) = −0,5')} → ${M('2x = '+pf(2,3))} → ${M('x_1 = '+pf(1,3))}. ${M('p = π')}, also ${M('x_2 = p − x_1 = '+pf(2,3))}. Alle Lösungen: ${M('x_1k = '+pf(1,3)+' + k·π')} und ${M('x_2k = '+pf(2,3)+' + k·π')} mit ${M('k ∈ ℤ')}.`},
+  e:`${M('cos(2x) = −0,5')} → ${M('2x = '+pf(2,3))} → ${M('x_1 = '+pf(1,3))}. Periodenlänge ${M('p = π')}, also ${M('x_2 = p − x_1 = '+pf(2,3))}.<br>Alle Lösungen: ${M('x_1k = '+pf(1,3)+' + k·π')} und ${M('x_2k = '+pf(2,3)+' + k·π')} mit ${M('k ∈ ℤ')}.`},
  {t:'fam',p:TP,A:[AS(.8),P-AS(.8)],c:x=>2*S_(x)-1.6,q:`Bestimme alle Lösungen von ${M('2·sin(x) = 1,6')} in ${M('ℝ')}.`,hint:HKD,pw:'Vor x steht kein Faktor, also p = 2π.',w:'Taschenrechner auf RAD. Beim Sinus gilt x₂ = p/2 − x₁, also π − x₁.',
   fig:()=>solfig({noax:1,f:x=>2*S_(x),c:1.6,kind:'sin',b:1,x1:AS(.8),x:[-.5,TP+.5],y:[-2.7,2.7],pi:[1,2],yt:.5,yl:2}),
-  e:`${M('sin(x) = 0,8')} → ${M('x_1 = sin⁻¹(0,8) ≈ 0,93')}. ${M('p = 2π')}, also ${M('x_2 = '+fr('p',2)+' − x_1 = π − 0,93 ≈ 2,21')}. Alle Lösungen: ${M('x_1k = 0,93 + k·2π')} und ${M('x_2k = 2,21 + k·2π')} mit ${M('k ∈ ℤ')}.`},
+  e:`${M('sin(x) = 0,8')} → ${M('x_1 = sin⁻¹(0,8) ≈ 0,93')}. Periodenlänge ${M('p = 2π')}, also ${M('x_2 = '+fr('p',2)+' − x_1 = π − 0,93 ≈ 2,21')}.<br>Alle Lösungen: ${M('x_1k = 0,93 + k·2π')} und ${M('x_2k = 2,21 + k·2π')} mit ${M('k ∈ ℤ')}.`},
  {t:'fam',p:4*P,A:[P/3,5*P/3],c:x=>5*S_(x/2)+1-3.5,q:`Bestimme alle Lösungen von ${M('5·sin(0,5x) + 1 = 3,5')} in ${M('ℝ')}.`,pw:'Es gilt p = 2π/b mit b = 0,5. Das ergibt 4π.',w:'Erst 1 abziehen, dann durch 5 teilen. Beim Sinus gilt x₂ = p/2 − x₁, hier mit p = 4π.',
   fig:()=>solfig({noax:1,f:x=>5*S_(x/2)+1,c:3.5,kind:'sin',b:.5,x1:P/3,x:[-1.2,8*P+1],y:[-5.5,7.5],pi:[1,1],yt:1,yl:2}),
-  e:`${M('5·sin(0,5x) = 2,5')} → ${M('sin(0,5x) = 0,5')} → ${M('0,5x = '+pf(1,6))} → ${M('x_1 = '+pf(1,3))}. ${M('p = '+fr('2π','0,5')+' = 4π')}, also ${M('x_2 = '+fr('p',2)+' − x_1 = 2π − '+pf(1,3)+' = '+pf(5,3))}. Alle Lösungen: ${M('x_1k = '+pf(1,3)+' + k·4π')} und ${M('x_2k = '+pf(5,3)+' + k·4π')} mit ${M('k ∈ ℤ')}.`},
+  e:`${M('5·sin(0,5x) = 2,5')} → ${M('sin(0,5x) = 0,5')} → ${M('0,5x = '+pf(1,6))} → ${M('x_1 = '+pf(1,3))}. Periodenlänge ${M('p = '+fr('2π','0,5')+' = 4π')}, also ${M('x_2 = '+fr('p',2)+' − x_1 = 2π − '+pf(1,3)+' = '+pf(5,3))}.<br>Alle Lösungen: ${M('x_1k = '+pf(1,3)+' + k·4π')} und ${M('x_2k = '+pf(5,3)+' + k·4π')} mit ${M('k ∈ ℤ')}.`},
  {t:'fam',p:TP/3,A:[P/3,P/3],c:x=>-2*C_(3*x)-2,q:`Bestimme alle Lösungen von ${M('−2·cos(3x) = 2')} in ${M('ℝ')}. Was fällt dir auf?`,pw:'Es gilt p = 2π/b mit b = 3.',w:'Berechne x₁ exakt (3x = π) und x₂ = p − x₁ (Kosinus).',
   fig:()=>solfig({noax:1,f:x=>-2*C_(3*x),c:2,kind:'cos',b:3,x1:P/3,x:[-.3,4.6],y:[-2.8,3.2],pi:[1,6],xl:2,yt:.5,yl:2}),
-  e:`${M('cos(3x) = −1')} → ${M('3x = π')} → ${M('x_1 = '+pf(1,3))}. ${M('p = '+pf(2,3))}, also ${M('x_2 = p − x_1 = '+pf(1,3))}. Die Symmetrie liefert dieselbe Stelle noch einmal: Die Linie ${M('y = 2')} berührt den Graphen im Hochpunkt, die beiden Lösungen fallen zusammen. Pro Periode gibt es nur eine Lösung: ${M('x_1k = x_2k = '+pf(1,3)+' + k·'+pf(2,3))} mit ${M('k ∈ ℤ')}.`}]},
+  e:`${M('cos(3x) = −1')} → ${M('3x = π')} → ${M('x_1 = '+pf(1,3))}. Periodenlänge ${M('p = '+pf(2,3))}, also ${M('x_2 = p − x_1 = '+pf(1,3))}. Die Symmetrie liefert dieselbe Stelle noch einmal: Die Linie ${M('y = 2')} berührt den Graphen im Hochpunkt, die beiden Lösungen fallen zusammen. Pro Periode gibt es nur eine Lösung: ${M('x_1k = x_2k = '+pf(1,3)+' + k·'+pf(2,3))} mit ${M('k ∈ ℤ')}.`}]},
 u3:{title:'Übungen · Substitution des Arguments',app:1,qs:[
- {t:'fam',pc:1,pl:'p<sub>x</sub> =',p:TP,A:[P/6+1,5*P/6+1],c:x=>2*S_(x-1)-1,q:`Bestimme alle Lösungen von ${M('2·sin(x − 1) = 1')} in ${M('ℝ')}. Gib zuerst die Periodenlänge ${M('p_x')} für ${M('x')} an und prüfe sie. Gib dann ${M('x_1k')} und ${M('x_2k')} an.`,hint:'Schreibweise: <strong>pi/5 + 2 + k*2pi</strong> oder mit Dezimalzahlen <strong>2,63 + k*2pi</strong>.',pw:'Vor x steht kein Faktor.',pe:`${M('p_x = 2π')}, denn vor ${M('x')} steht kein Faktor.`,w:'Rücksubstitution: Aus z = x − 1 folgt x = z + 1.',
-  e:`${M('z = x − 1')}: ${M('sin(z) = 0,5')} → ${M('z_1 = '+pf(1,6))}, ${M('z_2 = π − z_1 = '+pf(5,6))}. Rücksubstitution ${M('x = z + 1')}: ${M('x_1 = '+pf(1,6)+' + 1 ≈ 1,52')}, ${M('x_2 = '+pf(5,6)+' + 1 ≈ 3,62')}. Alle Lösungen: ${M('x_1k = '+pf(1,6)+' + 1 + k·2π')} und ${M('x_2k = '+pf(5,6)+' + 1 + k·2π')} mit ${M('k ∈ ℤ')}.`},
+ {t:'fam',pc:1,pl:'p<sub>x</sub> =',p:TP,A:[P/6+1,5*P/6+1],c:x=>2*S_(x-1)-1,q:`Bestimme alle Lösungen von ${M('2·sin(x − 1) = 1')} in ${M('ℝ')}. Gib zuerst die Periodenlänge ${M('p_x')} für ${M('x')} an und prüfe sie. Gib dann ${M('x_1k')} und ${M('x_2k')} an.`,hint:'Schreibweise: <strong>pi/5 + 2 + k*2pi</strong> oder mit Dezimalzahlen <strong>2,63 + k*2pi</strong>.',pw:'Vor x steht kein Faktor.',pe:`Periodenlänge ${M('p_x = 2π')}, denn vor ${M('x')} steht kein Faktor.`,w:'Rücksubstitution: Aus z = x − 1 folgt x = z + 1.',
+  e:`${M('z = x − 1')}: ${M('sin(z) = 0,5')} → ${M('z_1 = '+pf(1,6))}, ${M('z_2 = π − z_1 = '+pf(5,6))}. Rücksubstitution ${M('x = z + 1')}: ${M('x_1 = '+pf(1,6)+' + 1 ≈ 1,52')}, ${M('x_2 = '+pf(5,6)+' + 1 ≈ 3,62')}.<br>Alle Lösungen: ${M('x_1k = '+pf(1,6)+' + 1 + k·2π')} und ${M('x_2k = '+pf(5,6)+' + 1 + k·2π')} mit ${M('k ∈ ℤ')}.`},
  {t:'set',unit:'π',q:`Bestimme alle Lösungen von ${M('2·cos(2x + '+pf(1,2)+') + 1 = 2')} ${IV}.`,A:[7,11,19,23].map(n=>n*P/12),c:x=>2*C_(2*x+P/2)-1,w:'Erst 1 abziehen und durch 2 teilen. Für x gilt p_x = π, im Intervall liegen zwei Perioden.',
-  e:`${M('cos(2x + '+pf(1,2)+') = 0,5')}. ${M('z = 2x + '+pf(1,2))}: ${M('z_1 = '+pf(1,3))}, ${M('z_2 = 2π − z_1 = '+pf(5,3))}. Rücksubstitution ${M('x = '+fr('z − '+pf(1,2),2))}: ${M('x_1 = −'+pf(1,12))} (nicht im Intervall) und ${M('x_2 = '+pf(7,12))}. Mit ${M('p_x = π')}: ${M('x_1 + π = '+pf(11,12))}, ${M('x_2 + π = '+pf(19,12))}, ${M('x_1 + 2π = '+pf(23,12))}.`},
+  e:`${M('cos(2x + '+pf(1,2)+') = 0,5')}. ${M('z = 2x + '+pf(1,2))}: ${M('z_1 = '+pf(1,3))}, ${M('z_2 = 2π − z_1 = '+pf(5,3))}. Rücksubstitution ${M('x = '+fr('z − '+pf(1,2),2))}: ${M('x_1 = −'+pf(1,12))} (nicht im Intervall) und ${M('x_2 = '+pf(7,12))}. Mit Periodenlänge ${M('p_x = π')}: ${M('x_1 + π = '+pf(11,12))}, ${M('x_2 + π = '+pf(19,12))}, ${M('x_1 + 2π = '+pf(23,12))}.`},
  {t:'mc',q:`Finde den Fehler. Gelöst werden soll ${M('sin(2x + 1) = 0,5')}.${calc(['z = 2x + 1','sin(z) = 0,5 &nbsp;⇒&nbsp; z_1 = '+pf(1,6)+' ≈ 0,524','z_2 = '+fr('p_z',2)+' − z_1 = π − 0,524 ≈ 2,618','x = '+fr('z',2)+' − 1','x_1 = '+fr('0,524',2)+' − 1 ≈ −0,738 &nbsp; und &nbsp; x_2 = '+fr('2,618',2)+' − 1 ≈ 0,309'])}In welcher Zeile steckt der Fehler?`,a:2,
   o:[['Zeile 2','sin⁻¹(0,5) = π/6 stimmt.'],['Zeile 3','Für z ist die Periodenlänge 2π, die halbe Periodenlänge also π. Das stimmt.'],['Zeile 4',''],['Zeile 5','Zeile 5 rechnet mit der Formel aus Zeile 4 richtig weiter. Der Fehler steckt davor.']],
   e:`In Zeile 4 ist die Rücksubstitution falsch. Aus ${M('z = 2x + 1')} folgt ${M('2x = z − 1')}, also ${M('x = '+fr('z − 1',2))}. Richtig wären ${M('x_1 ≈ −0,238')} und ${M('x_2 ≈ 0,809')}.`},
@@ -465,8 +470,8 @@ u3:{title:'Übungen · Substitution des Arguments',app:1,qs:[
      {l:'p<sub>z</sub> =',a:TP,tol:.012,h:[[P/2,.012,'Vor z steht kein Faktor. Die Periodenlänge für z ist 2π.']]},
      {l:'p<sub>x</sub> =',a:P/2,tol:.012,h:[[TP,.012,'Für x gilt p = 2π/b mit b = 4.']]}],
   e:`Substitution: ${M('z = 4x − 2')}. Rücksubstitution: ${M('x = '+fr('z + 2',4))}. Periodenlängen: ${M('p_z = 2π')} und ${M('p_x = '+fr('2π',4)+' = '+pf(1,2))}.`},
- {t:'fam',p:P,A:[P/4,7*P/12],c:x=>3*S_(2*x-P/3)-1.5,q:`Bestimme alle Lösungen von ${M('3·sin(2x − '+pf(1,3)+') = 1,5')} in ${M('ℝ')}.`,pw:'Für x gilt p_x = 2π/b mit b = 2.',w:'Für z gilt z₂ = π − z₁. Rücksubstitution: x = (z + π/3)/2.',
-  e:`${M('sin(z) = 0,5')} mit ${M('z = 2x − '+pf(1,3))}: ${M('z_1 = '+pf(1,6))}, ${M('z_2 = '+pf(5,6))}. Rücksubstitution ${M('x = '+fr('z + '+pf(1,3),2))}: ${M('x_1 = '+pf(1,4))}, ${M('x_2 = '+pf(7,12))}. Mit ${M('p_x = π')}: ${M('x_1k = '+pf(1,4)+' + k·π')} und ${M('x_2k = '+pf(7,12)+' + k·π')}, ${M('k ∈ ℤ')}.`}]},
+ {t:'fam',p:P,A:[P/4,7*P/12],c:x=>3*S_(2*x-P/3)-1.5,q:`Bestimme alle Lösungen von ${M('3·sin(2x − '+pf(1,3)+') = 1,5')} in ${M('ℝ')}.`,pw:'Für x gilt p_x = 2π/b mit b = 2.',w:`Für z gilt z₂ = π − z₁. Rücksubstitution: ${M('x = '+fr('z + '+fr('π',3),2))}.`,
+  e:`${M('sin(z) = 0,5')} mit ${M('z = 2x − '+pf(1,3))}: ${M('z_1 = '+pf(1,6))}, ${M('z_2 = '+pf(5,6))}. Rücksubstitution ${M('x = '+fr('z + '+pf(1,3),2))}: ${M('x_1 = '+pf(1,4))}, ${M('x_2 = '+pf(7,12))}. Mit Periodenlänge ${M('p_x = π')}: ${M('x_1k = '+pf(1,4)+' + k·π')} und ${M('x_2k = '+pf(7,12)+' + k·π')}, ${M('k ∈ ℤ')}.`}]},
 e4:{title:'Arbeitsauftrag',ns:1,qs:[
  {t:'num',q:`Stelle die Regler ein und lies ab: Wie viele Lösungen hat die Gleichung jeweils in ${M('[0; 2π]')}?`,f:[{l:'Faktor 0, Summand −0,5:',a:4,tol:.1},{l:'Faktor −3, Summand 2:',a:1,tol:.1},{l:'Faktor 1, Summand 1:',a:0,tol:.1}],
   e:`Im ersten Fall liegen beide z-Werte zwischen −1 und 1 (vier Lösungen). Im zweiten Fall ist ${M('z_1 = 2')} zu groß, ${M('z_2 = 1')} trifft den Hochpunkt (eine Lösung). Im dritten Fall hat schon die quadratische Gleichung keine Lösung.`}]},
@@ -475,8 +480,8 @@ u4:{title:'Übungen · Quadratische Gleichungen und Tangens',app:1,qs:[
   e:`${M('z = sin(x)')}: ${M('z² − z − 2 = 0')} → ${M('z_1 = 2')} ${BL} (keine Lösung), ${M('z_2 = −1')}. ${M('sin(x) = −1')}: ${M('x = '+pf(3,2))} (Tiefpunkt, nur eine Lösung).`},
  {t:'set',unit:'π',q:`Bestimme alle Lösungen von ${M('2·cos²(x) − cos(x) − 1 = 0')} ${IV}.`,A:[0,TP,2*P/3,4*P/3],c:x=>2*C_(x)**2-C_(x)-1,w:'0 und 2π gehören zum Intervall.',
   e:`${M('z = cos(x)')}: ${M('2z² − z − 1 = 0')} → ${M('z_1 = 1')}, ${M('z_2 = −'+fr(1,2))}. ${M('cos(x) = 1')}: ${M('x = 0')} und ${M('x = 2π')}. ${M('cos(x) = −'+fr(1,2))}: ${M('x = '+pf(2,3))} und ${M('x = '+pf(4,3))}.`},
- {t:'fam',pc:1,p:TP,A:[2*P/3,4*P/3],c:x=>2*S_(x)**2+3*C_(x),q:`Bestimme alle Lösungen von ${M('2·sin²(x) + 3·cos(x) = 0')} in ${M('ℝ')}. Gib zuerst die Periodenlänge ${M('p')} an und prüfe sie. Gib dann ${M('x_1k')} und ${M('x_2k')} an.`,pw:'Nach der Rücksubstitution steht cos(x) ohne Faktor vor x.',pe:`${M('p = 2π')}: In ${M('cos(x)')} steht vor ${M('x')} kein Faktor.`,w:'Ersetze sin²(x) mit dem trigonometrischen Pythagoras. Kosinus: x₂ = p − x₁.',
-  e:`${M('2·(1 − cos²(x)) + 3·cos(x) = 0')} → ${M('2z² − 3z − 2 = 0')} mit ${M('z = cos(x)')} → ${M('z_1 = 2')} ${BL} (keine Lösung), ${M('z_2 = −'+fr(1,2))} → ${M('x_1 = '+pf(2,3))}, ${M('x_2 = 2π − x_1 = '+pf(4,3))}. Alle Lösungen: ${M('x_1k = '+pf(2,3)+' + k·2π')} und ${M('x_2k = '+pf(4,3)+' + k·2π')} mit ${M('k ∈ ℤ')}.`},
+ {t:'fam',pc:1,p:TP,A:[2*P/3,4*P/3],c:x=>2*S_(x)**2+3*C_(x),q:`Bestimme alle Lösungen von ${M('2·sin²(x) + 3·cos(x) = 0')} in ${M('ℝ')}. Gib zuerst die Periodenlänge ${M('p')} an und prüfe sie. Gib dann ${M('x_1k')} und ${M('x_2k')} an.`,pw:'Nach der Rücksubstitution steht cos(x) ohne Faktor vor x.',pe:`Periodenlänge ${M('p = 2π')}: In ${M('cos(x)')} steht vor ${M('x')} kein Faktor.`,w:'Ersetze sin²(x) mit dem trigonometrischen Pythagoras. Kosinus: x₂ = p − x₁.',
+  e:`${M('2·(1 − cos²(x)) + 3·cos(x) = 0')} → ${M('2z² − 3z − 2 = 0')} mit ${M('z = cos(x)')} → ${M('z_1 = 2')} ${BL} (keine Lösung), ${M('z_2 = −'+fr(1,2))} → ${M('x_1 = '+pf(2,3))}, ${M('x_2 = 2π − x_1 = '+pf(4,3))}.<br>Alle Lösungen: ${M('x_1k = '+pf(2,3)+' + k·2π')} und ${M('x_2k = '+pf(4,3)+' + k·2π')} mit ${M('k ∈ ℤ')}.`},
  {t:'mc',q:`Finde den Fehler. Gelöst werden soll ${M('cos²(x) + 2·sin(x) = 2')}.${calc(['1 + sin²(x) + 2·sin(x) = 2','sin²(x) + 2·sin(x) − 1 = 0','z = sin(x): &nbsp; z² + 2z − 1 = 0','z_1 ≈ 0,414 &nbsp; und &nbsp; z_2 ≈ −2,414'])}In welcher Zeile steckt der Fehler?`,a:0,
   o:[['Zeile 1',''],['Zeile 2','Zeile 2 folgt richtig aus Zeile 1.'],['Zeile 3','Die Substitution ist richtig durchgeführt.'],['Zeile 4','Die Lösungsformel wurde richtig angewendet.']],
   e:`Aus ${M('sin²(x) + cos²(x) = 1')} folgt ${M('cos²(x) = 1 − sin²(x)')}, nicht ${M('1 + sin²(x)')}.`},
@@ -500,7 +505,7 @@ u5:{title:'Übungen · Nullprodukt',app:1,qs:[
 u6:{title:'Übungen · Doppelwinkelformeln',app:1,qs:[
  {t:'set',unit:'π',q:`Bestimme alle Lösungen von ${M('sin(2x) − sin(x) = 0')} ${IV}.`,A:[0,P,TP,P/3,5*P/3],c:x=>S_(2*x)-S_(x),w:'Gib 0; 1; 2 für 0, π und 2π ein.',
   e:`${M('2·sin(x)·cos(x) − sin(x) = 0')} → ${M('sin(x)·(2·cos(x) − 1) = 0')}. ${M('sin(x) = 0')}: ${M('0, π, 2π')}. ${M('cos(x) = '+fr(1,2))}: ${M(pf(1,3))} und ${M(pf(5,3))}.`},
- {t:'fam',pc:1,p:TP,A:[P/3,5*P/3,P],c:x=>C_(2*x)+C_(x),q:`Bestimme alle Lösungen von ${M('cos(2x) + cos(x) = 0')} in ${M('ℝ')}. Gib zuerst die Periodenlänge ${M('p')} an und prüfe sie. Gib dann die drei Lösungsscharen ${M('x_1k')}, ${M('x_2k')} und ${M('x_3k')} an. Die Reihenfolge ist egal.`,pe:`${M('p = 2π')}`,pw:'Vor x steht nach dem Umformen kein Faktor mehr.',w:'Ersetze cos(2x) durch 2·cos²(x) − 1. Es entsteht eine quadratische Gleichung für cos(x).',
+ {t:'fam',pc:1,p:TP,A:[P/3,5*P/3,P],c:x=>C_(2*x)+C_(x),q:`Bestimme alle Lösungen von ${M('cos(2x) + cos(x) = 0')} in ${M('ℝ')}. Gib zuerst die Periodenlänge ${M('p')} an und prüfe sie. Gib dann die drei Lösungsscharen ${M('x_1k')}, ${M('x_2k')} und ${M('x_3k')} an. Die Reihenfolge ist egal.`,pe:`Periodenlänge ${M('p = 2π')}`,pw:'Vor x steht nach dem Umformen kein Faktor mehr.',w:'Ersetze cos(2x) durch 2·cos²(x) − 1. Es entsteht eine quadratische Gleichung für cos(x).',
   e:`${M('2·cos²(x) − 1 + cos(x) = 0')} → ${M('2z² + z − 1 = 0')} mit ${M('z = cos(x)')} → ${M('z_1 = '+fr(1,2))}, ${M('z_2 = −1')}. ${M('cos(x) = '+fr(1,2))}: ${M('x_1k = '+pf(1,3)+' + k·2π')} und ${M('x_2k = '+pf(5,3)+' + k·2π')}. ${M('cos(x) = −1')}: ${M('x_3k = π + k·2π')}.`},
  {t:'mc',q:`Finde den Fehler. Gelöst werden soll ${M('cos(2x) + 3·sin(x) = 2')}.${calc(['1 − 2·sin²(x) + 3·sin(x) = 2','−2·sin²(x) + 3·sin(x) − 1 = 0','z = sin(x): &nbsp; 2z² + 3z + 1 = 0','z_1 = −'+fr(1,2)+' &nbsp; und &nbsp; z_2 = −1'])}In welcher Zeile steckt der Fehler?`,a:2,
   o:[['Zeile 1','cos(2x) = 1 − 2·sin²(x) ist richtig eingesetzt.'],['Zeile 2','Hier wurde nur 2 subtrahiert. Das stimmt.'],['Zeile 3',''],['Zeile 4','Zeile 4 löst die Gleichung aus Zeile 3 richtig.']],
@@ -511,14 +516,14 @@ u6:{title:'Übungen · Doppelwinkelformeln',app:1,qs:[
 {const SPLIT={uk:[0,1],u3:[3,0],u4:[0,2,5],u5:[0,1],u6:[0,1]};
  Object.entries(SPLIT).forEach(([id,bi])=>{const Z=QZ[id],all=Z.qs;QZ[id+'w']=Object.assign({},Z,{title:'Weitere '+Z.title,qs:all.filter((q,i)=>!bi.includes(i))});Z.qs=bi.map(i=>all[i]);});
  Object.keys(QZ).forEach(id=>{if(/^u/.test(id))QZ[id].lvl=/w$/.test(id)?'Vertiefung':'Basis';});}
-const PR=[['Fit-Check','fit'],['Kurztest 1 · Einstieg','k1'],['Kurztest 2 · Einfache Gleichungen','k2'],['Kurztest 3 · Alle Lösungen angeben','k2b'],['Kurztest 4 · Substitution des Arguments','k3'],['Kurztest 5 · Quadratische Gleichungen und Tangens','k4'],['Kurztest 6 · Nullprodukt','k5'],['Kurztest 7 · Alles zusammen','k6'],
- ['Übungen 2 · Einfache Gleichungen','u2'],['Weitere Übungen 2','u2w'],['Übungen 3 · Alle Lösungen','uk'],['Weitere Übungen 3','ukw'],['Übungen 4 · Substitution','u3'],['Weitere Übungen 4','u3w'],['Übungen 5 · Quadratische Gleichungen','u4'],['Weitere Übungen 5','u4w'],['Übungen 6 · Nullprodukt','u5'],['Weitere Übungen 6','u5w'],['Übungen 7 · Doppelwinkelformeln','u6'],['Weitere Übungen 7','u6w'],['Aufgabe Federpendel','a1'],['Aufgabe Riesenrad','a2'],['Aufgabe Drehstrom','a3'],['Aufgabe Zielschuss','a6']];
+const PR=[['Fit-Check','fit'],['Kurztest 1 · Einstieg','k1'],['Kurztest 2 · Einfache Gleichungen','k2'],['Kurztest 3 · Alle Lösungen in ℝ','k2b'],['Kurztest 4 · Substitution des Arguments','k3'],['Kurztest 5 · Quadratische Gleichungen und Tangens','k4'],['Kurztest 6 · Nullprodukt','k5'],['Kurztest 7 · Alles zusammen','k6'],
+ ['Übungen 2 · Einfache Gleichungen','u2'],['Weitere Übungen 2','u2w'],['Übungen 3 · Alle Lösungen in ℝ','uk'],['Weitere Übungen 3','ukw'],['Übungen 4 · Substitution','u3'],['Weitere Übungen 4','u3w'],['Übungen 5 · Quadratische Gleichungen','u4'],['Weitere Übungen 5','u4w'],['Übungen 6 · Nullprodukt','u5'],['Weitere Übungen 6','u5w'],['Übungen 7 · Doppelwinkelformeln','u6'],['Weitere Übungen 7','u6w'],['Aufgabe Federpendel','a1'],['Aufgabe Riesenrad','a2'],['Aufgabe Drehstrom','a3'],['Aufgabe Zielschuss','a6']];
 const CHK=['erklären, was eine goniometrische Gleichung ist, und aus einer Schwingung einen Funktionsterm aufstellen.','begründen, warum es pro Periode in der Regel zwei Lösungen gibt, und mit der Symmetrie zeigen, wo die zweite liegt.','einfache Gleichungen lösen: erste Lösung mit der Umkehrfunktion, zweite über die Symmetrie (Sinus x₂ = p/2 − x₁, Kosinus x₂ = p − x₁), alle weiteren über die Periode.','die Lösungen in einem vorgegebenen Intervall angeben.','das Argument substituieren und richtig rücksubstituieren.','Gleichungen auf eine quadratische Gleichung zurückführen und den trigonometrischen Pythagoras einsetzen.','Gleichungen mit Tangens lösen bzw. den Tangens ersetzen.','durch Ausklammern ein Nullprodukt erzeugen, ohne Lösungen zu verlieren.','mit den Doppelwinkelformeln gleiche Argumente herstellen und das passende Verfahren wählen.'];
 
 /* ---------- Bausteine für Text ---------- */
 const box=(cls,t,h)=>`<div class="box ${cls}"><div class="bt">${t}</div>${h}</div>`;
 const RADre=/(^|\|\s*|mit\s)(sin|cos|tan)⁻¹/,radRows=rows=>rows.map((r,i)=>{const p=rows[i-1]||['',''],c=r[1]||'',a=RADre.test(c)||(/⁻¹/.test(r[0])&&!RADre.test(p[1]||'')&&!/⁻¹/.test(p[0])&&!/⁻¹/.test(p[1]||''))||r[6]==='rad';return a&&!/RAD/.test(c)?Object.assign(r.slice(),{1:c+(c?'<br>':'')+'<span class="rad">Taschenrechner auf RAD</span>'}):r;});
-const stRow=(r,hid)=>{const bl=r[0].endsWith(' ↯'),m=bl?r[0].slice(0,-2):r[0];return `<div class="st${r[2]?' '+r[2]:''}"${hid?' hidden':''}><div class="sm">${r[3]?`<span class="tag">${r[3]}</span>`:''}${m.split(' &nbsp; und &nbsp; ').map(M).join(' <span class="und">und</span> ')}${bl?BL:''}</div><div class="sc">${r[1]||''}</div></div>`};
+const stRow=(r,hid)=>{const bl=r[0].endsWith(' ↯'),m=bl?r[0].slice(0,-2):r[0];return `<div class="st${r[2]?' '+r[2]:''}"${hid?' hidden':''}><div class="sm">${r[3]?`<span class="tag">${r[3]}</span>`:''}${m.split(' &nbsp; und &nbsp; ').map(g=>g.split(/\s*&nbsp;⇒&nbsp;\s*/).map(M).join(' <span class="imp">'+M('⇒')+'</span> ')).join(' <span class="und">und</span> ')}${bl?BL:''}</div><div class="sc">${tf(r[1]||'')}</div></div>`};
 const steps=rows=>`<div class="steps">${radRows(rows).map((r,i)=>stRow(r,i>0)).join('')}<button class="btn sec sm" data-step>nächster Schritt</button></div>`;
 const wid=(n,t,c)=>`<div class="widget" data-w="${n}"${c?` data-c="${c}"`:''}><div class="wt">${t}</div></div>`;
 const need=(k,h)=>h;
@@ -536,6 +541,8 @@ function qHTML(id,j,q){const T=isT(id),Z=QZ[id];let h=`<div class="q" data-k="${
   return h+`<div class="fb" hidden></div><button class="btn sec sm" data-sol hidden>Lösung anzeigen</button></div>`}
 
 /* ---------- Abbildungen: erste Lösung, Umklappen (Streifen), Verschiebung ---------- */
+/* exakter Wert als Vielfaches von π (z. B. π/3, −5π/6), sonst null */
+const pix=v=>{for(let d=1;d<=24;d++){const k=v/P*d;if(Math.abs(k-Math.round(k))<1e-9){const r=Math.round(k);if(!r)return '0';const a=Math.abs(r);return (r<0?'−':'')+(a===1?'':a)+'π'+(d>1?'/'+d:'');}}return null;};
 function solfig(o){const p=TP/o.b,sin=o.kind==='sin',x1=o.x1,x2=sin?p/2-x1:p-x1,st=o.stage==null?3:o.stage,[y0,y1]=o.y,H=y1-y0,one=Math.abs(x1-x2)<1e-6,
   sp={x:o.x,y:o.y,yt:o.yt||1,yl:o.yl||1,xl:o.xl||1,fns:[{f:o.f}],hl:[{y:o.c,col:'--c3'}],pts:[],vl:[],ar:[],band:o.band};
   if(o.pi)sp.pi=o.pi;else sp.xt=o.xt;
@@ -543,8 +550,8 @@ function solfig(o){const p=TP/o.b,sin=o.kind==='sin',x1=o.x1,x2=sin?p/2-x1:p-x1,
     const sh=(x,yy,col)=>{if(x+p<=o.x[1]-.02*(o.x[1]-o.x[0]))sp.ar.push({a:x,b:x+p,y:yy,col,t:'+ p',one:1});else if(x-p>=o.x[0]+.02*(o.x[1]-o.x[0]))sp.ar.push({a:x,b:x-p,y:yy,col,t:'− p',one:1});};
     sh(x1,o.c+s*.08*H,'--c1');if(!one)sh(x2,o.c+s*.16*H,'--c2');}
   if(st>=2){const E=sin?p/2:p;sp.str=[{a:Math.min(0,x1),b:Math.max(0,x1),col:'--c1'},{a:Math.min(x2,E),b:Math.max(x2,E),col:'--c1',t:one?'':'gleich breit'}];sp.mk=[{x:E,y:0,col:'--fg',up:1}];
-    if(!one)sp.pts.push({x:x2,y:o.c,col:'--c2',t:o.t2||'x₂ ≈ '+de(x2),drop:1});}
-  if(st>=1)sp.pts.push({x:x1,y:o.c,col:'--c1',t:one&&st>=2?'x₁ = x₂ ≈ '+de(x1):o.t1||'x₁ ≈ '+de(x1),drop:1});
+    if(!one)sp.pts.push({x:x2,y:o.c,col:'--c2',t:o.t2||(pix(x2)?'x₂ = '+pix(x2):'x₂ ≈ '+de(x2)),drop:1});}
+  if(st>=1)sp.pts.push({x:x1,y:o.c,col:'--c1',t:one&&st>=2?(pix(x1)?'x₁ = x₂ = '+pix(x1):'x₁ = x₂ ≈ '+de(x1)):o.t1||(pix(x1)?'x₁ = '+pix(x1):'x₁ ≈ '+de(x1)),drop:1});
   return sp;}
 const OM=TP/.755;
 const SP={
@@ -555,24 +562,24 @@ const SP={
   ['x_1 = '+fr('cos⁻¹(−'+fr(1,2)+')','8,32')+' ≈ 0,25','Erste Lösung: nach 0,25 s. In der Grafik blau.',0,0,1],
   ['p = '+fr('2π','8,32')+' ≈ 0,755','Periodenlänge bestimmen.',0,0,1],
   ['x_2 = p − x_1 ≈ 0,755 − 0,25 = 0,505','Zweite Lösung über die Symmetrie. Kosinus: Periodenlänge minus x₁.',0,0,2],
-  ['x_1k = 0,25 + k·0,755 &nbsp; und &nbsp; x_2k = 0,505 + k·0,755, &nbsp; k ∈ ℤ','Alle weiteren Lösungen: um ganze Perioden verschieben (Pfeile „+ p“).',0,0,3]]},
+  ['x_1k = 0,25 + k·0,755 &nbsp; und &nbsp; x_2k = 0,505 + k·0,755, &nbsp; k ∈ ℤ','Alle weiteren Lösungen: x₁ und x₂ jeweils um ganze Perioden verschieben (Pfeile „+ p“).',0,0,3]]},
  ex2:{fig:s=>solfig({f:x=>2*S_(x),c:1.2,kind:'sin',b:1,x1:AS(.6),x:[-.6,4*P+.6],y:[-2.8,2.8],pi:[1,2],xl:2,yt:.5,yl:2,stage:s}),rows:[
   ['2·sin(x) = 1,2','| : 2',0,0,0],
   ['sin(x) = 0,6','| sin⁻¹',0,0,0],
   ['x_1 = sin⁻¹(0,6) ≈ 0,644','Erste Lösung (blau).',0,0,1],
   ['p = 2π','Hier ist b = 1.',0,0,1],
   ['x_2 = '+fr('p',2)+' − x_1 = π − 0,644 ≈ 2,498','Zweite Lösung über die Symmetrie. Sinus: halbe Periodenlänge minus x₁, hier p/2 = π.',0,0,2],
-  ['x_1k = 0,644 + k·2π &nbsp; und &nbsp; x_2k = 2,498 + k·2π, &nbsp; k ∈ ℤ','Alle weiteren Lösungen: um ganze Perioden verschieben.',0,0,3]]},
- ex3:{fig:s=>solfig({f:x=>-4*S_(2*x)+1,c:3,kind:'sin',b:2,x1:-P/12,x:[-.7,TP+.45],y:[-4.6,6.2],pi:[1,4],xl:2,yt:1,yl:2,stage:s,band:[0,TP]}),rows:[
+  ['x_1k = 0,644 + k·2π &nbsp; und &nbsp; x_2k = 2,498 + k·2π, &nbsp; k ∈ ℤ','Alle weiteren Lösungen: x₁ und x₂ jeweils um ganze Perioden verschieben.',0,0,3]]},
+ ex3:{fig:s=>solfig({f:x=>-4*S_(2*x),c:2,kind:'sin',b:2,x1:-P/12,x:[-.7,TP+.45],y:[-5.4,5.4],pi:[1,4],xl:2,yt:1,yl:2,stage:s,band:[0,TP]}),rows:[
   ['−4·sin(2x) + 1 = 3','| − 1 &nbsp; Erst den Summanden wegschaffen.',0,0,0],
   ['−4·sin(2x) = 2','| : (−4)',0,0,0],
   ['sin(2x) = −'+fr(1,2),'| sin⁻¹',0,0,0],
   ['2x = −'+fr('π',6),'| : 2',0,0,0],
-  ['x_1 = −'+fr('π',12)+' ≈ −0,262','Liegt nicht im Intervall (grau hinterlegter Bereich), wird aber zum Weiterrechnen gebraucht.',0,0,1],
+  ['x_1 = −'+fr('π',12)+' ≈ −0,262','Liegt nicht im angegebenen Intervall [0; 2π] (grau hinterlegter Bereich), wird aber zum Weiterrechnen gebraucht.',0,0,1],
   ['p = '+fr('2π',2)+' = π','Periodenlänge bestimmen.',0,0,1],
   ['x_2 = '+fr('p',2)+' − x_1 = '+fr('π',2)+' + 0,262 ≈ 1,833','Zweite Lösung über die Symmetrie. Sinus: halbe Periodenlänge minus x₁, hier p/2 = π/2. Weil x₁ negativ ist, liegt x₂ rechts von π/2.',0,0,2],
-  ['x_3 = x_1 + p ≈ 2,880','x₁ um eine Periode nach rechts verschoben.',0,0,3],
-  ['x_4 = x_2 + p ≈ 4,974 &nbsp; und &nbsp; x_5 = x_3 + p ≈ 6,021','Noch eine Periode weiter. Danach ist das Intervall zu Ende (2π ≈ 6,283).',0,0,3]]}
+  ['x_3 = x_1 + p ≈ 2,880','x₁ um eine Periode nach rechts, also in den angegebenen Bereich hineinschieben.',0,0,3],
+  ['x_4 = x_2 + p ≈ 4,974 &nbsp; und &nbsp; x_5 = x_3 + p ≈ 6,021','Wir verschieben x₁ und x₂ so lange um Vielfache der Periodenlänge weiter, bis sich x-Werte ergeben, die nicht mehr im Intervall [0; 2π] liegen (bedenke: 2π ≈ 6,283).',0,0,3]]}
 };
 SP.ex1a={fig:SP.ex1.fig,rows:SP.ex1.rows.slice(0,6)};
 
@@ -588,7 +595,7 @@ const SECS=[
  <div class="goals">
   <div><strong>1 · Einstieg</strong><br>Du misst ein Federpendel aus und stellst seinen Funktionsterm auf.</div>
   <div><strong>2 · Einfache Gleichungen</strong><br>Du findest die beiden Lösungen in einer Periode: eine mit dem Taschenrechner, die zweite über die Symmetrie.</div>
-  <div><strong>3 · Alle Lösungen angeben</strong><br>Du verschiebst beide Lösungen um ganze Perioden und schreibst alle Lösungen platzsparend auf.</div>
+  <div><strong>3 · Alle Lösungen in ℝ</strong><br>Du verschiebst beide Lösungen um ganze Perioden und schreibst alle Lösungen platzsparend auf.</div>
   <div><strong>4 · Substitution des Arguments</strong><br>Du löst Gleichungen mit verschobenem Sinus oder Kosinus.</div>
   <div><strong>5 · Quadratische Gleichungen</strong><br>Du substituierst die Winkelfunktion selbst und nutzt den trigonometrischen Pythagoras.</div>
   <div><strong>6 · Nullprodukt</strong><br>Du klammerst aus und setzt jeden Faktor einzeln null.</div>
@@ -649,8 +656,7 @@ const SECS=[
 {t:'2 Einfache Gleichungen',q:'k2',min:45,h:()=>`
  <h2>2 · Einfache Gleichungen</h2>
  <p>Eine Gleichung wie ${M('sin(x) = 0,6')} hat in jeder Periode in der Regel <strong>zwei Lösungen</strong>: eine auf dem Weg nach oben, eine auf dem Weg nach unten. Der Taschenrechner liefert nur <strong>eine</strong> davon, ${M('x_1')}. Die zweite Lösung ${M('x_2')} folgt immer aus der <strong>Symmetrie</strong> des Graphen. Gibt es in einer Periode nur eine Lösung (am Hoch- oder Tiefpunkt), fällt ${M('x_2')} mit ${M('x_1')} zusammen.</p>
- ${quiz('v2')}
- <h3>So hilft die Symmetrie</h3>
+ <h3>So hilft die Symmetrie, um auf die zweite Lösung zu kommen</h3>
  <p>Gehe die Grafik mit <span class="chip or">weiter</span> Schritt für Schritt durch. Schalte danach auf <strong>Kosinus</strong> um und gehe sie noch einmal durch.</p>
  ${wid('klapp','Die zweite Lösung (innerhalb einer Periode) finden','x')}
  ${quiz('es')}
@@ -683,11 +689,12 @@ const SECS=[
  ${quiz('a2')}
  ${quiz('k2')}`},
 
-{t:'3 Alle Lösungen',q:'k2b',min:30,h:()=>`
- <h2>3 · Alle Lösungen angeben</h2>
+{t:'3 Alle Lösungen in ℝ',q:'k2b',min:30,h:()=>`
+ <h2>3 · Alle Lösungen in ${M('ℝ')}</h2>
  <h3>Wie schreibt man unendlich viele Lösungen möglichst platzsparend?</h3>
  <p>Das Pendel schwingt immer weiter. Nach jeder vollen Periode wiederholt sich alles: Ist die Masse zum Zeitpunkt ${M('x_1')} bei 2 cm, dann auch eine Periode später, zwei Perioden später und so weiter. Und weil es vorher genauso geschwungen hat, auch eine Periode früher. Es gibt also unendlich viele Lösungen, die wir irgendwie angeben müssen.</p>
- <div class="figure" data-w="kz"></div>
+
+ ${wid('kz','Alle Lösungen durch Verschieben')}
  ${quiz('e3')}
  <p>Die Zahl ${M('k')} zählt, um wie viele Perioden man verschiebt: ${M('k = 1')} heißt eine Periode nach rechts, ${M('k = 2')} zwei Perioden, ${M('k = 0')} ist die Lösung selbst und ${M('k = −1')} eine Periode nach links. Verschoben wird nur um <strong>ganze</strong> Perioden, deshalb ist ${M('k')} eine ganze Zahl: ${M('k ∈ ℤ')}, also ${M('k ∈ \\{…; −2; −1; 0; 1; 2; …\\}')}.</p>
  <details class="more"><summary>➕ Warum keine halben Perioden?</summary><p>Mit ${M('k = 0,5')} landet man eine halbe Periode weiter, beim Sinus also im Tal statt am Berg: Dort ist ${M('sin(x) = −0,5')} und nicht ${M('0,5')}.</p></details>
@@ -716,13 +723,13 @@ const SECS=[
  <p class="small"><span class="tag sub">violett</span> alles, was zur Ersatzvariablen ${M(Z)} gehört &nbsp; <span class="tag rsub">grün</span> der Weg zurück zu ${M('x')}</p>
  <h4>Beispiel 1</h4>
  <p>Gesucht sind alle Lösungen von ${M('cos(3x + 1) = '+fr(1,2))}.</p>
- ${steps([['z = 3x + 1','Das ganze Argument wird ersetzt.','sub','Substitution'],['cos('+Z+') = '+fr(1,2),'Jetzt ist alles wie in Abschnitt 2.'],[zc('p_z = 2π'),'Periode für z: Vor z steht kein Faktor.'],['z_1 = cos⁻¹('+fr(1,2)+') = '+fr('π',3),'Erste Lösung für z.'],['z_2 = '+zc('p_z')+' − z_1 = '+zc('2π')+' − '+fr('π',3)+' = '+fr('5π',3),'Symmetrie beim Kosinus: Periodenlänge minus z₁, hier 2π − z₁.'],['x = '+fr('z − 1',3),'Die Substitutionsgleichung nach x auflösen.','rsub','Rücksubstitution'],['x_1 = '+fr(fr('π',3)+' − 1',3)+' ≈ 0,016','aus z₁'],['x_2 = '+fr(fr('5π',3)+' − 1',3)+' ≈ 1,412','aus z₂'],[xc('p_x = '+fr('2π',3)),'Periode für x: Vor x steht der Faktor 3.'],['x_1k = 0,016 + k·'+xc(fr('2π',3))+' &nbsp; und &nbsp; x_2k = 1,412 + k·'+xc(fr('2π',3))+', &nbsp; k ∈ ℤ','Alle Lösungen.']])}
+ ${steps([['z = 3x + 1','Das ganze Argument wird ersetzt.','sub','Substitution'],['cos('+Z+') = '+fr(1,2),'Jetzt ist alles wie in Abschnitt 2.'],[zc('p_z = 2π'),'Periode für z: Vor z steht kein Faktor.'],['z_1 = cos⁻¹('+fr(1,2)+') = '+fr('π',3),'Erste Lösung für z.'],['z_2 = '+zc('p_z')+' − z_1 = '+zc('2π')+' − '+fr('π',3)+' = '+fr('5π',3),'Symmetrie beim Kosinus: Periodenlänge minus z₁, hier 2π − z₁.'],['x = '+fr('z − 1',3),'Die Substitutionsgleichung nach x auflösen.','rsub','Rücksubstitution'],['x_1 = '+fr(fr('π',3)+' − 1',3)+' ≈ 0,016','Setze z₁ ein.'],['x_2 = '+fr(fr('5π',3)+' − 1',3)+' ≈ 1,412','Setze z₂ ein.'],[xc('p_x = '+fr('2π',3)),'Periode für x: Vor x steht der Faktor 3.'],['x_1k = 0,016 + k·'+xc(fr('2π',3))+' &nbsp; und &nbsp; x_2k = 1,412 + k·'+xc(fr('2π',3))+', &nbsp; k ∈ ℤ','Alle Lösungen.']])}
  <details><summary>Zweiter Weg: erst ohne Verschiebung lösen, dann die Lösungen verschieben</summary>
   <p>${M('cos(3x + 1) = cos(3·(x + '+fr(1,3)+'))')}: Der Graph von ${M('cos(3x)')} ist um ${M(fr(1,3))} nach links verschoben. Man löst zuerst ${M('cos(3x) = '+fr(1,2))} und verschiebt die Lösungen anschließend um ${M(fr(1,3))} nach links.</p>
   <p>${M('3x = '+fr('π',3))} → ${M('x_1 = '+fr('π',9))}, ${M('x_2 = p − x_1 = '+fr('2π',3)+' − '+fr('π',9)+' = '+fr('5π',9))}. Verschoben: ${M(fr('π',9)+' − '+fr(1,3)+' ≈ 0,016')} und ${M(fr('5π',9)+' − '+fr(1,3)+' ≈ 1,412')}, wie zuvor.</p></details>
  <h4>Beispiel 2: mit Intervall</h4>
  <p>Gesucht sind alle Lösungen von ${M('sin(0,5x − '+fr('π',2)+') + 3 = 2,5')} für ${M('x ∈ [0; 8π]')}.</p>
- ${steps([['sin(0,5x − '+fr('π',2)+') = −0,5','Erst den Summanden auf die andere Seite bringen.'],['z = 0,5x − '+fr('π',2),'','sub','Substitution'],['sin('+Z+') = −0,5','Wie in Abschnitt 2.'],[zc('p_z = 2π'),'Periode für z.'],['z_1 = sin⁻¹(−0,5) = −'+fr('π',6),'Erste Lösung für z.'],['z_2 = '+fr(zc('p_z'),2)+' − z_1 = '+zc('π')+' + '+fr('π',6)+' = '+fr('7π',6),'Symmetrie beim Sinus: halbe Periodenlänge minus z₁, hier π − z₁.'],['x = 2·(z + '+fr('π',2)+')','Erst π/2 addieren, dann mit 2 multiplizieren.','rsub','Rücksubstitution'],['x_1 = 2·(−'+fr('π',6)+' + '+fr('π',2)+') = '+fr('2π',3),'aus z₁'],['x_2 = 2·('+fr('7π',6)+' + '+fr('π',2)+') = '+fr('10π',3),'aus z₂'],[xc('p_x = '+fr('2π','0,5')+' = 4π'),'Periode für x.'],['x_3 = x_1 + '+xc('4π')+' = '+fr('14π',3)+' &nbsp; und &nbsp; x_4 = x_2 + '+xc('4π')+' = '+fr('22π',3),'Beide liegen noch im Intervall. Die nächsten wären zu groß.']])}
+ ${steps([['sin(0,5x − '+fr('π',2)+') = −0,5','Erst den Summanden auf die andere Seite bringen.'],['z = 0,5x − '+fr('π',2),'','sub','Substitution'],['sin('+Z+') = −0,5','Wie in Abschnitt 2.'],[zc('p_z = 2π'),'Periode für z.'],['z_1 = sin⁻¹(−0,5) = −'+fr('π',6),'Erste Lösung für z.'],['z_2 = '+fr(zc('p_z'),2)+' − z_1 = '+zc('π')+' + '+fr('π',6)+' = '+fr('7π',6),'Symmetrie beim Sinus: halbe Periodenlänge minus z₁, hier π − z₁.'],['x = 2·(z + '+fr('π',2)+')','Erst π/2 addieren, dann mit 2 multiplizieren.','rsub','Rücksubstitution'],['x_1 = 2·(−'+fr('π',6)+' + '+fr('π',2)+') = '+fr('2π',3),'Setze z₁ ein.'],['x_2 = 2·('+fr('7π',6)+' + '+fr('π',2)+') = '+fr('10π',3),'Setze z₂ ein.'],[xc('p_x = '+fr('2π','0,5')+' = 4π'),'Periode für x.'],['x_3 = x_1 + '+xc('4π')+' = '+fr('14π',3)+' &nbsp; und &nbsp; x_4 = x_2 + '+xc('4π')+' = '+fr('22π',3),'Beide liegen noch im Intervall. Die nächsten wären zu groß.']])}
  <h3>Übungen</h3>
  ${ZETTEL}
  ${quiz('u3')}${more('u3w')}
@@ -738,14 +745,10 @@ const SECS=[
  <p>In ${M('sin²(x) − 1,5·sin(x) = 1')} kommt der Sinus einmal im Quadrat und einmal einfach vor. Die Umkehrfunktion hilft nicht direkt. Ersetzt man aber ${M('sin(x)')} durch ${M('z')}, entsteht eine quadratische Gleichung. Diesmal wird also nicht das Argument ersetzt, sondern die ganze Winkelfunktion.</p>
  <h4>Beispiel 1</h4>
  <p>Gesucht sind die Lösungen von ${M('sin²(x) − 1,5·sin(x) = 1')} für ${M('x ∈ [0; 2π]')}.</p>
- ${steps([['z = sin(x)','Die ganze Winkelfunktion wird ersetzt.','sub','Substitution'],[Z+'² − 1,5·'+Z+' − 1 = 0','Quadratische Gleichung, alles auf eine Seite.'],['z_1,2 = '+fr('1,5 ± '+rt('(−1,5)² − 4·1·(−1)'),'2·1'),'Lösungsformel'],['z_1 = 2 &nbsp; und &nbsp; z_2 = −0,5',''],['sin(x) = z','Für jedes z entsteht eine einfache Gleichung.','rsub','Rücksubstitution'],['sin(x) = 2 ↯','Widerspruch, keine Lösung: Der Sinus nimmt nur Werte von −1 bis 1 an.'],['sin(x) = −0,5 &nbsp;⇒&nbsp; x_1 = −'+fr('π',6),'| sin⁻¹ &nbsp; liegt nicht im angegebenen Intervall von [0; 2π] → hineinschieben (siehe x₃)'],['x_2 = '+fr('p',2)+' − x_1 = π + '+fr('π',6)+' = '+fr('7π',6),'Symmetrie beim Sinus: halbe Periodenlänge minus x₁, hier π − x₁.'],['x_3 = x_1 + 2π = −'+fr('π',6)+' + 2π = '+fr('11π',6),'Verschiebung um eine Periode.']])}
- <h3>Welche z-Werte liefern Lösungen?</h3>
- ${wid('quad','Quadratische Gleichung und Sinus')}
- ${quiz('e4')}
+ ${steps([['z = sin(x)','Die ganze Winkelfunktion wird ersetzt.','sub','Substitution'],[Z+'² − 1,5·'+Z+' − 1 = 0','Quadratische Gleichung, alles auf eine Seite.'],['z_1,2 = '+fr('1,5 ± '+rt('(−1,5)² − 4·1·(−1)'),'2·1'),'Lösungsformel'],['z_1 = 2 &nbsp; und &nbsp; z_2 = −0,5',''],['sin(x) = z','Für jedes z entsteht eine einfache Gleichung.','rsub','Rücksubstitution'],['sin(x) = 2 ↯','Mit z₁: Widerspruch, keine Lösung. Der Sinus nimmt nur Werte von −1 bis 1 an.'],['sin(x) = −0,5 &nbsp;⇒&nbsp; x_1 = −'+fr('π',6),'Mit z₂: | sin⁻¹ &nbsp; x₁ liegt nicht im angegebenen Intervall von [0; 2π]<br>→ hineinschieben (siehe x₃)'],['x_2 = '+fr('p',2)+' − x_1 = π + '+fr('π',6)+' = '+fr('7π',6),'Symmetrie beim Sinus: halbe Periodenlänge minus x₁, hier π − x₁.'],['x_3 = x_1 + 2π = −'+fr('π',6)+' + 2π = '+fr('11π',6),'Verschiebung um eine Periode. Weitere Verschiebungen führen aus dem Intervall [0; 2π] heraus.']])}
  <h4>Beispiel 2: Sinus und Kosinus gemischt</h4>
  <p>Gesucht sind die Lösungen von ${M('cos²(x) − 0,5·sin(x) = −0,5')} für ${M('x ∈ [0; 2π]')}.</p>
- ${steps([['cos²(x) − 0,5·sin(x) = −0,5','Zwei verschiedene Winkelfunktionen: cos²(x) = 1 − sin²(x) einsetzen.'],['1 − sin²(x) − 0,5·sin(x) = −0,5','ordnen'],['sin²(x) + 0,5·sin(x) − 1,5 = 0','Jetzt kommt nur noch der Sinus vor.'],['z = sin(x)','','sub','Substitution'],[Z+'² + 0,5·'+Z+' − 1,5 = 0 &nbsp;⇒&nbsp; z_1 = 1, &nbsp; z_2 = −1,5','Lösungsformel'],['sin(x) = z','','rsub','Rücksubstitution'],['sin(x) = −1,5 ↯','Widerspruch, keine Lösung.'],['sin(x) = 1 &nbsp;⇒&nbsp; x_1 = '+fr('π',2),'Hochpunkt: nur eine Lösung im Intervall.']])}
- ${box('merke','Merke – Substitution der Winkelfunktion',`<p><strong>Substitution der Winkelfunktion:</strong> ${M('z = sin(x)')} bzw. ${M('z = cos(x)')} setzen, quadratische Gleichung lösen, rücksubstituieren. Werte mit ${M('z > 1')} oder ${M('z < −1')} führen auf einen Widerspruch ${BL} und liefern keine Lösung.</p><p><strong>Trigonometrischer Pythagoras:</strong> ${M('sin²(x) + cos²(x) = 1')}. Damit ersetzt man ${M('cos²(x) = 1 − sin²(x)')} oder ${M('sin²(x) = 1 − cos²(x)')}, sodass nur noch eine Winkelfunktion vorkommt.</p>`)}
+ ${steps([['cos²(x) − 0,5·sin(x) = −0,5','Zwei verschiedene Winkelfunktionen: Hier lässt sich cos²(x) über cos²(x) + sin²(x) = 1 ersetzen: cos²(x) = 1 − sin²(x).'],['1 − sin²(x) − 0,5·sin(x) = −0,5','ordnen'],['sin²(x) + 0,5·sin(x) − 1,5 = 0','Jetzt kommt nur noch der Sinus vor.'],['z = sin(x)','','sub','Substitution'],[Z+'² + 0,5·'+Z+' − 1,5 = 0 &nbsp;⇒&nbsp; z_1 = 1, &nbsp; z_2 = −1,5','Lösungsformel'],['sin(x) = z','','rsub','Rücksubstitution'],['sin(x) = −1,5 ↯','Mit z₂: Widerspruch, keine Lösung.'],['sin(x) = 1 &nbsp;⇒&nbsp; x_1 = '+fr('π',2),'Mit z₁: | sin⁻¹ &nbsp; Hochpunkt, also nur eine Lösung im Intervall. Die Symmetrielösung x₂ fällt mit x₁ zusammen.']])}
  <h3>Und der Tangens?</h3>
  <p>Der Tangens hat die Periodenlänge ${M('π')} und nimmt jeden Wert pro Periode nur <strong>einmal</strong> an. Bei ${M('tan(x) = c')} berechnet man deshalb nur ${M('x_1 = tan⁻¹(c)')} und erhält alle Lösungen mit ${M('x_1k = x_1 + k·π')}, ${M('k ∈ ℤ')}. Eine Symmetrieregel braucht man nicht.</p>
  <p>Beispiel: ${M('tan(x) = '+rt(3))} &nbsp;⇒&nbsp; ${M('x_1 = tan⁻¹('+rt(3)+') = '+fr('π',3))} &nbsp;⇒&nbsp; ${M('x_1k = '+fr('π',3)+' + k·π')}. Für ${M('k = 1')} ergibt sich die nächste Lösung ${M(fr('π',3)+' + π = '+fr('4π',3))}.</p>
@@ -753,8 +756,8 @@ const SECS=[
  <p>Kommt der Tangens zusammen mit Sinus oder Kosinus vor, ersetzt man ihn durch ${M(fr('sin(x)','cos(x)'))}.</p>
  <h4>Beispiel 3: Tangens ersetzen</h4>
  <p>Gesucht sind die Lösungen von ${M('3·tan(x) + 2·cos(x) = 0')} für ${M('x ∈ [0; 2π]')}.</p>
- ${steps([['3·tan(x) + 2·cos(x) = 0','Der Tangens wird ersetzt: tan(x) = sin(x)/cos(x).'],['3·'+fr('sin(x)','cos(x)')+' + 2·cos(x) = 0','| · cos(x) &nbsp; Der Nenner fällt weg.'],['3·sin(x) + 2·cos²(x) = 0','cos²(x) = 1 − sin²(x) einsetzen'],['3·sin(x) + 2 − 2·sin²(x) = 0','ordnen'],['−2·sin²(x) + 3·sin(x) + 2 = 0','| · (−1)'],['2·sin²(x) − 3·sin(x) − 2 = 0','Jetzt kommt nur noch der Sinus vor.'],['z = sin(x)','','sub','Substitution'],['2'+Z+'² − 3'+Z+' − 2 = 0 &nbsp;⇒&nbsp; z_1 = −0,5, &nbsp; z_2 = 2','Lösungsformel'],['sin(x) = z','','rsub','Rücksubstitution'],['sin(x) = 2 ↯','Widerspruch, keine Lösung.'],['sin(x) = −0,5 &nbsp;⇒&nbsp; x_1 = '+fr('7π',6)+' &nbsp; und &nbsp; x_2 = '+fr('11π',6),'| sin⁻¹ und Symmetrie, wie in Beispiel 1']])}
- ${box('merke','Merke – Tangens',`<p>${M('tan(x) = '+fr('sin(x)','cos(x)'))}. Der Tangens hat die Periodenlänge ${M('π')} und nimmt jeden Wert pro Periode <strong>genau einmal</strong> an.</p><p>${M('tan(x) = c')}: nur ${M('x_1 = tan⁻¹(c)')} berechnen. Alle Lösungen: ${M('x_1k = x_1 + k·π')} mit ${M('k ∈ ℤ')}. Eine Symmetrieregel braucht man nicht.</p>`)}
+ ${steps([['3·tan(x) + 2·cos(x) = 0','Der Tangens wird ersetzt: tan(x) = sin(x)/cos(x).'],['3·'+fr('sin(x)','cos(x)')+' + 2·cos(x) = 0','| · cos(x) &nbsp; Der Nenner fällt weg.'],['3·sin(x) + 2·cos²(x) = 0','cos²(x) über cos²(x) + sin²(x) = 1 ersetzen: cos²(x) = 1 − sin²(x).'],['3·sin(x) + 2 − 2·sin²(x) = 0','ordnen'],['−2·sin²(x) + 3·sin(x) + 2 = 0','| · (−1)'],['2·sin²(x) − 3·sin(x) − 2 = 0','Jetzt kommt nur noch der Sinus vor.'],['z = sin(x)','','sub','Substitution'],['2'+Z+'² − 3'+Z+' − 2 = 0 &nbsp;⇒&nbsp; z_1 = −0,5, &nbsp; z_2 = 2','Lösungsformel'],['sin(x) = z','','rsub','Rücksubstitution'],['sin(x) = 2 ↯','Mit z₂: Widerspruch, keine Lösung.'],['sin(x) = −0,5 &nbsp;⇒&nbsp; x_1 = '+fr('7π',6)+' &nbsp; und &nbsp; x_2 = '+fr('11π',6),'Mit z₁: | sin⁻¹ und Symmetrie, wie in Beispiel 1']])}
+ ${box('merke','Merke – Substitution der Winkelfunktion und Tangens',`<p><strong>Substitution der Winkelfunktion:</strong> ${M('z = sin(x)')} bzw. ${M('z = cos(x)')} setzen, quadratische Gleichung lösen, rücksubstituieren. Werte mit ${M('z > 1')} oder ${M('z < −1')} führen auf einen Widerspruch ${BL} und liefern keine Lösung.</p><p><strong>Trigonometrischer Pythagoras:</strong> ${M('sin²(x) + cos²(x) = 1')}. Damit ersetzt man ${M('cos²(x) = 1 − sin²(x)')} oder ${M('sin²(x) = 1 − cos²(x)')}, sodass nur noch eine Winkelfunktion vorkommt.</p><p><strong>Tangens:</strong> ${M('tan(x) = '+fr('sin(x)','cos(x)'))}. Der Tangens hat die Periodenlänge ${M('π')} und nimmt jeden Wert pro Periode <strong>genau einmal</strong> an.</p><p>${M('tan(x) = c')}: nur ${M('x_1 = tan⁻¹(c)')} berechnen. Alle Lösungen: ${M('x_1k = x_1 + k·π')} mit ${M('k ∈ ℤ')}. Eine Symmetrieregel braucht man nicht.</p>`)}
  <h3>Übungen</h3>
  ${ZETTEL}
  ${quiz('u4')}${more('u4w')}
@@ -768,11 +771,11 @@ const SECS=[
  ${need('g5',box('merke','Merke – Nullprodukt',`<p><strong>Nullprodukt:</strong> Fehlt in der Gleichung ein konstanter Summand, bringt man alles auf eine Seite und klammert einen gemeinsamen Faktor aus. Dann setzt man jeden Faktor einzeln gleich null.</p>`))}
  <h4>Beispiel 1</h4>
  <p>Gesucht sind die Lösungen von ${M('sin²(x) − sin(x) = 0')} für ${M('x ∈ [0; 2π]')}.</p>
- ${steps([['sin²(x) − sin(x) = 0','sin(x) ausklammern'],['sin(x)·(sin(x) − 1) = 0','Nullprodukt: jeden Faktor einzeln null setzen.'],['sin(x) = 0 &nbsp;⇒&nbsp; x_1 = 0, &nbsp; x_2 = π, &nbsp; x_3 = 2π','Durchgang durch die Mittellage: drei Lösungen.'],['sin(x) − 1 = 0 &nbsp;⇒&nbsp; sin(x) = 1 &nbsp;⇒&nbsp; x_4 = '+fr('π',2),'Hochpunkt: eine Lösung.']])}
+ ${steps([['sin²(x) − sin(x) = 0','sin(x) ausklammern'],[f1('sin(x)')+'·('+f2('sin(x) − 1')+') = 0','Nullprodukt: jeden Faktor einzeln null setzen.'],[f1('sin(x) = 0')+' &nbsp;⇒&nbsp; x_1 = 0, &nbsp; x_2 = π, &nbsp; x_3 = 2π','1. Faktor null: Durchgang durch die Mittellage, drei Lösungen.'],[f2('sin(x) − 1 = 0')+' &nbsp;⇒&nbsp; sin(x) = 1 &nbsp;⇒&nbsp; x_4 = '+fr('π',2),'2. Faktor null: Hochpunkt, eine Lösung.']])}
  ${box('warn','Achtung',`<p>Teile nie durch ${M('sin(x)')} oder ${M('cos(x)')}, solange dieser Term null sein kann. In Beispiel 1 würden beim Teilen durch ${M('sin(x)')} die Lösungen ${M('x_1 = 0')}, ${M('x_2 = π')} und ${M('x_3 = 2π')} verloren gehen. Ausklammern ist immer sicher.</p>`)}
  <h4>Beispiel 2</h4>
  <p>Gesucht sind die Lösungen von ${M('sin(x)·cos(x) + sin(x) = 0')} für ${M('x ∈ [0; 2π]')}.</p>
- ${steps([['sin(x)·(cos(x) + 1) = 0','sin(x) ausgeklammert'],['sin(x) = 0 &nbsp;⇒&nbsp; x_1 = 0, &nbsp; x_2 = π, &nbsp; x_3 = 2π',''],['cos(x) = −1 &nbsp;⇒&nbsp; x = π = x_2','Tiefpunkt des Kosinus. Diese Lösung war schon dabei, es kommt keine neue hinzu.']])}
+ ${steps([[f1('sin(x)')+'·('+f2('cos(x) + 1')+') = 0','sin(x) ausgeklammert. Nullprodukt: jeden Faktor einzeln null setzen.'],[f1('sin(x) = 0')+' &nbsp;⇒&nbsp; x_1 = 0, &nbsp; x_2 = π, &nbsp; x_3 = 2π','1. Faktor null: Durchgang durch die Mittellage, drei Lösungen.'],[f2('cos(x) + 1 = 0')+' &nbsp;⇒&nbsp; cos(x) = −1 &nbsp;⇒&nbsp; x = π = x_2','2. Faktor null: Tiefpunkt des Kosinus. Diese Lösung war schon dabei, es kommt keine neue hinzu.']])}
  <h3>Übungen</h3>
  ${ZETTEL}
  ${quiz('u5')}${more('u5w')}
@@ -784,10 +787,10 @@ const SECS=[
  ${box('merke','Merke – Additionstheoreme und Doppelwinkelformeln',`<p><strong>Additionstheoreme</strong></p><p>${M('sin(x_1 + x_2) = sin(x_1)·cos(x_2) + cos(x_1)·sin(x_2)')}<br>${M('cos(x_1 + x_2) = cos(x_1)·cos(x_2) − sin(x_1)·sin(x_2)')}</p><p><strong>Daraus folgen diese Formeln</strong></p>${FORMELN}`)}
  <h4>Beispiel 1: Doppelwinkel und Nullprodukt</h4>
  <p>Gesucht sind alle Lösungen von ${M('sin(x) + sin(2x) = 0')} für ${M('x ∈ ℝ')}.</p>
- ${steps([['sin(x) + sin(2x) = 0','sin(2x) = 2·sin(x)·cos(x) einsetzen'],['sin(x) + 2·sin(x)·cos(x) = 0','Gleiche Argumente. Kein konstanter Summand: ausklammern.'],['sin(x)·(1 + 2·cos(x)) = 0','Nullprodukt'],['sin(x) = 0 &nbsp;⇒&nbsp; x_1k = 0 + k·2π &nbsp; und &nbsp; x_2k = π + k·2π, &nbsp; k ∈ ℤ','Gesucht sind alle Lösungen in ℝ.'],['cos(x) = −'+fr(1,2)+' &nbsp;⇒&nbsp; x_3k = '+fr('2π',3)+' + k·2π, &nbsp; k ∈ ℤ','erste Lösung mit cos⁻¹'],['x_4k = 2π − '+fr('2π',3)+' + k·2π = '+fr('4π',3)+' + k·2π, &nbsp; k ∈ ℤ','zweite Lösung aufgrund der Symmetrie']])}
+ ${steps([['sin(x) + sin(2x) = 0','sin(2x) = 2·sin(x)·cos(x) einsetzen'],['sin(x) + 2·sin(x)·cos(x) = 0','Gleiche Argumente. Kein konstanter Summand: ausklammern.'],[f1('sin(x)')+'·('+f2('1 + 2·cos(x)')+') = 0','Nullprodukt: jeden Faktor einzeln null setzen.'],[f1('sin(x) = 0')+' &nbsp;⇒&nbsp; x_1 = 0','1. Faktor null: | sin⁻¹'],['x_2 = '+fr('p',2)+' − x_1 = π − 0 = π','zweite Lösung über die Symmetrie: halbe Periodenlänge minus x₁, hier p = 2π'],['x_1k = 0 + k·2π &nbsp; und &nbsp; x_2k = π + k·2π, &nbsp; k ∈ ℤ','Alle Lösungen in ℝ: x₁ und x₂ jeweils um ganze Perioden verschieben. Die dritte Lösung x = 2π ist nur das um 2π verschobene x₁, also in x₁ₖ für k = 1 enthalten.'],[f2('1 + 2·cos(x) = 0')+' &nbsp;⇒&nbsp; cos(x) = −'+fr(1,2),'2. Faktor null'],['x_3 = '+fr('2π',3),'| cos⁻¹ &nbsp; erste Lösung'],['x_4 = p − x_3 = 2π − '+fr('2π',3)+' = '+fr('4π',3),'zweite Lösung über die Symmetrie: Periodenlänge minus x₃'],['x_3k = '+fr('2π',3)+' + k·2π &nbsp; und &nbsp; x_4k = '+fr('4π',3)+' + k·2π, &nbsp; k ∈ ℤ','Alle Lösungen in ℝ: x₃ und x₄ jeweils um ganze Perioden verschieben.']])}
  <h4>Beispiel 2: Doppelwinkel, Pythagoras und quadratische Gleichung</h4>
  <p>Gesucht sind die Lösungen von ${M('sin(x) − cos(2x) = 0')} für ${M('x ∈ [0; 2π]')}.</p>
- ${steps([['sin(x) − (cos²(x) − sin²(x)) = 0','cos(2x) ersetzt. Klammer wegen des Minuszeichens.'],['sin(x) − cos²(x) + sin²(x) = 0','cos²(x) = 1 − sin²(x)'],['sin(x) − 1 + sin²(x) + sin²(x) = 0','zusammenfassen'],['2·sin²(x) + sin(x) − 1 = 0','Nur noch der Sinus, mit konstantem Summanden.'],['z = sin(x)','','sub','Substitution'],['2'+Z+'² + '+Z+' − 1 = 0 &nbsp;⇒&nbsp; z_1 = −1, &nbsp; z_2 = '+fr(1,2),'Lösungsformel'],['sin(x) = z','','rsub','Rücksubstitution'],['sin(x) = −1 &nbsp;⇒&nbsp; x_1 = '+fr('3π',2),'Tiefpunkt: eine Lösung. Das Intervall ist vorgegeben, deshalb ohne k.'],['sin(x) = '+fr(1,2)+' &nbsp;⇒&nbsp; x_2 = '+fr('π',6)+' &nbsp; und &nbsp; x_3 = π − '+fr('π',6)+' = '+fr('5π',6),'| sin⁻¹, zweite Lösung über die Symmetrie']])}
+ ${steps([['sin(x) − (cos²(x) − sin²(x)) = 0','cos(2x) ersetzt. Klammer wegen des Minuszeichens.'],['sin(x) − cos²(x) + sin²(x) = 0','cos²(x) = 1 − sin²(x)'],['sin(x) − 1 + sin²(x) + sin²(x) = 0','zusammenfassen'],['2·sin²(x) + sin(x) − 1 = 0','Nur noch der Sinus, mit konstantem Summanden.'],['z = sin(x)','','sub','Substitution'],['2'+Z+'² + '+Z+' − 1 = 0 &nbsp;⇒&nbsp; z_1 = −1, &nbsp; z_2 = '+fr(1,2),'Lösungsformel'],['sin(x) = z','','rsub','Rücksubstitution'],['sin(x) = −1 &nbsp;⇒&nbsp; x_1 = '+fr('3π',2),'Mit z₁: Tiefpunkt, eine Lösung. Das Intervall ist vorgegeben, deshalb ohne k.'],['sin(x) = '+fr(1,2)+' &nbsp;⇒&nbsp; x_2 = '+fr('π',6)+' &nbsp; und &nbsp; x_3 = π − '+fr('π',6)+' = '+fr('5π',6),'Mit z₂: | sin⁻¹, zweite Lösung über die Symmetrie']])}
  ${box('','Fahrplan: Welches Verfahren passt?',FAHRPLAN)}
  <h3>Übungen</h3>
  ${ZETTEL}
@@ -960,27 +963,27 @@ W.bau=el=>{const T=['cos(8,32·x)','2','−4','='];el.insertAdjacentHTML('before
   ren();};
 
 W.klapp=el=>{const md=el.dataset.c||'x',B2=md==='b2',Y0=-1.8,Y1=1.7,FN=['sin','cos'];el.classList.add('klapp');
-  el.insertAdjacentHTML('beforeend',`<div class="row"><div class="seg"><button data-f="sin" class="on">Sinus</button><button data-f="cos">Kosinus</button></div></div><div class="kl-step"><span class="kl-n"></span><div class="kl-t"></div></div><div class="kl-cv"><canvas class="cv21"></canvas>${B2?'':`<div class="kl-sl"><div class="sl"><label for="kl-c-${md}">${M('c')}</label><input type="range" id="kl-c-${md}" min="-1" max="1" step="0.05" value="0.6"><span class="ro" data-cv></span></div></div>`}</div><div class="kl-bot"><div class="kl-eq"></div><div class="kl-pi"></div><div class="row kl-btn"><button class="btn sec sm" data-b>zurück</button><button class="btn orange sm" data-n>weiter</button><button class="btn sec sm" data-r hidden>↻ noch einmal umklappen</button></div></div>`);
+  el.insertAdjacentHTML('beforeend',`<div class="row"><div class="seg"><button data-f="sin" class="on">Sinus</button><button data-f="cos">Kosinus</button></div></div><div class="kl-step"><span class="kl-n"></span><div class="kl-t"></div></div><div class="kl-cv"><canvas class="cv21"></canvas>${B2?'':`<div class="kl-sl"><div class="sl"><label for="kl-c-${md}">${M('c')}</label><input type="range" id="kl-c-${md}" min="-1" max="1" step="0.05" value="0.6"><span class="ro" data-cv></span></div></div>`}</div><div class="kl-bot${B2?' b2':''}"><div class="kl-eq"></div><div class="kl-pi"></div><div class="row kl-btn"><button class="btn sec sm" data-b>zurück</button><button class="btn orange sm" data-n>weiter</button><button class="btn sec sm" data-r hidden>↻ noch einmal umklappen</button></div></div>`);
   const cv=$('canvas',el),slw=$('.kl-sl',el),sl=$('input[type=range]',el);let fn='sin',n=0,t=1,cu=null,raf=0;
   const cf=v=>String(Math.round(v*100)/100).replace('.',',').replace('-','−'),fx=v=>v<0?'('+de(v)+')':de(v);
   const K=(f=fn)=>{const sin=f==='sin',b=B2?(sin?2:.5):1,c=(f===fn&&cu!=null)?cu:(sin?.6:.4),p=TP/b,x1=(sin?AS(c):AC(c))/b,E=sin?p/2:p;
     return{fn:f,b,sin,c,p,x1,E,x2:E-x1,A:E/2,f:sin?x=>S_(b*x):x=>C_(b*x),
       xr:B2?(sin?[-.45,TP+.3]:[-1.2,4*P+.9]):[-.95,TP+.45],pi:B2?(sin?[1,4]:[1,1]):[1,2],xl:B2&&sin?2:1,
-      Et:B2?(sin?'π/2':'4π'):(sin?'π':'2π'),L:B2?(sin?'p/2':'p'):(sin?'π':'2π'),cmin:sin?-.7:-1};};
+      Et:B2?(sin?fr('π',2):'4π'):(sin?'π':'2π'),L:B2?(sin?fr('p',2):'p'):(sin?'π':'2π'),cmin:sin?-.7:-1};};
   const kb=h=>`<span class="kb">${h}</span>`,ko=h=>`<span class="ko">${h}</span>`;
   const ST=B2?[
-   {s:{pts:0,per:1},t:k=>k.sin?`Was ändert sich, wenn im Argument ${M('2x')} steht? Gesucht sind die Lösungen von ${M('sin(2x) = 0,6')} innerhalb der ersten Periode. Der Graph ist zusammengestaucht: Eine Periode ist nur ${M('p = 2π/2 = π')} lang, die Nullstelle in der Mitte der Periode liegt bei ${M('p/2 = π/2')}.`
-     :`Was ändert sich, wenn im Argument ${M('0,5x')} steht? Gesucht sind die Lösungen von ${M('cos(0,5x) = 0,4')} innerhalb der ersten Periode. Der Graph ist auseinandergezogen: Eine Periode ist ${M('p = 2π/0,5 = 4π')} lang.`},
+   {s:{pts:0,per:1},t:k=>k.sin?`Was ändert sich, wenn im Argument ${M('2x')} steht? Gesucht sind die Lösungen von ${M('sin(2x) = 0,6')} innerhalb der ersten Periode. Der Graph ist zusammengestaucht: Eine Periode ist nur ${M('p = '+fr('2π',2)+' = π')} lang, die Nullstelle in der Mitte der Periode liegt bei ${M(fr('p',2)+' = '+fr('π',2))}.`
+     :`Was ändert sich, wenn im Argument ${M('0,5x')} steht? Gesucht sind die Lösungen von ${M('cos(0,5x) = 0,4')} innerhalb der ersten Periode. Der Graph ist auseinandergezogen: Eine Periode ist ${M('p = '+fr('2π','0,5')+' = 4π')} lang.`},
    {s:{pts:1,per:1},t:k=>`Der Taschenrechner liefert ${M(k.sin?'2x = sin⁻¹(0,6) ≈ 0,64':'0,5x = cos⁻¹(0,4) ≈ 1,16')}, also ${kb(M('x_1 ≈ '+de(k.x1)))}. Die zweite Lösung ${ko(M('x_2'))} fehlt noch.`},
    {s:{pts:1,per:1,s1:1},t:k=>`Der ${kb('blaue Streifen')} reicht von ${M('0')} bis ${M('x_1')}. Er ist also genau ${M(de(k.x1))} (${M('= x_1')}) breit.`},
-   {s:{pts:1,per:1,s1:1,flip:1},t:k=>k.sin?`Klappe den Streifen um. Er landet jetzt genau ${M('0,32')} (${M('= x_1')}) vor ${M('p/2 = π/2')} und nicht mehr ${M('x_1')} vor ${M('π')} wie beim normalen ${M('sin(x)')}.`
-     :`Klappe den Streifen um. Er landet jetzt genau ${M('2,32')} (${M('= x_1')}) vor ${M('p = 4π')} und nicht mehr ${M('x_1')} vor ${M('2π')} wie beim normalen ${M('cos(x)')}.`},
-   {s:{pts:2,per:1,s1:1,s2:1,eq:1},t:k=>k.sin?`Also gilt beim Sinus allgemein ${M('x_2 = p/2 − x_1')}.`:`Also gilt beim Kosinus allgemein ${M('x_2 = p − x_1')}.`}]
+   {s:{pts:1,per:1,s1:1,flip:1},t:k=>k.sin?`Klappe den Streifen um. Er landet jetzt genau ${M('0,32')} (${M('= x_1')}) vor ${M(fr('p',2)+' = '+fr('π',2))} und nicht mehr im Abstand ${M('x_1')} vor ${M('π')} wie beim normalen ${M('sin(x)')}. Als Formel: ${M('x_2 = '+fr('π',2)+' − x_1')}.`
+     :`Klappe den Streifen um. Er landet jetzt genau ${M('2,32')} (${M('= x_1')}) vor ${M('p = 4π')} und nicht mehr im Abstand ${M('x_1')} vor ${M('2π')} wie beim normalen ${M('cos(x)')}. Als Formel: ${M('x_2 = 4π − x_1')}.`},
+   {s:{pts:2,per:1,s1:1,s2:1,eq:1},t:k=>k.sin?`Also gilt beim Sinus allgemein ${M('x_2 = '+fr('p',2)+' − x_1')}.`:`Also gilt beim Kosinus allgemein ${M('x_2 = p − x_1')}.`}]
   :[
    {s:{pts:0},t:k=>`Gesucht sind alle Stellen mit ${M(k.fn+'(x) = '+cf(k.c))} in der ersten Periode. Die grüne Linie schneidet den Graphen <strong>zweimal</strong>.`},
    {s:{pts:1},t:k=>`Der Taschenrechner liefert nur <strong>eine</strong> Lösung: ${kb(M('x_1 = '+k.fn+'⁻¹('+cf(k.c)+') ≈ '+de(k.x1)))}. Die zweite Lösung ${ko(M('x_2'))} fehlt noch.`},
    {s:{pts:1,s1:1},t:k=>`Der ${kb('blaue Streifen')} reicht von ${M('0')} bis ${M('x_1')}. Er ist also genau ${M(de(k.x1))} (${M('= x_1')}) breit.`},
-   {s:{pts:1,s1:1,flip:1},t:k=>k.sin?`Der Bauch des Sinus ist um ${M('π/2')} (den Hochpunkt) achsensymmetrisch. Deshalb lässt sich der blaue Streifen wie eine Buchseite umklappen. Er landet genau vor der Nullstelle bei ${M('π')}. Beide Streifen sind also gleich breit.`
+   {s:{pts:1,s1:1,flip:1},t:k=>k.sin?`Der Bauch des Sinus ist um ${M(fr('π',2))} (den Hochpunkt) achsensymmetrisch. Deshalb lässt sich der blaue Streifen wie eine Buchseite umklappen. Er landet genau vor der Nullstelle bei ${M('π')}. Beide Streifen sind also gleich breit.`
      :`Das Tal des Kosinus ist um ${M('π')} (den Tiefpunkt) achsensymmetrisch. Deshalb lässt sich der blaue Streifen wie eine Buchseite umklappen. Er landet genau vor dem Ende der Periode bei ${M('2π')}. Beide Streifen sind also gleich breit.`},
    {s:{pts:2,s1:1,s2:1,eq:1},t:k=>`${ko(M('x_2'))} liegt also genau eine Streifenbreite (${M('= x_1')}) vor ${M(k.Et)}. Als Formel: ${M('x_2 = '+k.Et+' − x_1')}.`+(k.sin?'':` Beim Pendel aus Abschnitt 1 heißt das: Vom Start bis zum Wert ${M('c')} vergeht genauso viel Zeit wie vom Wert ${M('c')} bis zum Ende der Schwingung.`)},
    {s:{pts:2,s1:1,s2:1,eq:1,sl:1},t:k=>`Probiere mit dem Regler andere Werte für ${M('c')} aus, <strong>auch negative</strong>. Beachte auch den gelben Zettel.`}];
@@ -994,7 +997,7 @@ W.klapp=el=>{const md=el.dataset.c||'x',B2=md==='b2',Y0=-1.8,Y1=1.7,FN=['sin','c
   function ui(){const k=K(),S=ST[n].s,last=n===ST.length-1,toCos=fn==='sin'&&last,nb=$('[data-n]',el);
     $('.kl-n',el).textContent='Schritt '+(n+1)+' von '+ST.length;
     stack($('.kl-t',el),FN.flatMap(f=>{const kf=K(f);return ST.map((st,i)=>[st.t(kf),f===fn&&i===n]);}));
-    $('.kl-eq',el).innerHTML=S.eq?eq(k):'';
+    stack($('.kl-eq',el),FN.map(f=>[eq(K(f)),!!S.eq&&f===fn]));
     const pi=$('.kl-pi',el);if(B2){pi.style.visibility=last?'visible':'hidden';stack($('.kl-pi',el),[['sin',`${M('x_2')} = halbe Periodenlänge minus ${M('x_1')}`],['cos',`${M('x_2')} = Periodenlänge minus ${M('x_1')}`]].map(([f,h])=>[h,last&&f===fn]));}
     else{slw.style.visibility=pi.style.visibility=S.sl?'visible':'hidden';$('[data-cv]',el).textContent=cf(k.c);const ok=Math.abs(k.x2-k.x1)<1e-6;
       stack($('.kl-pi',el),PI.map(q=>[q.h,!!S.sl&&q.f===fn&&!!q.ok===ok]));}
@@ -1110,11 +1113,48 @@ W.tan=el=>{el.insertAdjacentHTML('beforeend',`<canvas class="cv21"></canvas><div
     plot(cv,{x:[-1.7,TP+.5],y:[-4.5,4.5],pi:[1,2],yt:1,yl:2,fns:[{f:T_}],hl:[{y:c,col:'--c3'}],vl:[-P/2,P/2,1.5*P].map(x=>({x,col:'--grid2',thin:1})),pts});
     $('[data-o]',el).innerHTML=`${M('x_1 = tan⁻¹('+de(c,1)+') ≈ '+de(x1))} (blau). Pro Periode gibt es genau einen Schnittpunkt. Alle Lösungen: ${M('x_1k = '+de(x1)+' + k·π')}, ${M('k ∈ ℤ')}. Für ${M('k = 1')} also ${M('x ≈ '+de(x1+P))}.`;};
   sl.oninput=thr(draw);draws.push(draw);};
-W.kz=el=>{el.insertAdjacentHTML('beforeend',`<canvas class="cv21"></canvas><div class="small muted">${M('sin(x) = 0,5')}: blau ${M('x_1 = '+pf(1,6))} und seine Verschiebungen, orange ${M('x_2 = '+pf(5,6))} und seine Verschiebungen. Die grauen Linien trennen die Perioden.</div>`);const cv=$('canvas',el),x1=P/6,x2=5*P/6,pts=[];
-  for(let k=-1;k<=2;k++){if(k)pts.push({x:x1+k*TP,y:.5,col:'--c1',t:'k = '+(k<0?'−1':k)});pts.push({x:x2+k*TP,y:.5,col:'--c2'});}pts.push({x:x1,y:.5,col:'--c1',t:'x₁ = π/6  (k = 0)',drop:1});
-  draws.push(()=>plot(cv,{x:[-TP-.5,4*P+.7],y:[-1.4,1.9],pi:[1,1],yt:.5,yl:2,fns:[{f:S_}],hl:[{y:.5,col:'--c3'}],pts,
-    ar:[{a:x1,b:x1+TP,y:1.32,col:'--c1',t:'+ p',one:1},{a:x1+TP,b:x1+2*TP,y:1.32,col:'--c1',t:'+ p',one:1},{a:x1,b:x1-TP,y:1.32,col:'--c1',t:'− p',one:1},{a:x2,b:x2+TP,y:1.62,col:'--c2',t:'+ p',one:1},{a:x2,b:x2-TP,y:1.62,col:'--c2',t:'− p',one:1}],mk:[{x:x1,y:1.32,col:'--c1'},{x:x2,y:1.62,col:'--c2'}],vl:[{x:x1,col:'--c1',thin:1,ylo:1.32},{x:x2,col:'--c2',thin:1,ylo:1.62}].concat([-1,1,2].map(k=>({x:k*TP,col:'--grid2',thin:1})))}));};
-
+W.kz=el=>{el.classList.add('klapp');
+  el.insertAdjacentHTML('beforeend',`<div class="kl-step"><span class="kl-n"></span><div class="kl-t"></div></div><div class="kl-cv"><canvas class="cv21"></canvas></div><div class="row kl-btn"><button class="btn sec sm" data-b>zurück</button><button class="btn orange sm" data-n>weiter</button><button class="btn sec sm" data-r hidden>↻ Animation wiederholen</button></div>`);
+  const cv=$('canvas',el),x1=P/6,x2=5*P/6,p=TP,XR=[-TP-.55,5*P+.35],Y0=-2.3,Y1=1.95,LV={'--c1':1.32,'--c2':1.62};let n=0,t=1,raf=0;
+  /* Verschiebungen: Farbe, Start, Ziel, Beschriftung unter der Achse */
+  const MV=[['--c1',x1,x1+p,'x₃ = x₁ + 1·p'],['--c1',x1+p,x1+2*p,'x₅ = x₁ + 2·p'],['--c1',x1,x1-p,'x₇ = x₁ − 1·p'],
+            ['--c2',x2,x2+p,'x₄ = x₂ + 1·p'],['--c2',x2+p,x2+2*p,'x₆ = x₂ + 2·p'],['--c2',x2,x2-p,'x₈ = x₂ − 1·p']];
+  const B=s=>bc(s),O=s=>oc(s);
+  const ST=[
+   `${M('sin(x) = 0,5')} hat in der ersten Periode die Lösungen ${M(B('x_1')+' = '+fr('π',6))} und ${M(O('x_2')+' = '+fr('5π',6))}. Der Graph wiederholt sich nach jeder Periode ${M('p = 2π')}. Deshalb gibt es unendlich viele weitere Lösungen.`,
+   `Verschiebe ${M(B('x_1'))} um eine Periode nach rechts. Der Punkt liegt wieder auf der grünen Linie: ${M(B('x_3')+' = '+B('x_1')+' + 1·p = '+fr('π',6)+' + 2π = '+fr('13π',6))}.`,
+   `Noch eine Periode weiter: ${M(B('x_5')+' = '+B('x_1')+' + 2·p = '+fr('π',6)+' + 4π = '+fr('25π',6))}.`,
+   `Auch nach links geht es: ${M(B('x_7')+' = '+B('x_1')+' − 1·p = '+fr('π',6)+' − 2π = −'+fr('11π',6))}.`,
+   `Genauso verschiebst du ${M(O('x_2'))}: ${M(O('x_4')+' = '+O('x_2')+' + 1·p = '+fr('5π',6)+' + 2π = '+fr('17π',6))}.`,
+   `Noch eine Periode weiter: ${M(O('x_6')+' = '+O('x_2')+' + 2·p = '+fr('5π',6)+' + 4π = '+fr('29π',6))}.`,
+   `Und nach links: ${M(O('x_8')+' = '+O('x_2')+' − 1·p = '+fr('5π',6)+' − 2π = −'+fr('7π',6))}.`,
+   `So geht es immer weiter. Statt alle Lösungen einzeln aufzuschreiben, zählt eine ganze Zahl ${M('k')} die Perioden: ${M(B('x_1k')+' = '+B('x_1')+' + k·p')} und ${M(O('x_2k')+' = '+O('x_2')+' + k·p')} mit ${M('k ∈ ℤ')}.`];
+  const stack=(box,items)=>{box.innerHTML=items.map(([h,on])=>`<p${on?' class="on"':' aria-hidden="true"'}>${h}</p>`).join('');};
+  function ui(){$('.kl-n',el).textContent='Schritt '+(n+1)+' von '+ST.length;stack($('.kl-t',el),ST.map((h,i)=>[h,i===n]));
+    $('[data-b]',el).disabled=!n;$('[data-n]',el).hidden=n===ST.length-1;$('[data-r]',el).hidden=!(n>=1&&n<=MV.length);}
+  function draw(){const done=Math.min(n,MV.length),cur=n>=1&&n<=MV.length&&t<1?n-1:-1,fin=cur<0?done:done-1;
+    const sp={x:XR,y:[Y0,Y1],pi:[1,1],yt:.5,yl:2,fns:[{f:S_}],hl:[{y:.5,col:'--c3'}],pts:[{x:x2,y:.5,col:'--c2'},{x:x1,y:.5,col:'--c1'}],ar:[],mk:[],
+      vl:[-1,1,2].map(k=>({x:k*TP,col:'--muted',thin:1}))};
+    const used=new Set();for(let i=0;i<fin;i++){const[c,a,b]=MV[i];sp.ar.push({a,b,y:LV[c],col:c,t:b>a?'+ p':'− p',one:1});sp.pts.push({x:b,y:.5,col:c});used.add(c);}
+    if(cur>=0)used.add(MV[cur][0]);
+    used.forEach(c=>{const x0=c==='--c1'?x1:x2;sp.mk.push({x:x0,y:LV[c],col:c});sp.vl.push({x:x0,col:c,thin:1,ylo:LV[c]});});
+    plot(cv,sp);
+    const w=cv.clientWidth,h=cv.clientHeight,bb=cv.getBoundingClientRect();if(!w||!h||bb.bottom<-400||bb.top>innerHeight+400)return;
+    const g=cv.getContext('2d'),X=x=>12+(x-XR[0])/(XR[1]-XR[0])*(w-24),Y=y=>h-12-(y-Y0)/(Y1-Y0)*(h-24),sm=w<520,fs=sm?11:12.5;
+    /* Beschriftungen unter der Achse: blau in der oberen, orange in der unteren Reihe, mit gepunkteter Verbindung zum Punkt */
+    const lab=(x,txt,c)=>{const y=Y(c==='--c1'?-1.38:-1.85);g.save();g.strokeStyle=tk(c);g.lineWidth=1.2;g.setLineDash([2,3]);g.beginPath();g.moveTo(X(x),Y(.5)+7);g.lineTo(X(x),y-fs);g.stroke();g.setLineDash([]);
+      g.font=`600 ${fs}px system-ui,sans-serif`;g.textAlign='center';g.textBaseline='middle';const tw=g.measureText(txt).width,tx=Math.max(tw/2+3,Math.min(w-tw/2-3,X(x)));g.lineWidth=4;g.strokeStyle=tk('--soft');g.strokeText(txt,tx,y);g.fillStyle=tk(c);g.fillText(txt,tx,y);g.restore();};
+    lab(x1,'x₁ = π/6','--c1');lab(x2,'x₂ = 5π/6','--c2');for(let i=0;i<fin;i++)lab(MV[i][2],MV[i][3],MV[i][0]);
+    if(cur>=0){const[c,a,b,l]=MV[cur],x=a+(b-a)*t,yl=Y(LV[c]),col=tk(c);
+      g.save();g.strokeStyle=col;g.fillStyle=col;g.lineWidth=2.4;g.beginPath();g.moveTo(X(a),yl);g.lineTo(X(x),yl);g.stroke();
+      if(Math.abs(X(x)-X(a))>10){const d=Math.sign(b-a);g.beginPath();g.moveTo(X(x),yl);g.lineTo(X(x)-d*10,yl-5);g.lineTo(X(x)-d*10,yl+5);g.closePath();g.fill();}
+      g.beginPath();g.arc(X(x),Y(.5),6,0,7);g.fill();g.lineWidth=2;g.strokeStyle='#fff';g.stroke();g.restore();}
+    if(n===ST.length-1){g.save();g.font=`600 ${fs}px system-ui,sans-serif`;g.textAlign='center';g.textBaseline='bottom';g.fillStyle=tk('--c1');g.lineWidth=4;g.strokeStyle=tk('--soft');
+      [[-1,'k = −1'],[0,'k = 0'],[1,'k = 1'],[2,'k = 2']].forEach(([k,s])=>{g.strokeText(s,X(x1+k*p),Y(.5)-10);g.fillText(s,X(x1+k*p),Y(.5)-10);});g.restore();}}
+  function play(){cancelAnimationFrame(raf);t=0;const t0=performance.now(),D=1500;const st=()=>{const u=Math.min(1,(performance.now()-t0)/D);t=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;if(u>=1)t=1;inAnim=true;draw();inAnim=false;if(u<1)raf=requestAnimationFrame(st);};raf=requestAnimationFrame(st);}
+  const go=d=>{cancelAnimationFrame(raf);n=Math.max(0,Math.min(ST.length-1,n+d));ui();if(d>0&&n>=1&&n<=MV.length)play();else{t=1;draw();}};
+  $('[data-n]',el).onclick=()=>go(1);$('[data-b]',el).onclick=()=>go(-1);$('[data-r]',el).onclick=play;
+  ui();draws.push(draw);};
 W.null=el=>{el.insertAdjacentHTML('beforeend',`<canvas class="cv21"></canvas><div class="row small"><label class="chk"><input type="checkbox" id="nl-1"><span>Faktor ${M('sin(x)')} (gestrichelt)</span></label><label class="chk"><input type="checkbox" id="nl-2"><span>Faktor ${M('cos(x) + 1')} (gepunktet)</span></label></div><div class="ro small">Durchgezogen: ${M('f(x) = sin(x)·(cos(x) + 1)')}. Das Produkt ist genau dort null, wo mindestens einer der Faktoren null ist.</div>`);
   const cv=$('canvas',el),a=$('#nl-1'),b=$('#nl-2');
   const draw=()=>plot(cv,{x:[-.4,TP+.4],y:[-2.3,2.3],pi:[1,2],yt:.5,yl:2,fns:[{f:x=>S_(x)*(C_(x)+1)}].concat(a.checked?[{f:S_,col:'--c2',w:1.6,dash:[7,4]}]:[],b.checked?[{f:x=>C_(x)+1,col:'--c3',w:1.6,dash:[2,4]}]:[]),pts:[0,P,TP].map(x=>({x,y:0}))});
@@ -1190,12 +1230,12 @@ function paint(el,msg){const k=el.dataset.k,[id,j]=k.split('.'),q=QZ[id].qs[+j],
   $$('input',el).forEach(i=>i.disabled=done);const cb=$('[data-check]',el);if(cb)cb.disabled=done;
   if(q.t==='guess'){$('[data-sol]',el).hidden=true;if(!st.t){fb.hidden=true;return;}const r=q.fb(st.v);fb.hidden=false;fb.className='fb '+r[0];fb.innerHTML=r[1];return;}
   if(q.pc){const pi=$('#in-'+id+'-'+j+'-p'),pb=$('[data-pcheck]',el),pf=$('.fbp',el),pt=st.pt||0,pd=!!st.pok||pt>=2;pi.disabled=pb.disabled=pd;
-    if(pt){pf.hidden=false;pf.className='fbp '+(st.pok?'ok':pd?'bad':'warn');pf.innerHTML=st.pok?'<strong>Richtig.</strong> '+q.pe:pd?'<strong>Leider nicht richtig.</strong> Richtig ist '+q.pe+'. Rechne damit weiter.':'<strong>Noch nicht richtig.</strong> '+(q.pw||'')+' Du hast noch einen Versuch.';}else pf.hidden=true;}
+    if(pt){pf.hidden=false;pf.className='fbp '+(st.pok?'ok':pd?'bad':'warn');pf.innerHTML=st.pok?'<strong>Richtig.</strong> '+q.pe:pd?'<strong>Leider nicht richtig.</strong> Richtig ist '+q.pe+'. Rechne damit weiter.':'<strong>Noch nicht richtig.</strong> '+tf(q.pw||'')+' Du hast noch einen Versuch.';}else pf.hidden=true;}
   $$('.opt',el).forEach(b=>{const i=+b.dataset.i;b.disabled=done||w.includes(i);if(b.disabled)b.classList.remove('sel');b.classList.toggle('wrong',w.includes(i));b.classList.toggle('right',!!(st.ok||st.sol)&&i===q.a);});
   $('[data-sol]',el).hidden=!(st.t>=2&&!st.ok&&!st.sol);
   if(!st.t){fb.hidden=true;return;}
   fb.hidden=false;fb.className='fb '+(st.ok?'ok':done?'bad':'warn');
-  fb.innerHTML=st.ok?`<strong>Richtig${st.t>1?' im zweiten Versuch':''}.</strong> ${q.e||''}`:done?`<strong>Leider nicht richtig.</strong> ${msg||''}${st.sol?`<div class="solu"><strong>Lösung:</strong> ${q.e||''}</div>`:''}`:`<strong>Noch nicht richtig.</strong> ${msg||''} Du hast noch einen Versuch.`;
+  fb.innerHTML=st.ok?`<strong>Richtig${st.t>1?' im zweiten Versuch':''}.</strong> ${q.e||''}`:done?`<strong>Leider nicht richtig.</strong> ${tf(msg||'')}${st.sol?`<div class="solu"><strong>Lösung:</strong> ${q.e||''}</div>`:''}`:`<strong>Noch nicht richtig.</strong> ${tf(msg||'')} Du hast noch einen Versuch.`;
   if(q.fig&&(st.ok||st.sol)){const cv=document.createElement('canvas');cv.className='cv52';cv.style.marginTop='10px';fb.appendChild(cv);const d=()=>plot(cv,q.fig());draws.push(d);d();}}
 function grade(el,choice){const k=el.dataset.k,[id,j]=k.split('.'),q=QZ[id].qs[+j],st=S.q[k]||(S.q[k]={t:0});if(st.ok||st.t>=2)return;let ok=false,msg='';
   if(q.t==='guess'){const v=pn($('#in-'+id+'-'+j+'-0').value);if(isNaN(v)){paintTmp(el,'Trage eine Zahl ein. Raten ist ausdrücklich erlaubt.');return;}st.v=v;st.t=1;st.ok=1;save();paint(el);return;}
@@ -1282,7 +1322,7 @@ function sheetUI(){const el=$('#sheet');if(!el)return;const st=KT.map(k=>({k,n:Q
    <span class="small muted" id="sheet-msg"></span></div>`;
   if(ok)$('#sheet-dl').onclick=async()=>{const b=$('#sheet-dl'),m=$('#sheet-msg');m.textContent='Wird erstellt …';b.disabled=true;const r=await saveFile('Zusammenfassung_Goniometrische_Gleichungen.pdf',sheetBlob);b.disabled=false;
     m.textContent=r==='fail'?'Das Herunterladen hat hier nicht geklappt. Öffne den Selbstlernkurs als Datei im Browser und versuche es dort.':'';};}
-function fin(){sheetUI();$('#chk').innerHTML=CHK.map((c,i)=>`<label class="chk"><input type="checkbox" id="chk-${i}"${S.chk[i]?' checked':''}><span>… ${c}</span></label>`).join('');
+function fin(){sheetUI();$('#chk').innerHTML=CHK.map((c,i)=>`<label class="chk"><input type="checkbox" id="chk-${i}"${S.chk[i]?' checked':''}><span>… ${tf(c)}</span></label>`).join('');
   CHK.forEach((c,i)=>$('#chk-'+i).onchange=e=>{S.chk[i]=e.target.checked?1:0;save();});
   $('#res').innerHTML=resTable();const nm=$('#pname'),kl=$('#pkl');nm.value=S.name;kl.value=S.kl;nm.oninput=()=>{S.name=nm.value;save();};kl.oninput=()=>{S.kl=kl.value;save();};
   $('#pshow').onclick=()=>{$('#pview').innerHTML=`<div class="box plain">${proto()}</div>`;$('#proto').scrollIntoView({block:'start'});};
