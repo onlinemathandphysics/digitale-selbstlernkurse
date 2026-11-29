@@ -507,6 +507,9 @@ table.res{margin-bottom:6px;table-layout:fixed}table.res th:first-child{width:55
 :root[data-design=heft] .lvl.v::after,:root[data-design=heft] .st.sub .tag::after,:root[data-design=heft] .tag.sub::after{--fr:var(--frs-lila)}
 :root[data-design=heft] .chip::after{--fr:var(--frs-blau)}
 :root[data-design=heft] .btn::after,:root[data-design=heft] .seg button::after,:root[data-design=heft] .dsw-b button::after,:root[data-design=heft] .lvl::after,:root[data-design=heft] .chip::after,:root[data-design=heft] .tag::after,:root[data-design=heft] .tok::after{border-width:7px;border-image-slice:14;border-image-width:7px;inset:-3px}
+:root[data-design=heft] .widget,:root[data-design=heft] .steps,:root[data-design=heft] .quiz,:root[data-design=heft] .box,:root[data-design=heft] .figure,:root[data-design=heft] details,:root[data-design=heft] .klapp .kl-step,:root[data-design=heft] .q,:root[data-design=heft] .opt,:root[data-design=heft] .quiz.test .opt,:root[data-design=heft] .fb,:root[data-design=heft] .fbp,:root[data-design=heft] .goals div,:root[data-design=heft] .rep,:root[data-design=heft] .mbox,:root[data-design=heft] .sheetcard,:root[data-design=heft] .quiz.test{border-radius:7px}
+:root[data-design=heft] .btn,:root[data-design=heft] .seg button,:root[data-design=heft] .dsw-b button,:root[data-design=heft] .lvl,:root[data-design=heft] .chip,:root[data-design=heft] .tag,:root[data-design=heft] .tok{border-radius:4px}
+:root[data-design=heft] .widget{contain:none}
 :root[data-design=petrol]{--ink:#13303a;--ink2:#3a5560;--muted:#6b838d;--bg:#f2f8f8;--card:rgba(255,255,255,.8);--line:#dfeaec;--soft:#fff;--grid:#e9f0f1;--grid2:#bfd1d5;--axis:#3a5560;--band:rgba(14,116,144,.07);
   --blue-l:#eaf5f4;--orange-l:#fbf1e2;--radius:22px;--shadow:0 14px 36px rgba(20,60,70,.08),0 2px 6px rgba(20,60,70,.04);
   --sans:'Poppins',system-ui,sans-serif;--head:var(--sans);--vio:#0e7490;--coral:#1aa6a6}
@@ -633,7 +636,7 @@ table.res{margin-bottom:6px;table-layout:fixed}table.res th:first-child{width:55
 <script>try{var dz=localStorage.getItem('gonio-design');if(dz==='heft'||dz==='petrol')document.documentElement.dataset.design=dz;}catch(e){}</script>
 <div class="app" id="app">
   <aside>
-    <div class="brand"><div class="brand-logo">sin</div><div><h1>Goniometrische Gleichungen</h1><small>Selbstlernkurs · Mathematik Additum 12</small><small class="stand">Stand: 29.11.2026, 19:15 Uhr</small></div></div>
+    <div class="brand"><div class="brand-logo">sin</div><div><h1>Goniometrische Gleichungen</h1><small>Selbstlernkurs · Mathematik Additum 12</small><small class="stand">Stand: 29.11.2026, 19:26 Uhr</small></div></div>
     <div class="progress"><div class="progress-bar"><span id="pbar"></span></div><small id="ptxt"></small><div class="side-btns"><button id="sb-save"><span class="ico">💾</span> Speichern</button><button id="sb-load"><span class="ico">📂</span> Laden</button><button id="sb-proto"><span class="ico">📄</span> Protokoll</button><button id="sb-reset"><span class="ico">🗑️</span> Zurücksetzen</button></div><a class="sb-imp" href="../../impressum.html" target="_blank" rel="noopener">Impressum und Datenschutz</a></div>
     <div class="dsw" role="group" aria-label="Design der Seite"><span class="dsw-l">Design</span><div class="dsw-b"><button data-design="classic">Classic</button><button data-design="heft">Heft</button><button data-design="petrol">Petrol</button></div></div>
     <nav id="nav" aria-label="Abschnitte"></nav>
