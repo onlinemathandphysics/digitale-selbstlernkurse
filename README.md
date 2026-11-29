@@ -25,7 +25,7 @@ Die Kurse laufen direkt im Browser, auf dem Computer, dem Tablet und dem Handy. 
 |---|---|---|
 | LB 1 – Grundlagen der Mechanik I | Selbstlernkurs: Kräfte und ihre Wirkungen | `kraefte-und-ihre-wirkungen.html` |
 
-Der Kurs entspricht dem in Naturwissenschaften 12 Nichttechnik. Er trägt die Bezeichnung der Vorklasse, hat eine eigene PDF-Zusammenfassung und speichert den Fortschritt getrennt. Zusätzlich enthält er in Abschnitt 4 eine Übung zum Auftrieb (Schwimmen, Schweben, Sinken, Steigen) und in Abschnitt 8 einen kurzen Hinweis, was Beschleunigung bedeutet.
+Der Kurs entspricht dem in Naturwissenschaften 12 Nichttechnik. Er trägt die Bezeichnung der Vorklasse, hat eine eigene PDF-Zusammenfassung und speichert den Fortschritt getrennt. Fit-Check und Wiederholungsbausteine arbeiten mit Gewichtskraft und Auftrieb statt mit Geschwindigkeit. Zusätzlich enthält er in Abschnitt 4 eine Übung zum Auftrieb (Schwimmen, Schweben, Sinken, Steigen) und in Abschnitt 8 einen kurzen Hinweis, was Beschleunigung bedeutet.
 
 ### Naturwissenschaften
 
