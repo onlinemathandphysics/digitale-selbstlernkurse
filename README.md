@@ -19,7 +19,13 @@ Die Kurse laufen direkt im Browser, auf dem Computer, dem Tablet und dem Handy. 
 
 ### Physik
 
-In Vorbereitung.
+**Physik Vorklasse F10|B11 T** (Ordner `physik/vorklasse-f10-b11-t/`)
+
+| Lernbereich | Angebot | Datei |
+|---|---|---|
+| LB 1 – Grundlagen der Mechanik I | Selbstlernkurs: Kräfte und ihre Wirkungen | `kraefte-und-ihre-wirkungen.html` |
+
+Der Kurs entspricht dem in Naturwissenschaften 12 Nichttechnik. Er trägt die Bezeichnung der Vorklasse, hat eine eigene PDF-Zusammenfassung und speichert den Fortschritt getrennt. Zusätzlich enthält er in Abschnitt 4 eine Übung zum Auftrieb (Schwimmen, Schweben, Sinken, Steigen) und in Abschnitt 8 einen kurzen Hinweis, was Beschleunigung bedeutet.
 
 ### Naturwissenschaften
 
@@ -44,6 +50,10 @@ mathematik/
     index.html                      Übersicht Additum 12T
     goniometrische-gleichungen.html
     quiz-allgemeine-sinusfunktion.html
+physik/
+  vorklasse-f10-b11-t/
+    index.html                      Übersicht Physik Vorklasse F10|B11 T
+    kraefte-und-ihre-wirkungen.html
 naturwissenschaften/
   fosbos-12-nichttechnik/
     index.html                      Übersicht Naturwissenschaften 12 Nichttechnik
