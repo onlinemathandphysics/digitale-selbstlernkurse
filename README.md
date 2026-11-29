@@ -36,6 +36,9 @@ index.html                          Startseite
 impressum.html                      Impressum und Datenschutz
 favicon.svg, favicon.ico            Symbol im Browser-Tab
 apple-touch-icon.png                Symbol auf dem Homescreen (iPhone, iPad)
+assets/
+  site.css                          Gemeinsames Design der Übersichtsseiten (Clean)
+  fonts/                            Schrift Poppins für die Übersichtsseiten
 mathematik/
   additum-fosbos-12t/
     index.html                      Übersicht Additum 12T
@@ -47,8 +50,10 @@ naturwissenschaften/
     kraefte-und-ihre-wirkungen.html
 ```
 
+Die Übersichtsseiten und das Impressum nutzen das gemeinsame Stylesheet `assets/site.css`. Die Schrift liegt im Repository und wird nicht von fremden Servern geladen.
+
 Jede Kursdatei ist in sich abgeschlossen: Schriften, Formelsatz und Grafiken sind eingebettet. Die Kurse funktionieren deshalb auch offline, wenn man die HTML-Datei herunterlädt und im Browser öffnet.
 
 ## Lizenz
 
-Die Inhalte stehen unter der Lizenz [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de). Eingebettete Fremdkomponenten (KaTeX, pdf-lib, Schrift „Nothing You Could Do“) stehen unter ihren eigenen Lizenzen. Details stehen in der Datei [LICENSE](LICENSE).
+Die Inhalte stehen unter der Lizenz [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de). Eingebettete Fremdkomponenten (KaTeX, pdf-lib, die Schriften „Nothing You Could Do“, Poppins, Carlito und Lora) stehen unter ihren eigenen Lizenzen. Details stehen in der Datei [LICENSE](LICENSE).
