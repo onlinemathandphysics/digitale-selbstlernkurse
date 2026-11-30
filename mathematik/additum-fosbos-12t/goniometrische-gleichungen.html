@@ -231,14 +231,22 @@ table.res{margin-bottom:6px;table-layout:fixed}table.res th:first-child{width:55
 #nav .nt{min-width:0}#nav .nt .katex{font-size:1.05em}
 #nav .mins{margin-left:auto;font-size:11.5px;opacity:.55;white-space:nowrap;font-weight:400;padding-left:6px}
 </style>
-<style id="sbfix">/* Seitenleiste auf iPad/iPhone: fest am Rand statt „sticky“, eigener Scrollbereich ohne Durchreichen an die Seite.
-   Hintergrund: Safari ordnet eine Wischbewegung manchmal der Seite statt der Leiste zu (WebKit-Bug 169509),
-   vor allem wenn die Leiste am Anfang oder Ende steht. Zusammen mit sidebar.js (Leiste nie ganz am Rand). */
-#app>aside{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-@media (min-width:901px){
-  #app>aside{position:fixed;top:0;left:0;bottom:0;width:290px;height:auto}
-  .app>.content{grid-column:2;grid-row:1}
-  :root[data-design=clean] #app>aside,:root[data-design=petrol] #app>aside{top:14px;bottom:14px;left:14px;margin:0;width:292px;height:auto}
+<style id="sbfix">/* Seitenleiste und Lernpfad als zwei getrennte Scrollbereiche (Bildschirm, nicht Druck).
+   Hintergrund: Auf iPad/iPhone reicht Safari eine Wischbewegung in der Leiste an die Seite weiter, sobald die Leiste
+   am Anfang oder Ende steht (WebKit-Bug 169509; overscroll-behavior hilft erst ab iOS 16 und nicht zuverlässig).
+   Scrollt die Seite selbst gar nicht mehr, gibt es nichts, wohin die Bewegung weitergereicht werden könnte. */
+@media screen{
+  html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+  #app{height:100vh;height:100dvh;min-height:0}
+  #app>.content{height:100vh;height:100dvh;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  #app>.content:focus{outline:none}
+  :root[data-design=heft] #app>.content{background-attachment:local}
+  #app>aside{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  @media (min-width:901px){
+    #app>aside{position:fixed;top:0;left:0;bottom:0;width:290px;height:auto}
+    #app>.content{grid-column:2;grid-row:1}
+    :root[data-design=clean] #app>aside,:root[data-design=petrol] #app>aside{top:14px;bottom:14px;left:14px;margin:0;width:292px;height:auto}
+  }
 }
 </style>
 </head>
@@ -1840,17 +1848,14 @@ show(Math.min(S.cur||0,SECS.length-1));
 }
 </script>
 
-<script>/* Seitenleiste: nie ganz am oberen oder unteren Ende stehen lassen (1 px Abstand). Dann kann Safari die Wischbewegung
-   immer der Leiste zuordnen und reicht sie nicht an den Lernpfad weiter (Umgehung für WebKit-Bug 169509). */
-(function(){const a=document.querySelector('aside');if(!a)return;
-  const sp=document.createElement('div');sp.className='sb-sp';sp.setAttribute('aria-hidden','true');sp.style.cssText='height:0;margin:0;padding:0;border:0;pointer-events:none';
-  const nudge=()=>{const m=a.scrollHeight-a.clientHeight;if(m<2)return;if(a.scrollTop<1)a.scrollTop=1;else if(a.scrollTop>m-1)a.scrollTop=m-1;};
-  let busy=0;const fit=()=>{if(busy)return;busy=1;if(sp.parentNode!==a||a.lastElementChild!==sp)a.appendChild(sp);sp.style.height='0px';
-    const used=sp.offsetTop+(parseFloat(getComputedStyle(a).paddingBottom)||0),need=a.clientHeight-used+2;sp.style.height=(need>0?need:0)+'px';nudge();busy=0;};
-  a.addEventListener('scroll',nudge,{passive:true});a.addEventListener('touchstart',nudge,{passive:true});
-  addEventListener('resize',fit);addEventListener('orientationchange',fit);
-  new MutationObserver(()=>{if(!busy)requestAnimationFrame(fit);}).observe(a,{childList:true,subtree:true});
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);fit();setTimeout(fit,300);})();
+<script>/* Der Lernpfad scrollt in seinem eigenen Bereich (siehe sidebar.css). Bestehender Code, der mit dem Fenster arbeitet
+   (scrollTo, Scroll-Ereignis zum Neuzeichnen der Grafiken), wird auf diesen Bereich umgeleitet. */
+(function(){const c=document.querySelector('#app>.content');if(!c)return;
+  const inner=()=>getComputedStyle(c).overflowY!=='visible';
+  c.addEventListener('scroll',()=>window.dispatchEvent(new Event('scroll')),{passive:true});
+  const ws=window.scrollTo.bind(window);
+  window.scrollTo=function(x,y){if(!inner())return ws.apply(window,arguments);if(x&&typeof x==='object')c.scrollTo(x);else c.scrollTo(+x||0,+y||0);};
+  c.tabIndex=-1;try{c.focus({preventScroll:true});}catch(e){}})();
 </script>
 </body>
 </html>
