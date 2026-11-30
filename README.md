@@ -10,14 +10,6 @@ Die Kurse laufen direkt im Browser, auf dem Computer, dem Tablet und dem Handy. 
 
 ### Mathematik
 
-**Mathematik Ergänzung FOS 11T** (Ordner `mathematik/ergaenzung-fos-11t/`)
-
-| Abschnitte | Angebot | Datei |
-|---|---|---|
-| 1 bis 7 – von quadratischen Funktionen bis Funktionsgleichungen aufstellen | Selbstlernkurs (Übungskurs): Mathematik Ergänzung | `mathematik-ergaenzung.html` |
-
-Reiner Übungskurs zum regulären Mathematikunterricht: Fit-Checks, animierte durchgerechnete Beispiele, Übungen mit Rückmeldung und Kurztests, ohne Theorieteil und ohne PDF-Zusammenfassung.
-
 **Mathematik Additum FOS|BOS 12T** (Ordner `mathematik/additum-fosbos-12t/`)
 
 | Lernbereich | Angebot | Datei |
@@ -54,9 +46,6 @@ assets/
   site.css                          Gemeinsames Design der Übersichtsseiten (Clean)
   fonts/                            Schrift Poppins für die Übersichtsseiten
 mathematik/
-  ergaenzung-fos-11t/
-    index.html                      Übersicht Mathematik Ergänzung 11T
-    mathematik-ergaenzung.html
   additum-fosbos-12t/
     index.html                      Übersicht Additum 12T
     goniometrische-gleichungen.html
