@@ -1897,9 +1897,9 @@ show(Math.min(S.cur||0,SECS.length-1));
   if(br)br.addEventListener('click',()=>open(false));
   menu.querySelectorAll('.dsw-b button').forEach(b=>b.addEventListener('click',()=>open(false)));
   /* Fußzeile: Lernbereich, darunter Rechtliches und Stand */
-  const sn=$q('.side-note');if(sn){const t=sn.textContent.trim(),i=t.indexOf('. ');sn.textContent=i>0?t.slice(0,i+1):t;
+  const sn=$q('.side-note');if(sn){const t=sn.textContent.trim(),i=t.indexOf('. ');sn.textContent=(i>0?t.slice(0,i+1):t).replace(/^Lernbereich\s+/,'LB ');
     const imp=$q('.sb-imp'),f=document.createElement('div');f.className='sb-foot';
-    f.innerHTML=(imp?'<a href="'+imp.getAttribute('href')+'" target="_blank" rel="noopener noreferrer">Rechtliches</a>':'')+(stand?' · '+stand:'')+(st&&/Testfassung/.test(st.textContent)?' · Testfassung 2':'');sn.appendChild(f);}
+    f.innerHTML=(imp?'<a href="'+imp.getAttribute('href')+'" target="_blank" rel="noopener noreferrer">Rechtliches</a>':'')+(stand?' · '+stand:'');sn.appendChild(f);}
 })();
 </script>
 </body>

@@ -824,7 +824,7 @@ ol[type="a"]{list-style:none;counter-reset:abc;padding-left:1.9em}ol[type="a"]>l
 <script>(function(){var r=document.documentElement;r.dataset.design='petrol';try{var dz=localStorage.getItem('gonio-design');if(dz==='classic')delete r.dataset.design;else if(dz==='heft')r.dataset.design='heft';}catch(e){}})();</script>
 <div class="app" id="app">
   <aside>
-    <div class="brand"><div class="brand-logo"><svg viewBox="0 0 42 42" width="42" height="42" aria-label="F mit Vektorpfeil"><text x="20" y="32" text-anchor="middle" font-family="Georgia,Times New Roman,serif" font-style="italic" font-weight="800" font-size="23" fill="#fff">F</text><path d="M14 9.5h14.5M25.5 6.5l3.5 3-3.5 3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h1>Kräfte und ihre Wirkungen</h1><small>Selbstlernkurs · Naturwissenschaften 12</small><small class="stand">Stand: 30.11.2026, 18:47 Uhr</small></div></div>
+    <div class="brand"><div class="brand-logo"><svg viewBox="0 0 42 42" width="42" height="42" aria-label="F mit Vektorpfeil"><text x="20" y="32" text-anchor="middle" font-family="Georgia,Times New Roman,serif" font-style="italic" font-weight="800" font-size="23" fill="#fff">F</text><path d="M14 9.5h14.5M25.5 6.5l3.5 3-3.5 3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h1>Kräfte und ihre Wirkungen</h1><small>Selbstlernkurs · Naturwissenschaften 12</small><small class="stand">Stand: 30.11.2026, 18:58 Uhr</small></div></div>
     <div class="progress"><div class="progress-bar"><span id="pbar"></span></div><small id="ptxt"></small><div class="side-btns"><button id="sb-save"><span class="ico">💾</span> Speichern</button><button id="sb-load"><span class="ico">📂</span> Laden</button><button id="sb-proto"><span class="ico">📄</span> Protokoll</button><button id="sb-reset"><span class="ico">🗑️</span> Zurücksetzen</button></div><a class="sb-imp" href="../../impressum.html" target="_blank" rel="noopener">Impressum und Datenschutz</a></div>
     <div class="dsw" role="group" aria-label="Design der Seite"><span class="dsw-l">Design</span><div class="dsw-b"><button data-design="classic">Classic</button><button data-design="heft">Heft</button><button data-design="petrol">Clean</button></div></div>
     <nav id="nav" aria-label="Abschnitte"></nav>
@@ -2776,9 +2776,9 @@ if(document.fonts&&document.fonts.load)Promise.all(['italic 16px KaTeX_Math','16
   if(br)br.addEventListener('click',()=>open(false));
   menu.querySelectorAll('.dsw-b button').forEach(b=>b.addEventListener('click',()=>open(false)));
   /* Fußzeile: Lernbereich, darunter Rechtliches und Stand */
-  const sn=$q('.side-note');if(sn){const t=sn.textContent.trim(),i=t.indexOf('. ');sn.textContent=i>0?t.slice(0,i+1):t;
+  const sn=$q('.side-note');if(sn){const t=sn.textContent.trim(),i=t.indexOf('. ');sn.textContent=(i>0?t.slice(0,i+1):t).replace(/^Lernbereich\s+/,'LB ');
     const imp=$q('.sb-imp'),f=document.createElement('div');f.className='sb-foot';
-    f.innerHTML=(imp?'<a href="'+imp.getAttribute('href')+'" target="_blank" rel="noopener noreferrer">Rechtliches</a>':'')+(stand?' · '+stand:'')+(st&&/Testfassung/.test(st.textContent)?' · Testfassung 2':'');sn.appendChild(f);}
+    f.innerHTML=(imp?'<a href="'+imp.getAttribute('href')+'" target="_blank" rel="noopener noreferrer">Rechtliches</a>':'')+(stand?' · '+stand:'');sn.appendChild(f);}
 })();
 
 </script>
