@@ -266,6 +266,11 @@ table.res{margin-bottom:6px;table-layout:fixed}table.res th:first-child{width:55
 #app>aside .pg-row .progress-bar{height:11px}
 #app>aside .pg-row .pg-n{display:block;margin:0;line-height:1}
 :root:not([data-design=heft]) #app>aside #nav button{padding-top:6px;padding-bottom:6px}
+/* Scrollleiste der Seitenleiste (Windows): unsichtbar, solange die Maus nicht über der Leiste ist; dünn */
+#app>aside{scrollbar-width:thin;scrollbar-color:transparent transparent}
+#app>aside:hover,#app>aside:focus-within{scrollbar-color:rgba(255,255,255,.3) transparent}
+:root[data-design=petrol] #app>aside:hover,:root[data-design=clean] #app>aside:hover,:root[data-design=petrol] #app>aside:focus-within,:root[data-design=clean] #app>aside:focus-within{scrollbar-color:rgba(14,116,144,.35) transparent}
+:root[data-design=heft] #app>aside:hover,:root[data-design=heft] #app>aside:focus-within{scrollbar-color:rgba(123,113,91,.45) transparent}
 </style>
 </head>
 <body>
