@@ -829,7 +829,7 @@ ol[type="a"]{list-style:none;counter-reset:abc;padding-left:1.9em}ol[type="a"]>l
 <script>(function(){var r=document.documentElement;r.dataset.design='petrol';try{var dz=localStorage.getItem('gonio-design');if(dz==='classic')delete r.dataset.design;else if(dz==='heft')r.dataset.design='heft';}catch(e){}})();</script>
 <div class="app" id="app">
   <aside>
-    <div class="brand"><div class="brand-logo"><svg viewBox="0 0 42 42" width="42" height="42" aria-label="F mit Vektorpfeil"><text x="20" y="32" text-anchor="middle" font-family="Georgia,Times New Roman,serif" font-style="italic" font-weight="800" font-size="23" fill="#fff">F</text><path d="M14 9.5h14.5M25.5 6.5l3.5 3-3.5 3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h1>Kräfte und ihre Wirkungen</h1><small>Selbstlernkurs · Naturwissenschaften 12</small><small class="stand">Stand: 30.11.2026, 19:06 Uhr</small></div></div>
+    <div class="brand"><div class="brand-logo"><svg viewBox="0 0 42 42" width="42" height="42" aria-label="F mit Vektorpfeil"><text x="20" y="32" text-anchor="middle" font-family="Georgia,Times New Roman,serif" font-style="italic" font-weight="800" font-size="23" fill="#fff">F</text><path d="M14 9.5h14.5M25.5 6.5l3.5 3-3.5 3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h1>Kräfte und ihre Wirkungen</h1><small>Selbstlernkurs · Naturwissenschaften 12</small><small class="stand">Stand: 02.12.2026, 22:27 Uhr</small></div></div>
     <div class="progress"><div class="progress-bar"><span id="pbar"></span></div><small id="ptxt"></small><div class="side-btns"><button id="sb-save"><span class="ico">💾</span> Speichern</button><button id="sb-load"><span class="ico">📂</span> Laden</button><button id="sb-proto"><span class="ico">📄</span> Protokoll</button><button id="sb-reset"><span class="ico">🗑️</span> Zurücksetzen</button></div><a class="sb-imp" href="../../impressum.html" target="_blank" rel="noopener">Impressum und Datenschutz</a></div>
     <div class="dsw" role="group" aria-label="Design der Seite"><span class="dsw-l">Design</span><div class="dsw-b"><button data-design="classic">Classic</button><button data-design="heft">Heft</button><button data-design="petrol">Clean</button></div></div>
     <nav id="nav" aria-label="Abschnitte"></nav>
@@ -1253,12 +1253,17 @@ $('#sb-proto').onclick=()=>{show(SECS.length-1);$('#pshow').click();};
 /* Umbruch in Formeln: Bricht eine Formel um, wird sie ganz in die nächste Zeile geschoben, wenn der Absatz dadurch nicht höher wird (wie im Lernpfad Goniometrie) */
 const blockOf=e=>{let p=e.parentElement;while(p&&getComputedStyle(p).display.startsWith('inline'))p=p.parentElement;return p||document.body;};
 const lnCount=e=>new Set([...e.getClientRects()].map(r=>Math.round(r.bottom))).size;
-function fixBreaks(){const ms=[...document.querySelectorAll('#main .m')];ms.forEach(e=>{if(e.style.whiteSpace)e.style.whiteSpace='';});
+function fixIn(ms){ms.forEach(e=>{if(e.style.whiteSpace)e.style.whiteSpace='';});
   const DW=document.documentElement;ms.forEach(e=>{if(!e.offsetParent||lnCount(e)<2)return;const b=blockOf(e),b0=b.getBoundingClientRect(),sw=DW.scrollWidth;e.style.whiteSpace='nowrap';
     const r=e.getBoundingClientRect(),br=b.getBoundingClientRect();if(br.height>b0.height+1||Math.abs(br.width-b0.width)>1||r.right>br.right+1||r.left<br.left-1||DW.scrollWidth>Math.max(sw,DW.clientWidth))e.style.whiteSpace='';});}
+function fixBreaks(){fixIn([...document.querySelectorAll('#main .m')]);}
 let fbP=0;const fbLater=()=>{if(fbP)return;fbP=1;requestAnimationFrame(()=>{fbP=0;fixBreaks();});};
-addEventListener('resize',fbLater);addEventListener('toggle',fbLater,true);
-if(document.getElementById('main'))new MutationObserver(fbLater).observe(document.getElementById('main'),{childList:true,subtree:true});
+/* Nur Breitenänderungen beeinflussen Zeilenumbrüche (iOS meldet beim Scrollen Höhenänderungen durch die Adressleiste). */
+let fbW=innerWidth;addEventListener('resize',()=>{if(innerWidth===fbW)return;fbW=innerWidth;fbLater();});addEventListener('toggle',fbLater,true);
+/* Neu geschriebener Text wird sofort (vor dem nächsten Bild) geprüft, sonst blitzt ein Bild lang die umgebrochene Formel auf. */
+const fbObs=rs=>{const st=new Set();rs.forEach(r=>{const t=r.target;if(!t||t.nodeType!==1)return;const c=t.closest('.m');if(c)st.add(c);t.querySelectorAll('.m').forEach(x=>st.add(x));});
+  if(st.size)fixIn([...st].sort((a,b)=>a.compareDocumentPosition(b)&2?1:-1));};
+if(document.getElementById('main'))new MutationObserver(fbObs).observe(document.getElementById('main'),{childList:true,subtree:true});
 if(document.fonts)Promise.all(['14px KaTeX_Main','italic 14px KaTeX_Math'].map(f=>document.fonts.load(f))).then(fbLater).catch(()=>{});
 
 /* ================= 3D-Helfer (Licht von links oben) ================= */
