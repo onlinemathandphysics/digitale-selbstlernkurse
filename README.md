@@ -10,6 +10,14 @@ Die Kurse laufen direkt im Browser, auf dem Computer, dem Tablet und dem Handy. 
 
 ### Mathematik
 
+**Mathematik Ergänzung FOS 11T** (Ordner `mathematik/ergaenzung-fos-11t/`)
+
+| Thema | Angebot | Datei |
+|---|---|---|
+| Quadratische Funktionen, Gleichungen und Ungleichungen, LGS, Funktionsgleichungen | Übungskurs: Mathematik Ergänzung | `mathematik-ergaenzung.html` |
+
+Der Übungskurs erarbeitet keine Theorie und hat keine PDF-Zusammenfassung. Zu jedem Thema gibt es einen Fit-Check, durchgerechnete Beispiele zum Aufklappen, Übungen und einen Kurztest.
+
 **Mathematik Additum FOS|BOS 12T** (Ordner `mathematik/additum-fosbos-12t/`)
 
 | Lernbereich | Angebot | Datei |
@@ -46,6 +54,9 @@ assets/
   site.css                          Gemeinsames Design der Übersichtsseiten (Clean)
   fonts/                            Schrift Poppins für die Übersichtsseiten
 mathematik/
+  ergaenzung-fos-11t/
+    index.html                      Übersicht Mathematik Ergänzung 11T
+    mathematik-ergaenzung.html
   additum-fosbos-12t/
     index.html                      Übersicht Additum 12T
     goniometrische-gleichungen.html
