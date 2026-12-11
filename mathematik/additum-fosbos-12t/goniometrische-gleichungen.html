@@ -231,6 +231,35 @@ table.res{margin-bottom:6px;table-layout:fixed}table.res th:first-child{width:55
 .dsw-b button{flex:1;border:0;background:transparent;color:#dfe5f3;font:inherit;font-size:12.5px;padding:4px 6px;border-radius:6px;cursor:pointer}.dsw-b button.on{background:#273a63;color:#fff;font-weight:600}
 .opt .ot{min-width:0}
 #nav .nt{min-width:0}#nav .nt .katex{font-size:1.05em}
+/* Mathe-Tastatur */
+.kbt{display:inline-grid;place-items:center;padding:6px 10px;line-height:1}.kbt svg{display:block}
+.btn.kbt.on{background:var(--ink);color:#fff}
+.mbx{display:inline-flex;align-items:center;flex-wrap:nowrap;white-space:nowrap;overflow-x:auto;overflow-y:hidden;min-height:2.9em;width:6.5em;max-width:100%;padding:2px 10px;box-sizing:border-box;
+  font:1.08em/1.2 KaTeX_Main,"Times New Roman",serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:8px;cursor:text;outline:none;vertical-align:middle}
+.mbx.wide{width:min(19em,70vw)}.mbx.mid{width:10em}.fld.grow .mbx{flex:1;min-width:0;width:auto}
+.mbx.act{border-color:var(--blue);box-shadow:0 0 0 3px rgba(42,111,219,.15)}.mbx.dis{opacity:.6;cursor:default}
+.mbx .mkv{font-family:KaTeX_Math,"Times New Roman",serif;font-style:italic}
+.mbx .mko{margin:0 .18em}.mbx .ksc{margin:0 .45em 0 0}
+.mbx .kf{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;margin:0 .1em;font-size:.88em;line-height:1.15}
+.mbx .kfn,.mbx .kfd{display:block;text-align:center;padding:0 .2em;min-width:.8em}.mbx .kfb{display:block;border-top:1.3px solid currentColor;margin:1px 0}
+.mbx .kslot{min-height:1.1em;min-width:.9em;border:1px dashed #9aa3b8;border-radius:2px}
+.mbx .kcur{display:inline-block;width:0;height:1.15em;border-left:1.6px solid var(--blue);margin:0 -.8px;vertical-align:-.2em;animation:kblink 1.05s steps(1) infinite}
+@keyframes kblink{50%{opacity:0}}
+.kp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;max-width:400px;margin-top:2px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.kp .kk{padding:0;height:42px;font:1.12em KaTeX_Main,"Times New Roman",serif;font-weight:400;display:grid;place-items:center;touch-action:manipulation}
+.kp .kvk{font-family:KaTeX_Math,"Times New Roman",serif;font-style:italic}
+.kp .kop{color:var(--ink2)}
+.kfr{display:inline-flex;flex-direction:column;align-items:center;gap:2px}.kfr i{display:block;width:11px;height:9px;border:1.4px solid currentColor;border-radius:1px}.kfr b{display:block;width:17px;border-top:1.6px solid currentColor}
+@media (max-width:640px){.kp{max-width:none}.kp .kk{height:46px}}
+/* Formelfeld in den anderen Designs wie dort das Eingabefeld */
+:root[data-design=heft] .mbx{border:0;border-bottom:2px solid rgba(36,87,181,.55);border-radius:0;background:transparent;padding:2px 4px}
+:root[data-design=heft] .mbx.act{border-bottom-color:var(--pen);background:rgba(255,255,255,.6);box-shadow:none}
+:root[data-design=heft] .mbx .kcur{border-left-color:var(--pen)}
+:root[data-design=heft] .btn.sec.kbt.on{background:rgba(232,180,0,.18) var(--h-gelb) 0 0/120px 60px;color:var(--ink)}
+:root[data-design=clean] .mbx{border:1.5px solid #d2e3e6;border-radius:12px}
+:root[data-design=clean] .mbx.act{border-color:#0e7490;box-shadow:0 0 0 3px rgba(14,116,144,.14)}
+:root[data-design=clean] .mbx .kcur{border-left-color:#0e7490}
+:root[data-design=clean] .btn.sec.kbt.on{background:linear-gradient(135deg,#0e7490,#1aa6a6);color:#fff;box-shadow:none}
 #nav .mins{margin-left:auto;font-size:11.5px;opacity:.55;white-space:nowrap;font-weight:400;padding-left:6px}
 </style>
 <style id="sbfix">/* Seitenleiste: fest am Rand, eigener Scrollbereich. Der Lernpfad scrollt weiter als ganze Seite
@@ -273,6 +302,21 @@ table.res{margin-bottom:6px;table-layout:fixed}table.res th:first-child{width:55
 #app>aside:hover,#app>aside:focus-within{scrollbar-color:rgba(255,255,255,.3) transparent}
 :root[data-design=petrol] #app>aside:hover,:root[data-design=clean] #app>aside:hover,:root[data-design=petrol] #app>aside:focus-within,:root[data-design=clean] #app>aside:focus-within{scrollbar-color:rgba(14,116,144,.35) transparent}
 :root[data-design=heft] #app>aside:hover,:root[data-design=heft] #app>aside:focus-within{scrollbar-color:rgba(123,113,91,.45) transparent}
+
+/* Scrollleiste der Seitenleiste nur während des Scrollens sichtbar (Klasse .scrolling setzt sidebar_v2.js) */
+#app>aside,#app>aside:hover,#app>aside:focus-within,:root[data-design] #app>aside:hover,:root[data-design] #app>aside:focus-within{scrollbar-color:transparent transparent}
+#app>aside.scrolling{scrollbar-color:rgba(255,255,255,.35) transparent!important}
+:root[data-design=clean] #app>aside.scrolling,:root[data-design=petrol] #app>aside.scrolling{scrollbar-color:rgba(14,116,144,.4) transparent!important}
+:root[data-design=heft] #app>aside.scrolling{scrollbar-color:rgba(123,113,91,.5) transparent!important}
+#app>aside::-webkit-scrollbar-thumb{background:transparent}
+#app>aside.scrolling::-webkit-scrollbar-thumb{background:rgba(120,130,140,.45);border-radius:6px}
+/* Abschnittstitel: Standard mit Zeilenumbruch (zwei Zeilen bei langen Titeln). Einzeilig mit „…“ nur, wenn der Kurs
+   im Quelltext <nav id="nav" class="einzeilig"> setzt (Entscheidung je Kurs). Abstände unten gelten für beide. */
+#nav.einzeilig button .nt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#nav button{gap:8px;padding-left:10px;padding-right:10px}
+#nav .num{min-width:28px;padding:0 4px;font-size:12.5px}
+#nav .mins{font-size:11px;padding-left:4px}
+#nav .navgrp{letter-spacing:.04em;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -683,7 +727,7 @@ table.res{margin-bottom:6px;table-layout:fixed}table.res th:first-child{width:55
 var dz=null;try{dz=localStorage.getItem('gonio-design');}catch(e){}if(dz!=='classic'&&dz!=='heft')dz='clean';if(dz!=='classic')document.documentElement.dataset.design=dz;</script>
 <div class="app" id="app">
   <aside>
-    <div class="brand"><div class="brand-logo">sin</div><div><h1>Goniometrische Gleichungen</h1><small>Selbstlernkurs · Mathematik Additum 12</small><small class="stand">Stand: 02.12.2026, 09:02 Uhr</small></div></div>
+    <div class="brand"><div class="brand-logo">sin</div><div><h1>Goniometrische Gleichungen</h1><small>Selbstlernkurs · Mathematik Additum 12</small><small class="stand">Stand: 11.12.2026, 22:45 Uhr</small></div></div>
     <div class="progress"><div class="progress-bar"><span id="pbar"></span></div><small id="ptxt"></small><div class="side-btns"><button id="sb-save"><span class="ico">💾</span> Speichern</button><button id="sb-load"><span class="ico">📂</span> Laden</button><button id="sb-proto"><span class="ico">📄</span> Protokoll</button><button id="sb-reset"><span class="ico">🗑️</span> Zurücksetzen</button></div><a class="sb-imp" href="../../impressum.html" target="_blank" rel="noopener">Impressum und Datenschutz</a></div>
     <div class="dsw" role="group" aria-label="Design der Seite"><span class="dsw-l">Design</span><div class="dsw-b"><button data-design="classic">Classic</button><button data-design="heft">Heft</button><button data-design="clean">Clean</button></div></div>
     <nav id="nav" aria-label="Abschnitte"></nav>
@@ -749,9 +793,9 @@ const gcd=(a,b)=>b?gcd(b,a%b):a;
 const piT=(n,d)=>{if(!n)return'0';const g=gcd(Math.abs(n),d);n/=g;d/=g;const a=Math.abs(n);return(n<0?'−':'')+(a===1?'':a)+'π'+(d===1?'':'/'+d)};
 const sSin=c=>{if(Math.abs(c)>1+1e-9)return[];if(Math.abs(c-1)<1e-9)return[P/2];if(Math.abs(c+1)<1e-9)return[1.5*P];if(Math.abs(c)<1e-9)return[0,P,TP];const a=AS(c);return c>0?[a,P-a]:[P-a,TP+a]};
 const sCos=c=>{if(Math.abs(c)>1+1e-9)return[];if(Math.abs(c-1)<1e-9)return[0,TP];if(Math.abs(c+1)<1e-9)return[P];const a=AC(c);return[a,TP-a]};
-function pn(s){s=String(s).trim().replace(/−/g,'-').replace(/,/g,'.').replace(/\s+/g,'').replace(/[*·°]/g,'');if(!s)return NaN;let f=1;
+function pn(s){const s0=s;s=String(s).trim().replace(/−/g,'-').replace(/,/g,'.').replace(/\s+/g,'').replace(/[*·°]/g,'');if(!s)return NaN;let f=1;
   if(/π|pi/i.test(s)){f=P;s=s.replace(/π|pi/ig,'');if(s===''||s==='-'||s==='+')s+='1';}
-  s=s.replace(/^([+-]?)\//,'$11/');const m=s.match(/^([+-]?\d*\.?\d+)(?:\/(\d*\.?\d+))?$/);return m?f*m[1]/(m[2]||1):NaN}
+  s=s.replace(/^([+-]?)\//,'$11/');const m=s.match(/^([+-]?\d*\.?\d+)(?:\/(\d*\.?\d+))?$/);return m?f*m[1]/(m[2]||1):ev(String(s0),'\u0001',0)}
 
 function ev(s,v,val){s=String(s).replace(/[,;]?\s*k\s*(∈|in|e)\s*(ℤ|z)\s*$/i,'').toLowerCase().replace(/−/g,'-').replace(/,/g,'.').replace(/[·*]/g,'*').replace(/:/g,'/').replace(/π/g,'pi').replace(/\s+/g,'').replace(/^[a-z][a-z0-9_]*=/,'');let i=0;
   const E=()=>{let a=T();while(s[i]==='+'||s[i]==='-'){const o=s[i++],b=T();a=o==='+'?a+b:a-b;}return a;},
@@ -1754,7 +1798,8 @@ W.beweis=el=>{const R='#d64545',G='#14946a',V='#7b3fe4',B='#2a6fdb',O='#f07a1a',
   $('[data-n]',el).onclick=()=>{st++;draw();};$('[data-b]',el).onclick=()=>{st--;draw();};s1.oninput=s2.oninput=thr(draw);draws.push(draw);};
 
 /* --- Quiz-Logik --- */
-function paint(el,msg){const k=el.dataset.k,[id,j]=k.split('.'),q=QZ[id].qs[+j],st=S.q[k]||{t:0},fb=$('.fb',el),done=!!st.ok||st.t>=2,w=st.w||[];
+function paint(el,msg){paint_(el,msg);kpSync(el);}
+function paint_(el,msg){const k=el.dataset.k,[id,j]=k.split('.'),q=QZ[id].qs[+j],st=S.q[k]||{t:0},fb=$('.fb',el),done=!!st.ok||st.t>=2,w=st.w||[];
   $$('input',el).forEach(i=>i.disabled=done);const cb=$('[data-check]',el);if(cb)cb.disabled=done;
   if(q.t==='guess'){$('[data-sol]',el).hidden=true;if(!st.t){fb.hidden=true;return;}const r=q.fb(st.v);fb.hidden=false;fb.className='fb '+r[0];fb.innerHTML=r[1];return;}
   if(q.pc){const pi=$('#in-'+id+'-'+j+'-p'),pb=$('[data-pcheck]',el),pf=$('.fbp',el),pt=st.pt||0,pd=!!st.pok||pt>=2;pi.disabled=pb.disabled=pd;
@@ -1806,7 +1851,7 @@ function show(i){stops.splice(0).forEach(f=>f());draws=[];S.cur=i;save();nav();
   $('#main').innerHTML=SECS[i].h()+`<div class="pager">${i?`<button class="btn sec" data-go="${i-1}">← ${SECS[i-1].t}</button>`:i===0?'<button class="linkbtn" data-go="2">direkt zum Abschnitt 1</button>':'<span></span>'}${i<SECS.length-1?`<button class="btn orange" data-go="${i+1}">${SECS[i+1].t} →</button>`:''}</div>`;
   {const m=$('#main'),h=$('h2',m),sc=SECS[i];if(i>0){{const t0=h.firstChild;if(t0&&t0.nodeType===3)t0.textContent=t0.textContent.replace(/^\d · /,'');}const d=document.createElement('div');d.className='sec-head';d.innerHTML='<div class="sec-badge">'+sc.n+'</div>';m.insertBefore(d,h);d.appendChild(h);}}
   $('#app').classList.remove('open');
-  $$('[data-w]').forEach(e=>W[e.dataset.w](e));$$('.q').forEach(e=>paint(e));$$('.quiz').forEach(foot);gates();if(i===SECS.length-1)fin();
+  $$('[data-w]').forEach(e=>W[e.dataset.w](e));$$('.q').forEach(e=>{kpInit(e);paint(e);});$$('.quiz').forEach(foot);gates();if(i===SECS.length-1)fin();
   requestAnimationFrame(redraw);scrollTo(0,0);}
 $('#menu').onclick=()=>$('#app').classList.add('open');$('#ovl').onclick=()=>$('#app').classList.remove('open');
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
@@ -1821,6 +1866,96 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   else if('sol' in t.dataset){S.q[q.dataset.k].sol=1;save();paint(q);}
   else if('reset' in t.dataset){const id=t.closest('.quiz').dataset.quiz;Object.keys(S.q).forEach(k=>{if(k.startsWith(id+'.'))delete S.q[k];});save();show(S.cur);}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('.q input')){const q=e.target.closest('.q');if(e.target.id.endsWith('-p'))gradeP(q);else grade(q);}});
+
+/* ---------- Mathe-Tastatur: je Aufgabe über das Tastatursymbol ein- und ausblenden ----------
+   Ohne Tastatur bleibt das normale Textfeld (mit der Handytastatur). Mit Tastatur zeigt jedes Feld der Aufgabe
+   seine Eingabe im Formelsatz (Brüche gestapelt); in das unsichtbare Textfeld wird die Kurzschreibweise geschrieben
+   (z. B. 3π/4), die die Prüfung schon versteht. Es ist immer höchstens eine Tastatur offen. */
+const KBI='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 9.5h.01M9 9.5h.01M12 9.5h.01M15 9.5h.01M18 9.5h.01M6 12.2h.01M9 12.2h.01M12 12.2h.01M15 12.2h.01M18 12.2h.01M8 15h8"/></svg>';
+const KQ=new WeakMap();let kpOpenQ=null;
+const kList=(p,r)=>({it:[],p:p||null,r:r||null});
+const kAtom=c=>/[0-9,πkxz]/.test(c);
+/* Kurzschreibweise -> Baum aus Zeichen und Brüchen */
+function kParse(s){s=String(s||'').replace(/pi/gi,'π').replace(/\*/g,'·').replace(/-/g,'−').replace(/\./g,',').replace(/\s+/g,'');
+  const grp=str=>{const out=[];for(let i=0;i<str.length;i++){const c=str[i];if(c==='('){let d=1,j=i+1;for(;j<str.length&&d;j++){if(str[j]==='(')d++;else if(str[j]===')')d--;}
+      out.push({t:'g',it:grp(str.slice(i+1,d?j:j-1))});i=d?j:j-1;}else out.push({t:'c',v:c});}return out;};
+  const fr=a=>{a=a.map(n=>n.t==='g'?{t:'g',it:fr(n.it)}:n);const o=[];for(let i=0;i<a.length;i++){const n=a[i];
+      if(n.t==='c'&&n.v==='/'){let num=[];const pv=o[o.length-1];if(pv&&pv.t==='g'){o.pop();num=pv.it;}else{while(o.length&&o[o.length-1].t==='c'&&kAtom(o[o.length-1].v))num.unshift(o.pop());}
+        let den=[];const nx=a[i+1];if(nx&&nx.t==='g'){den=nx.it;i++;}else if(nx&&nx.t==='c'&&/[0-9,]/.test(nx.v)){while(a[i+1]&&a[i+1].t==='c'&&/[0-9,]/.test(a[i+1].v))den.push(a[++i]);}
+        else if(nx&&nx.t==='c'&&kAtom(nx.v)){den.push(nx);i++;}
+        o.push({t:'f',n:num,d:den});}else o.push(n);}return o;};
+  const flat=a=>a.flatMap(n=>n.t==='g'?[{t:'c',v:'('},...flat(n.it),{t:'c',v:')'}]:n.t==='f'?[{t:'f',n:flat(n.n),d:flat(n.d)}]:[n]);
+  const mk=(a,p,r)=>{const L=kList(p,r);a.forEach(n=>{if(n.t==='f'){const f={t:'f',p:L};f.n=mk(n.n,f,'n');f.d=mk(n.d,f,'d');L.it.push(f);}else L.it.push({t:'c',v:n.v});});return L;};
+  return mk(flat(fr(grp(s))));}
+/* Baum -> Kurzschreibweise; Zähler und Nenner nur dann in Klammern, wenn nötig */
+function kSer(L){return L.it.map(n=>{if(n.t==='c')return n.v;const a=kSer(n.n),b=kSer(n.d);
+  return (/^[0-9,]*π?$|^[kxz]$/.test(a)&&a?a:'('+a+')')+'/'+(/^[0-9,]+$|^[πkxz]$/.test(b)?b:'('+b+')');}).join('');}
+function kRender(st,inp){const box=st.box.get(inp),m=st.m.get(inp),act=inp===st.tgt;box.textContent='';
+  const lst=(L,el)=>{const c=st.cur;for(let i=0;i<=L.it.length;i++){if(act&&c.L===L&&c.i===i){const k=document.createElement('span');k.className='kcur';el.appendChild(k);}
+      if(i===L.it.length)break;const n=L.it[i];
+      if(n.t==='c'){const s=document.createElement('span');s.className='kch '+(/[0-9,]/.test(n.v)?'mkd':/[πkxz]/.test(n.v)?'mkv':'mko')+(n.v===';'?' ksc':'');s.textContent=n.v;s._L=L;s._i=i;el.appendChild(s);}
+      else{const f=document.createElement('span');f.className='kf';const a=document.createElement('span');a.className='kfn';const b=document.createElement('span');b.className='kfb';const d=document.createElement('span');d.className='kfd';
+        a._L=n.n;d._L=n.d;lst(n.n,a);lst(n.d,d);f.append(a,b,d);el.appendChild(f);}}
+    if(!L.it.length&&L.p){el.classList.add('kslot');}else el.classList.remove('kslot');};
+  lst(m,box);box.classList.toggle('act',act);}
+const kSync=(st,inp)=>{inp.value=kSer(st.m.get(inp));};
+function kKey(st,key){const inp=st.tgt;if(!inp||inp.disabled)return;let c=st.cur,L=c.L;const m=st.m.get(inp);
+  const ins=v=>{L.it.splice(c.i,0,{t:'c',v});c.i++;};
+  if(key==='frac'){let num=[];const pr=L.it[c.i-1];
+    if(pr&&pr.t==='c'&&pr.v===')'){/* (…) vor dem Cursor wird zum Zähler, ohne Klammern */let d=0,j=c.i-1;for(;j>=0;j--){const n=L.it[j];if(n.t==='c'&&n.v===')')d++;else if(n.t==='c'&&n.v==='('&&!--d)break;}
+      if(j>=0){num=L.it.slice(j+1,c.i-1);L.it.splice(j,c.i-j);c.i=j;}}
+    else while(c.i>0&&L.it[c.i-1].t==='c'&&kAtom(L.it[c.i-1].v)){num.unshift(L.it[c.i-1]);L.it.splice(c.i-1,1);c.i--;}
+    const f={t:'f',p:L};f.n=kList(f,'n');f.d=kList(f,'d');f.n.it=num;L.it.splice(c.i,0,f);st.cur=num.length?{L:f.d,i:0}:{L:f.n,i:0};}
+  else if(key==='left'){if(c.i>0){const n=L.it[c.i-1];if(n.t==='f')st.cur={L:n.d,i:n.d.it.length};else c.i--;}
+    else if(L.p){const f=L.p,P=f.p,k=P.it.indexOf(f);st.cur=L.r==='d'?{L:f.n,i:f.n.it.length}:{L:P,i:k};}}
+  else if(key==='right'){if(c.i<L.it.length){const n=L.it[c.i];if(n.t==='f')st.cur={L:n.n,i:0};else c.i++;}
+    else if(L.p){const f=L.p,P=f.p,k=P.it.indexOf(f);st.cur=L.r==='n'?{L:f.d,i:0}:{L:P,i:k+1};}}
+  else if(key==='up'||key==='down'){if(L.p&&L.r===(key==='up'?'d':'n')){const f=L.p,T=key==='up'?f.n:f.d;st.cur={L:T,i:Math.min(c.i,T.it.length)};}}
+  else if(key==='bs'){if(c.i>0){const n=L.it[c.i-1];if(n.t==='f'){if(!n.n.it.length&&!n.d.it.length){L.it.splice(c.i-1,1);c.i--;}else st.cur={L:n.d,i:n.d.it.length};}else{L.it.splice(c.i-1,1);c.i--;}}
+    else if(L.p){const f=L.p,P=f.p,k=P.it.indexOf(f);if(L.r==='d')st.cur={L:f.n,i:f.n.it.length};
+      else{/* am Anfang des Zählers: Bruch auflösen, Zähler und Nenner bleiben als Zeichen stehen */const rest=[...f.n.it,...f.d.it];P.it.splice(k,1,...rest);st.cur={L:P,i:k};}}}
+  else ins(key);
+  kSync(st,inp);kRender(st,inp);}
+function kpKeys(q){const ins=$$('input[type=text]',q),k=q.dataset.k,[id,j]=k.split('.'),qq=QZ[id].qs[+j];const vars=new Set();
+  (qq.f||[]).forEach(f=>{if(f.v)vars.add(f.v);});const vk=[...vars].sort();
+  const K=[['7','8','9','+','π','bs'],['4','5','6','−','k','left'],['1','2','3','·','frac','right'],['0',','].concat(qq.t==='set'?[';']:[],vk,vk.length?['(',')']:[])];
+  const lab={bs:'<span aria-hidden="true">⌫&#xFE0E;</span>',left:'<span aria-hidden="true">←</span>',right:'<span aria-hidden="true">→</span>',frac:'<span class="kfr" aria-hidden="true"><i></i><b></b><i></i></span>'};
+  const aria={bs:'Löschen',left:'Cursor nach links',right:'Cursor nach rechts',frac:'Bruch','·':'mal','−':'minus','+':'plus',',':'Komma',';':'Strichpunkt','π':'pi'};
+  return '<div class="kp" role="group" aria-label="Mathe-Tastatur">'+K.map(r=>r.map(x=>`<button type="button" class="btn sec kk${/[πkxz]/.test(x)&&x.length===1?' kvk':''}${/^[0-9,;]$/.test(x)?'':' kop'}" data-kp="${x}"${aria[x]?` aria-label="${aria[x]}"`:''}>${lab[x]||x}</button>`).join('')).join('')+'</div>';}
+function kpOpen(q){if(kpOpenQ&&kpOpenQ!==q)kpClose(kpOpenQ);const ins=$$('input[type=text]',q).filter(i=>!i.disabled);if(!ins.length)return;
+  const st={m:new Map(),box:new Map(),tgt:null,cur:null};
+  $$('input[type=text]',q).forEach(i=>{const b=document.createElement('span');b.className='mbx'+(i.classList.contains('wide')?' wide':'')+(i.classList.contains('mid')?' mid':'');b.tabIndex=i.disabled?-1:0;b.setAttribute('role','textbox');
+    b.setAttribute('aria-label',(i.closest('label')||{}).textContent||'Eingabe');b._inp=i;i.after(b);i.hidden=true;st.box.set(i,b);st.m.set(i,kParse(i.value));if(i.disabled)b.classList.add('dis');});
+  st.tgt=q._kpLast&&!q._kpLast.disabled?q._kpLast:ins[0];const M0=st.m.get(st.tgt);st.cur={L:M0,i:M0.it.length};
+  const rows=$$('.fields',q);rows[rows.length-1].insertAdjacentHTML('afterend',kpKeys(q));
+  KQ.set(q,st);kpOpenQ=q;const b=$('.kbt',q);b.classList.add('on');b.setAttribute('aria-pressed','true');
+  st.box.forEach((bx,i)=>kRender(st,i));st.box.get(st.tgt).focus({preventScroll:true});}
+function kpClose(q){const st=KQ.get(q);if(!st)return;st.box.forEach((b,i)=>{kSync(st,i);b.remove();i.hidden=false;});const kp=$('.kp',q);if(kp)kp.remove();
+  KQ.delete(q);if(kpOpenQ===q)kpOpenQ=null;const b=$('.kbt',q);if(b){b.classList.remove('on');b.setAttribute('aria-pressed','false');}}
+function kpInit(q){const ins=$$('input[type=text]',q);if(!ins.length||$('.kbt',q))return;const rows=$$('.fields',q),last=rows[rows.length-1];
+  last.insertAdjacentHTML('beforeend',`<button type="button" class="btn sec sm kbt" data-kb title="Mathe-Tastatur" aria-label="Mathe-Tastatur ein- oder ausblenden" aria-pressed="false">${KBI}</button>`);
+  ins.forEach(i=>i.addEventListener('focus',()=>{q._kpLast=i;}));}
+function kpSync(q){const b=$('.kbt',q);if(!b)return;const ins=$$('input[type=text]',q),all=ins.every(i=>i.disabled);
+  if(all){kpClose(q);b.hidden=true;return;}b.hidden=false;const st=KQ.get(q);if(!st)return;
+  st.box.forEach((bx,i)=>{bx.classList.toggle('dis',i.disabled);bx.tabIndex=i.disabled?-1:0;});
+  if(st.tgt.disabled){st.tgt=ins.find(i=>!i.disabled);const M0=st.m.get(st.tgt);st.cur={L:M0,i:M0.it.length};}st.box.forEach((bx,i)=>kRender(st,i));}
+/* Tasten der Bildschirmtastatur sollen dem Formelfeld den Fokus nicht wegnehmen */
+document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.kp'))e.preventDefault();});
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-kb],[data-kp],.mbx');if(!t)return;const q=t.closest('.q');
+  if(t.hasAttribute('data-kb')){KQ.get(q)?kpClose(q):kpOpen(q);return;}
+  const st=KQ.get(q);if(!st)return;
+  if(t.hasAttribute('data-kp')){kKey(st,t.dataset.kp);const bx=st.box.get(st.tgt);if(bx&&matchMedia('(hover:hover)').matches)bx.focus({preventScroll:true});return;}
+  /* Klick in ein Formelfeld: Feld wählen und Cursor an die angeklickte Stelle setzen */
+  const inp=t._inp;if(!inp||inp.disabled)return;e.preventDefault();const old=st.tgt;st.tgt=inp;q._kpLast=inp;const M0=st.m.get(inp);let cur={L:M0,i:M0.it.length};
+  const ch=e.target.closest('.kch'),sl=e.target.closest('.kfn,.kfd');
+  if(ch){const r=ch.getBoundingClientRect();cur={L:ch._L,i:ch._i+(e.clientX>r.left+r.width/2?1:0)};}else if(sl&&sl._L)cur={L:sl._L,i:sl._L.it.length};
+  st.cur=cur;if(old&&old!==inp)kRender(st,old);kRender(st,inp);t.focus({preventScroll:true});});
+/* Rechner-Tastatur im Formelfeld */
+document.addEventListener('keydown',e=>{const bx=document.activeElement;if(!bx||!bx.classList||!bx.classList.contains('mbx'))return;const q=bx.closest('.q'),st=KQ.get(q);if(!st||st.tgt!==bx._inp)return;
+  const k=e.key,map={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',Backspace:'bs','/':'frac','*':'·','-':'−','+':'+',',':',','.':',',';':';',p:'π',P:'π',k:'k','(':'(',')':')'};
+  let key=map[k]||(/^[0-9]$/.test(k)?k:null);if(!key&&/^[xz]$/.test(k)&&$(`[data-kp="${k}"]`,q))key=k;
+  if(k==='Enter'){e.preventDefault();kSync(st,bx._inp);const b=bx._inp.id.endsWith('-p')?$('[data-pcheck]',q):$('[data-check]',q);if(b)b.click();return;}
+  if(!key||e.ctrlKey||e.metaKey||e.altKey)return;if(key===';'&&!$('[data-kp=";"]',q))return;e.preventDefault();kKey(st,key);});
 
 /* --- Abschluss --- */
 function resTable(fold){const row=([n,id])=>{const N=QZ[id].qs.length,b=S.best[id];return `<tr><td>${n}</td><td>${b==null?'–':b+' von '+N}</td><td>${b==null?'nicht bearbeitet':QZ[id].app?'bearbeitet':b/N>=.75?'bestanden':'noch nicht bestanden'}</td></tr>`;};
@@ -1915,6 +2050,10 @@ show(Math.min(S.cur||0,SECS.length-1));
     const imp=$q('.sb-imp'),f=document.createElement('div');f.className='sb-foot';
     f.innerHTML=(imp?'<a href="'+imp.getAttribute('href')+'" target="_blank" rel="noopener noreferrer">Rechtliches</a>':'')+(stand?' · '+stand:'');sn.appendChild(f);}
 })();
+
+/* Scrollleiste der Seitenleiste nur zeigen, solange gescrollt wird */
+(function(){const a=document.querySelector('#app>aside');if(!a)return;let t=0;
+  a.addEventListener('scroll',()=>{a.classList.add('scrolling');clearTimeout(t);t=setTimeout(()=>a.classList.remove('scrolling'),900);},{passive:true});})();
 </script>
 </body>
 </html>
