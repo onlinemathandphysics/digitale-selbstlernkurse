@@ -1,6 +1,6 @@
 // Kurs Mathematik Ergänzung: alle Aufgaben durchspielen (Playwright).
 // Aufruf: node ergaenzung_loesungen.js <mathematik-ergaenzung.html> [Breite, Standard 1300; 390 für Handy]
-// Je Aufgabe: richtig lösen (muss „richtig“ ergeben), danach zweimal falsch (zwei Versuche verbraucht, „Lösung anzeigen“ erscheint,
+// Je Aufgabe: richtig lösen (muss „richtig“ ergeben; die Lösung erscheint erst über „Lösung anzeigen“), danach zweimal falsch (zwei Versuche verbraucht, „Lösung anzeigen“ erscheint,
 // Lösung wird angezeigt, keine undefined/NaN/KaTeX-Fehler). Prüft auch, dass jede Übung auf einer Seite vorkommt.
 // Antworten für Termaufgaben stehen in ANS (Schlüssel = Quiz-ID, Index = Aufgabe), Intervalle mit Rundung in IVA.
 // Bei neuen oder verschobenen Termaufgaben ANS anpassen. Erwartete Ausgabe: „alle Lösungen ok“.
@@ -32,7 +32,8 @@ const res=await p.evaluate(async([ANS,IVA])=>{const out=[];const de2=v=>String(M
  for(const [id,Z] of Object.entries(QZ))Z.qs.forEach((q,j)=>delete S.q[id+'.'+j]);
  const seen=new Set();
  for(const pg of pages){show(pg);for(const el of document.querySelectorAll('.q')){const k=el.dataset.k,[id,j]=k.split('.'),q=QZ[id].qs[+j];seen.add(id);
-   if(fill(el,id,j,q,false,0)==='skip')continue;if(!(S.q[k]&&S.q[k].ok))out.push('NICHT RICHTIG: '+k+' '+(el.querySelector('.fb')||{}).textContent.slice(0,120));}}
+   if(fill(el,id,j,q,false,0)==='skip')continue;if(!(S.q[k]&&S.q[k].ok))out.push('NICHT RICHTIG: '+k+' '+(el.querySelector('.fb')||{}).textContent.slice(0,120));
+   else if(q.e){const fb0=el.querySelector('.fb'),sb0=el.querySelector('[data-sol]');if(/Lösung:/.test(fb0.textContent))out.push('Lösung nach richtig ohne Knopf sichtbar: '+k);if(!sb0||sb0.hidden)out.push('kein Lösungsknopf nach richtig: '+k);else{sb0.click();if(!/Lösung:/.test(el.querySelector('.fb').textContent))out.push('Lösung nach Knopf fehlt: '+k);}}}}
  Object.keys(QZ).forEach(id=>{if(!seen.has(id))out.push('NICHT AUF SEITE: '+id);});
  for(const [id,Z] of Object.entries(QZ))Z.qs.forEach((q,j)=>delete S.q[id+'.'+j]);
  for(const pg of pages){show(pg);for(const el of document.querySelectorAll('.q')){const k=el.dataset.k,[id,j]=k.split('.'),q=QZ[id].qs[+j];
