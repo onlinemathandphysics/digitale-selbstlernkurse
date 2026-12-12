@@ -1,0 +1,55 @@
+/* Seitenleiste: fest am Rand, eigener Scrollbereich. Der Lernpfad scrollt weiter als ganze Seite
+   (damit Safari die Adressleiste verkleinert und ein Tipp auf die Statusleiste nach oben springt).
+   Das Weiterreichen von Wischbewegungen aus der Leiste an die Seite verhindert sidebar.js. */
+#app>aside{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media (min-width:901px){
+  #app>aside{position:fixed;top:0;left:0;bottom:0;width:290px;height:auto}
+  #app>.content{grid-column:2;grid-row:1}
+  :root[data-design=clean] #app>aside,:root[data-design=petrol] #app>aside{top:14px;bottom:14px;left:14px;margin:0;width:292px;height:auto}
+}
+/* Platzsparende Seitenleiste (aufgebaut von sidebar_v2.js) */
+#app>aside .brand small.stand,#app>aside .sb-imp{display:none}
+#app>aside .progress{margin:18px 0 14px}
+#app>aside .pg-row{display:flex;align-items:center;gap:10px}
+#app>aside .pg-row .progress-bar{flex:1}
+#app>aside .pg-n{flex:none;font-size:12.5px;white-space:nowrap}
+#app>aside #ptxt{display:none}
+#app>aside .side-btns{flex-wrap:nowrap;margin-top:12px;position:relative}
+#app>aside .side-btns button.icb{flex:0 0 auto;display:grid;place-items:center;width:44px;height:36px;padding:0}
+#app>aside .side-btns button.icb svg{width:20px;height:20px;display:block}
+#app>aside .side-btns .gap{flex:1}
+#app>aside #sb-proto{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#app>aside .setmenu{position:absolute;right:0;top:calc(100% + 8px);z-index:30;width:100%;box-sizing:border-box;padding:12px;border-radius:12px;background:#1c2b4d;border:1px solid #2a3a5f;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+#app>aside .setmenu[hidden]{display:none}
+#app>aside .setmenu .dsw{margin:0 0 12px}
+#app>aside .setmenu #sb-reset{width:100%;display:flex;align-items:center;justify-content:center;gap:6px}
+#app>aside .setmenu .mt{font-size:12px;font-weight:600;margin:0 0 6px;opacity:.8}
+#app>aside .sb-foot{margin-top:6px;font-size:11px;line-height:1.4}
+#app>aside .sb-foot a{color:inherit}
+:root[data-design=petrol] #app>aside .setmenu,:root[data-design=clean] #app>aside .setmenu{background:#fff;border:1px solid #dfeeef;box-shadow:0 14px 34px rgba(20,60,70,.16)}
+:root[data-design=heft] #app>aside .setmenu{background:#fffdf6;border:1.5px solid #cdbfa0;box-shadow:0 10px 24px rgba(60,50,20,.18)}
+/* Runde 2: Zahl mittig neben dem Balken, Balken höher, Abschnitte in Classic und Clean dichter */
+#app>aside .pg-row .progress-bar{height:11px}
+#app>aside .pg-row .pg-n{display:block;margin:0;line-height:1}
+:root:not([data-design=heft]) #app>aside #nav button{padding-top:6px;padding-bottom:6px}
+/* Scrollleiste der Seitenleiste (Windows): unsichtbar, solange die Maus nicht über der Leiste ist; dünn */
+#app>aside{scrollbar-width:thin;scrollbar-color:transparent transparent}
+#app>aside:hover,#app>aside:focus-within{scrollbar-color:rgba(255,255,255,.3) transparent}
+:root[data-design=petrol] #app>aside:hover,:root[data-design=clean] #app>aside:hover,:root[data-design=petrol] #app>aside:focus-within,:root[data-design=clean] #app>aside:focus-within{scrollbar-color:rgba(14,116,144,.35) transparent}
+:root[data-design=heft] #app>aside:hover,:root[data-design=heft] #app>aside:focus-within{scrollbar-color:rgba(123,113,91,.45) transparent}
+
+/* Scrollleiste der Seitenleiste nur während des Scrollens sichtbar (Klasse .scrolling setzt sidebar_v2.js) */
+#app>aside,#app>aside:hover,#app>aside:focus-within,:root[data-design] #app>aside:hover,:root[data-design] #app>aside:focus-within{scrollbar-color:transparent transparent}
+#app>aside.scrolling{scrollbar-color:rgba(255,255,255,.35) transparent!important}
+:root[data-design=clean] #app>aside.scrolling,:root[data-design=petrol] #app>aside.scrolling{scrollbar-color:rgba(14,116,144,.4) transparent!important}
+:root[data-design=heft] #app>aside.scrolling{scrollbar-color:rgba(123,113,91,.5) transparent!important}
+#app>aside::-webkit-scrollbar-thumb{background:transparent}
+#app>aside.scrolling::-webkit-scrollbar-thumb{background:rgba(120,130,140,.45);border-radius:6px}
+/* Abschnittstitel: Standard mit Zeilenumbruch (zwei Zeilen bei langen Titeln). Einzeilig mit „…“ nur, wenn der Kurs
+   im Quelltext <nav id="nav" class="einzeilig"> setzt (Entscheidung je Kurs). Abstände unten gelten für beide. */
+#nav.einzeilig button .nt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#nav button{gap:8px;padding-left:10px;padding-right:10px}
+#nav .num{min-width:28px;padding:0 4px;font-size:12.5px}
+#nav .mins{font-size:11px;padding-left:4px}
+#nav .navgrp{letter-spacing:.04em;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

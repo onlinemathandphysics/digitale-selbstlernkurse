@@ -1,0 +1,109 @@
+/* ===== Design Clean: weiche Farbverläufe, Milchglas-Karten, runde Formen (früher „Petrol“) ===== */
+:root{--ink:#13303a;--ink2:#3a5560;--muted:#6b838d;--bg:#f2f8f8;--card:rgba(255,255,255,.8);--line:#dfeaec;--soft:#fff;--grid:#e9f0f1;--grid2:#bfd1d5;--axis:#3a5560;--band:rgba(14,116,144,.07);
+  --blue-l:#eaf5f4;--orange-l:#fbf1e2;--radius:22px;--shadow:0 14px 36px rgba(20,60,70,.08),0 2px 6px rgba(20,60,70,.04);
+  --sans:'Poppins',system-ui,sans-serif;--head:var(--sans);--vio:#0e7490;--coral:#1aa6a6}
+body{font-size:16.5px;line-height:1.72;background:#f4f8f8;background-image:radial-gradient(1100px 620px at 8% -8%,#d6eff0 0,transparent 62%),radial-gradient(900px 520px at 100% 6%,#f6ead5 0,transparent 58%),radial-gradient(1000px 640px at 45% 112%,#dbe7f6 0,transparent 62%);background-attachment:fixed}
+h2{font-weight:600;letter-spacing:-.02em}h3{font-weight:600;letter-spacing:-.01em}h4{font-weight:600}
+aside{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:var(--ink);box-shadow:0 10px 40px rgba(20,60,70,.08)}
+@media (min-width:901px){aside{top:14px;margin:14px 0 14px 14px;height:calc(100vh - 28px);border-radius:28px;border:1px solid #fff}}
+.brand-logo{background:linear-gradient(135deg,var(--vio),var(--coral));border-radius:14px;font-family:var(--sans);font-style:normal;font-weight:600;font-size:17px}
+.brand h1{color:var(--ink);font-weight:600}.brand small{color:var(--muted)}
+.progress-bar{background:#dfeeef}.progress-bar span{background:linear-gradient(90deg,var(--vio),var(--coral))}.progress small{color:var(--muted)}
+#nav button{color:var(--ink2);border-radius:14px;font-size:14.5px}
+#nav button:hover{background:rgba(14,116,144,.07)}
+#nav button.on{background:linear-gradient(135deg,var(--vio),#1590a6);color:#fff;font-weight:500;box-shadow:0 8px 18px rgba(14,116,144,.28)}
+#nav .num{background:#e2f1f2;color:var(--vio);font-weight:600}
+#nav button.on .num{background:rgba(255,255,255,.24);color:#fff}
+#nav button.done .num{background:#1fb488;color:#fff}
+.side-note{color:var(--muted);border-top:1px solid #dfeeef}
+.side-btns button{background:#fff;border:1px solid #dfeeef;color:var(--ink);border-radius:12px}.side-btns button:hover{background:#f2f8f8}
+.sb-imp{color:var(--muted)}.sb-imp:hover{color:var(--ink)}
+.sec-badge{border-radius:18px;background:linear-gradient(135deg,var(--vio),var(--coral));box-shadow:0 10px 22px rgba(14,116,144,.25);font-weight:600}
+.steps,.widget,.quiz,.figure{background:var(--card);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.95);border-radius:24px;box-shadow:var(--shadow)}
+.widget{padding:22px 24px}
+.widget .wt::before{content:"▶\FE0E\00a0interaktiv";background:linear-gradient(135deg,var(--vio),var(--coral));border-radius:99px;padding:3px 11px;font-weight:500}
+.box{border-left:0;border-radius:20px;background:#eaf5f4;box-shadow:inset 0 0 0 1px #cfe6e4}
+.box>.bt{color:var(--vio);letter-spacing:.08em}
+.box.merke{background:linear-gradient(135deg,#fbf1e2,#fdf8ef);box-shadow:inset 0 0 0 1px #ecd6b6}.box.merke>.bt{color:#9a5a22}
+.box.warn{background:#fff0f2;box-shadow:inset 0 0 0 1px #ffd3da}.box.warn>.bt{color:#d93b56}
+.box.plain{background:var(--card);box-shadow:var(--shadow);border:1px solid #fff}
+.st{border-bottom:1px solid #e8f0f1}
+.btn{border-radius:14px;background:var(--ink);font-weight:500}.btn:hover{background:#24505e}
+.btn.orange{background:linear-gradient(135deg,var(--coral),#2bbcb4);box-shadow:0 8px 18px rgba(14,116,144,.28)}.btn.orange:hover{background:linear-gradient(135deg,#0b6580,#159c9c)}
+.btn.sec{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px #d7e6e8}.btn.sec:hover{background:#f2f8f8}
+.klapp .kl-step{background:rgba(14,116,144,.07);border-left:0;border-radius:18px}
+.klapp .kl-n{color:var(--vio);font-weight:600}
+canvas{border:1px solid #dde9eb;border-radius:18px}
+.quiz{border-top:0}
+.quiz.test{border-radius:24px}.quiz.test .qh{background:linear-gradient(135deg,#0f3440,#0e6178)}.quiz.test .qh .meta{color:#a9e3e6}.quiz.test .qn{color:var(--coral)}
+.q{background:rgba(255,255,255,.75);border:1px solid #dde9eb;border-radius:18px}
+/* Kurztests: keine Karte in der Karte; die Fragen trennt nur ein waagrechter Strich (Entscheidung 11.12.2026) */
+.quiz.test .q{background:transparent;border:0;border-bottom:1px solid #dfeaec;border-radius:0}
+.opt{border-radius:14px;border-color:#d9e7e9}.opt:hover:not(:disabled){border-color:var(--vio)}
+.quiz.test .opt{border-radius:18px}.quiz.test .opt.sel{border-color:var(--vio)}.quiz.test .opt.sel::before{border-color:var(--vio);background:var(--vio)}
+details{border-radius:18px;background:rgba(255,255,255,.6);border:1px solid #dde9eb}details.more{border:1.5px dashed #bcd6da;background:rgba(255,255,255,.55)}
+input[type=text]{border:1.5px solid #d2e3e6;border-radius:12px}
+.fb,.fbp,.tip{border-radius:14px}
+.pager{border-top:1px solid #d9e7e9}
+:focus-visible{outline-color:var(--vio)}
+.chip{background:var(--vio)}
+.kl-pi{border-radius:4px}
+.quiz.light{border-top:0}
+.seg{background:#e2f1f2;border-radius:14px}.seg button{border-radius:11px;color:var(--ink2)}.seg button.on{color:var(--vio);font-weight:500}
+
+.st.sub,.st.rsub{border-left:0;border-radius:12px}
+
+/* ===== Clean: ganzer Kurs ===== */
+.dz-c{display:none}.dz-p{display:inline}
+/* Plus und Aufklapp-Pfeil im Clean-Stil */
+details>summary{list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";display:inline-block;vertical-align:2px;width:9px;height:9px;border-right:2px solid #0e7490;border-bottom:2px solid #0e7490;transform:rotate(-45deg);margin:0 10px 0 2px;transition:transform .2s}
+details[open]>summary::before{transform:rotate(45deg)}
+.plus::before{content:"+";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:8px;background:linear-gradient(135deg,#0e7490,#1aa6a6);color:#fff;font-weight:600;font-size:17px;line-height:1;margin-right:2px;vertical-align:1px}
+/* Design-Umschalter */
+.dsw{color:var(--muted)}
+.dsw-b{background:#e2f1f2;border:0;border-radius:12px;padding:3px}
+.dsw-b button{color:var(--ink2);border-radius:9px}.dsw-b button.on{background:#fff;color:#0e7490;box-shadow:0 2px 6px rgba(20,60,70,.12)}
+/* Chips im Text = Aussehen der echten Knöpfe */
+.chip{border-radius:10px;line-height:1.7;padding:0 10px}
+.chip.wi{background:linear-gradient(135deg,var(--vio),var(--coral));border-radius:99px}
+.chip.lt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px #d7e6e8}
+.chip.go{background:linear-gradient(135deg,var(--coral),#2bbcb4);color:#fff;border:0;box-shadow:0 3px 8px rgba(14,116,144,.25)}
+.chip.mk{background:linear-gradient(135deg,#fbf1e2,#fdf8ef);color:#9a5a22;border:1px solid #ecd6b6}
+/* Startseite */
+.hero{background:linear-gradient(135deg,#0f3440 0%,#0e6178 55%,#1590a6 100%);border-radius:28px;box-shadow:0 18px 40px rgba(14,80,100,.22)}
+.hero .hq{color:#a9e3e6}
+.kicker{background:rgba(255,255,255,.16)}
+.goals div{border-top:0;border-radius:20px;background:var(--card);box-shadow:var(--shadow)}
+.howto .ic{background:#e2f1f2;border:0;border-radius:12px}
+.rep{border:0;border-radius:24px;background:var(--card);box-shadow:var(--shadow)}
+.rep .bt{color:#0e7490}
+.tip{background:#fdf8ef;border-radius:14px}
+.eqline{border-radius:16px;border-color:#bcd6da;background:#fff}
+.tok{border-radius:12px;border-color:#1590a6}
+input[type=range]{accent-color:#0e7490}
+.chk input{accent-color:#0e7490}
+textarea{border:1.5px solid #d2e3e6;border-radius:12px}
+.calc{border-radius:16px;border-color:#dfeaec}
+.mbox{border-radius:24px}
+.sheetcard{border:0;border-radius:26px;background:linear-gradient(135deg,#e6f4f4,#fdf8ef 70%);box-shadow:var(--shadow)}
+.kts span{border-radius:10px}.kts span.ok{background:#d9f2ee;color:#0b6580}
+.meter span{background:linear-gradient(90deg,#0e7490,#1aa6a6)}
+.rad{border-radius:8px}
+
+/* Rückmeldungen im Clean-Stil */
+.fb,.fbp{border-radius:16px}
+.fb.ok,.fbp.ok{background:#e4f5f0;box-shadow:inset 0 0 0 1px #c3e8dc}
+.fb.bad,.fbp.bad{background:#fdeef0;box-shadow:inset 0 0 0 1px #f5cdd4}
+.fb.warn,.fbp.warn{background:#fdf6e6;box-shadow:inset 0 0 0 1px #f0dfb6}
+.fb.ok strong,.fbp.ok strong{color:#0f7a63}
+.fb.bad>strong:first-child,.fbp.bad strong{color:#c23a50}
+.fb.warn>strong:first-child,.fbp.warn>strong:first-child{color:#9a6a12}
+.solu{border-top:1px solid #dfeaec}
+
+/* Leiste: etwas breiter, Design-Umschalter unter der Beschriftung, keine waagrechte Bildlaufleiste */
+@media (min-width:901px){.app{grid-template-columns:306px minmax(0,1fr)}}
+aside{padding-left:18px;padding-right:16px;scrollbar-width:thin;scrollbar-color:#bcd6da transparent}
+.dsw{flex-direction:column;align-items:stretch;gap:4px}
+.dsw-b button{padding:5px 4px}

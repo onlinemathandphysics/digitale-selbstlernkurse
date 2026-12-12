@@ -1,0 +1,9 @@
+/* Heft: Regeln nur für den Kräfte-Kurs. Alles Allgemeine (Versuch-Kasten, Video-Link, Zuordnen …) steht seit 12.12.2026
+   in heft_bausteine.css. Hier bleibt nur, was in anderen Kursen deren Aussehen ändern würde. */
+/* Logo als SVG in Rotstift (die anderen Kurse haben ein Text-Logo bzw. ein eigenes SVG) */
+.brand-logo svg text{fill:var(--rot)}.brand-logo svg path{stroke:var(--rot)}
+/* Tastenbild (.kbd gibt es in Mathematik Ergänzung mit anderer Bedeutung) */
+.kbd{background:#fffefa;border-color:#d6c9ab}
+/* Ausgewählte Antwort bei Vorhersagen, Beobachtungen und Mehrfachauswahl: gelbe Schraffur mit gelbem Rahmen (wie im Kurztest) */
+.opt.sel,.opt.sel:hover:not(:disabled){background:rgba(232,180,0,.16) var(--h-gelb) 0 0/120px 60px;font-weight:600}
+.opt.sel::after{--fr:var(--fr-gelb-0);opacity:1}

@@ -1,0 +1,38 @@
+/* Heft: Buntstift-Rahmen, -Kreise und -Schraffuren als fertige Bilder (vom Bau-Skript erzeugt, WebP) statt Live-Filter */
+
+/* Buntstiftrahmen als fertige Bilder statt Live-Filter */
+.widget::after,.steps::after,.quiz::after,.box::after,.figure::after,details::after,.klapp .kl-step::after,.q::after,.btn.sec::after,.opt::after,.seg button::after,.btn::after,.fb::after,.fbp::after,.goals div::after,.rep::after,.tok::after,.mbox::after,.sheetcard::after,.lvl::after,.chip::after,.tag::after,.dsw-b button::after{
+  filter:none;border-radius:0;border:10px solid transparent;border-image:var(--fr,var(--fr-blau-0)) 20 / 10px stretch;inset:-3px;opacity:1}
+.widget::after{inset:-3px;--fr:var(--fr-blau-0)}
+.steps::after,.figure::after,.q::after,.opt::after,.btn.sec::after,.seg button::after,.dsw-b button::after,.tok::after{--fr:var(--fr-grau-1)}
+.quiz::after{--fr:var(--fr-gruen-0)}
+.box::after{--fr:var(--fr-gruen-1)}.box.merke::after,.box.warn::after{--fr:var(--fr-rot-0)}.box.plain::after{--fr:var(--fr-grau-0)}
+.klapp .kl-step::after{--fr:var(--fr-gelb-1)}
+details::after,.rep::after{--fr:var(--frd-grau);border-style:solid}
+.btn::after{--fr:var(--fr-blau-0)}.btn.orange::after,.chip.go::after{--fr:var(--fr-rot-0)}
+.opt.right::after,.fb.ok::after,.fbp.ok::after{--fr:var(--fr-gruen-0)}.opt.wrong::after,.fb.bad::after,.fbp.bad::after{--fr:var(--fr-rot-1)}
+.fb.warn::after,.fbp.warn::after,.seg button.on::after,.dsw-b button.on::after{--fr:var(--fr-gelb-0)}
+.quiz.test .opt.sel::after{--fr:var(--fr-blau-1)}
+.lvl.b::after{--fr:var(--fr-gruen-0)}.lvl.v::after{--fr:var(--fr-lila-0)}.chip::after{--fr:var(--fr-blau-0)}.chip.lt::after{--fr:var(--fr-grau-0)}
+.tag::after{--fr:var(--fr-grau-0)}.st.sub .tag::after,.tag.sub::after{--fr:var(--fr-lila-1)}.st.rsub .tag::after,.tag.rsub::after{--fr:var(--fr-gruen-0)}
+.goals div::after{--fr:var(--fr-blau-1)}.goals div:nth-child(3n+2)::after{--fr:var(--fr-gruen-1)}.goals div:nth-child(3n)::after{--fr:var(--fr-rot-1)}
+.mbox::after{--fr:var(--fr-blau-0)}.sheetcard::after{--fr:var(--fr-gelb-0)}
+/* Kreise */
+#nav .num::after,.sec-badge::after,.howto .ic::after{filter:none;border:0;border-radius:0;background:var(--ci-grau) center/100% 100% no-repeat}
+#nav button.on .num::after,.sec-badge::after,.howto .ic::after{background-image:var(--ci-rot)}
+#nav button.done .num::after{background-image:var(--ci-gruen)}
+.sec-badge::after{transform:rotate(-8deg)}
+
+/* Deckkraft wie vorher */
+.q::after{opacity:.55}.opt::after{opacity:.75}.btn.sec::after,.seg button::after,.dsw-b button::after{opacity:.75}details::after,.rep::after{opacity:.8}.steps::after{opacity:.8}
+
+/* kleine Knöpfe und Etiketten: Rahmen mit kleinen Ecken */
+.btn::after{--fr:var(--frs-blau)}.btn.orange::after,.chip.go::after{--fr:var(--frs-rot)}.btn.sec::after,.seg button::after,.dsw-b button::after,.chip.lt::after,.tag::after,.tok::after{--fr:var(--frs-grau)}
+.seg button.on::after,.dsw-b button.on::after{--fr:var(--frs-gelb)}.lvl.b::after,.st.rsub .tag::after,.tag.rsub::after{--fr:var(--frs-gruen)}.lvl.v::after,.st.sub .tag::after,.tag.sub::after{--fr:var(--frs-lila)}.chip::after{--fr:var(--frs-blau)}
+.btn::after,.seg button::after,.dsw-b button::after,.lvl::after,.chip::after,.tag::after,.tok::after{border-width:7px;border-image-slice:14;border-image-width:7px;inset:-3px}
+
+/* Hintergrundflächen fast rechteckig wie die Rahmenbilder (die stark unregelmäßigen Rundungen stammten vom Live-Filter
+   und ragten über den Rahmen hinaus bzw. schnitten ihn ab) */
+.widget,.steps,.quiz,.box,.figure,details,.klapp .kl-step,.q,.opt,.quiz.test .opt,.fb,.fbp,.goals div,.rep,.mbox,.sheetcard,.quiz.test{border-radius:7px}
+.btn,.seg button,.dsw-b button,.lvl,.chip,.tag,.tok{border-radius:4px}
+.widget{contain:none}

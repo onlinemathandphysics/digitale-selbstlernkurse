@@ -1,0 +1,6 @@
+# Neu gedruckte PDF-Teile (werkzeuge/pdf.py) nur bis zum nächsten Bau; danach stecken sie in der Kursdatei
+kurse/*/teile/
+__pycache__/
+designs/fonts.cache.css
+designs/pencil.*.css
+designs/pencil_png.json

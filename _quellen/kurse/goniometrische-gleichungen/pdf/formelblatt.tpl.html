@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Zusammenfassung Goniometrische Gleichungen</title>
+<link rel="stylesheet" href="file:///opt/npm-tools/node_modules/katex/dist/katex.min.css">
+<script src="file:///opt/npm-tools/node_modules/katex/dist/katex.min.js"></script>
+<script src="file:///opt/npm-tools/node_modules/katex/dist/contrib/auto-render.min.js"></script>
+<style>
+@font-face{font-family:"Hand";src:url("NothingYouCouldDo-Regular.ttf")}
+@page{size:A4;margin:0}
+:root{--ink:#14213d;--mut:#5d6782;--line:#dfe4ee;--or:#f07a1a;--orl:#fff1e5;--bl:#2a6fdb;--bll:#e8f0fd;--gr:#14946a;--grl:#e4f6ef;--rd:#d64545;--rdl:#fdeaea;--vi:#7b3fe4;--vil:#f1eafd;--te:#0f8a9d;--tel:#e2f5f7}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{width:210mm;font:8.3pt/1.36 "Inter","Segoe UI",system-ui,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;overflow:hidden;padding:0 0 3mm;display:flex;flex-direction:column}
+header{background:var(--ink);color:#fff;padding:3.4mm 8mm 3mm;display:flex;justify-content:space-between;gap:8mm;align-items:center}
+header .k{font-size:7pt;letter-spacing:.12em;text-transform:uppercase;color:#ffb15c;font-weight:700}
+header h1{margin:.6mm 0 .4mm;font-size:16pt;line-height:1.15}
+header .s{color:#c6d2ee;font-size:8.3pt}
+.nm{background:#fff;border-radius:3mm;padding:1.6mm 3mm;width:54mm;color:var(--mut);font-size:7.5pt;display:flex;flex-direction:column;gap:1.4mm}
+.nm div{border-bottom:1px solid var(--line);padding-bottom:.6mm}
+main{padding:3.5mm 7mm 0;display:grid;grid-template-columns:1fr 1fr;gap:3mm;align-content:start;flex:1}
+.cols{columns:2;column-gap:2.6mm}.cols>.c{margin-bottom:2.2mm;display:flex}
+.c{border:1px solid var(--line);border-top:2.2mm solid var(--a);border-radius:2.6mm;padding:2.2mm 3.2mm 2.6mm;display:flex;flex-direction:column;gap:1.4mm;break-inside:avoid}
+.c.w{grid-column:1/-1}
+.c h2{margin:0;font-size:10pt;display:flex;align-items:center;gap:2mm}
+.c h2 b{display:inline-grid;place-items:center;width:5.2mm;height:5.2mm;border-radius:50%;background:var(--a);color:#fff;font-size:8pt;flex:none}
+.c p{margin:0}
+.fp li::marker{color:var(--or);font-weight:700}
+.fp .mut{white-space:nowrap;margin-left:1mm}.lb .katex{text-transform:none}
+ol,ul{margin:0;padding-left:4.6mm;display:flex;flex-direction:column;gap:.9mm}
+.hl{background:var(--al);border-radius:1.6mm;padding:1.2mm 2.2mm}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3mm}
+.lb{font-weight:700;font-size:7.4pt;letter-spacing:.06em;text-transform:uppercase;color:var(--a)}
+.mut{color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:8.2pt}
+td,th{border-bottom:1px solid var(--line);padding:.8mm 1.2mm;text-align:left;vertical-align:middle}
+th{color:var(--mut);font-weight:600}
+.ctr td,.ctr th{text-align:center}
+.g{display:block;width:100%;height:auto}
+.g .ax{stroke:#8a93a8;stroke-width:1}.g .tl{font:8px sans-serif;fill:#5d6782}
+.g .sb{fill:var(--bl);fill-opacity:.17}.g .so{fill:var(--or);fill-opacity:.2}.g .sbb{fill:var(--bl)}.g .sob{fill:var(--or)}.g .ep{stroke:var(--ink);stroke-width:2}.g .gb{font:600 8px sans-serif;fill:var(--bl)}
+.g .fn{fill:none;stroke-width:2}.g .fn.sin{stroke:var(--bl)}.g .fn.cos{stroke:var(--bl)}
+.g .cl{stroke:var(--gr);stroke-width:1.3;stroke-dasharray:5 3}
+.g .ar{stroke:var(--vi);stroke-width:1.6}.g .arh{fill:var(--vi)}
+.g .dr{stroke-width:1;stroke-dasharray:2 2}.g .p1{fill:var(--bl);stroke:var(--bl)}.g .p2{fill:var(--or);stroke:var(--or)}
+.g .pl{font:600 9px sans-serif;fill:var(--ink)}
+.z{color:var(--vi)}.x{color:var(--gr)}
+.err li::marker{color:var(--rd)}
+.katex{font-size:1.04em}
+.foot{padding:0 7mm;margin-top:1mm;display:flex;justify-content:space-between;color:var(--mut);font-size:7pt}
+.page{position:relative}
+.postit{position:absolute;left:55mm;top:266.5mm;width:46mm;height:22mm;background:#fff27a;transform:rotate(-5deg);box-shadow:0 2.5mm 5mm rgba(20,33,61,.25),0 .4mm 1mm rgba(20,33,61,.2);display:grid;place-items:center;text-align:center;font:15pt/1.05 "Hand",cursive;color:#1b2b8f;padding:3mm}
+.postit::before{content:"";position:absolute;top:-3mm;left:50%;width:16mm;height:6mm;transform:translateX(-50%) rotate(3deg);background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.05)}
+.gs{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.b1{align-items:stretch}.b1 .gs{display:grid;grid-template-columns:1fr 1fr;gap:4mm;align-items:stretch}
+.b1 .gs>div{display:flex;flex-direction:column;gap:2mm;min-height:0}
+.b1 .gs .lb{font-size:8.6pt}.b1 .gs .lb .katex{font-size:1.15em}
+.b1 .gs svg{flex:1;width:100%;height:0;min-height:0}
+.postit.sm{left:142mm;top:46mm;width:13mm;height:12mm;font-size:8.2pt;line-height:1.05;padding:1mm;transform:rotate(4deg);box-shadow:0 1mm 2.5mm rgba(20,33,61,.25)}
+.postit.sm::before{width:6mm;height:2.6mm;top:-1.3mm}
+.fn{font-size:7.6pt;color:var(--mut);margin-top:-.4mm!important}
+</style></head>
+<body><div class="page">
+<header><div><div class="k">Selbstlernkurs Mathematik · Zusammenfassung</div><h1>Goniometrische Gleichungen</h1><div class="s">Mathematik Additum 12 · FOS/BOS Bayern · Lernbereich 2 – Trigonometrie</div></div>
+<div class="nm"><div>Name:</div><div>Klasse:</div><div>Datum:</div></div></header>
+<main>
+
+<section class="c w" style="--a:var(--or);--al:var(--orl)"><h2><b>1</b>Einfache Gleichungen: Lösungsverfahren</h2>
+<div class="two b1"><div class="lst">
+<ol>
+<li><b>Umformen</b>, bis $\sin$ bzw. $\cos$ allein steht.</li>
+<li>Optional: <b>Skizze</b> machen.</li>
+<li><b>Erste Lösung</b> $x_1$ mit dem Taschenrechner über $\sin^{-1}$ bzw. $\cos^{-1}$.</li>
+<li><b>Periodenlänge</b> $\;p=\dfrac{2\pi}{b}$</li>
+<li><b>Zweite Lösung</b> $x_2$ über die Symmetrie (siehe rechts).</li>
+<li><b>Alle Lösungen</b> $\;x_{1k}=x_1+k\cdot p,\;\; x_{2k}=x_2+k\cdot p,\;\; k\in\mathbb Z$</li>
+</ol>
+</div><div class="gs">
+<div><div class="lb">Sinus: $\;\boldsymbol{x_2=\dfrac p2-x_1}$</div>GSIN</div>
+<div><div class="lb">Kosinus: $\;\boldsymbol{x_2=p-x_1}$</div>GCOS</div>
+</div></div>
+<p class="hl"><b>Lösungen in einem Intervall</b>, z.&nbsp;B. $[0;\,2\pi]$: Prüfe, welche Lösungen im Intervall liegen. Liegt eine Lösung außerhalb, schiebst du sie mit $+p$ bzw. $-p$ hinein. Weitere Lösungen durch Addieren von $p$, bis das Intervall zu Ende ist.</p>
+<p class="fn">$k\in\mathbb Z$ bedeutet: $k$ ist eine ganze Zahl, also $k\in\{\dots;\,-2;\,-1;\,0;\,1;\,2;\dots\}$.</p>
+</section>
+
+<section class="c" style="--a:var(--bl);--al:var(--bll)"><h2><b>2</b>Anzahl der Lösungen pro Periode</h2>
+<ul>
+<li>In der Regel <b>zwei</b> Lösungen.</li>
+<li><b>Eine</b> Lösung bei einem Extremum, z.&nbsp;B. $\sin(x)=1$.</li>
+<li><b>Drei</b> Lösungen für $\sin(x)=0$ in $[0;\,2\pi]$: $\;0,\;\pi,\;2\pi$.</li>
+<li><b>Keine</b> Lösung für $|c|>1$, z.&nbsp;B. $\sin(x)=2$ ↯.</li>
+</ul>
+<div class="hl"><b>Tangens</b><br>Periodenlänge $\pi$, jeder Wert genau <b>einmal</b> pro Periode, keine zweite Lösung pro Periode.<br>$\tan(x)=c\;\Rightarrow\; x_1=\tan^{-1}(c),\;\; x_{1k}=x_1+k\cdot\pi$</div>
+</section>
+
+<section class="c" style="--a:var(--vi);--al:var(--vil)"><h2><b>3</b>Substitution des Arguments</h2>
+<p>Bei verschobenem Argument wie $\cos(3x+1)=\tfrac12$ das <b>ganze Argument</b> ersetzen.</p>
+<table>
+<tr><td><b class="z">Substitution</b></td><td>$\textcolor{#7b3fe4}{z}=3x+1$, dann $\cos(\textcolor{#7b3fe4}{z})=\tfrac12$</td></tr>
+<tr><td>lösen für $z$</td><td>$\textcolor{#7b3fe4}{p_z=2\pi}$: $\;z_1=\tfrac\pi3,\;\; z_2=\textcolor{#7b3fe4}{2\pi}-z_1=\tfrac{5\pi}3$</td></tr>
+<tr><td><b class="x">Rücksubstitution</b></td><td>$x=\dfrac{z-1}{3}$: $\;x_1\approx0{,}016,\;\; x_2\approx1{,}412$</td></tr>
+<tr><td>alle Lösungen</td><td>$\textcolor{#14946a}{p_x=\tfrac{2\pi}{3}}$<br>$x_{1k}=x_1+k\cdot\textcolor{#14946a}{\tfrac{2\pi}3},\;\; x_{2k}=x_2+k\cdot\textcolor{#14946a}{\tfrac{2\pi}3}$</td></tr>
+</table>
+<p class="mut">Für $z$ gilt immer $p_z=2\pi$, für $x$ gilt $p_x=\tfrac{2\pi}{b}$.</p>
+</section>
+
+<section class="c" style="--a:var(--te);--al:var(--tel)"><h2><b>4</b>Quadratische Gleichungen</h2>
+<p>Kommt $\sin(x)$ im Quadrat <i>und</i> einfach vor: die <b>ganze Winkelfunktion</b> ersetzen.</p>
+<p>$\sin^2(x)-1{,}5\sin(x)=1 \;\xrightarrow{\;z=\sin(x)\;}\; z^2-1{,}5z-1=0$</p>
+<p>Lösungsformel: $\;z_{1,2}=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}$, $\;z_1=2,\;\; z_2=-\tfrac12$</p>
+<p>Rücksubstitution $\sin(x)=z$:<br>$\sin(x)=2$ ↯ keine Lösung; $\;\sin(x)=-\tfrac12$ wie in Kasten 1.</p>
+</section>
+
+<section class="c" style="--a:var(--gr);--al:var(--grl)"><h2><b>5</b>Nullprodukt</h2>
+<p>Kein konstanter Summand: alles auf eine Seite, <b>ausklammern</b>, jeden Faktor null setzen.</p>
+<p>$\sin^2(x)-\sin(x)=0\;\Rightarrow\;\sin(x)\cdot(\sin(x)-1)=0$<br>$\sin(x)=0$: $\;0,\;\pi,\;2\pi$ $\qquad\sin(x)=1$: $\;\tfrac\pi2$</p>
+<div class="hl" style="background:var(--rdl)"><b style="color:var(--rd)">Nie durch $\sin(x)$ oder $\cos(x)$ teilen</b>, solange der Term null sein kann: Dabei gehen Lösungen verloren.</div>
+</section>
+
+<section class="c" style="--a:var(--ink);--al:#eef1f8"><h2><b>6</b>Formeln zum Umformen</h2>
+<div class="hl"><b>Trigonometrischer Pythagoras</b> $\;\sin^2(x)+\cos^2(x)=1$<br>$\cos^2(x)=1-\sin^2(x)\quad\sin^2(x)=1-\cos^2(x)$</div>
+<p><b>Additionstheoreme</b><br>$\sin(x_1+x_2)=\sin(x_1)\cos(x_2)+\cos(x_1)\sin(x_2)$<br>$\cos(x_1+x_2)=\cos(x_1)\cos(x_2)-\sin(x_1)\sin(x_2)$</p>
+<div class="hl"><b>Doppelwinkel</b> (mit $x_1=x_2=x$)<br>$\sin(2x)=2\sin(x)\cos(x)$<br>$\cos(2x)=\cos^2(x)-\sin^2(x)=1-2\sin^2(x)=2\cos^2(x)-1$</div>
+<p class="mut">Ziel: gleiche Argumente und nur noch eine Winkelfunktion.</p>
+</section>
+
+<section class="c" style="--a:var(--or);--al:var(--orl)"><h2><b>7</b>Fahrplan: Welches Verfahren passt?</h2>
+<ol class="fp">
+<li><b>Verschiedene Argumente</b> ($x$ und $2x$): Doppelwinkelformel. <span class="mut">$\sin(2x)=\cos(x)$</span></li>
+<li><b>Tangens neben sin/cos</b>: $\tan(x)=\tfrac{\sin(x)}{\cos(x)}$ ersetzen. <span class="mut">$3\tan(x)+2\cos(x)=0$</span></li>
+<li><b>Kein konstanter Summand</b>: ausklammern, Nullprodukt. <span class="mut">$\sin^2(x)-\sin(x)=0$</span></li>
+<li><b>Quadrat und Summand</b>: $z=\sin(x)$ oder $z=\cos(x)$ substituieren, Lösungsformel. <span class="mut">$2\sin^2(x)-\sin(x)-1=0$</span></li>
+<li><b>Verschobenes Argument</b>: Argument substituieren. <span class="mut">$\sin(0{,}5x-\tfrac\pi2)=-0{,}5$</span></li>
+<li><b>Nur noch sin, cos oder tan allein</b>: Umkehrfunktion, zweite Lösung über die Symmetrie, weitere Lösungen über Verschieben mit $p$.<br><span class="mut">$2\sin(x)=1{,}2$</span></li>
+</ol></section>
+
+</main>
+<div class="postit">Taschenrechner<br>auf RAD!</div>
+<div class="postit sm">hier:<br>p = 2π</div>
+<div class="foot"><span>Selbstlernkurs „Goniometrische Gleichungen“ · Mathematik Additum 12</span></div>
+</div>
+<script>renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false,trust:true,strict:false});document.body.dataset.done=1;</script>
+</body></html>

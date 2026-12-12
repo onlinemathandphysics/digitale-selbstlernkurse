@@ -1,0 +1,23 @@
+/* Clean: Bausteine, die nicht jeder Kurs nutzt (bisher Kräfte; für künftige Kurse verfügbar).
+   Versuch-Kasten, Video-Link, Tipp-Zettel, Karten mit Farbkante, Zuordnen, Lückenreihen, Tauziehen, Startbild als Zeichenfläche.
+   Wird mit clean.css auf :root[data-design=clean] beschränkt (Bau-Skripte). Seit 12.12.2026 gemeinsame Datei (vorher petrol_kraefte.css). */
+.hero canvas,.herocv{background:transparent;border:0}
+.box.versuch{background:#e8f0fb;box-shadow:inset 0 0 0 1px #c9d9f2}.box.versuch>.bt{color:#2f5b9a}
+.chip.vs{background:#e8f0fb;color:#2f5b9a;border:1px solid #c9d9f2}
+.extlink{display:inline-flex;gap:6px;align-items:center;padding:6px 16px;border-radius:99px;background:linear-gradient(135deg,#0e7490,#1aa6a6);color:#fff;font-weight:500;text-decoration:none;box-shadow:0 6px 14px rgba(14,116,144,.22)}
+.extlink:hover{background:linear-gradient(135deg,#0b6580,#159c9c)}
+.ftip{border-left:0;border-radius:14px;background:#fdf8ef;box-shadow:inset 0 0 0 1px #ecd6b6}
+.cards3>div{border-top:0;border-radius:20px;background:var(--card);box-shadow:var(--shadow)}
+.mpool{border:1.5px dashed #bcd6da;border-radius:16px;background:rgba(255,255,255,.55)}
+.mcol{border:1px solid #dde9eb;border-radius:16px;background:rgba(255,255,255,.75)}
+.picking .mcol{border-color:#9fd3d8;background:#f2fafa}.picking .mcol:hover{border-color:#0e7490}
+.mcol.over{border-color:#0e7490!important;background:#e2f1f2!important}
+.mcard{border:1px solid #cfe0e3;border-radius:12px;background:#fff;box-shadow:0 2px 6px rgba(20,60,70,.06)}
+.mcard:hover:not(:disabled){border-color:#0e7490}
+.mcard.sel{border-color:#0e7490;background:#e2f1f2;box-shadow:0 0 0 3px rgba(14,116,144,.18)}
+.mcard.right{border-color:#1fb488;background:#e4f5f0}.mcard.wrong{border-color:#e07a8c;background:#fdeef0}
+.srow{border:1px solid #dde9eb;border-radius:14px;background:rgba(255,255,255,.75)}
+.srow.right{border-color:#1fb488;background:#e4f5f0}.srow.wrong{border-color:#e07a8c;background:#fdeef0}
+.tauwin{border-radius:16px;border-width:1px}
+.tzone{border-radius:16px}.tchip{box-shadow:0 2px 6px rgba(20,60,70,.08)}
+.extlink,.extlink:hover{text-decoration:none!important}

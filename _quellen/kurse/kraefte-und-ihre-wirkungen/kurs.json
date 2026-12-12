@@ -1,0 +1,51 @@
+{
+ "titel": "Kräfte und ihre Wirkungen",
+ "quelltext": "kraefte-und-ihre-wirkungen.src.html",
+ "design": "kraefte",
+ "ausgaben": [
+  {
+   "datei": "naturwissenschaften/fosbos-12-nichttechnik/kraefte-und-ihre-wirkungen.html",
+   "schluessel": "nw"
+  },
+  {
+   "datei": "physik/vorklasse-f10-b11-t/kraefte-und-ihre-wirkungen.html",
+   "schluessel": "phys",
+   "ersetzen": [
+    [
+     "Selbstlernkurs · Naturwissenschaften 12",
+     "Selbstlernkurs · Physik Vorklasse"
+    ],
+    [
+     "const KEY='selbstlernkurs-kraefte-v1'",
+     "const KEY='selbstlernkurs-kraefte-physik-v1'"
+    ],
+    [
+     "const VAR='nw'",
+     "const VAR='phys'"
+    ],
+    [
+     "Lernbereich 1 · Physikalische Grundlagen.",
+     "Lernbereich 1 · Grundlagen der Mechanik I."
+    ]
+   ]
+  }
+ ],
+ "teile": {
+  "PDFLIB_SRC": [
+   "<script type=\"text/plain\" id=\"pdflib-src\">/* pdf-lib (MIT-Lizenz) */",
+   "</script>"
+  ],
+  "HAND_TTF_B64": [
+   "const HAND_TTF='",
+   "'"
+  ],
+  "SHEET_PDF_B64": [
+   "const SHEET_PDF='",
+   "'"
+  ],
+  "SHEET_THUMB_B64": [
+   "const SHEET_THUMB='",
+   "'"
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+/* Clean: Regeln nur für den Kräfte-Kurs (ersetzt seit 12.12.2026 petrol_kraefte.css). Alles Allgemeine steht in clean_bausteine.css.
+   Hier bleibt nur, was in anderen Kursen deren Aussehen ändern würde. */
+/* Tastenbild (.kbd gibt es in Mathematik Ergänzung mit anderer Bedeutung) */
+.kbd{border-radius:8px;border-color:#d2e3e6}
+/* Ausgewählte Antwort bei Vorhersagen, Beobachtungen und Mehrfachauswahl */
+.opt.sel,.opt.sel:hover:not(:disabled){border-color:#0e7490;background:#e2f1f2}

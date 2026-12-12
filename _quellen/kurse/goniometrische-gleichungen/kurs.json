@@ -1,0 +1,27 @@
+{
+ "titel": "Goniometrische Gleichungen",
+ "quelltext": "goniometrische-gleichungen.src.html",
+ "ausgaben": [
+  {
+   "datei": "mathematik/additum-fosbos-12t/goniometrische-gleichungen.html"
+  }
+ ],
+ "teile": {
+  "PDFLIB_SRC": [
+   "<script type=\"text/plain\" id=\"pdflib-src\">",
+   "</script>"
+  ],
+  "HAND_TTF_B64": [
+   ",HAND_TTF='",
+   "'"
+  ],
+  "SHEET_PDF_B64": [
+   "const SHEET_PDF='",
+   "'"
+  ],
+  "SHEET_THUMB_B64": [
+   "<img src=\"data:image/jpeg;base64,",
+   "\""
+  ]
+ }
+}

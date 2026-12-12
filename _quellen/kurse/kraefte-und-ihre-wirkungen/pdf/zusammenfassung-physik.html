@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<!-- PDF-Zusammenfassung des Kurses „Kräfte und ihre Wirkungen“ (Physik Vorklasse). Drucken: python3 _quellen/werkzeuge/pdf.py <diese Datei> kraefte-und-ihre-wirkungen phys. Braucht KaTeX unter /opt/npm-tools/node_modules/katex und NothingYouCouldDo-Regular.ttf im selben Ordner. -->
+<html lang="de"><head><meta charset="utf-8"><title>Zusammenfassung Kräfte und ihre Wirkungen</title>
+<link rel="stylesheet" href="file:///opt/npm-tools/node_modules/katex/dist/katex.min.css">
+<script src="file:///opt/npm-tools/node_modules/katex/dist/katex.min.js"></script>
+<script src="file:///opt/npm-tools/node_modules/katex/dist/contrib/auto-render.min.js"></script>
+<style>
+@font-face{font-family:"Hand";src:url("NothingYouCouldDo-Regular.ttf")}
+@page{size:A4;margin:0}
+:root{--ink:#14213d;--mut:#5d6782;--line:#dfe4ee;--or:#f07a1a;--orl:#fff1e5;--bl:#2a6fdb;--bll:#e8f0fd;--gr:#14946a;--grl:#e4f6ef;--rd:#d64545;--rdl:#fdeaea;--vi:#7b3fe4;--vil:#f1eafd;--te:#0f8a9d;--tel:#e2f5f7}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{width:210mm;font:8.6pt/1.4 "Inter","Segoe UI",system-ui,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;overflow:hidden;display:flex;flex-direction:column;position:relative}
+header{background:var(--ink);color:#fff;padding:3.2mm 8mm 2.8mm;display:flex;justify-content:space-between;gap:8mm;align-items:center}
+header .k{font-size:7pt;letter-spacing:.12em;text-transform:uppercase;color:#ffb15c;font-weight:700}
+header h1{margin:.6mm 0 .3mm;font-size:16pt;line-height:1.15}header .s{color:#c6d2ee;font-size:8pt}
+.nm{background:#fff;border-radius:3mm;padding:1.6mm 3mm;width:54mm;color:var(--mut);font-size:7.5pt;display:flex;flex-direction:column;gap:1.4mm}.nm div{border-bottom:1px solid var(--line);padding-bottom:.6mm}
+main{padding:4mm 7mm 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3.2mm 3.2mm;align-content:start;flex:1}
+.c{border:1px solid var(--line);border-top:2.2mm solid var(--a);border-radius:2.6mm;padding:2.4mm 3.4mm 2.8mm;display:flex;flex-direction:column;gap:1.5mm}
+.c.w{grid-column:1/-1}
+.c h2{margin:0;font-size:9.6pt;display:flex;align-items:center;gap:2mm}
+.c h2 b{display:inline-grid;place-items:center;width:5mm;height:5mm;border-radius:50%;background:var(--a);color:#fff;font-size:7.8pt;flex:none}
+.c p{margin:0}ul,ol{margin:0;padding-left:4.4mm;display:flex;flex-direction:column;gap:1mm}
+.hl{background:var(--al);border-radius:1.6mm;padding:1.5mm 2.6mm}
+.row{display:grid;grid-template-columns:1fr auto;gap:2.5mm;align-items:center}
+.row2{display:grid;grid-template-columns:auto 1fr;gap:2.5mm;align-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm}
+.mut{color:var(--mut)}.lb{font-weight:700;font-size:7.2pt;letter-spacing:.05em;text-transform:uppercase;color:var(--a)}
+table{border-collapse:collapse;width:100%;font-size:7.9pt}td,th{border-bottom:1px solid var(--line);padding:.6mm 1.1mm;text-align:left;vertical-align:middle}th{color:var(--mut);font-weight:600}
+svg text{font-family:"Inter",system-ui,sans-serif}
+.katex{font-size:1.03em}
+.foot{padding:0 7mm 2.5mm;margin-top:1mm;display:flex;justify-content:space-between;color:var(--mut);font-size:7pt}
+.postit{position:absolute;background:#fff27a;box-shadow:0 2.2mm 4.5mm rgba(20,33,61,.25),0 .4mm 1mm rgba(20,33,61,.2);display:grid;place-items:center;text-align:center;font:14pt/1.05 "Hand",cursive;color:#1b2b8f;padding:2.5mm}
+.postit::before{content:"";position:absolute;top:-2.6mm;left:50%;width:14mm;height:5mm;transform:translateX(-50%) rotate(3deg);background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.05)}
+.fn{font-size:7.3pt;color:var(--mut)}
+.c .eq{font-size:1.08em}
+</style></head>
+<body><div class="page">
+<header><div><div class="k">Selbstlernkurs Physik · Zusammenfassung</div><h1>Kräfte und ihre Wirkungen</h1><div class="s">Physik Vorklasse F10|B11 T · FOS/BOS Bayern · Lernbereich 1</div></div>
+<div class="nm"><div>Name:</div><div>Klasse:</div><div>Datum:</div></div></header>
+<main>
+
+<!-- 1 -->
+<section class="c" style="--a:var(--or);--al:var(--orl)"><h2><b>1</b>Was ist eine Kraft?</h2>
+<p>Eine physikalische Kraft hat mindestens eine dieser Wirkungen:</p>
+<ul><li>Änderung des <b>Bewegungszustands</b> (schneller, langsamer)</li><li>Änderung der <b>Bewegungsrichtung</b></li><li>Änderung der <b>Form</b> (verformen)</li></ul>
+<p>Einheit: Newton, $1\,\mathrm{kN}=1000\,\mathrm{N}$.</p>
+<div class="hl"><b>Gewichtskraft</b> $\;F_G=m\cdot g\;$ mit $\;g=9{,}81\,\dfrac{\mathrm{N}}{\mathrm{kg}}$</div>
+</section>
+
+<!-- 2 -->
+<section class="c" style="--a:var(--bl);--al:var(--bll)"><h2><b>2</b>Kräfte darstellen</h2>
+<div class="row"><ul style="font-size:7.9pt"><li><b>Länge</b> des Pfeils: Betrag</li><li><b>Spitze</b>: Richtung</li><li><b>Fußpunkt</b>: Angriffspunkt</li><li><b>Wirkungslinie</b>: Gerade, auf der der Pfeil liegt</li></ul>
+<svg width="31mm" height="22mm" viewBox="0 0 124 88">
+<line x1="6" y1="80" x2="118" y2="10" stroke="#9aa4b8" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="30" y1="65" x2="84" y2="31" stroke="#d64545" stroke-width="3"/><path d="M92 26 L80 29 L85 37 Z" fill="#d64545"/>
+<circle cx="30" cy="65" r="3.6" fill="#f07a1a"/>
+<text x="34" y="80" font-size="9" fill="#f07a1a" font-weight="600">Angriffspunkt</text>
+<text x="52" y="40" font-size="11" fill="#d64545" font-style="italic" font-weight="700" font-family="Georgia,serif">F</text><path d="M52 29 h8 m-2.5 -2.2 l2.5 2.2 l-2.5 2.2" stroke="#d64545" fill="none" stroke-width="1"/>
+<text x="58" y="10" font-size="8.5" fill="#5d6782">Wirkungslinie</text></svg></div>
+<div class="hl">$\vec F$ (mit Pfeil): Kraft mit Betrag und Richtung. $\;F$ (ohne Pfeil): nur der Betrag, z.&nbsp;B. $F=30\,\mathrm{N}$.</div>
+</section>
+
+<!-- 3 -->
+<section class="c w" style="--a:var(--vi);--al:var(--vil)"><h2><b>3</b>Kräfte entlang einer Linie</h2>
+<div class="row2">
+<svg width="66mm" height="18mm" viewBox="0 0 264 72"><line x1="20" y1="4" x2="20" y2="54" stroke="#e3e7f0"/><line x1="40" y1="4" x2="40" y2="54" stroke="#e3e7f0"/><line x1="60" y1="4" x2="60" y2="54" stroke="#e3e7f0"/><line x1="80" y1="4" x2="80" y2="54" stroke="#e3e7f0"/><line x1="100" y1="4" x2="100" y2="54" stroke="#e3e7f0"/><line x1="120" y1="4" x2="120" y2="54" stroke="#e3e7f0"/><line x1="140" y1="4" x2="140" y2="54" stroke="#e3e7f0"/><line x1="160" y1="4" x2="160" y2="54" stroke="#e3e7f0"/><line x1="180" y1="4" x2="180" y2="54" stroke="#e3e7f0"/><line x1="200" y1="4" x2="200" y2="54" stroke="#e3e7f0"/><line x1="20" y1="18" x2="112.0" y2="18.0" stroke="#2a6fdb" stroke-width="3"/><path d="M120.0 18.0 L111.0 22.5 L111.0 13.5 Z" fill="#2a6fdb"/><line x1="120" y1="18" x2="172.0" y2="18.0" stroke="#2a6fdb" stroke-width="3"/><path d="M180.0 18.0 L171.0 22.5 L171.0 13.5 Z" fill="#2a6fdb"/><line x1="180" y1="18" x2="180" y2="40" stroke="#b7c1d8" stroke-dasharray="2 3"/><line x1="180" y1="40" x2="108.0" y2="40.0" stroke="#d64545" stroke-width="3"/><path d="M100.0 40.0 L109.0 35.5 L109.0 44.5 Z" fill="#d64545"/><line x1="20" y1="40" x2="90.0" y2="40.0" stroke="#14946a" stroke-width="3.6"/><path d="M100.0 40.0 L89.0 45.5 L89.0 34.5 Z" fill="#14946a"/><line x1="20" y1="8" x2="20" y2="50" stroke="#5d6782" stroke-dasharray="3 3"/><line x1="100" y1="34" x2="100" y2="50" stroke="#5d6782" stroke-dasharray="3 3"/><text x="62" y="13" fill="#2a6fdb" font-size="10" font-style="italic" font-weight="700" font-family="Georgia,serif">F<tspan font-size="72%" dy="2.2">1</tspan></text><path d="M62.5 3.5 h7.5 m-2.3 -2 l2.3 2 l-2.3 2" stroke="#2a6fdb" fill="none" stroke-width=".9"/><text x="144" y="13" fill="#2a6fdb" font-size="10" font-style="italic" font-weight="700" font-family="Georgia,serif">F<tspan font-size="72%" dy="2.2">2</tspan></text><path d="M144.5 3.5 h7.5 m-2.3 -2 l2.3 2 l-2.3 2" stroke="#2a6fdb" fill="none" stroke-width=".9"/><text x="136" y="58" fill="#d64545" font-size="10" font-style="italic" font-weight="700" font-family="Georgia,serif">F<tspan font-size="72%" dy="2.2">R</tspan></text><path d="M136.5 48.5 h7.5 m-2.3 -2 l2.3 2 l-2.3 2" stroke="#d64545" fill="none" stroke-width=".9"/><text x="52" y="58" fill="#14946a" font-size="10" font-style="italic" font-weight="700" font-family="Georgia,serif">F<tspan font-size="72%" dy="2.2">r</tspan></text><path d="M52.5 48.5 h7.5 m-2.3 -2 l2.3 2 l-2.3 2" stroke="#14946a" fill="none" stroke-width=".9"/><text x="190" y="22" font-size="8" fill="#5d6782">Fahrtrichtung →</text><text x="190" y="44" font-size="8" fill="#5d6782">Reibung</text><text x="20" y="70" font-size="7.5" fill="#5d6782">Kästchenbreite <tspan font-family="KaTeX_Main" font-size="8.5">≙ 5 kN</tspan></text></svg>
+<div style="display:flex;flex-direction:column;gap:1.1mm">
+<p><b>Vektorkette:</b> Kraftpfeile aneinandersetzen. $\vec F_r$ zeigt vom <b>ersten Fußpunkt zur letzten Spitze</b>. Tipp: erst alle Kräfte in eine Richtung, dann die Gegenkräfte.</p>
+<div class="two"><div class="hl"><span class="lb">Vektorsumme: immer +</span><br>$\vec F_r=\vec F_1+\vec F_2+\vec F_R$</div><div class="hl"><span class="lb">Beträge: Gegenrichtung −</span><br>$F_r=F_1+F_2-F_R$</div></div>
+<p><b>Kräftegleichgewicht:</b> Heben sich alle Kräfte an einem Körper auf, ist $F_r=0$. Der Körper bleibt in Ruhe oder bewegt sich mit konstanter Geschwindigkeit weiter.</p></div></div>
+</section>
+
+<!-- 4 -->
+<section class="c" style="--a:var(--gr);--al:var(--grl)"><h2><b>4</b>Kräfte im Winkel</h2>
+<div class="row"><div style="display:flex;flex-direction:column;gap:1mm"><p><b>Kräfteparallelogramm:</b> Wirkungslinie von $\vec F_1$ an die Spitze von $\vec F_2$ verschieben und umgekehrt. Der Schnittpunkt ist die Spitze von $\vec F_r$.</p><p>$\vec F_r$ ist die <b>Diagonale vom Angriffspunkt</b> aus.</p></div>
+<svg width="34mm" height="24mm" viewBox="0 0 136 96"><defs><clipPath id="c4"><rect x="0" y="0" width="136" height="96"/></clipPath></defs><g clip-path="url(#c4)"><line x1="-149.0" y1="34.0" x2="251.0" y2="34.0" stroke="#2a6fdb" stroke-dasharray="4 3" stroke-width="1.1"/><line x1="-7.4" y1="253.2" x2="199.4" y2="-89.2" stroke="#f07a1a" stroke-dasharray="4 3" stroke-width="1.1"/></g><line x1="22" y1="82" x2="88.0" y2="82.0" stroke="#2a6fdb" stroke-width="2.6"/><path d="M96.0 82.0 L87.0 86.5 L87.0 77.5 Z" fill="#2a6fdb"/><line x1="22" y1="82" x2="46.9" y2="40.8" stroke="#f07a1a" stroke-width="2.6"/><path d="M51.0 34.0 L50.2 44.0 L42.5 39.4 Z" fill="#f07a1a"/><line x1="22" y1="82" x2="115.9" y2="38.2" stroke="#14946a" stroke-width="3.2"/><path d="M125.0 34.0 L117.4 43.6 L112.7 33.7 Z" fill="#14946a"/><circle cx="125" cy="34" r="2.6" fill="#14946a"/><circle cx="22" cy="82" r="2.6" fill="#14213d"/><text x="52" y="94" fill="#2a6fdb" font-size="9.5" font-style="italic" font-weight="700" font-family="Georgia,serif">F<tspan font-size="72%" dy="2.2">1</tspan></text><path d="M52.5 85.0 h7.125 m-2.3 -2 l2.3 2 l-2.3 2" stroke="#2a6fdb" fill="none" stroke-width=".9"/><text x="16" y="56" fill="#f07a1a" font-size="9.5" font-style="italic" font-weight="700" font-family="Georgia,serif">F<tspan font-size="72%" dy="2.2">2</tspan></text><path d="M16.5 47.0 h7.125 m-2.3 -2 l2.3 2 l-2.3 2" stroke="#f07a1a" fill="none" stroke-width=".9"/><text x="66" y="48" fill="#14946a" font-size="9.5" font-style="italic" font-weight="700" font-family="Georgia,serif">F<tspan font-size="72%" dy="2.2">r</tspan></text><path d="M66.5 39.0 h7.125 m-2.3 -2 l2.3 2 l-2.3 2" stroke="#14946a" fill="none" stroke-width=".9"/></svg></div>
+<div class="hl"><b>Rechter Winkel:</b> $\;F_r=\sqrt{F_1^2+F_2^2}$ (Pythagoras)<br><span style="white-space:nowrap">Richtung über $\tan(\varphi)=\tfrac{F_2}{F_1}$</span></div>
+<p><b>Mehr als zwei Kräfte:</b> Vektorkette oder schrittweise Kräfteparallelogramme ($\vec F_1+\vec F_2=\vec F^{\,*}_r$, dann $\vec F^{\,*}_r+\vec F_3=\vec F_r$).</p>
+</section>
+
+<!-- 5 -->
+<section class="c" style="--a:var(--te);--al:var(--tel)"><h2><b>5</b>Rechnen im rechtwinkligen Dreieck</h2>
+<div class="row"><div class="eq" style="display:flex;flex-direction:column;gap:2.2mm"><span>$\sin(\textcolor{#7b3fe4}{\alpha})=\dfrac{\textcolor{#2a6fdb}{\text{Gegenkathete}}}{\textcolor{#14946a}{\text{Hypotenuse}}}=\dfrac{\textcolor{#2a6fdb}{g}}{\textcolor{#14946a}{h}}$</span><span>$\cos(\textcolor{#7b3fe4}{\alpha})=\dfrac{\textcolor{#f07a1a}{\text{Ankathete}}}{\textcolor{#14946a}{\text{Hypotenuse}}}=\dfrac{\textcolor{#f07a1a}{a}}{\textcolor{#14946a}{h}}$</span><span>$\tan(\textcolor{#7b3fe4}{\alpha})=\dfrac{\textcolor{#2a6fdb}{\text{Gegenkathete}}}{\textcolor{#f07a1a}{\text{Ankathete}}}=\dfrac{\textcolor{#2a6fdb}{g}}{\textcolor{#f07a1a}{a}}$</span></div>
+<svg width="30mm" height="21mm" viewBox="0 0 122 84">
+<path d="M8 72 H104 V14 Z" fill="rgba(15,138,157,.06)"/><line x1="8" y1="72" x2="104" y2="72" stroke="#f07a1a" stroke-width="2.2"/><line x1="104" y1="72" x2="104" y2="14" stroke="#2a6fdb" stroke-width="2.2"/><line x1="104" y1="14" x2="8" y2="72" stroke="#14946a" stroke-width="2.2"/>
+<path d="M92 72 A12 12 0 0 1 104 60" fill="none" stroke="#14213d" stroke-width="1"/><circle cx="99" cy="67" r="1.4" fill="#14213d"/>
+<path d="M36 72 A28 28 0 0 0 33.5 60" fill="none" stroke="#7b3fe4" stroke-width="1.6"/><text x="40" y="68" font-size="9" fill="#7b3fe4" font-style="italic" font-family="Georgia,serif">α</text>
+<text x="30" y="38" font-size="7.6" fill="#14946a" font-weight="600" transform="rotate(-31 30 38)">Hypotenuse h</text>
+<text x="108" y="14" font-size="7.6" fill="#2a6fdb" font-weight="600" transform="rotate(90 108 14)">Gegenkathete g</text>
+<text x="36" y="82" font-size="7.6" fill="#f07a1a" font-weight="600">Ankathete a</text></svg></div>
+<p><b>Ansatz wählen:</b> Was ist gegeben, was gesucht? Hypotenuse und Gegenkathete → $\sin$, Hypotenuse und Ankathete → $\cos$, beide Katheten → $\tan$.</p>
+<p>Seite: nach der Seite auflösen, z.&nbsp;B. $\,\textcolor{#2a6fdb}{g}=\textcolor{#14946a}{h}\cdot\sin(\textcolor{#7b3fe4}{\alpha})$.</p><p style="white-space:nowrap">Winkel: Umkehrfunktion, z.&nbsp;B. $\,\textcolor{#7b3fe4}{\alpha}=\sin^{-1}\!\left(\tfrac{\textcolor{#2a6fdb}{g}}{\textcolor{#14946a}{h}}\right)$.</p><p>Taschenrechner auf <b>DEG</b> stellen.</p>
+</section>
+
+<!-- 6 -->
+<section class="c" style="--a:var(--rd);--al:var(--rdl)"><h2><b>6</b>Geneigte Ebene</h2>
+<div class="row"><ol style="font-size:7.8pt">
+<li>$\vec F_G$ senkrecht nach unten</li><li>Wirkungslinie von $\vec F_N$ (senkrecht zur Ebene)</li><li>Wirkungslinie der resultierenden Kraft $\vec F_H$ (parallel zur Ebene)</li><li>Wirkungslinie von $\vec F_N$ an die Spitze von $\vec F_G$ → $\vec F_H$</li><li>Wirkungslinie von $\vec F_G$ an die Spitze von $\vec F_H$ → $\vec F_N$</li></ol>
+<svg width="40mm" height="38mm" viewBox="18 14 114 108"><defs><clipPath id="c6"><rect x="0" y="0" width="132" height="124"/></clipPath></defs><g clip-path="url(#c6)"><path d="M0 124 L0 122.5 L132 46.3 L132 124 Z" fill="#e3e7f0" stroke="#8a93a8" stroke-width="1.2"/><line x1="-95.2" y1="170.0" x2="251.2" y2="-30.0" stroke="#14946a" stroke-dasharray="4 3" stroke-width="1.1"/><line x1="178.0" y1="243.2" x2="-22.0" y2="-103.2" stroke="#f07a1a" stroke-dasharray="2 2" stroke-width="1.1"/><line x1="178.0" y1="283.2" x2="-22.0" y2="-63.2" stroke="#f07a1a" stroke-dasharray="4 3" stroke-width="1.1"/><line x1="60.7" y1="-120.0" x2="60.7" y2="280.0" stroke="#2a6fdb" stroke-dasharray="2 2" stroke-width="1.1"/></g><g transform="translate(78 70) rotate(-30)"><rect x="-12" y="-6.5" width="24" height="13" rx="2" fill="#c98b4a" stroke="#8a5a2b"/></g><line x1="78" y1="70" x2="78.0" y2="103.0" stroke="#2a6fdb" stroke-width="2.4"/><path d="M78.0 110.0 L74.0 102.0 L82.0 102.0 Z" fill="#2a6fdb"/><line x1="78" y1="70" x2="66.7" y2="76.5" stroke="#14946a" stroke-width="2.8"/><path d="M60.7 80.0 L65.6 72.5 L69.6 79.5 Z" fill="#14946a"/><line x1="78" y1="70" x2="64.2" y2="46.1" stroke="#f07a1a" stroke-width="2.4"/><path d="M60.7 40.0 L68.1 44.9 L61.2 48.9 Z" fill="#f07a1a"/><circle cx="60.7" cy="80.0" r="2.2" fill="#14946a"/><circle cx="78" cy="70" r="2.2" fill="#14213d"/><path d="M73.5 62.2 A9 9 0 0 0 70.2 74.5" fill="none" stroke="#14213d" stroke-width=".9"/><circle cx="73.4" cy="68.8" r="1.1" fill="#14213d"/><path d="M78 96 A14 14 0 0 0 71.0 97.9" fill="none" stroke="#7b3fe4" stroke-width="1.3"/><text x="69" y="94" font-size="8" fill="#7b3fe4" font-style="italic" font-family="Georgia,serif">α</text><text x="84" y="96" fill="#2a6fdb" font-size="9" font-style="italic" font-weight="700" font-family="Georgia,serif">F<tspan font-size="72%" dy="2.2">G</tspan></text><path d="M84.5 87.5 h6.75 m-2.3 -2 l2.3 2 l-2.3 2" stroke="#2a6fdb" fill="none" stroke-width=".9"/><text x="30" y="84" fill="#14946a" font-size="9" font-style="italic" font-weight="700" font-family="Georgia,serif">F<tspan font-size="72%" dy="2.2">H</tspan></text><path d="M30.5 75.5 h6.75 m-2.3 -2 l2.3 2 l-2.3 2" stroke="#14946a" fill="none" stroke-width=".9"/><text x="44" y="38" fill="#f07a1a" font-size="9" font-style="italic" font-weight="700" font-family="Georgia,serif">F<tspan font-size="72%" dy="2.2">N</tspan></text><path d="M44.5 29.5 h6.75 m-2.3 -2 l2.3 2 l-2.3 2" stroke="#f07a1a" fill="none" stroke-width=".9"/></svg></div>
+<div class="two"><div class="hl">$\sin(\textcolor{#7b3fe4}{\alpha})=\dfrac{\textcolor{#14946a}{F_H}}{\textcolor{#2a6fdb}{F_G}}$<br>$\Rightarrow \textcolor{#14946a}{F_H}=\textcolor{#2a6fdb}{F_G}\cdot\sin(\textcolor{#7b3fe4}{\alpha})$</div><div class="hl">$\cos(\textcolor{#7b3fe4}{\alpha})=\dfrac{\textcolor{#f07a1a}{F_N}}{\textcolor{#2a6fdb}{F_G}}$<br>$\Rightarrow \textcolor{#f07a1a}{F_N}=\textcolor{#2a6fdb}{F_G}\cdot\cos(\textcolor{#7b3fe4}{\alpha})$</div></div>
+<p class="fn">$\vec F_H$ (Hangabtriebskraft) ist die resultierende Kraft aus $\vec F_G$ und $\vec F_N$.</p>
+</section>
+
+<!-- 7 -->
+<section class="c" style="--a:var(--ink);--al:#eef1f8"><h2><b>7</b>Newtonsche Gesetze</h2>
+<p><b>1. Trägheit:</b> Ohne resultierende Kraft bleibt ein Körper in Ruhe oder bewegt sich mit konstanter Geschwindigkeit weiter.</p>
+<div class="hl" style="display:grid;grid-template-columns:auto auto 1fr;align-items:center;column-gap:3mm;row-gap:1.2mm"><b>2. Grundgesetz:</b><span>$F=m\cdot a$</span><span>$F$ in $\mathrm{N}$, $m$ in $\mathrm{kg}$, $a$ in $\frac{\mathrm{m}}{\mathrm{s^2}}$</span><span></span><span style="grid-column:2/4">$1\,\mathrm{N}=1\,\mathrm{kg}\cdot\frac{\mathrm{m}}{\mathrm{s^2}}$</span></div>
+<p><b>3. Wechselwirkung:</b> Übt Körper A auf Körper B eine Kraft aus, wirkt eine gleich große, entgegengesetzte Kraft von B auf A.</p>
+<table><tr><th></th><th>Kräftegleichgewicht</th><th>Wechselwirkung</th></tr><tr><td>Angriff</td><td>am <b>selben</b> Körper</td><td>an <b>zwei verschiedenen</b> Körpern</td></tr><tr><td>Folge</td><td>heben sich auf</td><td>heben sich nicht auf</td></tr></table>
+</section>
+
+</main>
+<div class="foot"><span>Selbstlernkurs „Kräfte und ihre Wirkungen“ · Physik Vorklasse</span></div>
+</div>
+<script>renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false,trust:true,strict:false});document.body.dataset.done=1;</script>
+</body></html>

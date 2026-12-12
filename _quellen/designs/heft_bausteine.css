@@ -1,0 +1,45 @@
+/* Heft: Bausteine, die nicht jeder Kurs nutzt (bisher Kräfte; für künftige Kurse verfügbar).
+   Versuch-Kasten, Video-Link, Tipp-Zettel, Karten mit Farbkante, Zuordnen, Lückenreihen, Tauziehen, Startbild als Zeichenfläche.
+   Wird mit heft.css auf :root[data-design=heft] beschränkt (Bau-Skripte). Seit 12.12.2026 gemeinsame Datei. */
+.hero canvas,.herocv{background:transparent;border:0}
+/* Versuche: blau umrandet, Titel in Handschrift */
+.box.versuch{background:rgba(236,242,252,.93)}
+.box.versuch::after{--fr:var(--fr-blau-1)}
+.box.versuch>.bt{color:var(--bs-blau)}
+.chip.vs{background:rgba(61,111,201,.12) var(--h-blau) 0 0/120px 60px;color:#13306c;border:0}
+/* Video-Links: wie ein Buntstift-Knopf */
+.extlink{position:relative;isolation:isolate;display:inline-flex;gap:6px;align-items:center;padding:5px 14px;border-radius:4px;background:rgba(61,111,201,.14) var(--h-blau) 0 0/120px 60px;color:#13306c;font-weight:700;text-decoration:none;text-shadow:0 0 3px rgba(255,255,255,.9),0 0 1px #fff}
+.extlink::after{content:"";position:absolute;inset:-3px;border:7px solid transparent;border-image:var(--frs-blau) 14 / 7px stretch;pointer-events:none;z-index:-1}
+.extlink:hover{background-color:rgba(61,111,201,.26)}
+.extlink,.extlink:hover{text-decoration:none!important}
+/* Tipp unter Rückmeldungen: gelber Zettel statt Balken */
+.ftip{position:relative;isolation:isolate;border-left:0;border-radius:7px;background:rgba(255,241,160,.45)}
+.ftip::after{content:"";position:absolute;inset:-3px;border:10px solid transparent;border-image:var(--fr-gelb-1) 20 / 10px stretch;pointer-events:none;z-index:-1}
+/* Karten mit Farbkante oben: Buntstiftrahmen wie die Lernziele */
+.cards3>div{position:relative;isolation:isolate;border-top:0;box-shadow:none;border-radius:7px;background:var(--card)}
+.cards3>div::after{content:"";position:absolute;inset:-3px;border:10px solid transparent;border-image:var(--fr-blau-1) 20 / 10px stretch;pointer-events:none;z-index:-1}
+.cards3>div:nth-child(3n+2)::after{border-image-source:var(--fr-gruen-1)}.cards3>div:nth-child(3n)::after{border-image-source:var(--fr-rot-1)}
+/* Zuordnen: Kärtchen mit kleinem Buntstiftrahmen, Spalten und Ablage als Heftkästen */
+.mpool{position:relative;isolation:isolate;border:0;background:transparent;border-radius:7px}
+.mpool::after{content:"";position:absolute;inset:-3px;border:10px solid transparent;border-image:var(--frd-grau) 20 / 10px stretch;opacity:.8;pointer-events:none;z-index:-1}
+.mcol{position:relative;isolation:isolate;border:0;background:rgba(255,254,249,.75);border-radius:7px}
+.mcol::after{content:"";position:absolute;inset:-3px;border:10px solid transparent;border-image:var(--fr-grau-1) 20 / 10px stretch;opacity:.75;pointer-events:none;z-index:-1}
+.picking .mcol{background:rgba(255,241,160,.3)}
+.mcol.over{background:rgba(255,224,80,.3)!important}.mcol.over::after{border-image-source:var(--fr-gelb-0);opacity:1}
+.mh{font-family:var(--head);border-bottom:1px dashed #d9cdb3}
+.mcard{position:relative;isolation:isolate;border:0;box-shadow:none;border-radius:4px;background:rgba(255,255,255,.85);font-family:var(--sans)}
+.mcard::after{content:"";position:absolute;inset:-3px;border:7px solid transparent;border-image:var(--frs-grau) 14 / 7px stretch;opacity:.85;pointer-events:none;z-index:-1}
+.mcard.ghost{position:fixed}
+.mcard.sel{background:rgba(232,180,0,.14) var(--h-gelb) 0 0/120px 60px;box-shadow:none}.mcard.sel::after{border-image-source:var(--frs-gelb)}
+.mcard.right{background:rgba(47,143,91,.13)}.mcard.right::after{border-image-source:var(--frs-gruen)}
+.mcard.wrong{background:rgba(208,70,59,.1)}.mcard.wrong::after{border-image-source:var(--frs-rot)}
+.srow{position:relative;isolation:isolate;border:0;background:rgba(255,254,249,.75);border-radius:7px}
+.srow::after{content:"";position:absolute;inset:-3px;border:10px solid transparent;border-image:var(--fr-grau-1) 20 / 10px stretch;opacity:.75;pointer-events:none;z-index:-1}
+.srow.right{background:rgba(47,143,91,.1)}.srow.right::after{border-image-source:var(--fr-gruen-0);opacity:1}
+.srow.wrong{background:rgba(208,70,59,.08)}.srow.wrong::after{border-image-source:var(--fr-rot-1);opacity:1}
+/* Tauziehen: Ergebnis wie vom Lehrer an den Rand geschrieben */
+.tauwin{position:relative;isolation:isolate;border:0;border-radius:7px}
+.tauwin::after{content:"";position:absolute;inset:-3px;border:10px solid transparent;border-image:var(--fr-grau-1) 20 / 10px stretch;pointer-events:none;z-index:-1}
+.tauwin.right::after{border-image-source:var(--fr-blau-0)}.tauwin.draw::after{border-image-source:var(--fr-gruen-0)}.tauwin.left::after{border-image-source:var(--fr-gelb-0)}
+.tauwin .tw1{font-family:var(--hand);font-weight:400;font-size:26px;line-height:1.2}
+.tzone{border-radius:7px}.tchip{font-family:var(--sans)}
