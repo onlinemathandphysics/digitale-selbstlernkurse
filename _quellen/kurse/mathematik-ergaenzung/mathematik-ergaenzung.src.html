@@ -443,6 +443,8 @@ ul.tips ul{margin:4px 0 0;padding-left:18px}
 .gst:not(.on){visibility:hidden}[data-gsd]:not(.on){display:none}
 .gs .gc.bx{outline:2.5px solid #d64545;outline-offset:1px;border-radius:6px;z-index:3}
 .gexp{margin:2px 0 6px}
+/* Handy: Gauß-Beispiel kompakter, damit Markierung und Knopf zusammen auf den Bildschirm passen */
+@media (max-width:560px){.exb .matbig:has(.gs){font-size:1rem;padding:0}.exb .matbig .gs{row-gap:0;margin:0}.exb .matbig .gs .gc{padding:2px 4px}.gexp{margin:0 0 4px;line-height:1.4}}
 .matw .gs input.mi{width:3.4em;text-align:center;padding:5px 4px}
 @media (max-width:560px){.gs{column-gap:3px}.gs .gc{padding:3px 4px}.matw .gs input.mi{width:2.5em;padding:5px 2px}.gs .go{padding-left:5px;font-size:.85em}}
 
@@ -700,6 +702,7 @@ const GST=(rows,ops,o={})=>{const at=(n,cls='')=>n?` class="${cls}${cls?' ':''}g
 const GX=(n,t)=>`<p class="small gexp" data-gsd="${n}">${t}</p>`,RM=t=>`<span class="rom">${t}</span>`;
 /* Beispiel, dessen Teile in n Vorstufen aufgedeckt werden (data-gst/data-gsd/data-gbox im Text), danach die Rechenzeilen */
 const exG=(t,body,rows,n)=>`<details class="ex"><summary><span class="ico">📝</span> Durchgerechnetes Beispiel: ${t}</summary><div class="exb">${body}<div class="steps" data-gn="${n}">${rows.map(r=>stRow(r,true)).join('')}<div class="row stb"><button class="btn sec sm" data-step>nächster Schritt</button><button class="linkbtn" data-all>alle Schritte zeigen</button></div></div></div></details>`;
+const NT={tri:false};/* Gauß-Schema ohne Dreieck */
 const MAT=(rows,ops,opt={})=>{const n=rows.length,L=['I','II','III'],lab=n===3,o=ops&&ops.map((x,i)=>x&&x!==L[i]?x:'');
   return GSH(rows.map(r=>r.map(v=>M(typeof v==='number'?de(v):String(v)))),lab,o&&o.some(Boolean)?o:null,n===3&&opt.tri!==false,n===3&&rows[1][0]===0&&rows[2][0]===0&&rows[2][1]===0);};
 
@@ -1697,11 +1700,11 @@ u62bw:{title:'Weitere Übung · Gauß mit eigenen Umformungen',lvl:'Vertiefung',
  {t:'num',lab:'Mit Kommazahlen',q:`Löse mit dem Gauß-Verfahren.${LGS(['0,5x + y + z = 3','x − y + 2z = 4,5','2x + 2y − z = 3,5'])}`,f:[{l:'x =',a:2},{l:'y =',a:.5},{l:'z =',a:1.5}],w:'Tipp: Multipliziere I zuerst mit 2, dann stehen vor x nur ganze Zahlen.',
   e:`${MAT([[1,2,2,6],[1,-1,2,4.5],[2,2,-1,3.5]],['2·I','',''])} ${MAT([[1,2,2,6],[0,-3,0,-1.5],[0,-2,-5,-8.5]],['','II − I','III − 2·I'])}`+sol([['−3y = −1,5 ⇒ y = 0,5','aus Zeile II: z ist schon weggefallen. Dann y in Zeile III einsetzen.'],['−1 − 5z = −8,5 ⇒ z = 1,5','y und z in Zeile I einsetzen'],['x + 1 + 3 = 6 ⇒ x = 2','']])}]},
 k62:{title:'Kurztest 7.2 · Gauß-Verfahren',qs:[
- {t:'mc',q:`Welches Schema gehört zu diesem Gleichungssystem?${LGS(['2x − z = 1','y + 3z = 4','x + y = 2'])}`,a:1,o:[[MAT([[2,-1,0,1],[1,3,0,4],[1,1,0,2]]),'Fehlende Variablen: Koeffizient 0 an der richtigen Stelle.'],[MAT([[2,0,-1,1],[0,1,3,4],[1,1,0,2]]),''],[MAT([[2,0,1,1],[0,1,3,4],[1,1,0,2]]),'Das Vorzeichen von −z fehlt.'],[MAT([[2,0,-1,1],[0,1,3,4],[1,1,1,2]]),'In III kommt kein z vor.']],e:'Spalten in der Reihenfolge x, y, z.'},
+ {t:'mc',q:`Welches Schema gehört zu diesem Gleichungssystem?${LGS(['2x − z = 1','y + 3z = 4','x + y = 2'])}`,a:1,o:[[MAT([[2,-1,0,1],[1,3,0,4],[1,1,0,2]],null,NT),'Fehlende Variablen: Koeffizient 0 an der richtigen Stelle.'],[MAT([[2,0,-1,1],[0,1,3,4],[1,1,0,2]],null,NT),''],[MAT([[2,0,1,1],[0,1,3,4],[1,1,0,2]],null,NT),'Das Vorzeichen von −z fehlt.'],[MAT([[2,0,-1,1],[0,1,3,4],[1,1,1,2]],null,NT),'In III kommt kein z vor.']],e:'Spalten in der Reihenfolge x, y, z.'},
  {t:'mc',q:`Mit welcher Umformung verschwindet ${M('x')} aus II?${LGS(['x + 2y − z = 1','3x − y + z = 4'])}`,a:3,o:[['II + 3·I','3x + 3x = 6x.'],['II − I','3x − x = 2x.'],['3·II − I','9x − x = 8x.'],['II − 3·I','']],e:'3x − 3·x = 0.'},
- {t:'mc',q:'Welches Schema hat Stufenform?',a:2,o:[[MAT([[1,2,1,4],[0,1,3,5],[0,2,1,3]]),'In III steht vor y noch eine 2.'],[MAT([[1,2,1,4],[2,1,3,5],[0,0,1,3]]),'In II steht vor x noch eine 2.'],[MAT([[1,2,1,4],[0,1,3,5],[0,0,2,6]]),''],[MAT([[0,0,1,3],[0,1,3,5],[1,2,1,4]]),'Die Stufen stehen auf dem Kopf.']],e:'Unter der Hauptdiagonale nur Nullen.'},
+ {t:'mc',q:'Welches Schema hat Stufenform?',a:2,o:[[MAT([[1,2,1,4],[0,1,3,5],[0,2,1,3]],null,NT),'In III steht vor y noch eine 2.'],[MAT([[1,2,1,4],[2,1,3,5],[0,0,1,3]],null,NT),'In II steht vor x noch eine 2.'],[MAT([[1,2,1,4],[0,1,3,5],[0,0,2,6]],null,NT),''],[MAT([[0,0,1,3],[0,1,3,5],[1,2,1,4]],null,NT),'Die Stufen stehen auf dem Kopf.']],e:'Unter der Hauptdiagonale nur Nullen.'},
  {t:'mc',q:`Die letzte Zeile der Stufenform ist ${MAT([[0,0,2,6]])}. Was folgt?`,a:0,o:[[M('z = 3'),''],[M('z = 12'),'2z = 6.'],[M('z = 6'),'Teile noch durch 2.'],[M('x = 3'),'Die Zahl steht in der z-Spalte.']],e:M('2z = 6 ⇒ z = 3')+'.'},
- {t:'mc',q:`Die Parabel geht durch die markierten Punkte. Welches Schema gehört zu den Gleichungen für ${M(Ka('a'))}, ${M(Kb('b'))}, ${M(Kc('c'))}?`,g:Object.assign(G2([[x=>x*x-2*x+3,'G_f',3.3,'w']],[-2,4],[-1,7]),{pts:[{x:-1,y:6,t:'A',pos:'w'},{x:1,y:2,t:'B',pos:'s'},{x:2,y:3,t:'C',pos:'e'}]}),a:1,o:[[MAT([[-1,1,1,6],[1,1,1,2],[2,4,1,3]]),'Spalten: a, b, c. Für A: a·(−1)² + b·(−1) + c.'],[MAT([[1,-1,1,6],[1,1,1,2],[4,2,1,3]]),''],[MAT([[1,-1,1,6],[1,1,1,2],[2,2,1,3]]),'Für C: a·2² = 4a.'],[MAT([[1,1,1,6],[1,1,1,2],[4,2,1,3]]),'(−1)·b = −b.']],e:'A(−1 | 6): a − b + c = 6; B(1 | 2): a + b + c = 2; C(2 | 3): 4a + 2b + c = 3.'}]},
+ {t:'mc',wide:1,q:`In einer der drei Umformungen steckt ein Rechenfehler. In welcher?<div class="matbig">${MAT([[1,2,-1,3],[2,3,1,9],[-1,1,2,4]],['','II − 2·I','III + I'],NT)}</div><div class="matbig">${MAT([[1,2,-1,3],[0,-1,3,3],[0,3,3,7]],['','','III + 3·II'],NT)}</div><div class="matbig">${MAT([[1,2,-1,3],[0,-1,3,3],[0,0,12,16]],null,NT)}</div>`,a:1,o:[['bei '+RM('II − 2·I'),'2 − 2·1 = 0, 3 − 2·2 = −1, 1 − 2·(−1) = 3, 9 − 2·3 = 3: alles richtig.'],['bei '+RM('III + I'),''],['bei '+RM('III + 3·II'),'Mit den Zahlen der zweiten Tabelle richtig gerechnet: 3 + 3·(−1) = 0, 3 + 3·3 = 12, 7 + 3·3 = 16.'],['nirgends, alles ist richtig','Prüfe in Zeile III die Spalte von z.']],e:`${RM('III + I')} in der Spalte von ${M('z')}: ${M('2 + (−1) = 1')}. In der zweiten Tabelle steht dort fälschlich ${M('3')} (Vorzeichenfehler).`}]},
 
 u63:{title:'Übungen · Sonderfälle',lvl:'Basis',qs:[
  {t:'mc',q:`Das Gauß-Verfahren endet mit ${MAT([[1,2,-1,3],[0,1,2,4],[0,0,0,5]])}. Wie viele Lösungen hat das System?`,a:0,o:[['keine',''],['genau eine','Die letzte Zeile heißt 0 = 5.'],['unendlich viele','Dann müsste 0 = 0 stehen.'],['zwei','Ein lineares Gleichungssystem hat 0, 1 oder unendlich viele Lösungen.']],e:'0·x + 0·y + 0·z = 5 ist ein Widerspruch: keine Lösung.'},
@@ -2335,22 +2338,24 @@ const SECS2=[
   ['x − y + 2z = 5','III sortieren'],
   [`<div class="matbig">${MAT([[1,1,1,6],[2,3,1,11],[1,-1,2,5]],['I','II','III'],{tri:false})}</div>`,'Schema: nur die Koeffizienten, rechts vom Strich die rechte Seite']])}
  ${quiz('u62a')}`)}
- ${typ('C','Systematisch zur Stufenform',`
- ${merke('So schreibst du die Umformung',`<p>Die Umformung steht rechts vom Gleichungssystem, in der Zeile, die ersetzt wird. ${M('II − 2·I')} rechts neben Zeile II heißt: Die neue Zeile II ist die alte Zeile II minus zweimal Zeile I.</p>`)}
- <p><b>Ziel ist die Stufenform:</b> Im farbig markierten Dreieck links unten sollen überall Nullen stehen. Sobald das erreicht ist, kann man von unten nach oben die Gleichungen lösen und damit alle Unbekannten bestimmen.</p>
- <p>1. Mit Zeile I verschwindet ${M('x')} aus II und III. &nbsp; 2. Mit der neuen Zeile II verschwindet ${M('y')} aus III. &nbsp; 3. Von unten nach oben einsetzen.</p>
- ${exG('Gauß-Verfahren',`${GST([[1,1,1,6],[2,3,1,11],[1,-1,2,5]],null,{tri:1,box:[[1,0,2],[2,0,2]]})}
+ ${typ('C','Lösen eines linearen Gleichungssystems im Gauß-Schema',`
+ <div class="matbig">${MAT([[1,1,1,6],[2,3,1,11],[1,-1,2,5]],['I','II','III'])}</div>
+ ${merke('Stufenform',`<p>Unser Ziel ist die Stufenform: Im farbig markierten Dreieck links unten sollen überall Nullen stehen. Sobald das erreicht ist, haben wir gewonnen, da wir – beginnend von unten – die Gleichungen lösen und damit alle Unbekannten bestimmen können.</p>`)}
+ <p>Wie wir die Stufenform bekommen, zeigt das folgende Beispiel.</p>
+ ${exG('Gauß-Verfahren',`${GST([[1,1,1,6],[2,3,1,11],[1,-1,2,5]],['','II − 2·I','III − I'],{os:[0,4,6],tri:1,box:[[1,0,2],[2,0,2]]})}
   ${GX(1,'Im farbig markierten Dreieck sollen Nullen erzeugt werden.')}
   ${GX(2,'Im ersten Schritt kann man aber nur die beiden Nullen in der ersten Spalte erzeugen (eingekastelt).')}
-  ${GST([[1,1,1,6],[0,1,-1,-1],[0,-2,1,-1]],['','II − 2·I','III − I'],{show:3,rs:[3,5,7],os:[0,4,6],tri:7,box:[[2,1,9]]})}
+  ${GST([[1,1,1,6],[0,1,-1,-1],[0,-2,1,-1]],['','','III + 2·II'],{show:3,rs:[3,5,7],os:[0,0,10],tri:7,box:[[2,1,9]]})}
   ${GX(3,'Die erste Zeile wird unverändert abgeschrieben.')}
   ${GX(4,'Die '+M('2')+' in Zeile '+RM('II')+' fällt weg, wenn wir '+RM('II − 2·I')+' rechnen.')}
   ${GX(6,'Die '+M('1')+' unten links fällt weg, wenn wir '+RM('III − I')+' rechnen.')}
-  ${GST([[1,1,1,6],[0,1,-1,-1],[0,0,-1,-3]],['','','III + 2·II'],{show:8,rs:[8,8,11],os:[0,0,10],tri:11,ok:1})}
+  ${GST([[1,1,1,6],[0,1,-1,-1],[0,0,-1,-3]],null,{show:8,rs:[8,8,11],tri:11,ok:1})}
   ${GX(8,'Zeile '+RM('I')+' und '+RM('II')+' werden unverändert abgeschrieben.')}
   ${GX(9,'Jetzt fehlt nur noch eine Null (eingekastelt). Diese erhalten wir, indem wir die 2. und 3. Zeile verrechnen. Die erste Zeile wird in diesem Schritt nie verwendet!')}
   ${GX(10,'Die '+M('−2')+' fällt weg, wenn wir '+RM('III + 2·II')+' rechnen.')}
   ${GX(11,'Stufenform erreicht. Jetzt kann von unten nach oben, Zeile für Zeile, aufgelöst werden.')}`,[['−z = −3 ⇒ z = 3','aus Zeile III. Dann z in Zeile II einsetzen.'],['y − 3 = −1 ⇒ y = 2','y und z in Zeile I einsetzen'],['x + 2 + 3 = 6 ⇒ x = 1',''],['L = \\{(1 | 2 | 3)\\}','Probe in allen drei Gleichungen']],11)}
+ ${merke('So schreibst du die Umformung',`<p>Die Umformung steht rechts vom Gleichungssystem, in der Zeile, die ersetzt wird. ${M('II − 2·I')} rechts neben Zeile II heißt: Die neue Zeile II ist die alte Zeile II minus zweimal Zeile I.</p>`)}
+ <p>1. Mit Zeile I verschwindet ${M('x')} aus II und III. &nbsp; 2. Mit der neuen Zeile II verschwindet ${M('y')} aus III. &nbsp; 3. Von unten nach oben einsetzen.</p>
  ${ZETTEL}
  ${quiz('u62b')}${more('u62bw')}`)}
  ${kt('k62')}`},
