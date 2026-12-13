@@ -439,6 +439,10 @@ ul.tips ul{margin:4px 0 0;padding-left:18px}
 .gs .go{color:var(--muted);font-family:KaTeX_Main,serif;white-space:nowrap;padding-left:10px;text-align:left;font-size:.95em}
 .gs .gtri{position:relative;z-index:2;pointer-events:none;background:rgba(240,122,26,.22);clip-path:polygon(0 16%,0 100%,84% 100%);border-radius:6px;align-self:stretch;margin:-3px}
 .gs .gtri.ok{background:rgba(20,148,106,.22)}
+/* Gauß-Beispiel Schritt für Schritt: data-gst erscheint (Platz bleibt reserviert), data-gsd erscheint (vorher kein Platz), data-gbox kastelt eine Zahl ein */
+.gst:not(.on){visibility:hidden}[data-gsd]:not(.on){display:none}
+.gs .gc.bx{outline:2.5px solid #d64545;outline-offset:1px;border-radius:6px;z-index:3}
+.gexp{margin:2px 0 6px}
 .matw .gs input.mi{width:3.4em;text-align:center;padding:5px 4px}
 @media (max-width:560px){.gs{column-gap:3px}.gs .gc{padding:3px 4px}.matw .gs input.mi{width:2.5em;padding:5px 2px}.gs .go{padding-left:5px;font-size:.85em}}
 
@@ -665,7 +669,7 @@ const box=(cls,t,h)=>`<div class="box ${cls}"><div class="bt">${t}</div>${h}</di
 const merke=(t,h)=>box('merke','Merke – '+t,h);
 /* Gleichungssysteme untereinander, am Gleichheitszeichen ausgerichtet; lab: I, II, III davor */
 const LGS=(eqs,lab=1)=>{const L=['I','II','III','IV'];return `<div class="lgs${lab?'':' nl'}">`+eqs.map((e,i)=>{const lb=Array.isArray(e)?e[0]:L[i];if(Array.isArray(e))e=e[1];const k=e.indexOf(' = ');return (lab?`<span class="ll">${lb}:</span>`:'')+`<span class="le">${M(e.slice(0,k))}</span><span class="lq">${M('=')}</span><span class="lr">${M(e.slice(k+3))}</span>`;}).join('')+'</div>';};
-const stRow=(r,hid)=>`<div class="st${r[2]?' '+r[2]:''}${r[0]?'':' nof'}"${hid?' hidden':''}>${r[0]?`<div class="sm">${typeof r[0]==='string'&&r[0].startsWith('<canvas')?r[0]:Array.isArray(r[0])?(r[0][0]==='§'?LGS(r[0].slice(1)):LGS(r[0],0)):r[0].split(' &nbsp; und &nbsp; ').map(M).join(' <span class="und">und</span> ')}</div>`:''}<div class="sc">${tf(r[1]||'')}</div></div>`;
+const stRow=(r,hid)=>`<div class="st${r[2]?' '+r[2]:''}${r[0]?'':' nof'}"${hid?' hidden':''}>${r[0]?`<div class="sm">${typeof r[0]==='string'&&/^<(canvas|div)/.test(r[0])?r[0]:Array.isArray(r[0])?(r[0][0]==='§'?LGS(r[0].slice(1)):LGS(r[0],0)):r[0].split(' &nbsp; und &nbsp; ').map(M).join(' <span class="und">und</span> ')}</div>`:''}<div class="sc">${tf(r[1]||'')}</div></div>`;
 /* Beispiel Schritt für Schritt (im ausklappbaren Kasten) */
 const steps=rows=>`<div class="steps">${rows.map((r,i)=>stRow(r,i>0)).join('')}<div class="row stb"><button class="btn sec sm" data-step>nächster Schritt</button><button class="linkbtn" data-all>alle Schritte zeigen</button></div></div>`;
 /* Lösung mit Erklärung: alle Schritte sichtbar */
@@ -684,8 +688,20 @@ const GSH=(cells,lab,ops,tri,ok)=>{const n=cells.length,c0=lab?2:1;let h=`<div c
     r.forEach((v,j)=>{h+=`<span class="gc${j===3?' gr':''}" style="grid-row:${i+1};grid-column:${c0+j}">${v}</span>`;});
     if(ops&&ops[i])h+=`<span class="go" style="grid-row:${i+1};grid-column:${c0+4}">${ops[i]}</span>`;});
   return h+'</div>';};
-const MAT=(rows,ops)=>{const n=rows.length,L=['I','II','III'],lab=n===3,o=ops&&ops.map((x,i)=>x&&x!==L[i]?x:'');
-  return GSH(rows.map(r=>r.map(v=>M(typeof v==='number'?de(v):String(v)))),lab,o&&o.some(Boolean)?o:null,n===3,n===3&&rows[1][0]===0&&rows[2][0]===0&&rows[2][1]===0);};
+/* Gauß-Schema für ein Beispiel Schritt für Schritt. o.show: Stufe, ab der die Tabelle da ist; o.rs: Stufe je Zeile; o.os: Stufe je Umformung;
+   o.tri: Stufe des Dreiecks (weglassen = kein Dreieck); o.box: [[Zeile, Spalte, Stufe], …] eingekastelte Zahlen. Stufe 0 = von Anfang an sichtbar. */
+const GST=(rows,ops,o={})=>{const at=(n,cls='')=>n?` class="${cls}${cls?' ':''}gst" data-gst="${n}"`:(cls?` class="${cls}"`:''),L=['I','II','III'],rs=o.rs||[0,0,0],os=o.os||[0,0,0];
+  let h=`<div class="matbig"${o.show?` data-gsd="${o.show}"`:''}><div class="gs lab">`;
+  if(o.tri!=null)h+=`<div${at(o.tri,'gtri'+(o.ok?' ok':''))} style="grid-row:1/4;grid-column:2/5"></div>`;
+  rows.forEach((r,i)=>{h+=`<span${at(rs[i],'gl')} style="grid-row:${i+1};grid-column:1">${L[i]}</span>`;
+    r.forEach((v,j)=>{const b=(o.box||[]).find(x=>x[0]===i&&x[1]===j);h+=`<span${at(rs[i],'gc'+(j===3?' gr':''))}${b?` data-gbox="${b[2]}"`:''} style="grid-row:${i+1};grid-column:${2+j}">${M(de(v))}</span>`;});
+    if(ops&&ops[i])h+=`<span${at(os[i],'go')} style="grid-row:${i+1};grid-column:6">${ops[i]}</span>`;});
+  return h+'</div></div>';};
+const GX=(n,t)=>`<p class="small gexp" data-gsd="${n}">${t}</p>`,RM=t=>`<span class="rom">${t}</span>`;
+/* Beispiel, dessen Teile in n Vorstufen aufgedeckt werden (data-gst/data-gsd/data-gbox im Text), danach die Rechenzeilen */
+const exG=(t,body,rows,n)=>`<details class="ex"><summary><span class="ico">📝</span> Durchgerechnetes Beispiel: ${t}</summary><div class="exb">${body}<div class="steps" data-gn="${n}">${rows.map(r=>stRow(r,true)).join('')}<div class="row stb"><button class="btn sec sm" data-step>nächster Schritt</button><button class="linkbtn" data-all>alle Schritte zeigen</button></div></div></div></details>`;
+const MAT=(rows,ops,opt={})=>{const n=rows.length,L=['I','II','III'],lab=n===3,o=ops&&ops.map((x,i)=>x&&x!==L[i]?x:'');
+  return GSH(rows.map(r=>r.map(v=>M(typeof v==='number'?de(v):String(v)))),lab,o&&o.some(Boolean)?o:null,n===3&&opt.tri!==false,n===3&&rows[1][0]===0&&rows[2][0]===0&&rows[2][1]===0);};
 
 /* ================= Aufgaben ================= */
 const isT=id=>/^[kf]/.test(id),isKT=id=>/^k/.test(id),isFit=id=>/^f/.test(id);
@@ -748,7 +764,7 @@ function qHTML(id,j,q){const T=isT(id),Z=QZ[id],o=qOff(id),mt=qMeta(Z,j),nx=Z.qs
   else if(q.t==='iv')h+=`${q.sk?`<div class="skstep"><span class="skn">1</span>Löse die zugehörige Gleichung auf deinem Zettel.</div><div class="skstep"><span class="skn">2</span>Skizziere ${q.sk.lab?'den Graphen von '+M(q.sk.lab):'den Graphen'}: Nullstellen setzen, dann die Öffnung wählen.</div>${SKH}<div class="skstep"><span class="skn">3</span>Lies die Lösungsmenge ab.</div>`:''}<div class="fields"><label class="fld grow"><span>${M(q.l||'L =')}</span>${inp(id,j,0,'ivin')}</label>${chk}</div><div class="keys" data-for="in-${id}-${j}-0">${['[',']',';','-∞','∞','∪','ℝ','\\{ }','{ }','⌫'].map(k=>`<button class="key" data-key="${k}">${k==='\\{ }'?'ℝ\\{&nbsp;}':k}</button>`).join('')}</div>${hintDiv(q.hint||HIV)}`;
   else if(q.t==='match')h+=`<div class="mgrid">${q.gs.map((g,i)=>`<figure><figcaption>${'ABCDEF'[i]}</figcaption><canvas class="kcv" data-mg="${i}"></canvas></figure>`).join('')}</div><div class="mrows">${q.eq.map((e,i)=>`<label class="mrow"><span>${e}</span><select id="in-${id}-${j}-${i}"><option value="">–</option>${q.gs.map((g,k)=>`<option>${'ABCDEF'[k]}</option>`).join('')}</select></label>`).join('')}</div>${chk}${hintDiv(q.hint||'Wähle zu jeder Gleichung den passenden Graphen.')}`;
   else if(q.t==='sketch')h+=SKH+`${chk}${hintDiv(q.hint||'Bei einer doppelten Nullstelle setzt du nur einen Punkt. Gibt es keine Nullstelle, setzt du keinen.')}`;
-  else if(q.t==='mat'){let n=0;const cells=q.rows.map(r=>r.c.map(v=>v===null?inp(id,j,n++,'mi','?'):M(de(v))));h+=`<div class="matw">${GSH(cells,q.rows.length===3,q.rows.some(r=>r.op)?q.rows.map(r=>r.op||''):null,q.rows.length===3,false)}${chk}</div>${hintDiv(q.hint||HMAT)}`;}
+  else if(q.t==='mat'){let n=0;const cells=q.rows.map(r=>r.c.map(v=>v===null?inp(id,j,n++,'mi','?'):M(de(v))));h+=`<div class="matw">${GSH(cells,q.rows.length===3,q.rows.some(r=>r.op)?q.rows.map(r=>r.op||''):null,q.rows.length===3&&!q.notri,false)}${chk}</div>${hintDiv(q.hint||HMAT)}`;}
   else h+=`<div class="fields">${q.f.map((f,i)=>`<label class="fld"><span>${LB(f.l)}</span>${inp(id,j,i)}<span>${f.u||''}</span></label>`).join('')}${chk}</div>${hintDiv(q.hint===undefined?HN:q.hint)}`;
   if(hasIn){const K=kbd(q,nIn),p=h.lastIndexOf('<div class="muted small qhint"');h=p>0?h.slice(0,p)+K+h.slice(p):h+K;}
   return h+`<div class="fb" hidden></div><div class="row qbtns"><button class="btn sec sm" data-sol hidden>Lösung anzeigen</button>${T?'':'<button class="btn sec sm" data-redo hidden>↻ Aufgabe neu</button>'}</div></div>`+(mt.part>=0&&!(nx&&nx.grp===q.grp)?'</div>':'');}
@@ -1668,8 +1684,8 @@ k61:{title:'Kurztest 7.1 · Ohne Gauß',qs:[
  {t:'mc',q:`Ist ${M('(2 | 0 | −1)')} eine Lösung dieses Gleichungssystems?${LGS(['x + y + z = 1','x − y = 2','2x + z = 3'])}`,a:3,o:[['Nein, die erste Gleichung ist falsch.','2 + 0 − 1 = 1 stimmt.'],['Nein, die zweite Gleichung ist falsch.','2 − 0 = 2 stimmt.'],['Nein, die dritte Gleichung ist falsch.','4 − 1 = 3 stimmt.'],['Ja','']],e:'Alle drei Gleichungen sind erfüllt.'}]},
 
 u62a:{title:'Übung · Gauß-Schema aufstellen',lvl:'Basis',qs:[
- {t:'mat',q:`Stelle das Gauß-Schema auf (Reihenfolge ${M('x, y, z')}):${LGS(['x + 2z = 5','3y − x = 2','2x + y + z = 7'])}`,rows:[{l:'I',c:[null,null,null,null],a:[1,0,2,5]},{l:'II',c:[null,null,null,null],a:[-1,3,0,2]},{l:'III',c:[null,null,null,null],a:[2,1,1,7]}],
-  w:'Sortiere jede Gleichung nach x, y, z. Ein fehlendes Glied hat den Koeffizienten 0.',e:MAT([[1,0,2,5],[-1,3,0,2],[2,1,1,7]])}]},
+ {t:'mat',notri:1,q:`Stelle das Gauß-Schema auf (Reihenfolge ${M('x, y, z')}):${LGS(['x + 2z = 5','3y − x = 2','2x + y + z = 7'])}`,rows:[{l:'I',c:[null,null,null,null],a:[1,0,2,5]},{l:'II',c:[null,null,null,null],a:[-1,3,0,2]},{l:'III',c:[null,null,null,null],a:[2,1,1,7]}],
+  w:'Sortiere jede Gleichung nach x, y, z. Ein fehlendes Glied hat den Koeffizienten 0.',e:MAT([[1,0,2,5],[-1,3,0,2],[2,1,1,7]],null,{tri:false})}]},
 u62b:{title:'Übung · Gauß-Verfahren Schritt für Schritt',lvl:'Basis',intro:`<p>Löse mit dem Gauß-Verfahren:</p>${LGS(['x + y + z = 2','2x + y − z = 5','−x + 2y + z = 2'])}<div class="matbig">${MAT([[1,1,1,2],[2,1,-1,5],[-1,2,1,2]],['I','II','III'])}</div>`,qs:[
  {t:'mat',lab:'1. Schritt',q:`${M('x')} verschwindet aus II und III. Berechne die neuen Zeilen.`,rows:[{l:'I',c:[1,1,1,2]},{l:'II',c:[null,null,null,null],a:[0,-1,-3,1],op:'II − 2·I'},{l:'III',c:[null,null,null,null],a:[0,3,2,4],op:'III + I'}],e:MAT([[1,1,1,2],[0,-1,-3,1],[0,3,2,4]],['','II − 2·I','III + I'])},
  {t:'mat',lab:'2. Schritt',q:`${M('y')} verschwindet aus III. Berechne die neue Zeile III.`,rows:[{l:'I',c:[1,1,1,2]},{l:'II',c:[0,-1,-3,1]},{l:'III',c:[null,null,null,null],a:[0,0,-7,7],op:'III + 3·II'}],e:MAT([[1,1,1,2],[0,-1,-3,1],[0,0,-7,7]],['','','III + 3·II'])+' Stufenform erreicht.'},
@@ -2316,13 +2332,25 @@ const SECS2=[
  <p>Sortiere jede Gleichung nach ${M('x, y, z')}. In das Schema kommen nur die Koeffizienten, rechts vom Strich die rechte Seite. Fehlt eine Variable, steht dort ${M('0')}.</p>
  ${ex('Schema',`${LGS(['x + y + z = 6','3y + 2x + z = 11','x + 2z − y = 5'])}`,[
   ['2x + 3y + z = 11','II sortieren'],
-  ['x − y + 2z = 5','III sortieren']],`<div class="matbig">${MAT([[1,1,1,6],[2,3,1,11],[1,-1,2,5]],['I','II','III'])}</div>`)}
+  ['x − y + 2z = 5','III sortieren'],
+  [`<div class="matbig">${MAT([[1,1,1,6],[2,3,1,11],[1,-1,2,5]],['I','II','III'],{tri:false})}</div>`,'Schema: nur die Koeffizienten, rechts vom Strich die rechte Seite']])}
  ${quiz('u62a')}`)}
  ${typ('C','Systematisch zur Stufenform',`
  ${merke('So schreibst du die Umformung',`<p>Die Umformung steht rechts vom Gleichungssystem, in der Zeile, die ersetzt wird. ${M('II − 2·I')} rechts neben Zeile II heißt: Die neue Zeile II ist die alte Zeile II minus zweimal Zeile I.</p>`)}
- <p><b>Ziel ist die Stufenform:</b> Im farbig markierten Dreieck links unten sollen überall Nullen stehen. Sobald das erreicht ist, wird das Dreieck grün. Dann setzt du von unten nach oben ein, und das Gleichungssystem ist gelöst.</p>
+ <p><b>Ziel ist die Stufenform:</b> Im farbig markierten Dreieck links unten sollen überall Nullen stehen. Sobald das erreicht ist, kann man von unten nach oben die Gleichungen lösen und damit alle Unbekannten bestimmen.</p>
  <p>1. Mit Zeile I verschwindet ${M('x')} aus II und III. &nbsp; 2. Mit der neuen Zeile II verschwindet ${M('y')} aus III. &nbsp; 3. Von unten nach oben einsetzen.</p>
- ${ex('Gauß-Verfahren',`<div class="matbig">${MAT([[1,1,1,6],[2,3,1,11],[1,-1,2,5]],['I','II','III'])}</div><p class="small">1. Schritt: ${M('x')} verschwindet aus II und III.</p><div class="matbig">${MAT([[1,1,1,6],[0,1,-1,-1],[0,-2,1,-1]],['','II − 2·I','III − I'])}</div><p class="small">2. Schritt: ${M('y')} verschwindet aus III. Stufenform erreicht.</p><div class="matbig">${MAT([[1,1,1,6],[0,1,-1,-1],[0,0,-1,-3]],['','','III + 2·II'])}</div><p class="small">3. Schritt: von unten nach oben einsetzen.</p>`,[['−z = −3 ⇒ z = 3','aus Zeile III. Dann z in Zeile II einsetzen.'],['y − 3 = −1 ⇒ y = 2','y und z in Zeile I einsetzen'],['x + 2 + 3 = 6 ⇒ x = 1',''],['L = \\{(1 | 2 | 3)\\}','Probe in allen drei Gleichungen']])}
+ ${exG('Gauß-Verfahren',`${GST([[1,1,1,6],[2,3,1,11],[1,-1,2,5]],null,{tri:1,box:[[1,0,2],[2,0,2]]})}
+  ${GX(1,'Im farbig markierten Dreieck sollen Nullen erzeugt werden.')}
+  ${GX(2,'Im ersten Schritt kann man aber nur die beiden Nullen in der ersten Spalte erzeugen (eingekastelt).')}
+  ${GST([[1,1,1,6],[0,1,-1,-1],[0,-2,1,-1]],['','II − 2·I','III − I'],{show:3,rs:[3,5,7],os:[0,4,6],tri:7,box:[[2,1,9]]})}
+  ${GX(3,'Die erste Zeile wird unverändert abgeschrieben.')}
+  ${GX(4,'Die '+M('2')+' in Zeile '+RM('II')+' fällt weg, wenn wir '+RM('II − 2·I')+' rechnen.')}
+  ${GX(6,'Die '+M('1')+' unten links fällt weg, wenn wir '+RM('III − I')+' rechnen.')}
+  ${GST([[1,1,1,6],[0,1,-1,-1],[0,0,-1,-3]],['','','III + 2·II'],{show:8,rs:[8,8,11],os:[0,0,10],tri:11,ok:1})}
+  ${GX(8,'Zeile '+RM('I')+' und '+RM('II')+' werden unverändert abgeschrieben.')}
+  ${GX(9,'Jetzt fehlt nur noch eine Null (eingekastelt). Diese erhalten wir, indem wir die 2. und 3. Zeile verrechnen. Die erste Zeile wird in diesem Schritt nie verwendet!')}
+  ${GX(10,'Die '+M('−2')+' fällt weg, wenn wir '+RM('III + 2·II')+' rechnen.')}
+  ${GX(11,'Stufenform erreicht. Jetzt kann von unten nach oben, Zeile für Zeile, aufgelöst werden.')}`,[['−z = −3 ⇒ z = 3','aus Zeile III. Dann z in Zeile II einsetzen.'],['y − 3 = −1 ⇒ y = 2','y und z in Zeile I einsetzen'],['x + 2 + 3 = 6 ⇒ x = 1',''],['L = \\{(1 | 2 | 3)\\}','Probe in allen drei Gleichungen']],11)}
  ${ZETTEL}
  ${quiz('u62b')}${more('u62bw')}`)}
  ${kt('k62')}`},
@@ -2489,7 +2517,10 @@ $('#menu').onclick=()=>$('#app').classList.add('open');$('#ovl').onclick=()=>$('
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
   if(t.dataset.design){setDesign(t.dataset.design);return;}
   if(t.dataset.go!=null){show(+t.dataset.go,t.dataset.anchor);return;}
-  if('step' in t.dataset||'all' in t.dataset){const st=t.closest('.steps'),h=$$('.st[hidden]',st);if('all' in t.dataset)h.forEach(x=>x.hidden=false);else if(h[0])h[0].hidden=false;if($$('.st[hidden]',st).length===0)t.closest('.stb').hidden=true;stageFig(st);fbLater();return;}
+  if('step' in t.dataset||'all' in t.dataset){const st=t.closest('.steps'),h=$$('.st[hidden]',st),gn=+(st.dataset.gn||0);let gc=+(st.dataset.gc||0);
+    if('all' in t.dataset){gc=gn;h.forEach(x=>x.hidden=false);}else if(gc<gn)gc++;else if(h[0])h[0].hidden=false;
+    if(gn){st.dataset.gc=gc;const ex=st.closest('.exb');$$('[data-gst],[data-gsd]',ex).forEach(e=>e.classList.toggle('on',+(e.dataset.gst||e.dataset.gsd)<=gc));$$('[data-gbox]',ex).forEach(e=>e.classList.toggle('bx',+e.dataset.gbox<=gc));}
+    if(gc>=gn&&$$('.st[hidden]',st).length===0)t.closest('.stb').hidden=true;stageFig(st);fbLater();return;}
   if(t.classList.contains('kk')){kbPress(t);return;}
   if(t.hasAttribute('data-kbt')){const el=t.closest('.q');el._kb=!(el._kb===true);const ae=document.activeElement;if(TOUCH&&ae&&ae.blur&&el.contains(ae))ae.blur();applyKB(el.parentNode);const i=(el._li&&!el._li.disabled)?el._li:$('input:not(:disabled)',el);if(i){i.focus();el._li=i;}return;}
   if(t.classList.contains('key')){const inp=document.getElementById(t.parentNode.dataset.for);if(!inp||inp.disabled)return;const k=t.dataset.key,s=inp.selectionStart??inp.value.length,e=inp.selectionEnd??s;let ins=k,back=0;
