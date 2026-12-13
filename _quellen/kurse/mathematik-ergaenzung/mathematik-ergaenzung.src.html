@@ -699,6 +699,7 @@ const GST=(rows,ops,o={})=>{const at=(n,cls='')=>n?` class="${cls}${cls?' ':''}g
     r.forEach((v,j)=>{const b=(o.box||[]).find(x=>x[0]===i&&x[1]===j);h+=`<span${at(rs[i],'gc'+(j===3?' gr':''))}${b?` data-gbox="${b[2]}"`:''} style="grid-row:${i+1};grid-column:${2+j}">${M(de(v))}</span>`;});
     if(ops&&ops[i])h+=`<span${at(os[i],'go')} style="grid-row:${i+1};grid-column:6">${ops[i]}</span>`;});
   return h+'</div></div>';};
+const stRowG=(r,n)=>stRow(r,false).replace('<div class="st','<div'+(n?` data-gsd="${n}"`:'')+' class="st');
 const GX=(n,t)=>`<p class="small gexp" data-gsd="${n}">${t}</p>`,RM=t=>`<span class="rom">${t}</span>`;
 /* Beispiel, dessen Teile in n Vorstufen aufgedeckt werden (data-gst/data-gsd/data-gbox im Text), danach die Rechenzeilen */
 const exG=(t,body,rows,n)=>`<details class="ex"><summary><span class="ico">📝</span> Durchgerechnetes Beispiel: ${t}</summary><div class="exb">${body}<div class="steps" data-gn="${n}">${rows.map(r=>stRow(r,true)).join('')}<div class="row stb"><button class="btn sec sm" data-step>nächster Schritt</button><button class="linkbtn" data-all>alle Schritte zeigen</button></div></div></div></details>`;
@@ -2376,7 +2377,7 @@ const SECS2=[
  ${kt('k63')}`},
 
 /* ---------- 7.1 ---------- */
-{t:'mit Scheitelpunkt oder Nullstellen',n:'8.1',min:50,q:'k71',grp:'8 · Funktionsgleichungen',h:()=>`
+{t:'mit Scheitel oder Nullstellen',n:'8.1',min:50,q:'k71',grp:'8 · Funktionsgleichungen',h:()=>`
  ${secHead('8.1','Abschnitt 8 · Funktionsgleichungen aufstellen','Scheitelpunkt oder Nullstellen gegeben')}
  <p>Hier lernst du, wie man die Funktionsgleichung einer quadratischen Funktion aufstellt, wenn entweder der Scheitelpunkt oder die Nullstellen gegeben sind. In beiden Fällen wird ein weiterer Punkt auf der Parabel benötigt, um ${M(Ka('a'))} zu bestimmen. Dauer etwa 50 Minuten.</p>
  ${fit(7,'f7')}
@@ -2409,13 +2410,29 @@ const SECS2=[
 /* ---------- 7.2 ---------- */
 {t:'mit 3 Punkten',n:'8.2',min:55,q:'k72',h:()=>`
  ${secHead('8.2','Abschnitt 8 · Funktionsgleichungen aufstellen','Drei Punkte gegeben')}
- <p>Sind weder Scheitelpunkt noch Nullstellen bekannt, stellst du mit drei Punkten ein Gleichungssystem für ${M(Ka('a'))}, ${M(Kb('b'))} und ${M(Kc('c'))} auf. Dauer etwa 55 Minuten.</p>
+ ${merke('Drei Punkte gegeben',`<p>Sind weder Scheitelpunkt noch Nullstellen bekannt, stellst du mit drei Punkten ein Gleichungssystem für ${M(Ka('a'))}, ${M(Kb('b'))} und ${M(Kc('c'))} auf und löst es mit dem Gauß-Verfahren.</p>`)}
+ <p>Dauer etwa 55 Minuten.</p>
  ${typ('B','Funktionsgleichung durch drei Punkte',`
- <p>Setze jeden Punkt in ${M('f(x) = '+Ka('a')+'x² + '+Kb('b')+'x + '+Kc('c'))} ein. Liegt ein Punkt auf der y-Achse, kennst du ${M(Kc('c'))} sofort.</p>
- ${ex(M('A(1 | −5)')+', '+M('B(2 | −9)')+', '+M('C(−1 | −15)'),'<p>Gesucht ist die Funktionsgleichung der Parabel durch die drei Punkte.</p>',[
-  [Ka('a')+' + '+Kb('b')+' + '+Kc('c')+' = −5','I: '+SE('A','1','−5')],
-  ['4'+Ka('a')+' + 2'+Kb('b')+' + '+Kc('c')+' = −9','II: '+SE('B','2','−9')],
-  [Ka('a')+' − '+Kb('b')+' + '+Kc('c')+' = −15','III: '+SE('C','−1','−15')+' Dabei ist (−1)² = 1.']],`<div class="matbig">${MAT([[1,1,1,-5],[4,2,1,-9],[1,-1,1,-15]],['','II − 4·I','III − I'])}</div><div class="matbig">${MAT([[1,1,1,-5],[0,-2,-3,11],[0,-2,0,-10]])}</div>${steps([['−2'+Kb('b')+' = −10 ⇒ '+Kb('b')+' = 5','aus Zeile III. Dann b in Zeile II einsetzen.'],['−10 − 3'+Kc('c')+' = 11 ⇒ '+Kc('c')+' = −7','b und c in Zeile I einsetzen'],[Ka('a')+' + 5 − 7 = −5 ⇒ '+Ka('a')+' = −3','a, b und c in die allgemeine Form einsetzen'],['f(x) = −3x² + 5x − 7','']])}`)}
+ <p>Setze jeden Punkt in ${M('f(x) = '+Ka('a')+'x² + '+Kb('b')+'x + '+Kc('c'))} ein. Liegt ein Punkt auf der y-Achse, kennst du ${M(Kc('c'))} sofort (da ${M('x = 0')} ist).</p>
+ ${exG(M('A(1 | −5)')+', '+M('B(2 | −9)')+', '+M('C(−1 | −15)'),`<p>Gesucht ist die Funktionsgleichung der Parabel durch die drei Punkte.</p>
+  <div class="steps flat">${stRowG([Ka('a')+' + '+Kb('b')+' + '+Kc('c')+' = −5','I: '+SE('A','1','−5')],0)}${stRowG(['4'+Ka('a')+' + 2'+Kb('b')+' + '+Kc('c')+' = −9','II: '+SE('B','2','−9')],1)}${stRowG([Ka('a')+' − '+Kb('b')+' + '+Kc('c')+' = −15','III: '+SE('C','−1','−15')+' Dabei ist (−1)² = 1.'],2)}</div>
+  ${GST([[1,1,1,-5],[4,2,1,-9],[1,-1,1,-15]],['','II − 4·I','III − I'],{show:3,os:[0,7,9],tri:4,box:[[1,0,5],[2,0,5]]})}
+  ${GX(3,'Die Koeffizienten von '+M(Ka('a'))+', '+M(Kb('b'))+', '+M(Kc('c'))+' und die rechte Seite kommen ins Gauß-Schema.')}
+  ${GX(4,'Im farbig markierten Dreieck sollen Nullen erzeugt werden.')}
+  ${GX(5,'Im ersten Schritt kann man aber nur die beiden Nullen in der ersten Spalte erzeugen (eingekastelt).')}
+  ${GST([[1,1,1,-5],[0,-2,-3,11],[0,-2,0,-10]],['','','III − II'],{show:6,rs:[6,8,10],os:[0,0,13],tri:10,box:[[2,1,12]]})}
+  ${GX(6,'Die erste Zeile wird unverändert abgeschrieben.')}
+  ${GX(7,'Die '+M('4')+' in Zeile '+RM('II')+' fällt weg, wenn wir '+RM('II − 4·I')+' rechnen.')}
+  ${GX(9,'Die '+M('1')+' unten links fällt weg, wenn wir '+RM('III − I')+' rechnen.')}
+  ${GST([[1,1,1,-5],[0,-2,-3,11],[0,0,3,-21]],null,{show:11,rs:[11,11,14],tri:14,ok:1})}
+  ${GX(11,'Zeile '+RM('I')+' und '+RM('II')+' werden unverändert abgeschrieben.')}
+  ${GX(12,'Jetzt fehlt nur noch eine Null (eingekastelt). Diese erhalten wir, indem wir die 2. und 3. Zeile verrechnen. Die erste Zeile wird in diesem Schritt nie verwendet!')}
+  ${GX(13,'Die '+M('−2')+' fällt weg, wenn wir '+RM('III − II')+' rechnen.')}
+  ${GX(14,'Stufenform erreicht. Jetzt kann von unten nach oben, Zeile für Zeile, aufgelöst werden.')}`,[
+  ['3'+Kc('c')+' = −21 ⇒ '+Kc('c')+' = −7','aus Zeile III. Dann c in Zeile II einsetzen.'],
+  ['−2'+Kb('b')+' − 3·(−7) = 11 ⇒ '+Kb('b')+' = 5','b und c in Zeile I einsetzen'],
+  [Ka('a')+' + 5 − 7 = −5 ⇒ '+Ka('a')+' = −3','a, b und c in die allgemeine Form einsetzen'],
+  ['f(x) = −3x² + 5x − 7','']],14)}
  ${ZETTEL}
  ${quiz('u72a')}${more('u72aw')}`)}
  ${kt('k72')}`}
