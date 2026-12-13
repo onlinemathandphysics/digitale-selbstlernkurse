@@ -513,7 +513,7 @@ const mathText=tx=>{const toks=tx.split(/(\s+)/);let out='',run=[];
 /* Umformungsangaben wie „| − x − 3“ oder „| : 2 bzw. | · 1/2“ als Formel setzen */
 const OPRE=/(\|\s?[:·+−]\s?(?:\(−?\d+(?:,\d+)?(?:\/\d+)?\)|−?\d+(?:,\d+)?(?:\/\d+)?(?:x²|x)?|x²|x)(?:\s?[+−]\s?(?:\d+(?:,\d+)?(?:\/\d+)?(?:x²|x)?|x²|x))*)/;
 /* Zeilen mit römischen Nummern („II − 2·I“, „Zeile III“) aufrecht setzen, nicht als kursive Variable */
-const ROMRE=/((?<![A-Za-zÄÖÜäöüß])(?:\d·)?(?:III|II|I)(?:\s?[+−]\s?(?:\d·)?(?:III|II|I))*(?![A-Za-zäöüß]))/;
+const ROMRE=/((?<![A-Za-zÄÖÜäöüß])(?:\d·)?(?:III|II|I)'?(?:\s?[+−]\s?(?:\d·)?(?:III|II|I)'?)*(?![A-Za-zäöüß]))/;
 const romText=p=>p.split(ROMRE).map((q,i)=>i%2?`<span class="rom">${q}</span>`:mathText(q)).join('');
 const opText=p=>p.split(OPRE).map((q,i)=>i%2?M(fracs(q)):romText(q)).join('');
 const tf=s=>{if(!s||typeof s!=='string'||/Schreibweise|katex/.test(s))return s;return s.split(/(<\/?[a-zA-Z][^>]*>)/).map((p,i)=>i%2?p:opText(p)).join('');};
@@ -619,7 +619,7 @@ function kplot(cv,sp){const[x0,x1]=sp.x,[y0,y1]=sp.y,ratio=(x1-x0)/(y1-y0);
   if(sp.reg)sp.reg.filter(R=>kVis(R,sp)).forEach(R=>{c.fillStyle=tk(R.col);c.globalAlpha=(R.al||.16)*ease(kPr(R));c.fillRect(X(R.a),0,X(R.b)-X(R.a),h);c.globalAlpha=1;});
   /* Raster */
   if(sp.half){c.strokeStyle=tk('--grid');c.globalAlpha=.55;c.lineWidth=1;c.setLineDash([1.5,3]);c.beginPath();for(let k=Math.ceil(x0*2);k<=x1*2;k++){if(k%2===0)continue;const p=Math.round(X(k/2))+.5;c.moveTo(p,0);c.lineTo(p,h);}for(let k=Math.ceil(y0*2);k<=y1*2;k++){if(k%2===0)continue;const p=Math.round(Y(k/2))+.5;c.moveTo(0,p);c.lineTo(w,p);}c.stroke();c.setLineDash([]);c.globalAlpha=1;}
-  c.strokeStyle=tk('--grid');c.lineWidth=1;c.beginPath();for(let k=Math.ceil(x0);k<=x1;k++){const p=Math.round(X(k))+.5;c.moveTo(p,0);c.lineTo(p,h);}for(let k=Math.ceil(y0);k<=y1;k++){const p=Math.round(Y(k))+.5;c.moveTo(0,p);c.lineTo(w,p);}c.stroke();
+  if(!sp.nogrid){c.strokeStyle=tk('--grid');c.lineWidth=1;c.beginPath();for(let k=Math.ceil(x0);k<=x1;k++){const p=Math.round(X(k))+.5;c.moveTo(p,0);c.lineTo(p,h);}for(let k=Math.ceil(y0);k<=y1;k++){const p=Math.round(Y(k))+.5;c.moveTo(0,p);c.lineTo(w,p);}c.stroke();}
   /* Achsen mit Pfeilspitzen am positiven Ende */
   const ox=Math.round(X(Math.max(x0,Math.min(x1,0))))+.5,oy=Math.round(Y(Math.max(y0,Math.min(y1,0))))+.5;
   c.strokeStyle=c.fillStyle=ax;c.lineWidth=1.6;c.beginPath();c.moveTo(0,oy);c.lineTo(w-3,oy);c.moveTo(ox,h);c.lineTo(ox,3);c.stroke();
@@ -643,9 +643,9 @@ function kplot(cv,sp){const[x0,x1]=sp.x,[y0,y1]=sp.y,ratio=(x1-x0)/(y1-y0);
   const lx=sp.lx||(s<24?2:1),ly=sp.ly||(s<24?2:1);
   /* Punkte auf der x-Achse an ganzen Zahlen: Zahl an der Achse in der Farbe des Punktes, keine zweite Beschriftung */
   const zc={};(sp.pts||[]).filter(p=>kVis(p,sp)&&p.y===0&&Number.isInteger(p.x)&&p.x).forEach(p=>{zc[p.x]=p.col||'--ink';if(p.t&&String(p.t).replace('−','-')===String(p.x))p._nolab=1;});
-  for(let k=Math.ceil(x0);k<=x1;k++){if(!k||k%lx)continue;const px=X(k);if(px<10||px>w-18)continue;c.strokeStyle=ax;c.lineWidth=1.4;c.beginPath();c.moveTo(px,oy-3.5);c.lineTo(px,oy+3.5);c.stroke();lab(de(k),px,oy+(zc[k]?8.5:5),'center','top',zc[k]?tk(zc[k]):ax,{box:false});}
-  for(let k=Math.ceil(y0);k<=y1;k++){if(!k||k%ly)continue;const py=Y(k);if(py<14||py>h-8)continue;c.strokeStyle=ax;c.lineWidth=1.4;c.beginPath();c.moveTo(ox-3.5,py);c.lineTo(ox+3.5,py);c.stroke();lab(de(k),ox-6,py,'right','middle',ax,{box:false});}
-  if(x0<0&&y0<0)lab('0',ox-5,oy+4,'right','top',ax,{box:false});
+  for(let k=Math.ceil(x0);k<=x1;k++){if(!k||k%lx||(sp.xskip&&sp.xskip.includes(k)))continue;const px=X(k);if(px<10||px>w-18)continue;c.strokeStyle=ax;c.lineWidth=1.4;c.beginPath();c.moveTo(px,oy-3.5);c.lineTo(px,oy+3.5);c.stroke();lab(de(k),px,oy+(zc[k]?8.5:5),'center','top',zc[k]?tk(zc[k]):ax,{box:false});}
+  for(let k=Math.ceil(y0);k<=y1&&!sp.noy;k++){if(!k||k%ly)continue;const py=Y(k);if(py<14||py>h-8)continue;c.strokeStyle=ax;c.lineWidth=1.4;c.beginPath();c.moveTo(ox-3.5,py);c.lineTo(ox+3.5,py);c.stroke();lab(de(k),ox-6,py,'right','middle',ax,{box:false});}
+  if(x0<0&&y0<0&&!(sp.xskip&&sp.xskip.includes(0)))lab('0',ox-5,oy+4,'right','top',ax,{box:false});
   lab(sp.xn||'x',w-4,oy-7,'right','bottom',ax,{box:false});lab(sp.yn||'y',ox+9,2,'left','top',ax,{box:false});
   /* Graphen beschriften */
   (sp.fns||[]).filter(F=>kVis(F,sp)&&kPr(F)>=1).forEach(F=>{if(!F.lab)return;const x=F.lx,y=F.f(x),o=offs(F.lpos||'e',10);lab(F.lab,X(x)+o[0],Y(y)+o[1],o[2],o[3],tk(F.col||'--ink'));});
@@ -664,8 +664,8 @@ const qf=(a,xs,ys)=>x=>a*(x-xs)**2+ys;
 const box=(cls,t,h)=>`<div class="box ${cls}"><div class="bt">${t}</div>${h}</div>`;
 const merke=(t,h)=>box('merke','Merke – '+t,h);
 /* Gleichungssysteme untereinander, am Gleichheitszeichen ausgerichtet; lab: I, II, III davor */
-const LGS=(eqs,lab=1)=>{const L=['I','II','III','IV'];return `<div class="lgs${lab?'':' nl'}">`+eqs.map((e,i)=>{const k=e.indexOf(' = ');return (lab?`<span class="ll">${L[i]}:</span>`:'')+`<span class="le">${M(e.slice(0,k))}</span><span class="lq">${M('=')}</span><span class="lr">${M(e.slice(k+3))}</span>`;}).join('')+'</div>';};
-const stRow=(r,hid)=>`<div class="st${r[2]?' '+r[2]:''}${r[0]?'':' nof'}"${hid?' hidden':''}>${r[0]?`<div class="sm">${Array.isArray(r[0])?(r[0][0]==='§'?LGS(r[0].slice(1)):LGS(r[0],0)):r[0].split(' &nbsp; und &nbsp; ').map(M).join(' <span class="und">und</span> ')}</div>`:''}<div class="sc">${tf(r[1]||'')}</div></div>`;
+const LGS=(eqs,lab=1)=>{const L=['I','II','III','IV'];return `<div class="lgs${lab?'':' nl'}">`+eqs.map((e,i)=>{const lb=Array.isArray(e)?e[0]:L[i];if(Array.isArray(e))e=e[1];const k=e.indexOf(' = ');return (lab?`<span class="ll">${lb}:</span>`:'')+`<span class="le">${M(e.slice(0,k))}</span><span class="lq">${M('=')}</span><span class="lr">${M(e.slice(k+3))}</span>`;}).join('')+'</div>';};
+const stRow=(r,hid)=>`<div class="st${r[2]?' '+r[2]:''}${r[0]?'':' nof'}"${hid?' hidden':''}>${r[0]?`<div class="sm">${typeof r[0]==='string'&&r[0].startsWith('<canvas')?r[0]:Array.isArray(r[0])?(r[0][0]==='§'?LGS(r[0].slice(1)):LGS(r[0],0)):r[0].split(' &nbsp; und &nbsp; ').map(M).join(' <span class="und">und</span> ')}</div>`:''}<div class="sc">${tf(r[1]||'')}</div></div>`;
 /* Beispiel Schritt für Schritt (im ausklappbaren Kasten) */
 const steps=rows=>`<div class="steps">${rows.map((r,i)=>stRow(r,i>0)).join('')}<div class="row stb"><button class="btn sec sm" data-step>nächster Schritt</button><button class="linkbtn" data-all>alle Schritte zeigen</button></div></div>`;
 /* Lösung mit Erklärung: alle Schritte sichtbar */
@@ -1059,6 +1059,24 @@ FIG.nl=(cv,o)=>{const g=setup(cv);if(!g)return;const{c,w,h}=g,[x0,x1]=o.r,X=x=>1
     if(p.a<x0-.5){c.fillStyle=col;c.beginPath();c.moveTo(X(a)-8,oy);c.lineTo(X(a)+4,oy-7);c.lineTo(X(a)+4,oy+7);c.closePath();c.fill();}
     if(p.b>x1+.5){c.fillStyle=col;c.beginPath();c.moveTo(X(b)+8,oy);c.lineTo(X(b)-4,oy-7);c.lineTo(X(b)-4,oy+7);c.closePath();c.fill();}
     [[p.a,p.ca],[p.b,p.cb]].forEach(([v,cl])=>{if(!isFinite(v)||v<x0-.5||v>x1+.5)return;c.beginPath();c.arc(X(v),oy,7,0,7);c.fillStyle=cl?col:tk('--soft');c.fill();c.lineWidth=2.6;c.strokeStyle=col;c.stroke();});});};
+
+/* ---------- Skizze für Lösungen von Ungleichungen: Parabel aus p=[a,b,c], Nullstellen z, markierter Bereich je nach Zeichen k.
+   y-Richtung gestaucht (Skizze), deshalb ohne Zahlen an der y-Achse und ohne Raster. ---------- */
+FIG.skz=(cv,o)=>{const[a,b,c]=o.p,f=x=>a*x*x+b*x+c,xs=-b/(2*a),ys=f(xs),z=(o.z||[]).slice().sort((u,v)=>u-v),zz=z.length?z:[xs];
+  let x0=Math.min(-1,Math.floor(Math.min(xs,...zz)-1.3)),x1=Math.max(1,Math.ceil(Math.max(xs,...zz)+1.3));
+  const ky=2.2/Math.max(Math.abs(ys),Math.abs(a)*2.25),V=ys*ky,g=x=>f(x)*ky,up=a>0,ex=Math.max(1.6,Math.abs(V)*.8);
+  const y0=up?Math.min(0,V)-.9:Math.min(0,V)-ex,y1=up?Math.max(0,V)+ex:Math.max(0,V)+.9;
+  const col=C4[o.k][0],incl=o.k==='ge'||o.k==='le',pos=o.k==='gt'||o.k==='ge';let bd=[];
+  if(z.length===2)bd=(pos!==up)?[[z[0],z[1]]]:[[x0-1,z[0]],[z[1],x1+1]];
+  else if(z.length===1)bd=(pos===up)?[[x0-1,x1+1]]:[];
+  else bd=(pos===up)?[[x0-1,x1+1]]:[];
+  const T=(up?y1:y0)*.55,lx=Math.min(x1-.9,xs+Math.sqrt(Math.max(0,(T/ky-ys)/a)));/* Beschriftung am rechten Ast, gut weg von der x-Achse */
+  /* nicht ganzzahlige Nullstellen werden unter der Achse beschriftet; ganze Zahlen in der Nähe dann nicht */
+  const xskip=[];z.filter(v=>!Number.isInteger(v)).forEach(v=>{for(let k=Math.floor(v-.8);k<=v+.8;k++)if(Math.abs(k-v)<.8)xskip.push(k);});
+  kplot(cv,{x:[x0,x1],y:[y0,y1],noy:1,nogrid:1,xskip,maxw:o.w||340,maxh:230,
+    fns:[{f:g,lab:o.lab||'G_f',lx,lpos:'e'}],reg:bd.map(([u,v])=>({a:u,b:v,col,al:.14})),xband:bd.map(([u,v])=>({a:u,b:v,col})),
+    pts:z.map((v,i)=>({x:v,y:0,col:z.length===1?'#2a6fdb':['#2a6fdb','#f07a1a'][i],hollow:!incl,t:Number.isInteger(v)?null:(o.zl?o.zl[i]:de(v)),pos:'s',d:10}))});};
+const SKZ=o=>pic('skz',o,'kcv skz');
 
 /* ---------- Ballwurfmaschine im Tennisfeld, Seitenansicht ---------- */
 FIG.tennis=(cv,o)=>{const g=setup(cv);if(!g)return;const{c,w,h}=g,sm=w<520,f=x=>o.a*x*x+o.b*x+o.c,xe=o.xe;
@@ -1569,6 +1587,7 @@ const S3=(a,auf)=>[Ka('a')+' = '+a+(auf?' > 0':' < 0'),'3. Die Parabel ist nach 
 const S4=(k,wo,ref)=>'4. Zurück zur Ungleichung: Gesucht ist der Bereich, in dem die Parabel '+R4(k,{gt:'oberhalb',ge:'nicht unterhalb',lt:'unterhalb',le:'nicht oberhalb'}[k])+({ge:' (oberhalb oder auf)',le:' (unterhalb oder auf)'}[k]||'')+' '+(ref||'der <span class="mw">x-Achse</span>')+' verläuft. Das ist '+wo+'.';
 const S5=(k,extra)=>'5. Die Grenzen gehören '+(k==='ge'||k==='le'?'':'nicht ')+'dazu wegen '+K4(k,'','')+' ('+ZW[k]+').'+(extra?' '+extra:'');
 const UND=' &nbsp; und &nbsp; ';
+const D1=(t,fg=1)=>'Vor dem Ungleichheitszeichen steht die Differenzfunktion '+M('d(x) = '+t)+'. Skizziert wird ihr Graph '+M('G_d')+(fg?', nicht '+M('G_f')+' und '+M('G_g'):'')+'.';
 const isQuad0=(f,z1,z2,sg)=>{const a=(f(1)+f(-1)-2*f(0))/2;return Math.abs(a)>1e-9&&Math.sign(a)===sg&&[-2.7,.3,1.9,4.4].every(x=>Math.abs(f(x)-a*(x-z1)*(x-z2))<1e-6);};
 Object.assign(QZ,{
 /* ======================= Abschnitt 5 ======================= */
@@ -1588,18 +1607,18 @@ u51aw:{title:'Weitere Übungen · Intervalle',lvl:'Vertiefung',qs:[
  {t:'iv',q:`Schreibe als Lösungsmenge: alle ${M('x')} mit ${M('x ≤ −'+fr(3,4))} oder ${M('x > '+fr(1,2))}.`,L:']-∞;-3/4]∪]1/2;∞[',hint:'Brüche als <strong>3/4</strong>. '+HIV,e:M(']−∞; −'+fr(3,4)+'] ∪ ]'+fr(1,2)+'; ∞[')}]},
 u51b:{title:'Übungen · Ungleichungen mit einer Funktion',lvl:'Basis',qs:[
  {t:'iv',q:`Löse ${M('x² − 4 > 0')}.`,L:']-∞;-2[∪]2;∞[',sk:{o:'up',z:[-2,2]},w:'> 0 heißt: Wo liegt der Graph oberhalb der x-Achse?',
-  e:sol([['x² − 4 = 0',S1('gt',M('| + 4'))],['x² = 4','2. Nullstellen: Wurzel ziehen (kein '+M(Kb('b'))+' vorhanden, keine Lösungsformel nötig)'],[X1('x_1 = −2')+UND+X2('x_2 = 2'),'Nullstellen'],S3('1',1),['x² − 4 > 0',S4('gt','links von '+M('−2')+' und rechts von '+M('2'))],['L = ]−∞; −2[ ∪ ]2; ∞[',S5('gt')]])},
+  e:sol([['x² − 4 = 0',S1('gt',M('| + 4'))],['x² = 4','2. Nullstellen: Wurzel ziehen (kein '+M(Kb('b'))+' vorhanden, keine Lösungsformel nötig)'],[X1('x_1 = −2')+UND+X2('x_2 = 2'),'Nullstellen'],S3('1',1),['x² − 4 > 0',S4('gt','links von '+M('−2')+' und rechts von '+M('2'))],[SKZ({p:[1,0,-4],z:[-2,2],k:'gt'}),''],['L = ]−∞; −2[ ∪ ]2; ∞[',S5('gt')]])},
  {t:'iv',q:`Löse ${M('−x² + x + 6 ≥ 0')}.`,L:'[-2;3]',sk:{o:'down',z:[-2,3]},
-  e:sol([['−x² + x + 6 = 0',S1('ge')],['x_1,2 = '+fr('−1 ± '+rt('1 + 24'),'−2')+' = '+fr('−1 ± 5','−2'),'2. Lösungsformel, einmal mit +, einmal mit −'],[X1('x_1 = −2')+UND+X2('x_2 = 3'),'Nullstellen'],S3('−1',0),['−x² + x + 6 ≥ 0',S4('ge','zwischen den Nullstellen')],['L = [−2; 3]',S5('ge')]])},
+  e:sol([['−x² + x + 6 = 0',S1('ge')],['x_1,2 = '+fr('−1 ± '+rt('1 + 24'),'−2')+' = '+fr('−1 ± 5','−2'),'2. Lösungsformel, einmal mit +, einmal mit −'],[X1('x_1 = −2')+UND+X2('x_2 = 3'),'Nullstellen'],S3('−1',0),['−x² + x + 6 ≥ 0',S4('ge','zwischen den Nullstellen')],[SKZ({p:[-1,1,6],z:[-2,3],k:'ge'}),''],['L = [−2; 3]',S5('ge')]])},
  {t:'iv',q:`Löse ${M('x² + 2x − 8 < 0')}.`,L:']-4;2[',sk:{o:'up',z:[-4,2]},
-  e:sol([['x² + 2x − 8 = 0',S1('lt')],['x_1,2 = '+fr('−2 ± '+rt('4 + 32'),'2')+' = '+fr('−2 ± 6','2'),'2. Lösungsformel, einmal mit +, einmal mit −'],[X1('x_1 = −4')+UND+X2('x_2 = 2'),'Nullstellen'],S3('1',1),['x² + 2x − 8 < 0',S4('lt','zwischen den Nullstellen')],['L = ]−4; 2[',S5('lt')]])}]},
+  e:sol([['x² + 2x − 8 = 0',S1('lt')],['x_1,2 = '+fr('−2 ± '+rt('4 + 32'),'2')+' = '+fr('−2 ± 6','2'),'2. Lösungsformel, einmal mit +, einmal mit −'],[X1('x_1 = −4')+UND+X2('x_2 = 2'),'Nullstellen'],S3('1',1),['x² + 2x − 8 < 0',S4('lt','zwischen den Nullstellen')],[SKZ({p:[1,2,-8],z:[-4,2],k:'lt'}),''],['L = ]−4; 2[',S5('lt')]])}]},
 u51bw:{title:'Weitere Übungen · Ungleichungen mit einer Funktion',lvl:'Vertiefung',qs:[
- {t:'iv',q:`Löse ${M('x² − 6x + 9 > 0')}.`,L:'ℝ\\{3}',sk:{o:'up',z:[3]},w:'Bei der doppelten Nullstelle berührt der Graph die x-Achse nur.',e:sol([['x² − 6x + 9 = 0',S1('gt')],['x_1,2 = '+fr('6 ± '+rt('36 − 36'),'2')+' = '+fr('6 ± 0','2'),'2. Lösungsformel: Unter der Wurzel steht 0.'],[X1('x = 3'),'doppelte Nullstelle: Die Parabel berührt die <span class="mw">x-Achse</span> nur.'],S3('1',1),['x² − 6x + 9 > 0',S4('gt','überall außer bei '+M('x = 3'))],['L = ℝ ∖ \\{3\\}','5. Die Stelle '+M('3')+' gehört nicht dazu wegen '+K4('gt','','')+' (größer).']])},
- {t:'iv',q:`Löse ${M('x² + 1 < 0')}.`,L:'{}',sk:{o:'up',z:[]},e:sol([['x² + 1 = 0',S1('lt',M('| − 1'))],['x² = −1','2. Nullstellen: Ein Quadrat ist nie negativ, es gibt keine Nullstelle.'],S3('1',1),['x² + 1 < 0',S4('lt','nirgends: Die Parabel liegt ganz oberhalb der <span class="mw">x-Achse</span>')],['L = \\{ \\}','5. Es gibt keine Lösung.']])},
- {t:'iv',q:`Löse ${M('2x² ≥ 8x')}.`,L:']-∞;0]∪[4;∞[',sk:{o:'up',z:[0,4],lab:'2x² − 8x'},e:sol([['2x² ≥ 8x','Alles auf eine Seite: '+M('| − 8x')+'.'],['2x² − 8x ≥ 0',''],['2x² − 8x = 0',S1('ge','ausklammern (kein '+M(Kc('c'))+' vorhanden)')],['2x·(x − 4) = 0','2. Nullstellen: Ein Produkt ist 0, wenn ein Faktor 0 ist.'],[X1('x_1 = 0')+UND+X2('x_2 = 4'),'Nullstellen'],S3('2',1),['2x² − 8x ≥ 0',S4('ge','links von '+M('0')+' und rechts von '+M('4'))],['L = ]−∞; 0] ∪ [4; ∞[',S5('ge')]])},
+ {t:'iv',q:`Löse ${M('x² − 6x + 9 > 0')}.`,L:'ℝ\\{3}',sk:{o:'up',z:[3]},w:'Bei der doppelten Nullstelle berührt der Graph die x-Achse nur.',e:sol([['x² − 6x + 9 = 0',S1('gt')],['x_1,2 = '+fr('6 ± '+rt('36 − 36'),'2')+' = '+fr('6 ± 0','2'),'2. Lösungsformel: Unter der Wurzel steht 0.'],[X1('x = 3'),'doppelte Nullstelle: Die Parabel berührt die <span class="mw">x-Achse</span> nur.'],S3('1',1),['x² − 6x + 9 > 0',S4('gt','überall außer bei '+M('x = 3'))],[SKZ({p:[1,-6,9],z:[3],k:'gt'}),''],['L = ℝ ∖ \\{3\\}','5. Die Stelle '+M('3')+' gehört nicht dazu wegen '+K4('gt','','')+' (größer).']])},
+ {t:'iv',q:`Löse ${M('x² + 1 < 0')}.`,L:'{}',sk:{o:'up',z:[]},e:sol([['x² + 1 = 0',S1('lt',M('| − 1'))],['x² = −1','2. Nullstellen: Ein Quadrat ist nie negativ, es gibt keine Nullstelle.'],S3('1',1),['x² + 1 < 0',S4('lt','nirgends: Die Parabel liegt ganz oberhalb der <span class="mw">x-Achse</span>')],[SKZ({p:[1,0,1],z:[],k:'lt'}),''],['L = \\{ \\}','5. Es gibt keine Lösung.']])},
+ {t:'iv',q:`Löse ${M('2x² ≥ 8x')}.`,L:']-∞;0]∪[4;∞[',sk:{o:'up',z:[0,4],lab:'2x² − 8x'},e:sol([['2x² ≥ 8x','Alles auf eine Seite: '+M('| − 8x')+'.'],['2x² − 8x ≥ 0',''],['2x² − 8x = 0',S1('ge','ausklammern (kein '+M(Kc('c'))+' vorhanden)')],['2x·(x − 4) = 0','2. Nullstellen: Ein Produkt ist 0, wenn ein Faktor 0 ist.'],[X1('x_1 = 0')+UND+X2('x_2 = 4'),'Nullstellen'],S3('2',1),['2x² − 8x ≥ 0',S4('ge','links von '+M('0')+' und rechts von '+M('4'))],[SKZ({p:[2,-8,0],z:[0,4],k:'ge'}),''],['L = ]−∞; 0] ∪ [4; ∞[',S5('ge')]])},
  {t:'iv',lab:'Graph',q:`Lies die Lösungsmenge von ${M('f(x) ≥ 0')} ab.`,g:G2([[x=>.1*(x+2)*(x-7),'G_f',8.3,'w']],[-4,10],[-3,3],{lx:2}),L:']-∞;-2]∪[7;∞[',e:'Oberhalb oder auf der x-Achse: links von −2 und rechts von 7, die Nullstellen gehören dazu.'},
- {t:'iv',q:`Löse ${M('0,5x² − 2x ≤ 0')}.`,L:'[0;4]',sk:{o:'up',z:[0,4]},e:sol([['0,5x² − 2x = 0',S1('le','ausklammern (kein '+M(Kc('c'))+' vorhanden)')],['x·(0,5x − 2) = 0','2. Nullstellen: Ein Produkt ist 0, wenn ein Faktor 0 ist.'],[X1('x_1 = 0')+UND+X2('x_2 = 4'),'Nullstellen'],S3('0,5',1),['0,5x² − 2x ≤ 0',S4('le','zwischen den Nullstellen')],['L = [0; 4]',S5('le')]])},
- {t:'iv',q:`Löse ${M('4x² − 1 > 0')}.`,L:']-∞;-1/2[∪]1/2;∞[',sk:{o:'up',z:[-.5,.5],xr:[-3,3]},hint:'Brüche als <strong>1/2</strong>. '+HIV,e:sol([['4x² − 1 = 0',S1('gt',M('| + 1')+' und '+M('| : 4')+' bzw. '+M('| · '+fr(1,4)))],['x² = '+fr(1,4),'2. Nullstellen: Wurzel ziehen, denn '+M(fr(1,2)+' · '+fr(1,2)+' = '+fr(1,4))+' und '+M('(−'+fr(1,2)+') · (−'+fr(1,2)+') = '+fr(1,4))+'.'],[X1('x_1 = −'+fr(1,2))+UND+X2('x_2 = '+fr(1,2)),'Nullstellen'],S3('4',1),['4x² − 1 > 0',S4('gt','links von '+M('−'+fr(1,2))+' und rechts von '+M(fr(1,2)))],['L = ]−∞; −'+fr(1,2)+'[ ∪ ]'+fr(1,2)+'; ∞[',S5('gt')]])}]},
+ {t:'iv',q:`Löse ${M('0,5x² − 2x ≤ 0')}.`,L:'[0;4]',sk:{o:'up',z:[0,4]},e:sol([['0,5x² − 2x = 0',S1('le','ausklammern (kein '+M(Kc('c'))+' vorhanden)')],['x·(0,5x − 2) = 0','2. Nullstellen: Ein Produkt ist 0, wenn ein Faktor 0 ist.'],[X1('x_1 = 0')+UND+X2('x_2 = 4'),'Nullstellen'],S3('0,5',1),['0,5x² − 2x ≤ 0',S4('le','zwischen den Nullstellen')],[SKZ({p:[.5,-2,0],z:[0,4],k:'le'}),''],['L = [0; 4]',S5('le')]])},
+ {t:'iv',q:`Löse ${M('4x² − 1 > 0')}.`,L:']-∞;-1/2[∪]1/2;∞[',sk:{o:'up',z:[-.5,.5],xr:[-3,3]},hint:'Brüche als <strong>1/2</strong>. '+HIV,e:sol([['4x² − 1 = 0',S1('gt',M('| + 1')+' und '+M('| : 4')+' bzw. '+M('| · '+fr(1,4)))],['x² = '+fr(1,4),'2. Nullstellen: Wurzel ziehen, denn '+M(fr(1,2)+' · '+fr(1,2)+' = '+fr(1,4))+' und '+M('(−'+fr(1,2)+') · (−'+fr(1,2)+') = '+fr(1,4))+'.'],[X1('x_1 = −'+fr(1,2))+UND+X2('x_2 = '+fr(1,2)),'Nullstellen'],S3('4',1),['4x² − 1 > 0',S4('gt','links von '+M('−'+fr(1,2))+' und rechts von '+M(fr(1,2)))],[SKZ({p:[4,0,-1],z:[-.5,.5],zl:['−1/2','1/2'],k:'gt'}),''],['L = ]−∞; −'+fr(1,2)+'[ ∪ ]'+fr(1,2)+'; ∞[',S5('gt')]])}]},
 k51:{title:'Kurztest 6.1 · Intervalle und eine Funktion',qs:[
  {t:'mc',q:`Lies die Lösungsmenge von ${M('f(x) > 0')} ab.`,g:G2([[x=>-(x-1)*(x-3),'G_f',3.5,'e']],[-1,5],[-3,2]),a:1,o:[[M('[1; 3]'),'Bei > gehören die Nullstellen nicht dazu.'],[M(']1; 3['),''],[M(']−∞; 1[ ∪ ]3; ∞['),'Dort liegt der Graph unterhalb.'],[M(']0; 1['),'Lies die Nullstellen ab: 1 und 3.']],e:'Oberhalb der x-Achse liegt der Graph nur zwischen 1 und 3.'},
  {t:'mc',q:`Wie schreibt man „${M('x')} ist mindestens ${M('−2')} und kleiner als ${M('4')}“?`,a:2,o:[[M(']−2; 4['),'Mindestens −2: −2 gehört dazu.'],[M('[−2; 4]'),'Kleiner als 4: 4 gehört nicht dazu.'],[M('[−2; 4['),''],[M(']−2; 4]'),'Genau umgekehrt.']],e:M('[−2; 4[')+'.'},
@@ -1609,16 +1628,16 @@ k51:{title:'Kurztest 6.1 · Intervalle und eine Funktion',qs:[
 
 u52a:{title:'Übungen · Zwei Funktionen',lvl:'Basis',qs:[
  {t:'iv',q:`Für welche ${M('x')} liegt der Graph von ${M('f(x) = x² − 4')} unterhalb des Graphen von ${M('g(x) = 2x − 1')}?`,L:']-1;3[',sk:{o:'up',z:[-1,3],lab:'f(x) − g(x)'},w:'unterhalb heißt f(x) < g(x). Bringe alles auf eine Seite.',
-  e:sol([['x² − 4 < 2x − 1',R4('lt','unterhalb')+' heißt '+K4('lt','f(x)','g(x)')+'.'],['x² − 4 = 2x − 1',S1('lt',M('| − 2x + 1'))],['x² − 2x − 3 = 0','2. Lösungsformel'],['x_1,2 = '+fr('2 ± '+rt('4 + 12'),'2')+' = '+fr('2 ± 4','2'),'einmal mit +, einmal mit −'],[X1('x_1 = −1')+UND+X2('x_2 = 3'),'Schnittstellen'],S3('1',1),['x² − 4 < 2x − 1',S4('lt','zwischen den Schnittstellen','der Geraden')],['L = ]−1; 3[',S5('lt')]])},
+  e:sol([['x² − 4 < 2x − 1',R4('lt','unterhalb')+' heißt '+K4('lt','f(x)','g(x)')+'. Erst alles auf eine Seite: '+M('| − 2x + 1')+'.'],['x² − 2x − 3 < 0',D1('f(x) − g(x)')],['x² − 2x − 3 = 0',S1('lt')],['x_1,2 = '+fr('2 ± '+rt('4 + 12'),'2')+' = '+fr('2 ± 4','2'),'2. Lösungsformel, einmal mit +, einmal mit −'],[X1('x_1 = −1')+UND+X2('x_2 = 3'),'Nullstellen von '+M('d')],S3('1',1),['x² − 2x − 3 < 0',S4('lt','zwischen den Nullstellen')],[SKZ({p:[1,-2,-3],z:[-1,3],k:'lt',lab:'G_d'}),''],['L = ]−1; 3[',S5('lt')]])},
  {t:'iv',q:`Bestimme die Lösungsmenge von ${M('f(x) ≥ g(x)')} für ${M('f(x) = 2x² − 11x + 12')} und ${M('g(x) = 3x − 8')}.`,L:']-∞;2]∪[5;∞[',sk:{o:'up',z:[2,5],lab:'f(x) − g(x)'},
-  e:sol([['2x² − 11x + 12 ≥ 3x − 8','f(x) und g(x) einsetzen.'],['2x² − 11x + 12 = 3x − 8',S1('ge',M('| − 3x + 8'))],['2x² − 14x + 20 = 0',M('| : 2')+' bzw. '+M('| · '+fr(1,2))],['x² − 7x + 10 = 0','2. Lösungsformel'],['x_1,2 = '+fr('7 ± '+rt('49 − 40'),'2')+' = '+fr('7 ± 3','2'),'einmal mit +, einmal mit −'],[X1('x_1 = 2')+UND+X2('x_2 = 5'),'Schnittstellen'],S3('2',1),['2x² − 11x + 12 ≥ 3x − 8',S4('ge','links von '+M('2')+' und rechts von '+M('5'),'der Geraden')],['L = ]−∞; 2] ∪ [5; ∞[',S5('ge')]])},
+  e:sol([['2x² − 11x + 12 ≥ 3x − 8',M('f(x)')+' und '+M('g(x)')+' einsetzen. Erst alles auf eine Seite: '+M('| − 3x + 8')+'.'],['2x² − 14x + 20 ≥ 0',D1('f(x) − g(x)')],['2x² − 14x + 20 = 0',S1('ge',M('| : 2')+' bzw. '+M('| · '+fr(1,2)))],['x² − 7x + 10 = 0','2. Lösungsformel'],['x_1,2 = '+fr('7 ± '+rt('49 − 40'),'2')+' = '+fr('7 ± 3','2'),'einmal mit +, einmal mit −'],[X1('x_1 = 2')+UND+X2('x_2 = 5'),'Nullstellen von '+M('d')],S3('2',1),['2x² − 14x + 20 ≥ 0',S4('ge','links von '+M('2')+' und rechts von '+M('5'))],[SKZ({p:[2,-14,20],z:[2,5],k:'ge',lab:'G_d'}),''],['L = ]−∞; 2] ∪ [5; ∞[',S5('ge')]])},
  {t:'iv',lab:'Graph',q:`Für welche ${M('x')} liegt ${M('G_f')} unterhalb von ${M('G_g')}? Lies ab.`,g:G2([[x=>x*x-1,'G_f',-1.8,'w'],[x=>x+1,'G_g',3,'nw','#14946a']],[-3,4],[-2,5]),L:']-1;2[',e:'Die Graphen schneiden sich bei −1 und 2. Dazwischen liegt die Parabel unter der Geraden.'}]},
 u52aw:{title:'Weitere Übungen · Zwei Funktionen',lvl:'Vertiefung',qs:[
- {t:'iv',q:`Für welche ${M('x')} liegt der Graph von ${M('f(x) = '+fr(1,2)+'x²')} <strong>nicht unterhalb</strong> des Graphen von ${M('g(x) = x + 4')}?`,L:']-∞;-2]∪[4;∞[',sk:{o:'up',z:[-2,4],lab:'f(x) − g(x)'},w:'nicht unterhalb heißt f(x) ≥ g(x).',e:sol([[fr(1,2)+'x² ≥ x + 4',R4('ge','nicht unterhalb')+' heißt '+K4('ge','f(x)','g(x)')+'.'],[fr(1,2)+'x² = x + 4',S1('ge',M('| − x − 4'))],[fr(1,2)+'x² − x − 4 = 0',M('| : '+fr(1,2))+' bzw. '+M('| · 2')],['x² − 2x − 8 = 0','2. Lösungsformel'],['x_1,2 = '+fr('2 ± '+rt('4 + 32'),'2')+' = '+fr('2 ± 6','2'),'einmal mit +, einmal mit −'],[X1('x_1 = −2')+UND+X2('x_2 = 4'),'Schnittstellen'],S3(fr(1,2),1),[fr(1,2)+'x² ≥ x + 4',S4('ge','links von '+M('−2')+' und rechts von '+M('4'),'der Geraden')],['L = ]−∞; −2] ∪ [4; ∞[',S5('ge')]])},
+ {t:'iv',q:`Für welche ${M('x')} liegt der Graph von ${M('f(x) = '+fr(1,2)+'x²')} <strong>nicht unterhalb</strong> des Graphen von ${M('g(x) = x + 4')}?`,L:']-∞;-2]∪[4;∞[',sk:{o:'up',z:[-2,4],lab:'f(x) − g(x)'},w:'nicht unterhalb heißt f(x) ≥ g(x).',e:sol([[fr(1,2)+'x² ≥ x + 4',R4('ge','nicht unterhalb')+' heißt '+K4('ge','f(x)','g(x)')+'. Erst alles auf eine Seite: '+M('| − x − 4')+'.'],[fr(1,2)+'x² − x − 4 ≥ 0',D1('f(x) − g(x)')],[fr(1,2)+'x² − x − 4 = 0',S1('ge',M('| : '+fr(1,2))+' bzw. '+M('| · 2'))],['x² − 2x − 8 = 0','2. Lösungsformel'],['x_1,2 = '+fr('2 ± '+rt('4 + 32'),'2')+' = '+fr('2 ± 6','2'),'einmal mit +, einmal mit −'],[X1('x_1 = −2')+UND+X2('x_2 = 4'),'Nullstellen von '+M('d')],S3(fr(1,2),1),[fr(1,2)+'x² − x − 4 ≥ 0',S4('ge','links von '+M('−2')+' und rechts von '+M('4'))],[SKZ({p:[.5,-1,-4],z:[-2,4],k:'ge',lab:'G_d'}),''],['L = ]−∞; −2] ∪ [4; ∞[',S5('ge')]])},
  {t:'iv',lab:'Kiosk',img:['kiosk',{al:'Schulkiosk'},'cv52'],q:`Der Gewinn des Schulkiosks ist ${M('G(x) = −40x² + 160x − 60')} (${M('x')}: Preis in €). Für welche Preise macht der Kiosk Gewinn?`,L:']0.4189;3.5811[',tol:1,hint:'Runde auf zwei Nachkommastellen. Schreibweise: <strong>]1,25; 3,75[</strong>.',
-  e:sol([['−40x² + 160x − 60 > 0','Gewinn heißt '+K4('gt','G(x)','0')+'.'],['−40x² + 160x − 60 = 0',S1('gt')],['x_1,2 = '+fr('−160 ± '+rt('25600 − 9600'),'−80')+' = '+fr('−160 ± '+rt('16000'),'−80'),'2. Lösungsformel: '+M('25600 − 9600 = 16000')+'. Dann einmal mit +, einmal mit −, runden.'],[X1('x_1 ≈ 0,42')+UND+X2('x_2 ≈ 3,58'),'Nullstellen'],S3('−40',0),['−40x² + 160x − 60 > 0',S4('gt','zwischen den Nullstellen')],['L = ]0,42; 3,58[',S5('gt','Bei Preisen zwischen '+M('0,42')+'&nbsp;€ und '+M('3,58')+'&nbsp;€ macht der Kiosk Gewinn.')]])},
+  e:sol([['−40x² + 160x − 60 > 0','Gewinn heißt '+K4('gt','G(x)','0')+'.'],['−40x² + 160x − 60 = 0',S1('gt')],['x_1,2 = '+fr('−160 ± '+rt('25600 − 9600'),'−80')+' = '+fr('−160 ± '+rt('16000'),'−80'),'2. Lösungsformel: '+M('25600 − 9600 = 16000')+'. Dann einmal mit +, einmal mit −, runden.'],[X1('x_1 ≈ 0,42')+UND+X2('x_2 ≈ 3,58'),'Nullstellen'],S3('−40',0),['−40x² + 160x − 60 > 0',S4('gt','zwischen den Nullstellen')],[SKZ({p:[-40,160,-60],z:[(160-Math.sqrt(16000))/80,(160+Math.sqrt(16000))/80],zl:['0,42','3,58'],k:'gt',lab:'G'}),''],['L = ]0,42; 3,58[',S5('gt','Bei Preisen zwischen '+M('0,42')+'&nbsp;€ und '+M('3,58')+'&nbsp;€ macht der Kiosk Gewinn.')]])},
  {t:'iv',lab:'Tunnel',img:['tunnel',{B:8,H:6,bt:'8 m',ht:'6 m',al:'Tunnelportal'},'cv21'],q:`Der Tunnelbogen ist ${M('f(x) = −'+fr(3,8)+'·(x − 4)² + 6')}. Für welche ${M('x')} ist der Tunnel mindestens ${M('4')} m hoch?`,L:'[1.6906;6.3094]',tol:1,hint:'Runde auf zwei Nachkommastellen. Schreibweise: <strong>[1,25; 3,75]</strong>.',
-  e:sol([['−'+fr(3,8)+'·(x − 4)² + 6 ≥ 4','mindestens '+M('4')+'&nbsp;m hoch: '+K4('ge','f(x)','4')+'.'],['−'+fr(3,8)+'·(x − 4)² + 6 = 4',S1('ge','die binomische Formel: '+M('(x − 4)² = x² − 8x + 16'))],['−'+fr(3,8)+'·(x² − 8x + 16) + 6 = 4','Klammer auflösen: '+M('−'+fr(3,8)+' · 16 = −6')+', dann zusammenfassen'],['−'+fr(3,8)+'x² + 3x = 4',M('| − 4')],['−'+fr(3,8)+'x² + 3x − 4 = 0',M('| · (−8)')+', damit keine Brüche mehr vorkommen'],['3x² − 24x + 32 = 0','2. Lösungsformel'],['x_1,2 = '+fr('24 ± '+rt('576 − 384'),'6')+' = '+fr('24 ± '+rt('192'),'6'),'einmal mit +, einmal mit −, runden'],[X1('x_1 ≈ 1,69')+UND+X2('x_2 ≈ 6,31'),'Schnittstellen'],S3('−'+fr(3,8),0),['−'+fr(3,8)+'·(x − 4)² + 6 ≥ 4',S4('ge','zwischen den Schnittstellen','der Geraden '+M('y = 4'))],['L = [1,69; 6,31]',S5('ge')]])},
+  e:sol([['−'+fr(3,8)+'·(x − 4)² + 6 ≥ 4','mindestens '+M('4')+'&nbsp;m hoch: '+K4('ge','f(x)','4')+'. Erst alles auf eine Seite, und zwar nach rechts, damit vor '+M('(x − 4)²')+' ein Plus steht: '+M('| + '+fr(3,8)+'·(x − 4)² − 6')+'.'],['0 ≥ '+fr(3,8)+'·(x − 4)² − 2','Seiten tauschen: Dabei dreht sich das Zeichen mit, aus '+M('≥')+' wird '+M('≤')+'.'],[fr(3,8)+'·(x − 4)² − 2 ≤ 0',D1('4 − f(x)',0)+' Dann die binomische Formel: '+M('(x − 4)² = x² − 8x + 16')+'.'],[fr(3,8)+'·(x² − 8x + 16) − 2 ≤ 0','Klammer auflösen: '+M(fr(3,8)+' · 16 = 6')+', dann zusammenfassen'],[fr(3,8)+'x² − 3x + 4 ≤ 0',''],[fr(3,8)+'x² − 3x + 4 = 0',S1('le',M('| · 8')+', damit keine Brüche mehr vorkommen')],['3x² − 24x + 32 = 0','2. Lösungsformel'],['x_1,2 = '+fr('24 ± '+rt('576 − 384'),'6')+' = '+fr('24 ± '+rt('192'),'6'),'einmal mit +, einmal mit −, runden'],[X1('x_1 ≈ 1,69')+UND+X2('x_2 ≈ 6,31'),'Nullstellen von '+M('d')],S3(fr(3,8),1),[fr(3,8)+'x² − 3x + 4 ≤ 0',S4('le','zwischen den Nullstellen')],[SKZ({p:[3/8,-3,4],z:[(24-Math.sqrt(192))/6,(24+Math.sqrt(192))/6],zl:['1,69','6,31'],k:'le',lab:'G_d'}),''],['L = [1,69; 6,31]',S5('le','Zwischen '+M('1,69')+'&nbsp;m und '+M('6,31')+'&nbsp;m ist der Tunnel mindestens '+M('4')+'&nbsp;m hoch.')]])},
  {t:'term',form:'prod',q:`Gib einen quadratischen Funktionsterm an, für den ${M(']−∞; −3] ∪ [8; ∞[')} die Lösungsmenge von ${M('f(x) ≥ 0')} ist.`,ok:f=>isQuad0(f,-3,8,1),fn:x=>(x+3)*(x-8),hint:FEX.prod,w:'Nullstellen −3 und 8, außen oberhalb: nach oben offen.',
   e:`Zum Beispiel ${M('f(x) = (x + 3)·(x − 8)')} oder ${M('f(x) = 2·(x + 3)·(x − 8)')}: Jedes ${M(Ka('a')+' > 0')} passt.`}]},
 k52:{title:'Kurztest 6.2 · Zwei Funktionen',qs:[
@@ -2221,7 +2240,8 @@ const SECS2=[
  ${secHead('6.2','Abschnitt 6 · Quadratische Ungleichungen','Ungleichungen mit einer Funktion')}
  <p>Du löst Ungleichungen mit einer Funktion halbgrafisch: Nullstellen, Skizze, Bereich ablesen. Dauer etwa 40 Minuten.</p>
  ${fit(5,'f5b')}
- ${typ('B','Halbgrafisches Verfahren mit einer Funktion',`
+ ${typ('B','Halbgrafisches Verfahren',`
+ <p>Um eine quadratische Ungleichung zu lösen, skizzierst du am besten die zugehörige Parabel: Dann kannst du leicht ablesen, in welchen Bereichen sie oberhalb bzw. unterhalb der <span class="mw">x-Achse</span> verläuft.</p>
  <p>1. Zugehörige Gleichung aufstellen: Aus dem Ungleichheitszeichen wird =. &nbsp; 2. Mit der Lösungsformel die Nullstellen bestimmen. &nbsp; 3. Öffnung der Parabel aus ${M(Ka('a'))}. &nbsp; 4. Zurück zur Ungleichung: Den passenden Bereich markieren. &nbsp; 5. Das Intervall angeben. Bei ${M('≤')} und ${M('≥')} gehören die Grenzen dazu, bei ${M('<')} und ${M('>')} nicht.</p>
  <table class="tbl wz"><tr><th>Text</th><th>Zeichen</th></tr>
   <tr><td>${R4('gt','oberhalb')} der x-Achse</td><td>${K4('gt','f(x)','0')}</td></tr>
@@ -2250,15 +2270,17 @@ const SECS2=[
   <tr><td>${M('G_f')} liegt ${R4('ge','nicht unterhalb')} von ${M('G_g')} (oberhalb oder auf ${M('G_g')})</td><td>${K4('ge','f(x)','g(x)')}</td></tr>
   <tr><td>${M('G_f')} liegt ${R4('lt','unterhalb')} von ${M('G_g')}</td><td>${K4('lt','f(x)','g(x)')}</td></tr>
   <tr><td>${M('G_f')} liegt ${R4('le','nicht oberhalb')} von ${M('G_g')} (unterhalb oder auf ${M('G_g')})</td><td>${K4('le','f(x)','g(x)')}</td></tr></table>
- <p>Bringe alles auf eine Seite: ${M('f(x) − g(x)')} vergleichst du dann mit ${M('0')} wie in 6.2.</p>
- ${ex('Wo liegt die Parabel nicht oberhalb der Geraden?',`<p>${M('f(x) = x²')}, ${M('g(x) = x + 2')}: Gesucht sind alle ${M('x')} mit ${M('x² ≤ x + 2')}.</p>${gfig({x:[-3,4],y:[-1,6],fns:[{f:x=>x*x,lab:'G_f',lx:-2.2,lpos:'w',an:1},{f:x=>x+2,lab:'G_g',lx:3.1,lpos:'se',col:'#14946a',an:1,dl:.5}],reg:[{a:-1,b:2,col:'#8e44ad',al:.12,st:5}],xband:[{a:-1,b:2,col:'#8e44ad',st:5,dl:.3}],pts:[{x:-1,y:1,col:'#2a6fdb',st:3},{x:2,y:4,col:'#f07a1a',st:3,dl:.3},{x:-1,y:0,col:'#2a6fdb',st:3,dl:.7},{x:2,y:0,col:'#f07a1a',st:3,dl:1}],segs:[{a:[-1,1],b:[-1,0],dash:[4,4],col:'#2a6fdb',w:1.4,st:3,dl:.4,arr:1},{a:[2,4],b:[2,0],dash:[4,4],col:'#f07a1a',w:1.4,st:3,dl:.7,arr:1}]})}`,[
-  ['x² = x + 2','1. zugehörige Gleichung: Aus '+M('≤')+' wird '+M('=')+'. Dann '+M('| − x − 2')+'.'],
-  ['x² − x − 2 = 0','2. Lösungsformel'],
-  ['x_1,2 = '+fr('1 ± '+rt('1 + 8'),'2')+' = '+fr('1 ± 3','2'),'einmal mit +, einmal mit −'],
-  [X1('x_1 = −1')+' &nbsp; und &nbsp; '+X2('x_2 = 2'),'Schnittstellen'],
-  [Ka('a')+' = 1 > 0','3. Die Parabel ist nach oben geöffnet, die Gerade schneidet sie zweimal.'],
-  ['x² ≤ x + 2','4. Zurück zur Ungleichung: Gesucht ist der Bereich, in dem die Parabel '+R4('le','nicht oberhalb')+' der Geraden verläuft. Das ist zwischen den Schnittstellen.'],
-  ['L = [−1; 2]','5. Die Grenzen gehören dazu wegen '+K4('le','','')+' (kleiner gleich).']])}
+ <p>Wenn man alles auf eine Seite bringt, entsteht eine Ungleichung wie in Abschnitt 6.2. Bringe die Terme auf die Seite, auf der dann vor ${M('x²')} ein Plus steht. Erst danach machst du daraus die zugehörige Gleichung.</p>
+ <p>Skizziert wird nicht ${M('G_f')} oder ${M('G_g')}, sondern der Graph der Funktion, die dann vor dem Ungleichheitszeichen steht. Das ist die <b>Differenzfunktion</b> ${M('d(x) = f(x) − g(x)')} (bzw. ${M('g(x) − f(x)')}).</p>
+ ${ex('Wo liegt die Parabel nicht oberhalb der Geraden?',`<p>${M('f(x) = x²')}, ${M('g(x) = x + 2')}: Gesucht sind alle ${M('x')} mit ${M('x² ≤ x + 2')}.</p>${gfig({x:[-3,4],y:[-3,4],fns:[{f:x=>x*x-x-2,lab:'G_d',lx:2.55,lpos:'e',st:5}],reg:[{a:-1,b:2,col:'#8e44ad',al:.12,st:6}],xband:[{a:-1,b:2,col:'#8e44ad',st:6,dl:.3}],pts:[{x:-1,y:0,col:'#2a6fdb',st:4},{x:2,y:0,col:'#f07a1a',st:4,dl:.4}]})}`,[
+  ['x² ≤ x + 2','Erst alles auf eine Seite: '+M('| − x − 2')+'. Dann steht vor '+M('x²')+' ein Plus.'],
+  ['x² − x − 2 ≤ 0',D1('f(x) − g(x)')],
+  ['x² − x − 2 = 0',S1('le')],
+  ['x_1,2 = '+fr('1 ± '+rt('1 + 8'),'2')+' = '+fr('1 ± 3','2'),'2. Lösungsformel, einmal mit +, einmal mit −'],
+  [X1('x_1 = −1')+' &nbsp; und &nbsp; '+X2('x_2 = 2'),'Nullstellen von '+M('d')+' (die Schnittstellen von '+M('G_f')+' und '+M('G_g')+')'],
+  S3('1',1),
+  ['x² − x − 2 ≤ 0',S4('le','zwischen den Nullstellen')],
+  ['L = [−1; 2]',S5('le')]])}
  ${ZETTEL}
  ${quiz('u52a')}${more('u52aw')}`)}
  ${kt('k52')}`},
@@ -2275,10 +2297,13 @@ const SECS2=[
   ['y + 4 = 7 ⇒ y = 3','y und z in I einsetzen'],
   ['x + 6 − 2 = 3 ⇒ x = −1',''],
   ['L = \\{(−1 | 3 | 2)\\}','Probe in allen drei Gleichungen']])}
- ${ex('Geschickt addieren',`${LGS(['x + y = 5','y + z = 7','x + z = 6'])}`,[
-  ['2x + 2y + 2z = 18','I + II + III, dann | : 2 bzw. | · 1/2'],
-  ['x + y + z = 9','jeweils eine Gleichung abziehen'],
-  ['z = 9 − 5 = 4, &nbsp; x = 9 − 7 = 2, &nbsp; y = 9 − 6 = 3','']])}
+ ${ex('Eine Unbekannte nach der anderen beseitigen',`${LGS(['x + y = 5','y + z = 7','x + z = 6'])}`,[
+  [['§',["III'",'z − y = 1']],"III' = III − I: x fällt weg. Dann III' + II."],
+  ['2z = 8','y fällt weg. Dann | : 2 bzw. | · 1/2.'],
+  ['z = 4','z in II einsetzen'],
+  ['y + 4 = 7 ⇒ y = 3','y in I einsetzen'],
+  ['x + 3 = 5 ⇒ x = 2',''],
+  ['L = \\{(2 | 3 | 4)\\}','Probe in allen drei Gleichungen']])}
  ${ZETTEL}
  ${quiz('u61')}${more('u61w')}`)}
  ${kt('k61')}`},
