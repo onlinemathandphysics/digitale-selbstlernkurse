@@ -61,3 +61,14 @@ def design_css(block,kurs=None,D=None):
         if not(os.path.exists(h) or os.path.exists(c)):sys.exit(f'Fehlt: {D}/heft_{kurs}.css bzw. clean_{kurs}.css')
         css+='\n'+MARK+kurs+' */\n'+(scope(_rd(h),'heft') if os.path.exists(h) else '')+'\n'+(scope(_rd(c),'clean') if os.path.exists(c) else '')
     return css
+
+def abzeichen_einsetzen(h,SB=None):
+    """Baustein „Sterne, Tipps, Abzeichen“ (seitenleiste/abzeichen.css und .js) in <style id="lp-abzeichen"> und
+    <script id="lp-abzeichen-js"> einsetzen. Kurse ohne diese Elemente bleiben unverändert (Leitfaden_Technik.md, T9)."""
+    SB=SB or os.environ.get('SEITENLEISTE',os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'seitenleiste'))
+    for tag,kennung,datei in (('style','lp-abzeichen','abzeichen.css'),('script','lp-abzeichen-js','abzeichen.js')):
+        m=re.search(r'(<%s id="%s">)(.*?)(</%s>)'%(tag,kennung,tag),h,re.S)
+        if m:
+            inhalt=open(os.path.join(SB,datei),encoding='utf8').read().strip('\n')
+            h=h[:m.start(2)]+'\n'+inhalt+'\n'+h[m.end(2):]
+    return h

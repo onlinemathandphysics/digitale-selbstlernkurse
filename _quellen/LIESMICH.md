@@ -14,7 +14,8 @@ _quellen/
   designs/                           heft.css, heft_bilder.css, heft_bausteine.css, clean.css, clean_bausteine.css,
                                      <design>_<kurs>.css (Regeln nur für einen Kurs); mkdesigns.py, genpencil.js, runpencil.js
                                      (Schriften und Buntstiftbilder neu erzeugen, selten nötig)
-  seitenleiste/                      sidebar_v2.css, sidebar_v2.js (alle Kurse)
+  seitenleiste/                      sidebar_v2.css, sidebar_v2.js (alle Kurse); abzeichen.css, abzeichen.js (Sterne, Tipps,
+                                     Abzeichen; nur in Kursen mit <style id="lp-abzeichen">); tests/abzeichen_regeln.js
   kurse/<kurs>/                      kurs.json, <kurs>.src.html, tests/, pdf/ (Vorlage der PDF-Zusammenfassung)
 ```
 
@@ -24,7 +25,8 @@ _quellen/
 |---|---|
 | Kurs bauen (schreibt direkt an den Platz im Repository) | `python3 _quellen/werkzeuge/bauen.py <kurs>` |
 | alle Kurse auflisten | `python3 _quellen/werkzeuge/bauen.py --liste` |
-| nur Design oder Seitenleiste geändert | `python3 _quellen/werkzeuge/design_aktualisieren.py --alle` |
+| nur Design, Seitenleiste oder Abzeichen-Baustein geändert | `python3 _quellen/werkzeuge/design_aktualisieren.py --alle` |
+| Zählregeln der Abzeichen prüfen | `node _quellen/seitenleiste/tests/abzeichen_regeln.js` |
 | neuer Kurs | `python3 _quellen/werkzeuge/neuer_kurs.py <neu> <vorlage> <pfad.html> "<Titel>"` |
 | PDF-Zusammenfassung neu drucken | `python3 _quellen/werkzeuge/pdf.py <vorlage.html> <kurs> [schlüssel]` |
 | was hat sich geändert | `git status`, `git diff --stat` |

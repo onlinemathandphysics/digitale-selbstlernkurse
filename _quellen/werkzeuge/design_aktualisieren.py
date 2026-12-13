@@ -2,6 +2,7 @@
 # Ersetzt in jeder Datei nur:
 #   1. den Inhalt von <style id="designs">   (Heft und Clean aus _quellen/designs/, Schriften und Buntstiftbilder bleiben)
 #   2. den Inhalt von <style id="sbfix"> und das Seitenleisten-Skript   (aus _quellen/seitenleiste/)
+#      sowie, falls vorhanden, <style id="lp-abzeichen"> und <script id="lp-abzeichen-js"> (Sterne, Tipps, Abzeichen)
 #   3. die Stand-Zeile in der Seitenleiste   (aktuelle deutsche Zeit)
 # Alles andere (Inhalte, Aufgaben, Programm) bleibt Byte für Byte gleich. Das Ergebnis ist dasselbe wie ein Neubau
 # aus dem Quelltext, weil die Bau-Skripte genau diese Teile ebenfalls aus den gemeinsamen Dateien einsetzen.
@@ -12,7 +13,7 @@
 # Danach: git diff --stat, Sichtprüfung (Desktop und 390 px), hochladen (Leitfaden Website).
 import datetime,glob,os,re,sys,zoneinfo
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-from designs import design_css,kursschluessel
+from designs import design_css,kursschluessel,abzeichen_einsetzen
 
 def aktualisieren(p,stand):
     h=open(p,encoding='utf8').read();alt=h
@@ -28,6 +29,7 @@ def aktualisieren(p,stand):
     i=h.find('<script>/* Seitenleiste platzsparend umbauen')
     if i<0:sys.exit(p+': Seitenleisten-Skript nicht gefunden.')
     j=h.index('</script>',i);h=h[:i]+'<script>'+js.rstrip('\n')+'\n'+h[j:]
+    h=abzeichen_einsetzen(h,SB)
     if h==alt:print(p,'unverändert');return
     h,n=re.subn(r'Stand: \d\d\.\d\d\.\d{4}, \d\d:\d\d Uhr','Stand: '+stand,h,count=1)
     if not n:print(p,'Achtung: keine Stand-Zeile gefunden')

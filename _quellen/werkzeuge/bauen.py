@@ -10,6 +10,7 @@
 #   BUILD_STAND               Datum und Uhrzeit (deutsche Zeit) für die Stand-Zeile
 #   <style id="sbfix">…       _quellen/seitenleiste/sidebar_v2.css
 #   <script>/* Seitenleiste platzsparend umbauen …   _quellen/seitenleiste/sidebar_v2.js
+#   <style id="lp-abzeichen">, <script id="lp-abzeichen-js">   _quellen/seitenleiste/abzeichen.css bzw. .js (nur wenn vorhanden)
 #   DESIGN_CSS                Heft und Clean aus _quellen/designs/ (designs.py); Schriften und Buntstiftbilder aus der bisherigen Datei
 #   weitere Platzhalter       große eingebettete Teile (KaTeX, pdf-lib, Handschrift, PDF, Vorschaubild); sie werden aus der zuletzt
 #                             veröffentlichten Datei geholt (Marken in kurs.json → "teile"). Liegt eine Datei
@@ -25,7 +26,7 @@
 import datetime,json,os,re,sys,zoneinfo
 Q=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))          # Ordner _quellen
 sys.path.insert(0,os.path.join(Q,'werkzeuge'))
-from designs import design_css
+from designs import design_css,abzeichen_einsetzen
 
 STANDARD={'KATEX_CSS':['<style>/* KaTeX (MIT-Lizenz), Schriften eingebettet */','</style>'],
           'KATEX_JS':['<script>/* KaTeX (MIT-Lizenz) */','</script>']}
@@ -78,6 +79,7 @@ def bauen(kurs,ziel='.'):
         for name,v in werte:
             if h.count(name)!=1:sys.exit(f'{wo}: Platzhalter {name} kommt {h.count(name)}-mal vor (erwartet: einmal).')
         W=dict(werte);h=re.sub('|'.join(map(re.escape,W)),lambda m:W[m.group(0)],h)   # in einem Durchgang: Eingesetztes wird nicht erneut durchsucht
+        h=abzeichen_einsetzen(h)   # Sterne, Tipps, Abzeichen: nur wenn der Kurs <style id="lp-abzeichen"> und <script id="lp-abzeichen-js"> hat
         os.makedirs(os.path.dirname(os.path.join(ziel,datei)) or '.',exist_ok=True)
         open(os.path.join(ziel,datei),'w',encoding='utf8').write(h);fertig.append(f'{datei}  {len(h.encode())//1024} KB')
     print('Stand',st);print('\n'.join(fertig))
