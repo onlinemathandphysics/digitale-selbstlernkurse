@@ -2407,7 +2407,7 @@ const SECS2=[
  ${ex(M('A(1 | −5)')+', '+M('B(2 | −9)')+', '+M('C(−1 | −15)'),'<p>Gesucht ist die Funktionsgleichung der Parabel durch die drei Punkte.</p>',[
   [Ka('a')+' + '+Kb('b')+' + '+Kc('c')+' = −5','I: '+SE('A','1','−5')],
   ['4'+Ka('a')+' + 2'+Kb('b')+' + '+Kc('c')+' = −9','II: '+SE('B','2','−9')],
-  [Ka('a')+' − '+Kb('b')+' + '+Kc('c')+' = −15','III: '+SE('C','−1','−15')+' Dabei ist (−1)² = 1.']],`<div class="matbig">${MAT([[1,1,1,-5],[4,2,1,-9],[1,-1,1,-15]],['I','II','III'])}</div><div class="matbig">${MAT([[1,1,1,-5],[0,-2,-3,11],[0,-2,0,-10]],['','II − 4·I','III − I'])}</div>${steps([['−2'+Kb('b')+' = −10 ⇒ '+Kb('b')+' = 5','aus Zeile III. Dann b in Zeile II einsetzen.'],['−10 − 3'+Kc('c')+' = 11 ⇒ '+Kc('c')+' = −7','b und c in Zeile I einsetzen'],[Ka('a')+' + 5 − 7 = −5 ⇒ '+Ka('a')+' = −3','a, b und c in die allgemeine Form einsetzen'],['f(x) = −3x² + 5x − 7','']])}`)}
+  [Ka('a')+' − '+Kb('b')+' + '+Kc('c')+' = −15','III: '+SE('C','−1','−15')+' Dabei ist (−1)² = 1.']],`<div class="matbig">${MAT([[1,1,1,-5],[4,2,1,-9],[1,-1,1,-15]],['','II − 4·I','III − I'])}</div><div class="matbig">${MAT([[1,1,1,-5],[0,-2,-3,11],[0,-2,0,-10]])}</div>${steps([['−2'+Kb('b')+' = −10 ⇒ '+Kb('b')+' = 5','aus Zeile III. Dann b in Zeile II einsetzen.'],['−10 − 3'+Kc('c')+' = 11 ⇒ '+Kc('c')+' = −7','b und c in Zeile I einsetzen'],[Ka('a')+' + 5 − 7 = −5 ⇒ '+Ka('a')+' = −3','a, b und c in die allgemeine Form einsetzen'],['f(x) = −3x² + 5x − 7','']])}`)}
  ${ZETTEL}
  ${quiz('u72a')}${more('u72aw')}`)}
  ${kt('k72')}`}
