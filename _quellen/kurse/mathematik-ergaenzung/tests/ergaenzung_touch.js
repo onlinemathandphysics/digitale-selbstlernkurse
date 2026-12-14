@@ -7,7 +7,7 @@ let pw;try{pw=require('playwright');}catch(e){pw=require('/opt/npm-tools/node_mo
 const DATEI=process.argv[2];if(!DATEI){console.log('Aufruf: node '+require('path').basename(__filename)+' <mathematik-ergaenzung.html>');process.exit(1);}
 const URL='file://'+require('path').resolve(DATEI);
 const T1=async()=>{const b=await chromium.launch();const ctx=await b.newContext({...devices['iPhone 13']});const p=await ctx.newPage();p.on('pageerror',e=>console.log('ERR',e.message));
-await p.goto(URL);await p.waitForTimeout(500);
+await p.goto(URL);await p.waitForTimeout(500);await p.evaluate(()=>{for(const g in (S.ver||{}))S.ver[g]=1;save();});/* Version 1, auf die sich die Testeingaben beziehen */
 await p.evaluate(()=>show(SECS.findIndex(s=>s.n==='6.1')));await p.waitForTimeout(300);
 const q=p.locator('[data-k="u51a.2"]');await q.scrollIntoViewIfNeeded();
 const inp=q.locator('input');console.log('vorher readonly/inputmode:',await inp.evaluate(i=>[i.readOnly,i.getAttribute('inputmode')]));

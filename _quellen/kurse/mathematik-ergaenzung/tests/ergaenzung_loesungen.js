@@ -23,7 +23,7 @@ const res=await p.evaluate(async([ANS,IVA])=>{const out=[];const de2=v=>String(M
   if(q.t==='term'){const a=wrong?'x^2+'+(t+17):(VV>1&&q.ans?q.ans:(ANS[id]&&ANS[id][+j]));if(!a){out.push('KEIN TESTWERT '+id+'.'+j);return 'skip';}I(0).value=a;if(q.sv){I(1).value=wrong&&t?'17':de2(q.sv[0]);I(2).value=de2(q.sv[1]);}}
   else if(q.t==='sol'){I(0).value=wrong?(t?'17':'19; 23'):(q.A.length?q.A.map(de2).join('; '):'keine');}
   else if(q.t==='pts'){I(0).value=wrong?'(17|3)':(q.A.length?q.A.map(a=>'('+de2(a[0])+'|'+de2(a[1])+')').join('; '):'keine');}
-  else if(q.t==='iv'){if(q.sk)el._sk=wrong?{o:q.sk.o==='up'?'down':'up',z:[5.5]}:{o:q.sk.o,z:q.sk.z.slice()};I(0).value=wrong?(t?'[17;19]':']20;30['):((IVA[id]&&IVA[id][+j])||q.L.replace(/\./g,','));}
+  else if(q.t==='iv'){if(q.sk)el._sk=wrong?{o:q.sk.o==='up'?'down':'up',z:[5.5]}:{o:q.sk.o,z:q.sk.z.slice()};I(0).value=wrong?(t?'[17;19]':']20;30['):((VV===1&&IVA[id]&&IVA[id][+j])||q.L.replace(/\./g,','));}
   else if(q.t==='match'){q.a.forEach((a,i)=>{I(i).value=wrong?(a==='A'?'B':'A'):a;});}
   else if(q.t==='sketch'){el._sk={o:wrong?(q.o==='up'?'down':'up'):q.o,z:wrong?[5.5]:q.z.slice()};}
   else if(q.t==='mat'){let n=0;q.rows.forEach(r=>r.c.forEach((c,ci)=>{if(c===null){I(n++).value=wrong?'99':String(r.a[ci]).replace('.',',');}}));}

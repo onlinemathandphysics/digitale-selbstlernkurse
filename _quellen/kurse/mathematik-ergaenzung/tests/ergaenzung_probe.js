@@ -15,7 +15,7 @@ const r=await p.evaluate(()=>{const out=[];let n=0;for(let VV=1;VV<=5;VV++){S.ve
  if(q.t==='sol'&&q.p){n++;const [a,b,c]=q.p;q.A.forEach(x=>{if(Math.abs(a*x*x+b*x+c)>1e-2)out.push('sol '+k+' '+x);});const D=b*b-4*a*c;if((D>1e-9?2:Math.abs(D)<1e-9?1:0)!==q.A.length)out.push('sol count '+k);}
  if(q.t==='pts'){n++;q.A.forEach(([x,y])=>{if(Math.abs(q.f1(x)-y)>1e-6||Math.abs(q.f2(x)-y)>1e-6)out.push('pts '+k);});[-7.3,-3.1,-.7,.4,2.9,5.5].forEach(()=>{});
    // keine weiteren Schnittpunkte: Vorzeichenwechsel von f1-f2 zählen
-   let cnt=0,prev=null;for(let x=-20;x<=20;x+=.001){const d=q.f1(x)-q.f2(x);if(Math.abs(d)<1e-9){}if(prev!==null&&Math.sign(d)!==Math.sign(prev)&&d!==0)cnt++;prev=d;}
+   let cnt=0,prev=null;for(let x=-20;x<=20;x+=.001){const d=q.f1(x)-q.f2(x);if(Math.abs(d)<1e-9)continue;/* Rundungsrauschen an Berührpunkten ignorieren */if(prev!==null&&Math.sign(d)!==Math.sign(prev)&&d!==0)cnt++;prev=d;}
    if(cnt>q.A.length)out.push('pts weitere '+k+' '+cnt);}
  if(q.t==='term'&&q.g&&q.fn){n++;const f=q.g.fns[0].f;[-2,-1,0,1,2,3].forEach(x=>{if(Math.abs(f(x)-q.fn(x))>1e-9)out.push('graph≠fn '+k);});}
  if(q.t==='sketch'){n++;}
