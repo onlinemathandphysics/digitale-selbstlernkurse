@@ -85,8 +85,13 @@ function pruefeSammlungen(){
   if(Object.values(ab).some(l=>l.length&&l.every(hat)))verdient('tiefgang');
   const f=m.filter(x=>x.fehlersuche);if(f.length&&f.every(x=>hat(x.id)))verdient('fehlersucher');
   const t=Object.keys(KT);if(m.length&&m.every(x=>hat(x.id))&&t.every(k=>S.kt[k]&&S.kt[k].bestanden))verdient('alles');
-  (C.kursAbzeichen||[]).slice(0,3).forEach((a,n)=>{const g=m.filter(x=>x.gruppe===a.gruppe);
-    if(a.gruppe&&g.length&&g.every(x=>S.u[x.id]&&S.u[x.id].jeAnhieb))verdient('kurs'+(n+1));});}
+  /* Kursbezogene Abzeichen: eigene Bedingung des Kurses (pruefe) oder, wenn keine angegeben ist, „jede Übung der Gruppe einmal auf Anhieb“ */
+  (C.kursAbzeichen||[]).slice(0,3).forEach((a,n)=>{if(S.abz['kurs'+(n+1)])return;
+    if(typeof a.pruefe==='function'){let w=false;try{w=!!a.pruefe(lage());}catch(e){}if(w)verdient('kurs'+(n+1));return;}
+    const g=m.filter(x=>x.gruppe===a.gruppe);if(a.gruppe&&g.length&&g.every(x=>S.u[x.id]&&S.u[x.id].jeAnhieb))verdient('kurs'+(n+1));});}
+/* Lernstand für eigene Bedingungen der Kurse (nur lesen) */
+const lage=()=>({uebungen:Object.values(M).map(x=>{const u=S.u[x.id]||{};return {id:x.id,abschnitt:x.abschnitt,stufe:x.stufe,gruppe:x.gruppe,sterne:x.sterne,fehlersuche:!!x.fehlersuche,geloest:!!u.je,anhieb:!!u.jeAnhieb};}),
+  kurztests:Object.values(KT).map(k=>{const t=S.kt[k.id]||{};return {id:k.id,abschnitt:k.abschnitt,versuche:t.n||0,bestanden:!!t.bestanden,bester:t.bester||0};})});
 function melden(typ,d){if(!S)return;d=d||{};const m=M[d.id]||{},u=d.id?U(d.id):null;
   switch(typ){
   case 'anzeige':case 'zurueck':{                       /* Aufgabe (neu) angezeigt bzw. zurückgesetzt, d.version = aktuelle Version */
@@ -111,7 +116,7 @@ function melden(typ,d){if(!S)return;d=d||{};const m=M[d.id]||{},u=d.id?U(d.id):n
     if(u.offen&&u.runde>u.offenRunde&&!u.loes)u.offen=false;
     pruefeSammlungen();break;}
   case 'kurztest':{                                      /* nach der Auswertung: d.prozent, d.bestanden */
-    const k=S.kt[d.id]||(S.kt[d.id]={n:0,erstBestanden:false});k.n++;
+    const k=S.kt[d.id]||(S.kt[d.id]={n:0,erstBestanden:false});k.n++;k.bester=Math.max(k.bester||0,+d.prozent||0);
     if(k.n===1){k.erstBestanden=!!d.bestanden;if(d.prozent>=100)verdient('volltreffer');}
     else if(d.bestanden&&!k.erstBestanden)verdient('comeback');
     if(d.bestanden)k.bestanden=true;pruefeSammlungen();break;}

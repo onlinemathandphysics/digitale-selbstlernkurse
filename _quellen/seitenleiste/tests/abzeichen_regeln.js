@@ -30,6 +30,12 @@ const r=await p.evaluate(()=>{const out=[],A=()=>Object.keys(LP._S().abz).sort()
  LP.melden('kurztest',{id:'ta',prozent:60,bestanden:false});ok('Kurztest nicht bestanden: noch nicht',!A().includes('alles'));LP.melden('kurztest',{id:'ta',prozent:80,bestanden:true});ok('Alles geschafft',A().includes('alles'));
  neu();reg('p1',{gruppe:'spf'});reg('p2',{gruppe:'spf'});zeig('p1');rv('p1',true);zeig('p2');LP.melden('tipp',{id:'p2',nr:1});rv('p2',true);ok('kursbezogen: nicht mit Tipp',!A().includes('kurs1'));
  LP.melden('zurueck',{id:'p2',version:2});rv('p2',true);ok('kursbezogen: Gruppe vollständig auf Anhieb',A().includes('kurs1'));
+ /* eigene Bedingungen des Kurses (pruefe): K2 = Gruppe gelöst, auch mit Tipp; K3 = jeder Kurztest einmal 100 % */
+ const C2=[{name:'K1',gruppe:'spf'},{name:'K2',pruefe:L=>{const g=L.uebungen.filter(x=>x.abschnitt===4);return g.length&&g.every(x=>x.geloest);}},{name:'K3',pruefe:L=>L.kurztests.length&&L.kurztests.every(k=>k.bester>=100)}];
+ neu();LP.kurs({schluessel:'regeltest',kursAbzeichen:C2});reg('e1',{abschnitt:4});reg('e2',{abschnitt:4,stufe:'vertiefung'});zeig('e1');LP.melden('tipp',{id:'e1',nr:1});rv('e1',true);ok('eigene Bedingung: noch nicht alle gelöst',!A().includes('kurs2'));
+ zeig('e2');LP.melden('loesung',{id:'e2'});rv('e2',true);ok('eigene Bedingung: abgetippte Lösung zählt nicht',!A().includes('kurs2'));LP.melden('zurueck',{id:'e2',version:2});rv('e2',false);rv('e2',true);ok('eigene Bedingung: Gruppe gelöst, auch nicht auf Anhieb',A().includes('kurs2'));
+ neu();LP.kurztest({id:'x1'});LP.kurztest({id:'x2'});LP.melden('kurztest',{id:'x1',prozent:75,bestanden:true});LP.melden('kurztest',{id:'x1',prozent:100,bestanden:true});ok('eigene Bedingung: erst ein Kurztest mit 100 %',!A().includes('kurs3'));
+ LP.melden('kurztest',{id:'x2',prozent:100,bestanden:true});ok('eigene Bedingung: jeder Kurztest einmal 100 %',A().includes('kurs3'));
  neu();ok('Zurücksetzen löscht',A()==='');
  document.querySelectorAll('.lp-pop').forEach(x=>x.remove());return out;});
 console.log(r.join('\n'));if(fehler.length)console.log('JS-Fehler: '+fehler.join(' | '));

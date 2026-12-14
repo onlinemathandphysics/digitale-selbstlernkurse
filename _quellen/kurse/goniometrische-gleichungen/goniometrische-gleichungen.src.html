@@ -1433,14 +1433,17 @@ const QSEC={a1:'1',k1:'1',u2:'2',u2w:'2',a2:'2',k2:'2',uk:'3',ukw:'3',k2b:'3',u3
 const TITEL=(id,j)=>{const Z=QZ[id],mt=qMeta(Z,j),o=qOff(id),t=Z.title.split(RR).join(' ℝ').replace(/^(Weitere )?Übungen · /,'').replace(/^Aufgabe: /,'');
   return 'Abschnitt '+QSEC[id]+' · '+t+(Z.qs.length>1||o?', Aufgabe '+(mt.u+o)+(mt.part>=0?' '+String.fromCharCode(97+mt.part)+')':''):'');};
 /* Kursbezogene Abzeichen (freigegeben 14.12.2026) und Kursverzierung „Sinuswelle“ (freigegeben 13.12.2026) */
-/* Abschnitt 5 gehört zu zwei Abzeichen: Der Baustein kennt bisher nur eine Gruppe je Übung (Entscheidung von Stefan offen) */
-const GRUPPE=id=>({u3:'sub',u4:'sub',u5:'wel',u6:'gott',u6w:'gott'}[id]||'');
+/* Bedingungen (Stefan, 14.12.2026): 1 alle Übungen der Abschnitte 4 und 5 gelöst (auch mit Tipp oder im zweiten Versuch; Anwendung Drehstrom zählt mit),
+   2 alle Übungen aus Abschnitt 7 auf Anhieb (Gruppe 'wel'; Zielschuss zählt nicht, weil ohne Versionen), 3 jeder Kurztest einmal mit 100 % */
+const GRUPPE=id=>({u6:'wel',u6w:'wel'}[id]||'');
 const KABZ=[
- {name:'Substitutions­star',bedingung:'Alle Basis-Übungen aus den Abschnitten 4 und 5 (Substitution) auf Anhieb gelöst.',gruppe:'sub',
+ {name:'Substitu­tions­star',bedingung:'Alle Basis- und Vertiefungs-Übungen aus den Abschnitten 4 und 5 richtig gelöst, auch mit Tipp oder im zweiten Versuch.',
+  pruefe:L=>{const g=L.uebungen.filter(x=>x.abschnitt==='4'||x.abschnitt==='5');return g.length>0&&g.every(x=>x.geloest);},
   motiv:'<path d="M42 41 H58 L42 59 H58" stroke-width="4.4" stroke-linejoin="round"/><path d="M30.3 42.8 A21 21 0 0 1 68.2 39.5" stroke-width="3.6"/><path d="M62.5 36.4 L68.2 39.5 L68.4 33.0" stroke-width="3.6" stroke-linejoin="round"/><path d="M69.7 57.2 A21 21 0 0 1 31.8 60.5" stroke-width="3.6"/><path d="M37.5 63.6 L31.8 60.5 L31.6 67.0" stroke-width="3.6" stroke-linejoin="round"/>'},
- {name:'Wellen­reiter',bedingung:'Alle Basis-Übungen aus Abschnitt 6 auf Anhieb gelöst.',gruppe:'wel',
-  motiv:'<path d="M26.0 50.0 L27.0 48.0 L28.0 46.1 L29.0 44.3 L30.0 42.5 L31.0 40.9 L32.0 39.4 L33.0 38.1 L34.0 37.0 L35.0 36.1 L36.0 35.5 L37.0 35.1 L38.0 35.0 L39.0 35.1 L40.0 35.5 L41.0 36.1 L42.0 37.0 L43.0 38.1 L44.0 39.4 L45.0 40.9 L46.0 42.5 L47.0 44.3 L48.0 46.1 L49.0 48.0 L50.0 50.0 L51.0 52.0 L52.0 53.9 L53.0 55.7 L54.0 57.5 L55.0 59.1 L56.0 60.6 L57.0 61.9 L58.0 63.0 L59.0 63.9 L60.0 64.5 L61.0 64.9 L62.0 65.0 L63.0 64.9 L64.0 64.5 L65.0 63.9 L66.0 63.0 L67.0 61.9 L68.0 60.6 L69.0 59.1 L70.0 57.5 L71.0 55.7 L72.0 53.9 L73.0 52.0 L74.0 50.0" stroke-width="4.6"/>'},
- {name:'Gonio-Gott',bedingung:'Alle Basis- und Vertiefungs-Übungen aus Abschnitt 7 auf Anhieb gelöst.',gruppe:'gott',
+ {name:'Wellen­reiter',bedingung:'Alle Basis- und Vertiefungs-Übungen aus Abschnitt 7 auf Anhieb gelöst.',gruppe:'wel',
+  motiv:'<g transform="rotate(-40 50 50)"><path d="M23 50 C23 42.5 39 41 52 41 C64 41 73.5 45.5 78 50 C73.5 54.5 64 59 52 59 C39 59 23 57.5 23 50 Z" fill="#fff" stroke="none"/><path d="M27 50 H73" stroke="#c4560a" stroke-width="1.6"/></g>'},
+ {name:'Gonio-Gott',bedingung:'In jedem einzelnen Kurztest einmal 100 % erreicht.',
+  pruefe:L=>L.kurztests.length>0&&L.kurztests.every(k=>k.bester>=100),
   motiv:'<path d="M29 66 L29 40 L39.5 52 L50 33 L60.5 52 L71 40 L71 66 Z" fill="#fff" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><circle cx="29" cy="38" r="3.6" fill="#fff" stroke="none"/><circle cx="50" cy="31" r="3.6" fill="#fff" stroke="none"/><circle cx="71" cy="38" r="3.6" fill="#fff" stroke="none"/><path d="M33.0 53.8 L33.9 53.9 L34.9 54.1 L35.8 54.4 L36.8 54.8 L37.7 55.3 L38.7 55.9 L39.6 56.6 L40.6 57.3 L41.5 58.0 L42.4 58.7 L43.4 59.4 L44.3 60.1 L45.3 60.7 L46.2 61.2 L47.2 61.6 L48.1 61.9 L49.1 62.1 L50.0 62.2 L50.9 62.1 L51.9 61.9 L52.8 61.6 L53.8 61.2 L54.7 60.7 L55.7 60.1 L56.6 59.4 L57.6 58.7 L58.5 58.0 L59.4 57.3 L60.4 56.6 L61.3 55.9 L62.3 55.3 L63.2 54.8 L64.2 54.4 L65.1 54.1 L66.1 53.9 L67.0 53.8" stroke="#c4560a" stroke-width="2.6"/>'}];
 const VERZ={jeSeite:3,kachel:'<path d="M-6.75 0 C-4.5 -2.7 -2.25 -2.7 0 0 C2.25 2.7 4.5 2.7 6.75 0"/>'};
 
