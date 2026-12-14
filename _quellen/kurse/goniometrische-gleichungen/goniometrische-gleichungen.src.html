@@ -78,7 +78,7 @@ p,ul,ol{margin:0}ul,ol{padding-left:1.25em;display:flex;flex-direction:column;ga
 .st .sm{overflow-x:auto;overflow-y:hidden;padding:3px 0}.st .sc{font-size:14.5px;color:var(--muted)}
 @media (max-width:640px){.st{grid-template-columns:1fr}}
 canvas{display:block;width:100%;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
-.cv21{aspect-ratio:2/1}.cv52{aspect-ratio:5/2}.cv43{aspect-ratio:4/3;max-width:460px;margin:0 auto}
+.cv21{aspect-ratio:2/1}.cv52{aspect-ratio:5/2}@media (max-width:560px){.fb .cv52{aspect-ratio:3/2}}.cv43{aspect-ratio:4/3;max-width:460px;margin:0 auto}
 .widget{display:flex;flex-direction:column;gap:12px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;border:2px solid #e8edf8}
 .widget .wt{font-weight:700;display:flex;gap:10px;align-items:center}
 .widget .wt::before{content:"▶\FE0E\00a0interaktiv";white-space:nowrap;flex:none;font-size:12px;background:var(--ink);color:#fff;padding:3px 9px;border-radius:99px;font-weight:600}
@@ -149,6 +149,7 @@ input[type=text].mid{width:10em}
 .und{margin:0 .5em;font-size:.95em}.st .sm .m{display:inline-block;padding:2px 0}
 .steps.flat{box-shadow:none;padding:0;border-radius:0}
 .calc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 44px;margin:10px 0;gap:8px}
+.mw{white-space:nowrap}@media (max-width:560px){.calc{padding:8px 8px 8px 30px}}
 .calc li::marker{color:var(--muted);font-size:13px}
 .legend{display:flex;gap:4px 14px;flex-wrap:wrap;justify-content:center;font-weight:600}
 #modal{position:fixed;inset:0;background:rgba(20,33,61,.5);z-index:60;display:grid;place-items:center;padding:16px}
@@ -266,9 +267,11 @@ table.res{margin-bottom:6px;table-layout:fixed}table.res th:first-child{width:55
 :root[data-design=clean] .mbx.act{border-color:#0e7490;box-shadow:0 0 0 3px rgba(14,116,144,.14)}
 :root[data-design=clean] .mbx .kcur{border-left-color:#0e7490}
 :root[data-design=clean] .btn.sec.kbt.on{background:linear-gradient(135deg,#0e7490,#1aa6a6);color:#fff;box-shadow:none}
+.qsub{text-transform:none;letter-spacing:0}.qtipz{margin-top:2px}.qbtns{gap:10px}.qbtns:not(:has(button:not([hidden]))){display:none}.qh h3 .lp-st{margin-left:10px}
 #nav .mins{margin-left:auto;font-size:11.5px;opacity:.55;white-space:nowrap;font-weight:400;padding-left:6px}
 </style>
 <style id="sbfix"></style>
+<style id="lp-abzeichen"></style>
 </head>
 <body>
 <style id="designs">DESIGN_CSS</style>
@@ -277,6 +280,7 @@ table.res{margin-bottom:6px;table-layout:fixed}table.res th:first-child{width:55
 <script>/* KaTeX (MIT-Lizenz) */KATEX_JS</script>
 <script>/* Standard beim ersten Start: Clean; sonst die gespeicherte Wahl (classic, heft, clean; alter Name petrol = clean) */
 var dz=null;try{dz=localStorage.getItem('gonio-design');}catch(e){}if(dz!=='classic'&&dz!=='heft')dz='clean';if(dz!=='classic')document.documentElement.dataset.design=dz;</script>
+<script id="lp-abzeichen-js"></script>
 <div class="app" id="app">
   <aside>
     <div class="brand"><div class="brand-logo">sin</div><div><h1>Goniometrische Gleichungen</h1><small>Selbstlernkurs · Mathematik Additum 12</small><small class="stand">Stand: BUILD_STAND</small></div></div>
@@ -530,10 +534,10 @@ u4:{title:'Übungen · Quadratische Gleichungen und Tangens',app:1,qs:[
   e:`${M('z = cos(x)')}: ${M('2z² − z − 1 = 0')} ${M('→ '+'z_1 = 1')}, ${M('z_2 = −'+fr(1,2))}. ${M('cos(x) = 1')}: ${M('x = 0')} und ${M('x = 2π')}. ${M('cos(x) = −'+fr(1,2))}: ${M('x = '+pf(2,3))} und ${M('x = '+pf(4,3))}.`},
  {t:'fam',pc:1,p:TP,A:[2*P/3,4*P/3],c:x=>2*S_(x)**2+3*C_(x),q:`Bestimme alle Lösungen von ${M('2·sin²(x) + 3·cos(x) = 0')} in ${M('ℝ')}. Gib zuerst die Periodenlänge ${M('p')} an und prüfe sie. Gib dann ${M('x_1k')} und ${M('x_2k')} an.`,pw:'Nach der Rücksubstitution steht cos(x) ohne Faktor vor x.',pe:`Periodenlänge ${M('p = 2π')}: In ${M('cos(x)')} steht vor ${M('x')} kein Faktor.`,w:'Ersetze sin²(x) mit dem trigonometrischen Pythagoras. Kosinus: x₂ = p − x₁.',
   e:`${M('2·(1 − cos²(x)) + 3·cos(x) = 0')} ${M('→ '+'2z² − 3z − 2 = 0')} mit ${M('z = cos(x)')} ${M('→ '+'z_1 = 2')} ${BL} (keine Lösung), ${M('z_2 = −'+fr(1,2))} ${M('→ '+'x_1 = '+pf(2,3))}, ${M('x_2 = 2π − x_1 = '+pf(4,3))}.<br>Alle Lösungen: ${M('x_1k = '+pf(2,3)+' + k·2π')} und ${M('x_2k = '+pf(4,3)+' + k·2π')} mit ${M('k ∈ ℤ')}.`},
- {t:'mc',q:`Finde den Fehler. Gelöst werden soll ${M('cos²(x) + 2·sin(x) = 2')}.${calc(['1 + sin²(x) + 2·sin(x) = 2','sin²(x) + 2·sin(x) − 1 = 0','z = sin(x): &nbsp; z² + 2z − 1 = 0','z_1 ≈ 0,414 &nbsp; und &nbsp; z_2 ≈ −2,414'])}In welcher Zeile steckt der Fehler?`,a:0,
+ {t:'mc',grp:'f',q:`Finde den Fehler. Gelöst werden soll ${M('cos²(x) + 2·sin(x) = 2')}.${calc(['1 + sin²(x) + 2·sin(x) = 2','sin²(x) + 2·sin(x) − 1 = 0','z = sin(x): &nbsp; z² + 2z − 1 = 0','z_1 ≈ 0,414 &nbsp; und &nbsp; z_2 ≈ −2,414'])}In welcher Zeile steckt der Fehler?`,a:0,
   o:[['Zeile 1',''],['Zeile 2','Zeile 2 folgt richtig aus Zeile 1.'],['Zeile 3','Die Substitution ist richtig durchgeführt.'],['Zeile 4','Die Lösungsformel wurde richtig angewendet.']],
   e:`Aus ${M('sin²(x) + cos²(x) = 1')} folgt ${M('cos²(x) = 1 − sin²(x)')}, nicht ${M('1 + sin²(x)')}.`},
- {t:'set',unit:'π',q:`Löse die Gleichung ${M('cos²(x) + 2·sin(x) = 2')} jetzt richtig ${IV}.`,A:[P/2],c:x=>C_(x)**2+2*S_(x)-2,
+ {t:'set',grp:'f',unit:'π',q:`Löse die Gleichung ${M('cos²(x) + 2·sin(x) = 2')} jetzt richtig ${IV}.`,A:[P/2],c:x=>C_(x)**2+2*S_(x)-2,
   e:`${M('1 − sin²(x) + 2·sin(x) = 2')} ${M('→ '+'z² − 2z + 1 = 0')} ${M('→ '+'(z − 1)² = 0')} ${M('→ '+'z = 1')}. ${M('sin(x) = 1')}: ${M('x = '+pf(1,2))}.`},
  {t:'set',unit:'π',q:`Bestimme alle Lösungen von ${M('tan(x) = −1')} ${IV}.`,A:[3*P/4,7*P/4],c:x=>T_(x)+1,
   e:`${M('tan⁻¹(−1) = −'+pf(1,4))} liegt nicht im Intervall. Im Abstand ${M('π')} folgen ${M('x = '+pf(3,4))} und ${M('x = '+pf(7,4))}.`}]},
@@ -545,20 +549,20 @@ u5:{title:'Übungen · Nullprodukt',app:1,qs:[
   e:`${M('cos(x)·(cos(x) + 1) = 0')}. ${M('cos(x) = 0')}: ${M(pf(1,2))} und ${M(pf(3,2))}. ${M('cos(x) = −1')}: ${M('π')}.`},
  {t:'set',unit:'π',q:`Bestimme alle Lösungen von ${M('2·sin(x)·cos(x) − sin(x) = 0')} ${IV}.`,A:[0,P,TP,P/3,5*P/3],c:x=>2*S_(x)*C_(x)-S_(x),w:'Gib 0; 1; 2 für 0, π und 2π ein.',
   e:`${M('sin(x)·(2·cos(x) − 1) = 0')}. ${M('sin(x) = 0')}: ${M('0, π, 2π')}. ${M('cos(x) = '+fr(1,2))}: ${M(pf(1,3))} und ${M(pf(5,3))}.`},
- {t:'mc',q:`Finde den Fehler. Gelöst werden soll ${M('sin²(x) = sin(x)')} ${IV}.${calc(['sin²(x) = sin(x) &nbsp; | : sin(x)','sin(x) = 1','x = '+pf(1,2)])}Was ist falsch?`,a:1,
+ {t:'mc',grp:'f',q:`Finde den Fehler. Gelöst werden soll ${M('sin²(x) = sin(x)')} ${IV}.${calc(['sin²(x) = sin(x) &nbsp; | : sin(x)','sin(x) = 1','x = '+pf(1,2)])}Was ist falsch?`,a:1,
   o:[['Zeile 3: Es fehlt die zweite Lösung über die Symmetrie.','sin(x) = 1 trifft den Hochpunkt. Dort gibt es nur eine Lösung.'],['Zeile 1: Durch sin(x) darf man nicht teilen.',''],['Zeile 2: Rechts müsste 0 stehen.','Das Teilen selbst ist richtig ausgeführt. Das Problem ist, dass geteilt wurde.'],['Die Rechnung stimmt.','Setze x = 0 in die Gleichung ein.']],
   e:`Beim Teilen durch ${M('sin(x)')} gehen alle Lösungen mit ${M('sin(x) = 0')} verloren.`},
- {t:'set',unit:'π',q:`Löse ${M('sin²(x) = sin(x)')} jetzt richtig ${IV}.`,A:[0,P,TP,P/2],c:x=>S_(x)**2-S_(x),w:'Gib 0; 1; 2 für 0, π und 2π ein.',
+ {t:'set',grp:'f',unit:'π',q:`Löse die Gleichung ${M('sin²(x) = sin(x)')} jetzt richtig ${IV}.`,A:[0,P,TP,P/2],c:x=>S_(x)**2-S_(x),w:'Gib 0; 1; 2 für 0, π und 2π ein.',
   e:`${M('sin²(x) − sin(x) = 0')} ${M('→ '+'sin(x)·(sin(x) − 1) = 0')}. ${M('sin(x) = 0')}: ${M('0, π, 2π')}. ${M('sin(x) = 1')}: ${M(pf(1,2))}.`}]},
 u6:{title:'Übungen · Doppelwinkelformeln',app:1,qs:[
  {t:'set',unit:'π',q:`Bestimme alle Lösungen von ${M('sin(2x) − sin(x) = 0')} ${IV}.`,A:[0,P,TP,P/3,5*P/3],c:x=>S_(2*x)-S_(x),w:'Gib 0; 1; 2 für 0, π und 2π ein.',
   e:`${M('2·sin(x)·cos(x) − sin(x) = 0')} ${M('→ '+'sin(x)·(2·cos(x) − 1) = 0')}. ${M('sin(x) = 0')}: ${M('0, π, 2π')}. ${M('cos(x) = '+fr(1,2))}: ${M(pf(1,3))} und ${M(pf(5,3))}.`},
  {t:'fam',pc:1,p:TP,A:[P/3,5*P/3,P],c:x=>C_(2*x)+C_(x),q:`Bestimme alle Lösungen von ${M('cos(2x) + cos(x) = 0')} in ${M('ℝ')}. Gib zuerst die Periodenlänge ${M('p')} an und prüfe sie. Gib dann die drei Lösungsscharen ${M('x_1k')}, ${M('x_2k')} und ${M('x_3k')} an. Die Reihenfolge ist egal.`,pe:`Periodenlänge ${M('p = 2π')}`,pw:'Vor x steht nach dem Umformen kein Faktor mehr.',w:'Ersetze cos(2x) durch 2·cos²(x) − 1. Es entsteht eine quadratische Gleichung für cos(x).',
   e:`${M('2·cos²(x) − 1 + cos(x) = 0')} ${M('→ '+'2z² + z − 1 = 0')} mit ${M('z = cos(x)')} ${M('→ '+'z_1 = '+fr(1,2))}, ${M('z_2 = −1')}. ${M('cos(x) = '+fr(1,2))}: ${M('x_1k = '+pf(1,3)+' + k·2π')} und ${M('x_2k = '+pf(5,3)+' + k·2π')}. ${M('cos(x) = −1')}: ${M('x_3k = π + k·2π')}.`},
- {t:'mc',q:`Finde den Fehler. Gelöst werden soll ${M('cos(2x) + 3·sin(x) = 2')}.${calc(['1 − 2·sin²(x) + 3·sin(x) = 2','−2·sin²(x) + 3·sin(x) − 1 = 0','z = sin(x): &nbsp; 2z² + 3z + 1 = 0','z_1 = −'+fr(1,2)+' &nbsp; und &nbsp; z_2 = −1'])}In welcher Zeile steckt der Fehler?`,a:2,
+ {t:'mc',grp:'f',q:`Finde den Fehler. Gelöst werden soll ${M('cos(2x) + 3·sin(x) = 2')}.${calc(['1 − 2·sin²(x) + 3·sin(x) = 2','−2·sin²(x) + 3·sin(x) − 1 = 0','z = sin(x): &nbsp; 2z² + 3z + 1 = 0','z_1 = −'+fr(1,2)+' &nbsp; und &nbsp; z_2 = −1'])}In welcher Zeile steckt der Fehler?`,a:2,
   o:[['Zeile 1','cos(2x) = 1 − 2·sin²(x) ist richtig eingesetzt.'],['Zeile 2','Hier wurde nur 2 subtrahiert. Das stimmt.'],['Zeile 3',''],['Zeile 4','Zeile 4 löst die Gleichung aus Zeile 3 richtig.']],
   e:`Beim Multiplizieren mit −1 müssen alle Vorzeichen wechseln: ${M('2z² − 3z + 1 = 0')}.`},
- {t:'set',unit:'π',q:`Löse ${M('cos(2x) + 3·sin(x) = 2')} jetzt richtig ${IV}.`,A:[P/2,P/6,5*P/6],c:x=>C_(2*x)+3*S_(x)-2,
+ {t:'set',grp:'f',unit:'π',q:`Löse die Gleichung ${M('cos(2x) + 3·sin(x) = 2')} jetzt richtig ${IV}.`,A:[P/2,P/6,5*P/6],c:x=>C_(2*x)+3*S_(x)-2,
   e:`${M('2z² − 3z + 1 = 0')} ${M('→ '+'z_1 = 1')}, ${M('z_2 = '+fr(1,2))}. ${M('sin(x) = 1')}: ${M(pf(1,2))}. ${M('sin(x) = '+fr(1,2))}: ${M(pf(1,6))} und ${M(pf(5,6))}.`}]}
 };
 {const SPLIT={uk:[0,1],u3:[3,0],u4:[0,2,5],u5:[0,1],u6:[0,1]};
@@ -581,19 +585,21 @@ const steps=rows=>`<div class="steps">${radRows(rows).map((r,i)=>stRow(r,i>0)).j
 const wid=(n,t,c)=>`<div class="widget" data-w="${n}"${c?` data-c="${c}"`:''}><div class="wt">${t}</div></div>`;
 const need=(k,h)=>h;
 const isT=id=>id==='fit'||/^k\d/.test(id);
-const quiz=id=>{const Z=QZ[id],T=isT(id),n=Z.qs.length,mn=Z.qs.reduce((a,q)=>a+(q.t==='mc'?1:2),0);return `<div class="quiz${Z.ns?' light':''}${T?' test':''}" data-quiz="${id}"><div class="qh"><h3>${Z.lvl?`<span class="lvl ${Z.lvl==='Basis'?'b':'v'}">${Z.lvl}</span>`:''}${Z.title}</h3><span class="${T?'meta':'muted small'}">${Z.ns?'':T?n+' Fragen · ca. '+mn+' min':n+(n>1?' Aufgaben':' Aufgabe')+' · je 2 Versuche'}</span></div>${Z.qs.map((q,j)=>qHTML(id,j,q)).join('')}${Z.ns?'':`<div class="qfoot"><span class="res ro"></span><button class="btn sec sm" data-reset>Zurücksetzen</button></div>`}</div>`};
+const quiz=id=>{const Z=QZ[id],T=isT(id),n=Z.qs.length,mn=Z.qs.reduce((a,q)=>a+(q.t==='mc'?1:2),0),nu=qMeta(Z,n-1).u,st1=n===1&&!qOff(id)?STV(id,0):'';return `${isKT(id)?`<div class="lp-wdh-ort" data-wdh="${QSEC[id]||''}" hidden></div>`:''}<div class="quiz${Z.ns?' light':''}${T?' test':''}" data-quiz="${id}"><div class="qh"><h3>${Z.lvl?`<span class="lvl ${Z.lvl==='Basis'?'b':'v'}">${Z.lvl}</span>`:''}${Z.title}${st1}</h3><span class="${T?'meta':'muted small'}">${Z.ns?'':T?n+' Fragen · ca. '+mn+' min':nu+(nu>1?' Aufgaben':' Aufgabe')+(nu<n?' mit Teilaufgaben':'')+' · je 2 Versuche'}</span></div>${Z.qs.map((q,j)=>qHTML(id,j,Q(id+'.'+j))).join('')}${Z.ns?'':`<div class="qfoot"><span class="res ro"></span><button class="btn sec sm" data-reset>${T?'Test zurücksetzen':'Alle zurücksetzen'}</button></div>`}</div>`};
 const LB=l=>{const t=l.replace(/<sub>(\w+)<\/sub>/g,'_$1').replace(/[₁₂₃₄]/g,d=>'_'+('₁₂₃₄'.indexOf(d)+1));
   if(/^[A-Za-zα-ω][A-Za-z0-9_]*(\([^)]*\))?\s*[=≈]$/.test(t))return M(t);const m=t.match(/^(c = [−\d,]+):$/);return m?M(m[1])+':':l;};
 /* Vertiefung (id mit w) zählt die Aufgaben der Basis-Übungen weiter: Basis 1 und 2, Vertiefung 3, 4, … */
-const qOff=id=>/w$/.test(id)&&QZ[id.slice(0,-1)]?QZ[id.slice(0,-1)].qs.length:0;
-function qHTML(id,j,q){const T=isT(id),Z=QZ[id],o=qOff(id);let h=`<div class="q" data-k="${id}.${j}">${Z.qs.length>1||T||o?`<div class="qn">${T?'Frage':Z.lab||(Z.ns?'Auftrag':'Aufgabe')} ${j+1+o}</div>`:''}<div class="qt">${q.q}</div>${q.tip?`<button class="btn sec sm" data-tip>Hinweis</button><div class="tip" hidden>${q.tip}</div>`:''}`;
+const qOff=id=>/w$/.test(id)&&QZ[id.slice(0,-1)]?qMeta(QZ[id.slice(0,-1)],QZ[id.slice(0,-1)].qs.length-1).u:0;
+function qHTML(id,j,q){const T=isT(id),Z=QZ[id],o=qOff(id),mt=qMeta(Z,j),lab=T?'Frage':Z.lab||(Z.ns?'Auftrag':'Aufgabe');
+  const qn=mt.part>0?`<div class="qn qsub">${String.fromCharCode(97+mt.part)})</div>`:mt.part===0?`<div class="qn">${lab} ${mt.u+o}${STV(id,j)}</div><div class="qn qsub">a)</div>`:Z.qs.length>1||T||o?`<div class="qn">${lab} ${mt.u+o}${T?'':STV(id,j)}</div>`:'';
+  let h=`<div class="q" data-k="${id}.${j}">${qn}<div class="qt">${q.q}</div>${q.tip?`<button class="btn sec sm" data-tip>Hinweis</button><div class="tip" hidden>${q.tip}</div>`:''}`;
   if(q.t==='mc')h+=`<div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}"><span class="ot">${o[0]}</span></button>`).join('')}</div>${T?'<button class="btn" data-check>Prüfen</button>':''}`;
   else if(q.t==='fam'){if(q.pc)h+=`<div class="fields"><label class="fld"><span>${LB(q.pl||'p =')}</span><input type="text" id="in-${id}-${j}-p" autocomplete="off"></label><button class="btn sm" data-pcheck>Prüfen</button></div><div class="fbp" hidden></div>`;
     h+=`<div class="fields">${q.A.map((a,i)=>`<label class="fld grow"><span>${M('x_'+(i+1)+'k =')}</span><input type="text" id="in-${id}-${j}-${i}" autocomplete="off">${i===q.A.length-1?'<span>'+M(', &nbsp; k ∈ ℤ')+'</span>':''}</label>`).join('')}<button class="btn sm" data-check>Prüfen</button></div><div class="muted small">${q.hint||HK}</div>`;}
   else{const fs=q.t==='set'?[{l:q.l||'x =',set:1}]:q.t==='guess'?[{l:q.l}]:q.f;
     h+=`<div class="fields">${fs.map((f,i)=>`<label class="fld"><span>${LB(f.l)}</span><input type="text" id="in-${id}-${j}-${i}" autocomplete="off"${f.set?' class="wide"':f.fn?' class="mid"':''}><span>${f.u||''}</span></label>`).join('')}<button class="btn sm" data-check>${q.t==='guess'?'Abgeben':'Prüfen'}</button></div>`;
     if(q.t==='set'||q.hint)h+=`<div class="muted small">${q.hint||(q.unit==='π'?HP:HD)}</div>`;}
-  return h+`<div class="fb" hidden></div><button class="btn sec sm" data-sol hidden>Lösung anzeigen</button></div>`}
+  return h+(isU(id)&&metaOf(id+'.'+j).t1?'<div class="qtipz"></div>':'')+`<div class="fb" hidden></div><div class="row qbtns"><button class="btn sec sm" data-sol hidden>Lösung anzeigen</button>${isU(id)?'<button class="btn sec sm" data-redo hidden>↻ Aufgabe neu</button>':''}</div></div>`}
 
 /* ---------- Abbildungen: erste Lösung, Umklappen (Streifen), Verschiebung ---------- */
 /* exakter Wert als Vielfaches von π (z. B. π/3, −5π/6), sonst null */
@@ -664,7 +670,8 @@ const SECS=[
   <div><span class="ic" data-h="»">▶&#xFE0E;</span><div><b>Interaktive Grafiken</b><br>Grafiken mit dem Etikett <span class="chip wi"><span class="ico">▶&#xFE0E;</span> interaktiv</span> bedienst du mit Reglern und Schaltern. Probiere sie aus, bevor du weiterliest.</div></div>
   <div><span class="ic" data-h="1·2">👣</span><div><b>Beispiele Schritt für Schritt</b><br>Mit <span class="chip lt">nächster Schritt</span> deckst du die Rechnung auf. Überlege vor jedem Klick, was als Nächstes kommt.</div></div>
   <div><span class="ic" data-h="!">📒</span><div><b>Merke-Kästen</b><br>Die <span class="dz-c">orangen</span><span class="dz-h">gelb hinterlegten</span><span class="dz-p">sandfarbenen</span> Kästen <span class="chip or mk">Merke</span> enthalten das Wichtigste. Hier steht das Wesentliche eines Abschnitts kurz und knapp zusammengefasst.</div></div>
-  <div><span class="ic" data-h="a)">✏️</span><div><b>Übungen</b><br>Rechne auf dem Zettel, eingegeben wird nur das Ergebnis. Du hast zwei Versuche, danach kannst du die Lösung ansehen. Die Übungen mit <span class="lvl b">Basis</span> sind für alle. Die eingeklappten <span class="lvl v">Vertiefung</span>-Übungen sind freiwillig.</div></div>
+  <div><span class="ic" data-h="a)">✏️</span><div><b>Übungen</b><br>Rechne auf dem Zettel, eingegeben wird nur das Ergebnis. Du hast zwei Versuche und zwei Tipps. „Lösung anzeigen“ gibt es nach Tipp 2 oder nach zwei falschen Versuchen. Mit „↻ Aufgabe neu“ bekommst du die Aufgabe mit neuen Zahlen. Die Übungen mit <span class="lvl b">Basis</span> sind für alle. Die eingeklappten <span class="lvl v">Vertiefung</span>-Übungen sind freiwillig.</div></div>
+  <div><span class="ic" data-h="★">⭐</span><div><b>Sterne</b><br>★ Grundaufgabe, ★★ mehrere Schritte oder Übertragen, ★★★ knifflig, eigener Lösungsweg nötig. Für gelöste Aufgaben und bestandene Kurztests gibt es Abzeichen (Knopf in der Leiste).</div></div>
   <div><span class="ic" data-h="%">🧪</span><div><b>Kurztests</b><br>Jeder Abschnitt endet mit einem Kurztest. Bestanden ist er ab 75 %, dann erscheint in der Leiste ein ✓. Hast du alle Kurztests bestanden, schaltest du in der Zusammenfassung eine PDF-Zusammenfassung frei.</div></div>
   <div><span class="ic" data-h="S">💾</span><div><b>Speichern, Laden, Protokoll, Zurücksetzen</b><br>Der Fortschritt bleibt in diesem Browser. Mit <span class="chip lt"><span class="ico">💾</span> Speichern</span> und <span class="chip lt"><span class="ico">📂</span> Laden</span> in der Leiste nimmst du ihn auf ein anderes Gerät mit. <span class="chip lt"><span class="ico">📄</span> Protokoll</span> erzeugt dein Ergebnisprotokoll. Mit <span class="chip lt"><span class="ico">🗑️</span> Zurücksetzen</span> löschst du alles und beginnst von vorn.</div></div>
  </div>`)}
@@ -887,14 +894,566 @@ const SECS=[
  <div class="sheetcard" id="sheet"></div>`}
 ];
 
+/* ===== stufen.js: Sterne, gestufte Tipps, fünf Versionen (Leitfaden_Didaktik_Gestaltung.md, Abschnitt 11; Baustein abzeichen.js, Leitfaden_Technik.md T9) =====
+   META['u2.0'] = {st: Sterne (bei Teilaufgaben an der ersten), t1, t2: Tipps (HTML), fs: Fehlersuche}
+   VER['u2.0'] = [Version 2, 3, 4, 5]: Felder, die Version 1 (die Aufgabe in QZ) ersetzen; t2 = Tipp 2 dieser Version.
+   Versionen entstehen aus Vorlagen (Funktionen G…) mit festen Zahlensätzen; Fehlersuche und Verständnisfragen sind Pools.
+   Die Version gilt für die ganze Aufgabe (auch Teilaufgaben a, b) und steht in S.ver unter der Kennung der ersten Teilaufgabe. */
+const META={},VER={};
+/* Zahlen und Terme im Formelsatz */
+const dn=v=>String(+(+v).toFixed(6)).replace('.',',').replace('-','−');
+const XP=v=>{if(Math.abs(v)<1e-12)return '0';for(let d=1;d<=72;d++){const k=v/P*d;if(Math.abs(k-Math.round(k))<1e-9){const r=Math.round(k),a=Math.abs(r);return (r<0?'−':'')+(d===1?(a===1?'π':a+'π'):pf(a,d));}}return de(v,2);};
+const XT=v=>pix(v)||de(v,2);   /* dasselbe als Klartext (für tf) */
+const mn=v=>v<0?'('+XP(v)+')':XP(v);
+const CV=v=>{const T=[[.5,fr(1,2)],[Math.SQRT2/2,fr(rt(2),2)],[q3/2,fr(rt(3),2)],[q3/3,fr(rt(3),3)],[q3,rt(3)],[1,'1'],[0,'0']];for(const[x,s] of T)if(Math.abs(Math.abs(v)-x)<1e-9)return (v<0&&x?'−':'')+s;return dn(v);};
+const cf=a=>a===1?'':a===-1?'−':dn(a)+'·',bx=b=>b===1?'x':dn(b)+'x';
+const pl=d=>d?(d>0?' + '+dn(d):' − '+dn(-d)):'';
+const sg=s=>s?(s>0?' + '+XP(s):' − '+XP(-s)):'';
+/* Summe von Gliedern [Faktor, Term]; dot: Malpunkt zwischen Zahl und Term */
+const poly=(T,dot)=>{let s='';T.forEach(([c,t],i)=>{if(!c)return;const a=Math.abs(c),n=t?(a===1?'':dn(a)+(dot?'·':'')):dn(a);s+=(s?(c<0?' − ':' + '):(c<0?'−':''))+n+t;});return s||'0';};
+const uh=(H,a)=>H.filter((h,i)=>Math.abs(h[0]-a)>(h[1]||.012)&&H.findIndex(g=>Math.abs(g[0]-h[0])<1e-6)===i);
+const FN={sin:S_,cos:C_},SOL={sin:sSin,cos:sCos};
+const uniq=L=>{const U=[];L.forEach(x=>{if(!U.some(u=>Math.abs(u-x)<1e-9))U.push(x);});return U;};
+const inIv=(L,a=0,b=TP)=>uniq(L.filter(x=>x>a-1e-9&&x<b+1e-9));
+const lst=L=>L.length<2?L.map(x=>M(XP(x))).join(''):L.slice(0,-1).map(x=>M(XP(x))).join(', ')+' und '+M(XP(L[L.length-1]));
+const lstx=L=>L.length<2?L.map(x=>M('x = '+XP(x))).join(''):L.slice(0,-1).map(x=>M('x = '+XP(x))).join(', ')+' und '+M('x = '+XP(L[L.length-1]));
+/* Bereiche für die Lösungszeichnung */
+const yr=(a,d,c)=>{const lo=Math.min(0,d-Math.abs(a),c),hi=Math.max(0,d+Math.abs(a),c),m=.16*(hi-lo);return {y:[lo-m,hi+m],yt:hi-lo+2*m<=6?.5:1,yl:2};};
+const xr=p=>{const R=Math.max(TP,p);return Object.assign({x:[-.06*R,1.05*R]},R<=TP+1e-9?{pi:[1,4],xl:2}:R<=4*P+1e-9?{pi:[1,1]}:{pi:[1,1],xl:2});};
+const pT=b=>{const p=TP/b,a=fr('2π',dn(b)),x=XP(p);return x===pf(2,b)||x===fr('2π',dn(b))?a:a+' = '+x;};
+
+/* ---------- Vorlagen Abschnitt 2 ---------- */
+const Gu20=(a,c)=>{const s=c/a,x1=AS(s),x2=P-x1;
+  return {q:`Bestimme die beiden Lösungen von ${M(cf(a)+'sin(x) = '+dn(c))} in der ersten Periode (2&nbsp;Nachkommastellen).`,
+   f:[{l:'x₁ ≈',a:x1,tol:.012,h:[[x1*180/P,.2,'Dein Taschenrechner steht auf DEG. Stelle ihn auf RAD.'],[s,.01,'Das ist erst der Sinuswert. Wende noch sin⁻¹ an.']]},
+      {l:'x₂ ≈',a:x2,tol:.012,h:[[TP-x1,.012,'Das ist die Regel für den Kosinus. Beim Sinus gilt x₂ = π − x₁.'],[P+x1,.012,'x₂ liegt vor π, nicht dahinter: x₂ = π − x₁.']]}],
+   fig:()=>solfig(Object.assign({f:x=>a*S_(x),c,kind:'sin',b:1,x1,x:[-.5,TP+.5],pi:[1,2],stage:2},yr(a,0,c),{x:[-.5,TP+.5]})),
+   e:`${M('sin(x) = '+dn(s))} ${M('→ '+'x_1 = sin⁻¹('+dn(s)+') ≈ '+de(x1))}. Symmetrie beim Sinus: ${M('x_2 = π − '+de(x1)+' ≈ '+de(x2))}.`,
+   t2:`${M('sin(x) = '+dn(s))} ${M('→ '+'x_1 = sin⁻¹('+dn(s)+')')}`,
+   chk:()=>[a*S_(x1)-c,a*S_(x2)-c]};};
+const Gu21=(a,b,c)=>{const v=c/a,z1=AC(v),x1=z1/b,p=TP/b,x2=p-x1;
+  return {q:`Bestimme für ${M(cf(a)+'cos('+bx(b)+') = '+dn(c))} die Periodenlänge und die beiden Lösungen in der ersten Periode.`,
+   f:[{l:'p =',a:p,tol:.012,h:uh([[TP*b,.03,'Es gilt p = 2π/b, nicht 2π·b.'],[TP,.012,`Der Faktor b = ${dn(b)} ${b>1?'verkürzt':'verlängert'} die Periode: p = 2π/${dn(b)}.`]],p)},
+      {l:'x₁ =',a:x1,tol:.012,h:uh([[z1,.012,`Das ist erst ${bx(b)}. Teile noch durch ${dn(b)}.`],[x1*180/P,.2,'Dein Taschenrechner steht auf DEG.']],x1)},
+      {l:'x₂ =',a:x2,tol:.012,h:uh([[p/2-x1,.012,'Das ist die Regel für den Sinus. Beim Kosinus gilt x₂ = p − x₁.'],[TP-x1,.012,`Die Periodenlänge ist hier ${XT(p)}, nicht 2π: x₂ = p − x₁.`]],x2)}],
+   fig:()=>solfig(Object.assign({f:x=>a*C_(b*x),c,kind:'cos',b,x1,stage:2},xr(p),yr(a,0,c))),
+   e:`${M('cos('+bx(b)+') = '+dn(v))} ${M('→ '+bx(b)+' = '+XP(z1))} ${M('→ '+'x_1 = '+XP(x1))}. Periodenlänge ${M('p = '+pT(b))}. Symmetrie beim Kosinus mit Periodenlänge ${M('p = '+XP(p))}: ${M('x_2 = '+XP(p)+' − '+XP(x1)+' = '+XP(x2))}.`,
+   t2:`${M('cos('+bx(b)+') = '+CV(v))} ${M('→ '+bx(b)+' = cos⁻¹('+CV(v)+')')}`,
+   chk:()=>[a*C_(b*x1)-c,a*C_(b*x2)-c,x1>=0&&x2<=p+1e-9?0:1]};};
+const Gu2w0=(a,b,d,c)=>{const v=(c-d)/a,z1=AS(v),x1=z1/b,p=TP/b,x2=p/2-x1,eq=cf(a)+'sin('+bx(b)+')'+pl(d)+' = '+dn(c);
+  return {q:`Bestimme für ${M(eq)} die Periodenlänge und die beiden Lösungen in der ersten Periode.`,
+   f:[{l:'p =',a:p,tol:.012,h:uh([[TP*b,.03,b<1?`Es gilt p = 2π/b. Mit b = ${dn(b)} wird die Periode länger, nicht kürzer.`:'Es gilt p = 2π/b, nicht 2π·b.'],[TP,.012,`Der Faktor b = ${dn(b)} ändert die Periode: p = 2π/${dn(b)}.`]],p)},
+      {l:'x₁ =',a:x1,tol:.012,h:uh([[z1,.012,`Das ist erst ${bx(b)}. Teile noch durch ${dn(b)}.`],[z1*b,.012,`Aus ${bx(b)} = ${XT(z1)} folgt x = ${XT(z1)} geteilt durch ${dn(b)}, nicht mal ${dn(b)}.`]],x1)},
+      {l:'x₂ =',a:x2,tol:.012,h:uh([[P-x1,.012,`Beim Sinus gilt x₂ = p/2 − x₁. Hier ist p = ${XT(p)}, also p/2 = ${XT(p/2)}, nicht π.`],[p-x1,.012,'Das ist die Regel für den Kosinus (p − x₁). Beim Sinus gilt p/2 − x₁.']],x2)}],
+   fig:()=>solfig(Object.assign({f:x=>a*S_(b*x)+d,c,kind:'sin',b,x1,stage:2},xr(p),yr(a,d,c))),
+   e:`${M(cf(a)+'sin('+bx(b)+') = '+dn(c-d))} ${M('→ '+'sin('+bx(b)+') = '+dn(v))} ${M('→ '+bx(b)+' = '+XP(z1))} ${M('→ '+'x_1 = '+XP(x1))}. Periodenlänge ${M('p = '+pT(b))}, also ${M(fr('p',2)+' = '+XP(p/2))}: ${M('x_2 = '+XP(p/2)+' − '+mn(x1)+' = '+XP(x2))}.`,
+   t2:`${M('sin('+bx(b)+') = '+CV(v))}, ${M('p = '+fr('2π',dn(b)))}`,
+   chk:()=>[a*S_(b*x1)+d-c,a*S_(b*x2)+d-c,x1>=0&&x2<=p+1e-9?0:1]};};
+const Gu2w1=(a,c)=>{const s=c/a,x1=AS(s),x2=P-x1;
+  return {q:`Bestimme die beiden Lösungen von ${M(cf(a)+'sin(x) = '+dn(c))} im Intervall ${M('[−'+fr('π',2)+'; '+fr('3π',2)+']')}. Der Taschenrechner liefert einen negativen Wert. Bestimme ${M('x_1')} mit dem Taschenrechner und die zweite Lösung ${M('x_2')} über die Symmetrie (2&nbsp;Nachkommastellen).`,
+   f:[{l:'x₁ ≈',a:x1,tol:.012,h:[[-x1,.012,`Achte auf das Vorzeichen: ${M('sin(x) = '+fr(dn(c),dn(a))+' = '+dn(s))}.`],[x1*180/P,.2,'Dein Taschenrechner steht auf DEG.']]},
+      {l:'x₂ ≈',a:x2,tol:.012,h:[[P+x1,.012,`x₁ ist negativ: ${M('π − ('+de(x1)+') = π + '+de(-x1))}.`],[TP-x1,.012,'Das ist die Regel für den Kosinus. Beim Sinus gilt x₂ = π − x₁.']]}],
+   fig:()=>solfig(Object.assign({f:x=>a*S_(x),c,kind:'sin',b:1,x1,stage:2},yr(a,0,c),{x:[-1,TP+.5],pi:[1,2]})),
+   e:`${M('sin(x) = '+dn(s))} ${M('→ '+'x_1 = sin⁻¹('+dn(s)+') ≈ '+de(x1))}. Symmetrie beim Sinus: ${M('x_2 = π − ('+de(x1)+') = π + '+de(-x1)+' ≈ '+de(x2))}.`,
+   t2:`${M('sin(x) = '+fr(dn(c),dn(a)))} ${M('→ '+'x_1 = sin⁻¹('+dn(s)+')')}`,
+   chk:()=>[a*S_(x1)-c,a*S_(x2)-c,x1<0&&x1>=-P/2?0:1]};};
+/* Fehlersuche: Zeilen, Nummer der falschen Zeile (0-basiert), Rückmeldung je Zeile; letzte Antwort „Die Rechnung stimmt.“ */
+const FS=(eq,L,err,fb,ok,e,t2,extra)=>Object.assign({q:`Finde den Fehler. Gelöst werden soll ${M(eq)}${extra||''}.${calc(L)}In welcher Zeile steckt der Fehler?`,a:err,
+  o:L.map((x,i)=>['Zeile '+(i+1),i===err?'':fb[i]]).concat([['Die Rechnung stimmt.',ok]]),e,t2});
+
+/* ---------- Vorlagen Abschnitte 3 und 4 ---------- */
+const fk=(x,p)=>Math.abs(x)<1e-12?'k·'+XP(p):XP(x)+' + k·'+XP(p);
+const famE=(A,p)=>'Alle Lösungen: '+A.map((x,i)=>M('x_'+(i+1)+'k = '+fk(x,p))).join(A.length>2?', ':' und ').replace(/, ([^,]*)$/,' und $1')+' mit '+M('k ∈ ℤ')+'.';
+const Guk0=(a,b,c)=>{const v=c/a,z1=AC(v),x1=z1/b,p=TP/b,x2=p-x1;
+  return {q:`Bestimme alle Lösungen von ${M(cf(a)+'cos('+bx(b)+') = '+dn(c))} in ${M('ℝ')}. Gib zuerst die Periodenlänge ${M('p')} an und prüfe sie. Gib dann ${M('x_1k')} und ${M('x_2k')} an.`,
+   p,A:[x1,x2],c:x=>a*C_(b*x)-c,pw:`Es gilt p = 2π/b mit b = ${dn(b)}.`,pe:`Periodenlänge ${M('p = '+fr('2π','b')+' = '+pT(b))}`,
+   w:`Prüfe cos(${bx(b)}) = ${dn(v)} und die Symmetrie beim Kosinus: x₂ = p − x₁.`,
+   fig:()=>solfig(Object.assign({noax:1,f:x=>a*C_(b*x),c,kind:'cos',b,x1},xr(p),yr(a,0,c))),
+   e:`${M('cos('+bx(b)+') = '+dn(v))} ${M('→ '+bx(b)+' = '+XP(z1))} ${M('→ '+'x_1 = '+XP(x1))}. Periodenlänge ${M('p = '+XP(p))}, also ${M('x_2 = p − x_1 = '+XP(x2))}.<br>${famE([x1,x2],p)}`,
+   t2:`${M('cos('+bx(b)+') = '+fr(dn(c),dn(a)))}, ${M('p = '+fr('2π',dn(b)))}`};};
+const Guk1=(a,c)=>{const s=c/a,x1=AS(s),x2=P-x1;
+  return {q:`Bestimme alle Lösungen von ${M(cf(a)+'sin(x) = '+dn(c))} in ${M('ℝ')}.`,p:TP,A:[x1,x2],c:x=>a*S_(x)-c,
+   e:`${M('sin(x) = '+dn(s))} ${M('→ '+'x_1 = sin⁻¹('+dn(s)+') ≈ '+de(x1))}. Periodenlänge ${M('p = 2π')}, also ${M('x_2 = '+fr('p',2)+' − x_1 = π − '+de(x1)+' ≈ '+de(x2))}.<br>Alle Lösungen: ${M('x_1k = '+de(x1)+' + k·2π')} und ${M('x_2k = '+de(x2)+' + k·2π')} mit ${M('k ∈ ℤ')}.`,
+   fig:()=>solfig(Object.assign({noax:1,f:x=>a*S_(x),c,kind:'sin',b:1,x1},yr(a,0,c),{x:[-.5,TP+.5],pi:[1,2]})),
+   t2:`${M('sin(x) = '+dn(s))} ${M('→ '+'x_1 = sin⁻¹('+dn(s)+')')}`};};
+const Gukw0=(a,b,d,c)=>{const v=(c-d)/a,z1=AS(v),x1=z1/b,p=TP/b,x2=p/2-x1;
+  return {q:`Bestimme alle Lösungen von ${M(cf(a)+'sin('+bx(b)+')'+pl(d)+' = '+dn(c))} in ${M('ℝ')}.`,p,A:[x1,x2],c:x=>a*S_(b*x)+d-c,
+   pw:`Es gilt p = 2π/b mit b = ${dn(b)}.`,w:`Erst ${d>0?dn(d)+' abziehen':dn(-d)+' addieren'}, dann durch ${dn(a)} teilen. Beim Sinus gilt x₂ = p/2 − x₁, hier mit p = ${XT(p)}.`,
+   fig:()=>solfig(Object.assign({noax:1,f:x=>a*S_(b*x)+d,c,kind:'sin',b,x1},xr(p),yr(a,d,c))),
+   e:`${M(cf(a)+'sin('+bx(b)+') = '+dn(c-d))} ${M('→ '+'sin('+bx(b)+') = '+dn(v))} ${M('→ '+bx(b)+' = '+XP(z1))} ${M('→ '+'x_1 = '+XP(x1))}. Periodenlänge ${M('p = '+pT(b))}, also ${M('x_2 = '+fr('p',2)+' − x_1 = '+XP(p/2)+' − '+mn(x1)+' = '+XP(x2))}.<br>${famE([x1,x2],p)}`,
+   t2:`${M('sin('+bx(b)+') = '+CV(v))}, ${M('p = '+fr('2π',dn(b)))}`};};
+const Gukw1=(f,a,b)=>{const sin=f==='sin',v=sin?1:-1,z=sin?P/2:P,x1=z/b,p=TP/b,c=a*v;
+  return {q:`Bestimme alle Lösungen von ${M(cf(a)+f+'('+bx(b)+') = '+dn(c))} in ${M('ℝ')}. Was fällt dir auf?`,p,A:[x1,x1],c:x=>a*FN[f](b*x)-c,
+   pw:`Es gilt p = 2π/b mit b = ${dn(b)}.`,w:`Berechne x₁ exakt (${bx(b)} = ${XT(z)}) und x₂ = ${sin?'p/2 − x₁ (Sinus)':'p − x₁ (Kosinus)'}.`,
+   fig:()=>solfig(Object.assign({noax:1,f:x=>a*FN[f](b*x),c,kind:f,b,x1},xr(p),yr(a,0,c))),
+   e:`${M(f+'('+bx(b)+') = '+dn(v))} ${M('→ '+bx(b)+' = '+XP(z))} ${M('→ '+'x_1 = '+XP(x1))}. Periodenlänge ${M('p = '+XP(p))}, also ${M('x_2 = '+(sin?fr('p',2):'p')+' − x_1 = '+XP(x1))}. Die Symmetrie liefert dieselbe Stelle noch einmal: Die Linie ${M('y = '+dn(c))} berührt den Graphen im Hochpunkt, die beiden Lösungen fallen zusammen. Pro Periode gibt es nur eine Lösung: ${M('x_1k = x_2k = '+XP(x1)+' + k·'+XP(p))} mit ${M('k ∈ ℤ')}.`,
+   t2:`${M(f+'('+bx(b)+') = '+dn(v))} ${M('→ '+bx(b)+' = '+XP(z))}, ${M('p = '+fr('2π',dn(b)))}`};};
+const Gu30=(f,b,d,v)=>{const dt=d>0?dn(d)+' subtrahieren':dn(-d)+' addieren';
+  return {q:`Für ${M(f+'('+bx(b)+pl(d)+') = '+dn(v))} soll das Argument substituiert werden. Gib die Substitution, die Rücksubstitution und die beiden Periodenlängen an. Die Gleichung selbst musst du nicht lösen.`,
+   f:[{l:'z =',v:'x',fn:x=>b*x+d,h:[[x=>b*x,`Zum Argument gehört auch der Summand ${dn(d)}.`],[x=>b*x-d,'Achte auf das Vorzeichen des Summanden.']]},
+      {l:'x =',v:'z',fn:z=>(z-d)/b,h:[[z=>z/b-d,`Erst ${dt}, dann das Ganze durch ${dn(b)} teilen. Setze eine Klammer.`],[z=>(z+d)/b,`Aus z = ${bx(b)}${pl(d)} folgt ${bx(b)} = z${pl(-d)}.`],[z=>b*z+d,'Das ist die Substitution. Löse sie nach x auf.']]},
+      {l:'p<sub>z</sub> =',a:TP,tol:.012,h:[[TP/b,.012,'Vor z steht kein Faktor. Die Periodenlänge für z ist 2π.']]},
+      {l:'p<sub>x</sub> =',a:TP/b,tol:.012,h:[[TP,.012,`Für x gilt p = 2π/b mit b = ${dn(b)}.`]]}],
+   e:`Substitution: ${M('z = '+bx(b)+pl(d))}. Rücksubstitution: ${M('x = '+fr('z'+pl(-d),dn(b)))}. Periodenlängen: ${M('p_z = 2π')} und ${M('p_x = '+pT(b))}.`,
+   t2:`Bei der Rücksubstitution zuerst ${dt}, dann durch ${dn(b)} teilen (Klammer setzen).`};};
+const Gu31=(f,a,d,c)=>{const sin=f==='sin',v=c/a,z1=sin?AS(v):AC(v),z2=(sin?P:TP)-z1;
+  return {q:`Bestimme alle Lösungen von ${M(cf(a)+f+'(x'+pl(d)+') = '+dn(c))} in ${M('ℝ')}. Gib zuerst die Periodenlänge ${M('p_x')} für ${M('x')} an und prüfe sie. Gib dann ${M('x_1k')} und ${M('x_2k')} an.`,
+   p:TP,A:[z1-d,z2-d],c:x=>a*FN[f](x+d)-c,w:`Rücksubstitution: Aus z = x${pl(d)} folgt x = z${pl(-d)}.`,
+   e:`${M('z = x'+pl(d))}: ${M(f+'(z) = '+CV(v))} ${M('→ '+'z_1 = '+XP(z1))}, ${M('z_2 = '+(sin?'π':'2π')+' − z_1 = '+XP(z2))}. Rücksubstitution ${M('x = z'+pl(-d))}: ${M('x_1 = '+XP(z1)+pl(-d)+' ≈ '+de(z1-d))}, ${M('x_2 = '+XP(z2)+pl(-d)+' ≈ '+de(z2-d))}.<br>Alle Lösungen: ${M('x_1k = '+XP(z1)+pl(-d)+' + k·2π')} und ${M('x_2k = '+XP(z2)+pl(-d)+' + k·2π')} mit ${M('k ∈ ℤ')}.`,
+   t2:`${M(f+'(z) = '+CV(v))} mit ${M('z = x'+pl(d))}`};};
+const Gu3w0=(f,a,b,s,d,c)=>{const sin=f==='sin',v=(c-d)/a,z1=sin?AS(v):AC(v),z2=(sin?P:TP)-z1,x1=(z1-s)/b,x2=(z2-s)/b,px=TP/b,arg=bx(b)+sg(s),
+   B=[['x_1',x1],['x_2',x2]],A=[],sh=[];
+  B.forEach(([n,x])=>{if(x>-1e-9&&x<TP+1e-9)A.push(x);});
+  for(const k of [1,-1,2,-2,3,-3])B.forEach(([n,x])=>{const y=x+k*px;if(y>-1e-9&&y<TP+1e-9){A.push(y);sh.push(M(n+(k>0?' + ':' − ')+XP(Math.abs(k)*px)+' = '+XP(y)));}});
+  const out=B.filter(([n,x])=>!(x>-1e-9&&x<TP+1e-9)).map(([n])=>n);
+  return {q:`Bestimme alle Lösungen von ${M(cf(a)+f+'('+arg+')'+pl(d)+' = '+dn(c))} ${IV}.`,A:uniq(A),c:x=>a*FN[f](b*x+s)+d-c,
+   w:`Erst ${d>0?dn(d)+' abziehen':dn(-d)+' addieren'} und durch ${dn(a)} teilen. Für x gilt p_x = ${XT(px)}. Verschiebe nach rechts und nach links.`,
+   e:`${M(f+'('+arg+') = '+CV(v))}. ${M('z = '+arg)}: ${M('z_1 = '+XP(z1))}, ${M('z_2 = '+(sin?'π':'2π')+' − z_1 = '+XP(z2))}. Rücksubstitution ${M('x = '+fr('z'+sg(-s),dn(b)))}: ${M('x_1 = '+XP(x1))}${out.includes('x_1')?' (nicht im Intervall)':''} und ${M('x_2 = '+XP(x2))}${out.includes('x_2')?' (nicht im Intervall)':''}. Mit Periodenlänge ${M('p_x = '+XP(px))}: ${sh.join(', ')}.`,
+   t2:`${M(f+'(z) = '+CV(v))} mit ${M('z = '+arg)}, ${M('p_x = '+fr('2π',dn(b)))}`};};
+const Gu3w2=(f,a,b,s,c)=>{const sin=f==='sin',v=c/a,z1=sin?AS(v):AC(v),z2=(sin?P:TP)-z1,x1=(z1-s)/b,x2=(z2-s)/b,p=TP/b,arg=bx(b)+sg(s);
+  return {q:`Bestimme alle Lösungen von ${M(cf(a)+f+'('+arg+') = '+dn(c))} in ${M('ℝ')}.`,p,A:[x1,x2],c:x=>a*FN[f](b*x+s)-c,
+   pw:`Für x gilt p_x = 2π/b mit b = ${dn(b)}.`,w:`Für z gilt z₂ = ${sin?'π':'2π'} − z₁. Rücksubstitution: ${M('x = '+fr('z'+sg(-s),dn(b)))}.`,
+   e:`${M(f+'(z) = '+CV(v))} mit ${M('z = '+arg)}: ${M('z_1 = '+XP(z1))}, ${M('z_2 = '+XP(z2))}. Rücksubstitution ${M('x = '+fr('z'+sg(-s),dn(b)))}: ${M('x_1 = '+XP(x1))}, ${M('x_2 = '+XP(x2))}. Mit Periodenlänge ${M('p_x = '+XP(p))}: ${M('x_1k = '+XP(x1)+' + k·'+XP(p))} und ${M('x_2k = '+XP(x2)+' + k·'+XP(p))}, ${M('k ∈ ℤ')}.`,
+   t2:`${M(f+'(z) = '+CV(v))} mit ${M('z = '+arg)}`};};
+
+/* ---------- Vorlagen Abschnitte 5 bis 7 ---------- */
+/* Lösungen von f(x) = z in [0; 2π] mit Text */
+const zSol=(f,z)=>{const L=Math.abs(z)>1+1e-9?null:SOL[f](z);if(!L)return {L:[],t:`${M(f+'(x) = '+CV(z))} ${BL} (keine Lösung)`};
+  const one=L.length===1;return {L,t:`${M(f+'(x) = '+CV(z))}: ${lst(L)}${one?(Math.abs(z-1)<1e-9?' (Hochpunkt, nur eine Lösung)':' (Tiefpunkt, nur eine Lösung)'):''}`};};
+const roots=(a,b,c)=>{const D=b*b-4*a*c,r=Math.sqrt(D);return [(-b+r)/(2*a),(-b-r)/(2*a)].sort((x,y)=>y-x);};
+const wNull=A=>A.some(x=>Math.abs(x)<1e-9)?(A.some(x=>Math.abs(x-P)<1e-9)?'Gib 0; 1; 2 für 0, π und 2π ein.':'0 und 2π gehören zum Intervall.'):'';
+const Gquad=(f,a,b,c)=>{const [z1,z2]=roots(a,b,c),S1=zSol(f,z1),S2=zSol(f,z2),A=uniq(S1.L.concat(S2.L)),zp=poly([[a,'z²'],[b,'z'],[c,'']]);
+  const zt=(z,i)=>M('z_'+i+' = '+CV(z))+(Math.abs(z)>1?' '+BL+' (keine Lösung)':'');
+  return {q:`Bestimme alle Lösungen von ${M(poly([[a,f+'²(x)'],[b,f+'(x)'],[c,'']],1)+' = 0')} ${IV}.`,A,c:x=>a*FN[f](x)**2+b*FN[f](x)+c,w:wNull(A),
+   e:`${M('z = '+f+'(x)')}: ${M(zp+' = 0')} ${M('→ '+'z_1 = '+CV(z1))}${Math.abs(z1)>1?' '+BL+' (keine Lösung)':''}, ${zt(z2,2)}. ${[S1,S2].filter(S=>S.L.length).map(S=>S.t).join('. ')}.`,
+   t2:M(zp+' = 0')};};
+const OTH={sin:'cos',cos:'sin'};
+const Gu41=(g,m,n,k)=>{const f=OTH[g],a=m,b=-n,c=-(m+k),[z1,z2]=roots(a,b,c),zv=Math.abs(z1)<=1?z1:z2,sin=f==='sin',x1=sin?AS(zv):AC(zv),x2=(sin?P:TP)-x1,zp=poly([[a,'z²'],[b,'z'],[c,'']]);
+  const eq=poly([[m,g+'²(x)'],[n,f+'(x)'],[k,'']],1)+' = 0',st=dn(m)+'·(1 − '+f+'²(x))'+(n?(n>0?' + ':' − ')+(Math.abs(n)===1?'':dn(Math.abs(n))+'·')+f+'(x)':'')+pl(k)+' = 0';
+  const zt=(z,i)=>M('z_'+i+' = '+CV(z))+(Math.abs(z)>1?' '+BL+' (keine Lösung)':'');
+  return {q:`Bestimme alle Lösungen von ${M(eq)} in ${M('ℝ')}. Gib zuerst die Periodenlänge ${M('p')} an und prüfe sie. Gib dann ${M('x_1k')} und ${M('x_2k')} an.`,
+   p:TP,A:[x1,x2],c:x=>m*FN[g](x)**2+n*FN[f](x)+k,pw:`Nach der Rücksubstitution steht ${f}(x) ohne Faktor vor x.`,pe:`Periodenlänge ${M('p = 2π')}: In ${M(f+'(x)')} steht vor ${M('x')} kein Faktor.`,
+   w:`Ersetze ${g}²(x) mit dem trigonometrischen Pythagoras. ${sin?'Sinus: x₂ = π − x₁.':'Kosinus: x₂ = p − x₁.'}`,
+   e:`${M(st)} ${M('→ '+zp+' = 0')} mit ${M('z = '+f+'(x)')} ${M('→ '+'z_1 = '+CV(z1))}${Math.abs(z1)>1?' '+BL+' (keine Lösung)':''}, ${zt(z2,2)} ${M('→ '+'x_1 = '+XP(x1))}, ${M('x_2 = '+(sin?'π':'2π')+' − x_1 = '+XP(x2))}.<br>${famE([x1,x2],TP)}`,
+   t2:M(st)};};
+const TV=t=>CV(t);
+const Gtan=(eq,t)=>{const x0=Math.atan(t),A=inIv([x0,x0+P,x0+TP]);
+  return {q:`Bestimme alle Lösungen von ${M(eq)} ${IV}.`,A,c:x=>T_(x)-t,
+   e:x0<0?`${M('tan⁻¹('+TV(t)+') = '+XP(x0))} liegt nicht im Intervall. Im Abstand ${M('π')} folgen ${M('x = '+XP(A[0]))} und ${M('x = '+XP(A[1]))}.`:`${M('x_1 = tan⁻¹('+TV(t)+') = '+XP(x0))}. Im Abstand ${M('π')} folgt ${M('x_2 = '+XP(x0+P))}.`,
+   t2:M('x_1 = tan⁻¹('+TV(t)+')')};};
+/* Nullprodukt a·f²(x) + s·f(x) = 0 */
+const Gnp1=(f,a,s)=>{const r=-s/a,S0=zSol(f,0),S1=zSol(f,r),A=uniq(S0.L.concat(S1.L)),fa=f+'(x)·('+(a===1?'':dn(a)+'·')+f+'(x)'+pl(s)+') = 0';
+  return {q:`Bestimme alle Lösungen von ${M(poly([[a,f+'²(x)'],[s,f+'(x)']],1)+' = 0')} ${IV}.`,A,c:x=>a*FN[f](x)**2+s*FN[f](x),w:wNull(A),
+   e:`${M(fa)}. ${S0.t}. ${S1.t}.`,t2:M(fa)};};
+/* 2·sin(x)·cos(x) + r·h(x) = 0, rs = Anzeige von |r| */
+const term=(r,rs,t)=>(r>0?' + ':' − ')+(Math.abs(r)===1?'':rs+'·')+t;
+const Gnp2=(h,r,rs,dw)=>{const o=OTH[h],v=-r/2,S0=zSol(h,0),S1=zSol(o,v),A=uniq(S0.L.concat(S1.L)),fa=h+'(x)·(2·'+o+'(x)'+(r>0?' + ':' − ')+(Math.abs(r)===1?'1':rs)+') = 0',st='2·sin(x)·cos(x)'+term(r,rs,h+'(x)')+' = 0';
+  return {q:`Bestimme alle Lösungen von ${M((dw?'sin(2x)':'2·sin(x)·cos(x)')+term(r,rs,h+'(x)')+' = 0')} ${IV}.`,A,c:x=>S_(2*x)+r*FN[h](x),w:wNull(A),
+   e:`${dw?M(st)+' '+M('→ '+fa):M(fa)}. ${S0.t}. ${S1.t}.`,t2:M(dw?st:fa)};};
+/* cos(2x) + s·f(x) + k = 0 mit drei Lösungsscharen */
+const Gu61=(f,s,k)=>{const a=2,b=f==='cos'?s:-s,c=f==='cos'?k-1:-(1+k),[z1,z2]=roots(a,b,c),zp=poly([[a,'z²'],[b,'z'],[c,'']]);
+  const st=(f==='cos'?'2·cos²(x) − 1':'1 − 2·sin²(x)')+term(s,dn(Math.abs(s)),f+'(x)')+pl(k)+' = 0',A=[],T=[];let n=0;
+  [z1,z2].forEach(z=>{const one=Math.abs(Math.abs(z)-1)<1e-9,x1=f==='sin'?AS(z):AC(z),L=one?[x1]:[x1,(f==='sin'?P:TP)-x1];
+    T.push(M(f+'(x) = '+CV(z))+': '+L.map(x=>M('x_'+(++n)+'k = '+fk(x,TP))).join(' und '));A.push(...L);});
+  return {q:`Bestimme alle Lösungen von ${M('cos(2x)'+term(s,dn(Math.abs(s)),f+'(x)')+pl(k)+' = 0')} in ${M('ℝ')}. Gib zuerst die Periodenlänge ${M('p')} an und prüfe sie. Gib dann die drei Lösungsscharen ${M('x_1k')}, ${M('x_2k')} und ${M('x_3k')} an. Die Reihenfolge ist egal.`,
+   p:TP,A,c:x=>C_(2*x)+s*FN[f](x)+k,
+   w:f==='cos'?'Ersetze cos(2x) durch 2·cos²(x) − 1. Es entsteht eine quadratische Gleichung für cos(x).':'Ersetze cos(2x) durch 1 − 2·sin²(x). Es entsteht eine quadratische Gleichung für sin(x).',
+   e:`${M(st)} ${M('→ '+zp+' = 0')} mit ${M('z = '+f+'(x)')} ${M('→ '+'z_1 = '+CV(z1))}, ${M('z_2 = '+CV(z2))}. ${T.join('. ')}.`,t2:M(st)};};
+
+/* ---------- Vorlagen Kurztests ---------- */
+const Gk11=(t10,A,top)=>{const T=t10/10,b=TP/T,bs=de(b),Ts=de(T,1),s=top?'':'−',o=top?'−':'';
+  return {q:`Ein anderes Federpendel braucht für 10 Schwingungen ${de(t10,1)} s. Es schwingt ${A} cm um die Ruhelage und wird im ${top?'höchsten':'tiefsten'} Punkt losgelassen. Welcher Term passt?`,a:0,
+   o:[[M(s+A+'·cos('+bs+'·x)'),''],[M(s+A+'·cos('+Ts+'·x)'),`${Ts} ist die Schwingungsdauer T. Im Argument steht b = 2π/T.`],[M(o+A+'·cos('+bs+'·x)'),`Dieser Term startet im ${top?'tiefsten':'höchsten'} Punkt.`],[M(s+A+'·sin('+bs+'·x)'),'Der Sinus startet in der Ruhelage.']],
+   e:`${M('T = '+Ts)} s, ${M('b = '+fr('2π',Ts)+' ≈ '+bs)}. Start im ${top?'höchsten Punkt: Kosinus':'tiefsten Punkt: gespiegelter Kosinus'}.`};};
+const K12O=(r,t)=>['einmal','zweimal','keinmal','unendlich oft'].map((x,i)=>[x,i===r?'':t[i]]);
+const Gk20=x1=>({q:`Bei ${M('sin(x) = c')} liefert der Taschenrechner ${M('x_1 = '+dn(x1))}. Wo liegt die zweite Lösung ${M('x_2')}?`,a:2,
+  o:[[`von ${M('π')} bis ${M('π + '+dn(x1))}`,'x₂ liegt vor π, nicht dahinter: x₂ = π − x₁.'],[`von ${M('2π − '+dn(x1))} bis ${M('2π')}`,'So ist es beim Kosinus. Beim Sinus gilt x₂ = π − x₁.'],[`von ${M('π − '+dn(x1))} bis ${M('π')}`,''],[`von ${M(fr('π',2)+' − '+dn(x1))} bis ${M(fr('π',2))}`,'Bei π/2 liegt der Hochpunkt. Beim Sinus gilt x₂ = π − x₁.']],
+  e:`Symmetrie beim Sinus mit ${M(fr('p',2)+' = π')}: ${M('x_2 = π − '+dn(x1)+' ≈ '+de(P-x1))}.`});
+const Gk21=(a,b,c)=>{const v=c/a,p=TP/b;
+  return {q:`Forme ${M(cf(a)+'sin('+bx(b)+') = '+dn(c))} so um, dass der Sinus allein steht. Gib außerdem die Periodenlänge ${M('p')} an.`,
+   f:[{l:'sin('+bx(b)+') =',a:v,tol:.001,h:uh([[-v,.001,`Prüfe das Vorzeichen: ${M(fr(dn(c),dn(a)))} ergibt eine ${v>0?'positive':'negative'} Zahl.`],[a/c,.001,`Du hast ${M(fr(dn(a),dn(c)))} gerechnet. Richtig ist ${M(fr(dn(c),dn(a)))}.`]],v)},
+      {l:'p =',a:p,tol:.012,h:uh([[TP*b,.03,'Es gilt p = 2π geteilt durch b, nicht 2π mal b.'],[TP,.012,`Der Faktor b = ${dn(b)} ${b>1?'verkürzt':'verlängert'} die Periode: p = 2π/b.`]],p)}],
+   e:`${M('sin('+bx(b)+') = '+fr(dn(c),dn(a))+' = '+dn(v))} und Periodenlänge ${M('p = '+fr('2π','b')+' = '+pT(b))}.`};};
+const Gk22=(eq,v)=>{const x1=AC(v),x2=TP-x1;
+  return {q:`Bei ${M(eq)} liefert der Taschenrechner ${M('x_1 = cos⁻¹('+CV(v)+') = '+XP(x1))}. Gib die zweite Lösung ${M('x_2')} in der ersten Periode an.`,
+   f:[{l:'x₂ =',a:x2,tol:.012,h:[[P-x1,.012,'Das ist die Regel für den Sinus (π − x₁). Beim Kosinus gilt 2π − x₁.'],[TP+x1,.012,'Symmetrie beim Kosinus: x₂ = 2π − x₁, nicht 2π + x₁.']]}],
+   e:`Symmetrie beim Kosinus mit Periodenlänge ${M('p = 2π')}: ${M('x_2 = 2π − '+XP(x1)+' = '+XP(x2))}.`,chk:()=>[C_(x1)-v,C_(x2)-v]};};
+const Gk23=b=>{const x1=P/6/b,p=TP/b,x2=p/2-x1;
+  return {q:`Bei ${M('sin('+bx(b)+') = 0,5')} liefert der Taschenrechner ${M(bx(b)+' = '+fr('π',6))}, also ${M('x_1 = '+XP(x1))}. Bestimme die Periodenlänge ${M('p')} und die zweite Lösung ${M('x_2')}.`,
+   f:[{l:'p =',a:p,tol:.012,h:uh([[TP*b,.03,'Es gilt p = 2π geteilt durch b, nicht 2π mal b.'],[TP,.012,`Der Faktor b = ${dn(b)} ${b>1?'verkürzt':'verlängert'} die Periode: p = 2π/b.`]],p)},
+      {l:'x₂ =',a:x2,tol:.012,h:uh([[P-x1,.012,`Beim Sinus gilt x₂ = p/2 − x₁. Hier ist p = ${XT(p)}, also p/2 = ${XT(p/2)}, nicht π.`],[p-x1,.012,'Das ist die Regel für den Kosinus (p − x₁). Beim Sinus gilt p/2 − x₁.']],x2)}],
+   e:`Periodenlänge ${M('p = '+pT(b))}, also ${M(fr('p',2)+' = '+XP(p/2))}. ${M('x_2 = '+fr('p',2)+' − x_1 = '+XP(p/2)+' − '+XP(x1)+' = '+XP(x2))}.`,chk:()=>[S_(b*x2)-.5]};};
+const fam2=(a,b,p)=>M('x_1k = '+XP(a)+' + k·'+XP(p))+' und '+M('x_2k = '+XP(b)+' + k·'+XP(p));
+const Gk2b0=(b,v)=>{const z1=AC(v),x1=z1/b,p=TP/b,x2=p-x1;
+  return {q:`Welche Angabe beschreibt alle Lösungen von ${M('cos('+bx(b)+') = '+dn(v))}? (${M('k ∈ ℤ')})`,a:3,
+   o:[[fam2(x1,x2,TP),`Die Periodenlänge von cos(${bx(b)}) ist ${XT(p)}, nicht 2π.`],[fam2(x1,p/2-x1,p),'Du hast die Regel für den Sinus benutzt (p/2 − x₁). Beim Kosinus gilt x₂ = p − x₁.'],[fam2(z1,TP-z1,TP),`Das sind die Lösungen für das Argument ${bx(b)}. Es fehlt die Division durch ${dn(b)}.`],[fam2(x1,x2,p),'']],
+   e:`${M(bx(b)+' = '+XP(z1))} ${M('→ '+'x_1 = '+XP(x1))}. Periodenlänge ${M('p = '+XP(p))}, also ${M('x_2 = p − x_1 = '+XP(x2))}. Alle weiteren Lösungen im Abstand der Periodenlänge ${M('p = '+XP(p))}.`};};
+const Gk2b1=(x1,p)=>({q:`Eine Lösung ist ${M('x_1 = '+dn(x1))}, die Periodenlänge ist ${M('p = '+dn(p))}. Welche Zahl ist ebenfalls eine Lösung?`,a:1,
+  o:[[M(dn(x1+p/2)),'Du hast eine halbe Periode addiert. Verschoben wird um ganze Perioden.'],[M(dn(x1+p)),''],[M(dn(x1*p)),'Das ist x₁ · p. Verschoben wird, indem man p addiert.'],[M(dn(p)),'Das ist die Periodenlänge selbst. Addiere sie zu x₁.']],
+  e:`${M('x_1 + p = '+dn(x1)+' + '+dn(p)+' = '+dn(x1+p))}. Ebenso ${M(dn(x1)+' + 2·'+dn(p)+' = '+dn(x1+2*p))} oder ${M(dn(x1)+' − '+dn(p)+' = '+dn(x1-p))}.`});
+const Gk2b2=(a,b,d,c)=>{const v=(c-d)/a,x1=AS(v)/b,p=TP/b,x2=p/2-x1;
+  return {q:`${M(cf(a)+'sin('+bx(b)+')'+pl(d)+' = '+dn(c))} führt auf ${M('sin('+bx(b)+') = '+dn(v))}, und der Taschenrechner liefert ${M('x_1 = '+XP(x1))}. Gib alle Lösungen in ${M('ℝ')} an.`,
+   p,A:[x1,x2],c:x=>a*S_(b*x)+d-c,pw:`Die Periodenlänge ist p = 2π/b mit b = ${dn(b)}.`,w:'Symmetrie beim Sinus: x₂ = p/2 − x₁.',
+   e:`Periodenlänge ${M('p = '+pT(b))}, also ${M('x_2 = '+fr('p',2)+' − x_1 = '+XP(p/2)+' − '+mn(x1)+' = '+XP(x2))}.<br>${famE([x1,x2],p)}`};};
+const Gk2b3=(f,v)=>{const L=SOL[f](v),A=L.concat(L.map(x=>x+TP));
+  return {q:`${M(f+'(x) = '+CV(v))} hat in der ersten Periode die Lösungen ${M('x_1 = '+XP(L[0]))} und ${M('x_2 = '+XP(L[1]))}. Bestimme alle Lösungen im Intervall ${M('[0; 4π]')}.`,
+   A,c:x=>FN[f](x)-v,w:'Addiere zu beiden Lösungen die Periodenlänge 2π. Im Intervall liegen zwei Perioden.',
+   e:`${M(XP(L[0]))} und ${M(XP(L[1]))}, eine Periode weiter ${M(XP(L[0])+' + 2π = '+XP(L[0]+TP))} und ${M(XP(L[1])+' + 2π = '+XP(L[1]+TP))}.`};};
+const Gk30=(f,b,s,ss,v)=>{const px=TP/b,d4=Math.abs(px/2-TP)<1e-9?TP*b:px/2;
+  return {q:`Bei ${M(f+'('+bx(b)+ss+') = '+dn(v))} wird ${M('z = '+bx(b)+ss)} gesetzt. Mit welcher Periodenlänge rechnest du bei ${M(f+'(z) = '+dn(v))}?`,a:0,
+   o:[[M('p_z = 2π'),''],[M('p_z = '+XP(px)),`${XT(px)} ist die Periodenlänge für x. In der Gleichung ${f}(z) = ${dn(v)} steht z ohne Faktor.`],[M('p_z = '+(typeof s==='number'?XP(Math.abs(s)):s)),'Die Verschiebung ändert die Periodenlänge nicht.'],[M('p_z = '+XP(d4)),d4===px/2?'Das ist p/2 für x.':'Das wäre 2π · b. Vor z steht aber kein Faktor.']],
+   e:`Für ${M('z')} gilt ${M('b = 1')}, also Periodenlänge ${M('p_z = 2π')}. Erst nach der Rücksubstitution gilt für ${M('x')} wieder Periodenlänge ${M('p_x = '+XP(px))}.`};};
+const Gk31=(b,s,z)=>{const x=(z-s)/b,inv=b<1?'mit '+dn(1/b)+' multiplizieren':'durch '+dn(b)+' teilen',bad=b<1?'durch '+dn(1/b)+' teilen':'mit '+dn(b)+' multiplizieren';
+  return {q:`Die Substitution lautet ${M('z = '+bx(b)+sg(s))}. Eine Lösung ist ${M('z = '+XP(z))}. Welches ${M('x')} gehört dazu?`,a:2,
+   o:[[M(XP((z+s)/b)),`Du hast ${XT(Math.abs(s))} ${s<0?'abgezogen statt addiert':'addiert statt abgezogen'}.`],[M(XP((z-s)*b)),`Am Ende musst du ${inv}, nicht ${bad}.`],[M(XP(x)),''],[M(XP(z/b)),`Du hast nur ${b<1?'mit '+dn(1/b)+' multipliziert':'durch '+dn(b)+' geteilt'} und ${XT(Math.abs(s))} vergessen.`]],
+   e:`${M(XP(z)+' = '+bx(b)+sg(s))} ${M('→ '+bx(b)+' = '+XP(z-s))} ${M('→ '+'x = '+XP(x))}.`};};
+const Gk32=(f,d,v)=>{const L=f==='sin'?[AS(v),P-AS(v)]:[AC(v),TP-AC(v)],[z1,z2]=L;
+  return {q:`Bei ${M(f+'(x'+sg(d)+') = '+dn(v))} wird ${M('z = x'+sg(d))} gesetzt. Man erhält ${M('z_1 = '+XP(z1))} und ${M('z_2 = '+XP(z2))}. Berechne die zugehörigen x-Werte.`,
+   hint:'Schreibweise für exakte Werte: <strong>pi/2</strong> oder <strong>-pi/3</strong>. Dezimalzahlen mit 2 Nachkommastellen gehen auch.',
+   f:[{l:'x₁ =',a:z1-d,tol:.012,h:[[z1+d,.012,`Aus z = x ${d>0?'+':'−'} ${XT(Math.abs(d))} folgt x = z ${d>0?'−':'+'} ${XT(Math.abs(d))}. Du hast ${d>0?'addiert':'subtrahiert'}.`]]},{l:'x₂ =',a:z2-d,tol:.012,h:[[z2+d,.012,`Aus z = x ${d>0?'+':'−'} ${XT(Math.abs(d))} folgt x = z ${d>0?'−':'+'} ${XT(Math.abs(d))}. Du hast ${d>0?'addiert':'subtrahiert'}.`]]}],
+   e:`Rücksubstitution ${M('x = z'+sg(-d))}: ${M('x_1 = '+XP(z1)+sg(-d)+' = '+XP(z1-d))} und ${M('x_2 = '+XP(z2)+sg(-d)+' = '+XP(z2-d))}.`,chk:()=>[FN[f](z1-d+d)-v,FN[f](z2-d+d)-v]};};
+const Gk33=(f,b,s,v)=>{const sin=f==='sin',z1=sin?AS(v):AC(v),z2=(sin?P:TP)-z1,x1=(z1-s)/b,x2=(z2-s)/b,p=TP/b;
+  return {q:`Bei ${M(f+'('+bx(b)+sg(s)+') = '+dn(v))} liefert die Rücksubstitution ${M('x_1 = '+XP(x1))} und ${M('x_2 = '+XP(x2))}. Gib alle Lösungen in ${M('ℝ')} an.`,
+   p,A:[x1,x2],c:x=>FN[f](b*x+s)-v,pw:`Für x gilt p_x = 2π/b mit b = ${dn(b)}.`,w:'Beide Lösungen werden um die Periodenlänge p_x verschoben.',
+   e:`Periodenlänge ${M('p_x = '+pT(b))}.<br>${famE([x1,x2],p)}`};};
+const FNAME={sin:'Sinus',cos:'Kosinus'};
+const Gk40=(f,z1,z2)=>{const r=Gk40_(f,z1,z2);r.o=r.o.map((o,i)=>i===r.a?[o[0],'']:o);return r;};
+const Gk40_=(f,z1,z2)=>{const g1=Math.abs(z1)<=1,g2=Math.abs(z2)<=1,a=g1&&g2?0:g2?1:g1?3:2,W='Wertemenge [−1; 1]',
+   t=z=>Math.abs(z)<=1?(()=>{const L=SOL[f](z);return `${M(f+'(x) = '+dn(z))} liefert ${L.map(x=>M('x '+(pix(x)?'= '+XP(x):'≈ '+de(x)))).join(' und ')}`;})():`${M(f+'(x) = '+dn(z))} ${BL} ist unmöglich`;
+  return {q:`Die Substitution ${M('z = '+f+'(x)')} liefert ${M('z_1 = '+dn(z1))} und ${M('z_2 = '+dn(z2))}. Was folgt daraus?`,a,
+   o:[['Beide Werte liefern Lösungen für x.',`Der ${FNAME[f]} nimmt nur Werte von −1 bis 1 an.`],[`Nur ${M('z_2 = '+dn(z2))} liefert Lösungen für ${M('x')}.`,g2?`Auch ${dn(z1)} liegt in der ${W}.`:`${dn(z2)} liegt außerhalb der ${W}.`],
+      ['Die Gleichung hat keine Lösung.',`${dn(g1?z1:z2)} liegt in der Wertemenge des ${FNAME[f]}.`],[`Nur ${M('z_1 = '+dn(z1))} liefert Lösungen für ${M('x')}.`,g1?`Auch ${dn(z2)} liegt in der ${W}.`:`${dn(z1)} liegt außerhalb der ${W}.`]],
+   e:g1||g2?`${t(z1)}. ${t(z2)}.`:`Beide Werte liegen außerhalb von ${M('[−1; 1]')}. Die Gleichung hat keine Lösung.`};};
+const Gk41=(m,f,n,d)=>{const g=OTH[f],Z=(a,b,c)=>M(poly([[a,'z²'],[b,'z'],[c,'']])+' = 0'),lhs=(m===1?'':dn(m)+'·')+f+'(x)';
+  return {q:`Welche quadratische Gleichung entsteht aus ${M(lhs+' = '+dn(n)+'·'+g+'²(x)'+pl(d))} mit dem trigonometrischen Pythagoras und ${M('z = '+f+'(x)')}?`,a:0,
+   o:[[Z(n,m,-(n+d)),''],[Z(n,m,-d),`Beim Ausmultiplizieren von ${dn(n)}·(1 − z²) fehlt die ${dn(n)}.`],[Z(n,-m,d-n),`Das entsteht mit ${g}²(x) = ${f}²(x) − 1. Richtig ist ${g}²(x) = 1 − ${f}²(x).`],[Z(1,m,-(n+d)),`Die ${dn(n)} vor ${g}²(x) gilt für beide Summanden: ${dn(n)}·(1 − z²) = ${dn(n)} − ${dn(n)}z².`]],
+   e:`${M(lhs+' = '+dn(n)+'·(1 − '+f+'²(x))'+pl(d)+' = '+poly([[n+d,''],[-n,f+'²(x)']],1))}, also ${Z(n,m,-(n+d))}.`};};
+const Gk42=(f,z1,z2)=>{const S1=zSol(f,z1),S2=zSol(f,z2),A=uniq(S1.L.concat(S2.L)),zv=S1.L.length?z1:z2,zi=S1.L.length?z2:z1,n=SOL[f](zv).length;
+  return {q:`Die quadratische Gleichung liefert für ${M('z = '+f+'(x)')} die Werte ${M('z_1 = '+CV(z1))} und ${M('z_2 = '+CV(z2))}. Bestimme alle Lösungen ${IV}.`,A,c:x=>(FN[f](x)-z1)*(FN[f](x)-z2),
+   w:`z = ${dn(zi)} liefert keine Lösung. Für ${f}(x) = ${dn(zv)} gibt es ${n===1?'nur eine':'zwei'}.`,e:`${S1.L.length?S2.t+'. '+S1.t:S1.t+'. '+S2.t}.`};};
+const Gk43=t=>{const x0=Math.atan(t),ex=!!pix(x0),X=v=>ex?XP(v):de(v),pr=(a,b)=>M(X(a))+' und '+M(X(b));
+  return {q:`Welche Lösungen hat ${M('tan(x) = '+TV(t))} ${IV}?${ex?'':' Die Werte sind auf 2 Nachkommastellen gerundet.'}`,a:2,
+   o:[[pr(x0,P-x0),'So rechnet man beim Sinus (π − x₁). Beim Tangens gibt es pro Periode nur eine Lösung.'],['nur '+M(X(x0)),'Die Periodenlänge des Tangens ist π. Im Intervall liegen zwei Perioden.'],[pr(x0,x0+P),''],[pr(x0,TP-x0),'So rechnet man beim Kosinus (2π − x₁).']],
+   e:`${M('x_1 = tan⁻¹('+TV(t)+') '+(ex?'= ':'≈ ')+X(x0))}. Pro Periode gibt es beim Tangens genau eine Lösung, die nächste liegt bei ${M('x_1 + π '+(ex?'= ':'≈ ')+X(x0+P))}.`};};
+const Gk44=t=>{const x0=Math.atan(t);
+  return {q:`Gib alle Lösungen von ${M('tan(x) = '+TV(t))} in ${M('ℝ')} an.`,p:P,A:[x0],c:x=>T_(x)-t,
+   e:`${M('x_1 = tan⁻¹('+TV(t)+') = '+XP(x0))}.<br>Alle Lösungen: ${M('x_1k = '+XP(x0)+' + k·π')} mit ${M('k ∈ ℤ')}.`};};
+const Gk51=(f,a,s,r4,t4)=>{const r=-s/a,O=(x,y)=>M(f+'(x) = '+x)+' und '+M(f+'(x) = '+y),fa=f+'(x)·('+(a===1?'':dn(a)+'·')+f+'(x)'+pl(s)+') = 0';
+  return {q:`Welche beiden einfachen Gleichungen entstehen aus ${M(poly([[a,f+'²(x)'],[s,f+'(x)']],1)+' = 0')}?`,a:0,
+   o:[[O('0',dn(r)),''],[O('0',dn(-r)),`Achte auf das Vorzeichen: Aus ${(a===1?'':dn(a)+'·')+f}(x)${pl(s)} = 0 folgt ${f}(x) = ${dn(r)}.`],['nur '+M(f+'(x) = '+dn(r)),`Der ausgeklammerte Faktor ${f}(x) liefert ebenfalls Lösungen.`],[O(r4[0],r4[1]),t4]],
+   e:`${M(fa)}. Also ${M(f+'(x) = 0')} oder ${M(f+'(x) = '+dn(r))}.`};};
+const Gk63=(r,rs)=>{const v=r/2,S0=zSol('cos',0),S1=zSol('sin',v),A=uniq(S0.L.concat(S1.L)),rhs=(r<0?'−':'')+(Math.abs(r)===1?'':rs+'·')+'cos(x)';
+  return {q:`Bestimme alle Lösungen von ${M('sin(2x) = '+rhs)} ${IV}.`,A,c:x=>S_(2*x)-r*C_(x),
+   e:`${M('2·sin(x)·cos(x)'+term(-r,rs,'cos(x)')+' = 0')} ${M('→ '+'cos(x)·(2·sin(x)'+(r>0?' − ':' + ')+(Math.abs(r)===1?'1':rs)+') = 0')}. ${S0.t}. ${S1.t}.`};};
+const Gk64=(eq,fa,fac,f,v)=>{const sin=f==='sin',x1=sin?AS(v):AC(v),x2=(sin?P:TP)-x1;
+  return {q:`Aus ${M(eq)} wird ${M(fa)}. Gib alle Lösungen in ${M('ℝ')} an, die der Faktor ${M(fac)} liefert.`,p:TP,A:[x1,x2],c:x=>FN[f](x)-v,
+   w:`${f}(x) = ${dn(v)}. ${sin?'Sinus: x₂ = π − x₁.':'Kosinus: x₂ = p − x₁.'}`,
+   e:`${M(f+'(x) = '+CV(v))} ${M('→ '+'x_1 '+(pix(x1)?'= ':'≈ ')+XP(x1))}, ${M('x_2 = '+(sin?'π':'2π')+' − x_1 '+(pix(x2)?'= ':'≈ ')+XP(x2))}.<br>${famE([x1,x2],TP)}`};};
+
+/* ---------- Versionen 2 bis 5 ---------- */
+const V=(k,L)=>{VER[k]=L;};
+/* Abschnitt 2 */
+V('u2.0',[Gu20(5,1.5),Gu20(4,2.2),Gu20(4,3.6),Gu20(2,.5)]);
+V('u2.1',[Gu21(2,3,1),Gu21(6,2,-3),Gu21(4,4,2),Gu21(8,3,-4)]);
+V('u2w.0',[Gu2w0(4,2,-1,1),Gu2w0(6,4,2,5),Gu2w0(2,.25,1,2),Gu2w0(6,1.5,1,4)]);
+V('u2w.1',[Gu2w1(-5,2),Gu2w1(3,-2.1),Gu2w1(-2,.6),Gu2w1(4,-3.2)]);
+V('u2w.2',[
+ FS('4·cos(2x) + 1 = 3',['cos(2x) = '+fr('3 + 1',4)+' = 1','2x = cos⁻¹(1) = 0 &nbsp;⇒&nbsp; x_1 = 0','p = π &nbsp;⇒&nbsp; x_2 = p − x_1 = π'],0,
+  ['','Aus cos(2x) = 1 folgt 2x = 0. Das stimmt für sich.','Die Symmetrie beim Kosinus ist richtig angewendet.'],'Setze x = 0 in die Ausgangsgleichung ein: Es kommt 5 heraus, nicht 3.',
+  `In Zeile 1 muss der Summand 1 abgezogen werden: ${M('cos(2x) = '+fr('3 − 1',4)+' = '+fr(1,2))}. Dann ${M('x_1 = '+pf(1,6))} und ${M('x_2 = π − '+pf(1,6)+' = '+pf(5,6))}.`,
+  `Setze ${M('x = 0')} in die Ausgangsgleichung ein. Kommt 3 heraus?`),
+ FS('−2·sin(x) = 1',['sin(x) = −'+fr(1,2),'x_1 = sin⁻¹(−'+fr(1,2)+') = −'+pf(1,6),'x_2 = π − x_1 = π − '+pf(1,6)+' = '+pf(5,6)],2,
+  ['Durch −2 teilen ergibt −1/2. Das stimmt.','sin⁻¹(−1/2) = −π/6 stimmt.',''],'Setze x = 5π/6 ein: −2 · sin(5π/6) ergibt −1, nicht 1.',
+  `In Zeile 3 fehlt die Klammer um den negativen Wert: ${M('x_2 = π − (−'+pf(1,6)+') = '+pf(7,6))}.`,
+  `Setze den Wert aus Zeile 3 in die Ausgangsgleichung ein. Kommt 1 heraus?`),
+ FS('2·sin(0,5x) = 1',['sin(0,5x) = '+fr(1,2),'0,5x = '+pf(1,6)+' &nbsp;⇒&nbsp; x_1 = '+pf(1,12),'p = '+fr('2π','0,5')+' = 4π','x_2 = '+fr('p',2)+' − x_1 = 2π − '+pf(1,12)+' = '+pf(23,12)],1,
+  ['Durch 2 teilen ergibt 1/2. Das stimmt.','','p = 2π/0,5 = 4π stimmt.','Die Regel p/2 − x₁ ist richtig. Der Fehler steckt davor.'],'Rechne 0,5 · π/12 aus. Kommt π/6 heraus?',
+  `In Zeile 2 wurde durch 2 statt durch 0,5 geteilt: Aus ${M('0,5x = '+pf(1,6))} folgt ${M('x = 2·'+pf(1,6)+' = '+pf(1,3))}. Dann ${M('x_2 = 2π − '+pf(1,3)+' = '+pf(5,3))}.`,
+  `Multipliziere ${M('x_1')} aus Zeile 2 mit 0,5. Kommt ${M(pf(1,6))} heraus?`),
+ FS('2·cos(4x) = 1',['cos(4x) = '+fr(1,2),'4x = '+pf(1,3)+' &nbsp;⇒&nbsp; x_1 = '+pf(1,12),'p = '+fr('2π',4)+' = '+pf(1,2),'x_2 = '+fr('p',2)+' − x_1 = '+pf(1,4)+' − '+pf(1,12)+' = '+pf(1,6)],3,
+  ['Durch 2 teilen ergibt 1/2. Das stimmt.','cos⁻¹(1/2) = π/3, durch 4 geteilt π/12. Das stimmt.','p = 2π/4 = π/2 stimmt.',''],'Welche Symmetrieregel gilt beim Kosinus?',
+  `In Zeile 4 steht die Regel für den Sinus. Beim Kosinus gilt ${M('x_2 = p − x_1 = '+pf(1,2)+' − '+pf(1,12)+' = '+pf(5,12))}.`,
+  'Welche Symmetrieregel gilt beim Kosinus? Vergleiche mit Zeile 4.')]);
+/* Abschnitt 3 */
+V('uk.0',[Guk0(-4,3,2),Guk0(2,4,-1),Guk0(-6,.5,3),Guk0(-4,4,-2)]);
+V('uk.1',[Guk1(5,1),Guk1(4,1.4),Guk1(2,1.3),Guk1(2,1.7)]);
+V('ukw.0',[Gukw0(4,2,-3,-1),Gukw0(2,3,4,3),Gukw0(3,4,2,3.5),Gukw0(4,.25,1,3)]);
+V('ukw.1',[Gukw1('sin',3,2),Gukw1('cos',-4,2),Gukw1('sin',5,.5),Gukw1('cos',-3,.5)]);
+V('ukw.2',[
+ FS('sin(x) = 0,5',['x_1 = sin⁻¹(0,5) = '+pf(1,6),'x_2 = π − x_1 = '+pf(5,6),'x_3 = x_1 + π = '+pf(7,6)+' &nbsp; und &nbsp; x_4 = x_2 + π = '+pf(11,6)],2,
+  ['sin⁻¹(0,5) = π/6 stimmt.','Die Symmetrie beim Sinus ist richtig angewendet.',''],'Setze x = 7π/6 in die Gleichung ein: sin(7π/6) ist −0,5, nicht 0,5.',
+  `In Zeile 3 muss um die Periodenlänge ${M('2π')} verschoben werden: ${M('x_3 = '+pf(13,6))} und ${M('x_4 = '+pf(17,6))}.`,
+  `Setze ${M(pf(7,6))} in ${M('sin(x)')} ein. Kommt 0,5 heraus?`,' im Intervall '+M('[0; 4π]')),
+ FS('sin(0,5x) = '+fr(1,2),['0,5x = '+pf(1,6)+' &nbsp;⇒&nbsp; x_1 = '+pf(1,3),'p = '+fr('2π','0,5')+' = 4π &nbsp;⇒&nbsp; x_2 = '+fr('p',2)+' − x_1 = '+pf(5,3),'x_1k = '+pf(1,3)+' + k·2π &nbsp; und &nbsp; x_2k = '+pf(5,3)+' + k·2π'],2,
+  ['Aus 0,5x = π/6 folgt x = π/3. Das stimmt.','p = 4π und x₂ = p/2 − x₁ stimmen.',''],'Der Abstand zweier Lösungen ist die Periodenlänge. Welche steht in Zeile 2?',
+  `In Zeile 3 muss um die Periodenlänge ${M('p = 4π')} verschoben werden: ${M('x_1k = '+pf(1,3)+' + k·4π')} und ${M('x_2k = '+pf(5,3)+' + k·4π')}.`,
+  'Welche Periodenlänge steht in Zeile 2, welche in Zeile 3?'),
+ FS('2·sin(x) = −1',['sin(x) = −'+fr(1,2)+' &nbsp;⇒&nbsp; x_1 = −'+pf(1,6),'x_2 = π − x_1 = '+pf(7,6),'x_1k = '+pf(1,6)+' + k·2π &nbsp; und &nbsp; x_2k = '+pf(7,6)+' + k·2π'],2,
+  ['sin⁻¹(−1/2) = −π/6 stimmt.','π − (−π/6) = 7π/6 stimmt.',''],'Setze k = 0 in x₁k ein und vergleiche mit Zeile 1.',
+  `In Zeile 3 fehlt das Minuszeichen: ${M('x_1k = −'+pf(1,6)+' + k·2π')} und ${M('x_2k = '+pf(7,6)+' + k·2π')}.`,
+  `Vergleiche den Anfang von ${M('x_1k')} mit ${M('x_1')} aus Zeile 1.`),
+ FS('cos(3x) = 0',['3x = cos⁻¹(0) = '+pf(1,2)+' &nbsp;⇒&nbsp; x_1 = '+pf(1,6),'p = 2π·3 = 6π &nbsp;⇒&nbsp; x_2 = p − x_1 = '+pf(35,6),'x_1k = '+pf(1,6)+' + k·6π &nbsp; und &nbsp; x_2k = '+pf(35,6)+' + k·6π'],1,
+  ['cos⁻¹(0) = π/2, durch 3 geteilt π/6. Das stimmt.','','Zeile 3 rechnet mit der Periodenlänge aus Zeile 2 richtig weiter. Der Fehler steckt davor.'],'Die Lösungen liegen zu weit auseinander. Prüfe die Periodenlänge.',
+  `In Zeile 2 ist die Periodenlänge falsch: ${M('p = '+fr('2π',3))}. Dann ${M('x_2 = '+pf(2,3)+' − '+pf(1,6)+' = '+pf(1,2))}, ${M('x_1k = '+pf(1,6)+' + k·'+pf(2,3))} und ${M('x_2k = '+pf(1,2)+' + k·'+pf(2,3))}.`,
+  `Berechne ${M('p = '+fr('2π','b'))} für ${M('b = 3')} selbst.`)]);
+/* Abschnitt 4 */
+V('u3.0',[Gu30('sin',3,1,.4),Gu30('cos',2,-5,.7),Gu30('sin',5,2,-.3),Gu30('cos',6,-1,.9)]);
+V('u3.1',[Gu31('sin',2,2,1),Gu31('cos',2,-3,1),Gu31('sin',4,1,-2),Gu31('cos',2,.5,-1)]);
+V('u3w.0',[Gu3w0('sin',2,2,P/3,-1,0),Gu3w0('cos',4,2,-P/2,2,4),Gu3w0('cos',2,2,P/3,3,4),Gu3w0('sin',2,2,P/2,1,0)]);
+{const F=(err)=>({2:['Die Substitution ist richtig.','cos⁻¹(0,5) = π/3 stimmt.','','Die Rücksubstitution ist richtig.','Zeile 5 rechnet mit den Werten aus den Zeilen 2 bis 4 richtig weiter. Der Fehler steckt davor.'],3:['Die Substitution ist richtig.','sin⁻¹(0,5) = π/6 stimmt.','Die Symmetrie beim Sinus ist für z richtig angewendet.','','Zeile 5 rechnet mit der Formel aus Zeile 4 richtig weiter. Der Fehler steckt davor.'],4:['Die Substitution ist richtig.','sin⁻¹(0,4) ≈ 0,412 stimmt.','','Die Rücksubstitution ist richtig.','Zeile 5 rechnet mit den Werten aus den Zeilen 2 bis 4 richtig weiter. Der Fehler steckt davor.'],0:['','cos⁻¹(0,2) ≈ 1,369 stimmt.','Die Symmetrie beim Kosinus ist für z richtig angewendet.','Zeile 4 passt zu Zeile 1. Der Fehler steckt davor.','Zeile 5 rechnet mit der Formel aus Zeile 4 richtig weiter. Der Fehler steckt davor.']})[err];
+V('u3w.1',[
+ FS('cos(3x − 2) = 0,5',['z = 3x − 2','cos(z) = 0,5 &nbsp;⇒&nbsp; z_1 = '+pf(1,3)+' ≈ 1,047','z_2 = π − z_1 ≈ 2,094','x = '+fr('z + 2',3),'x_1 ≈ 1,016 &nbsp; und &nbsp; x_2 ≈ 1,365'],2,F(2),'Setze x₂ ≈ 1,365 in die Gleichung ein.',
+  `In Zeile 3 steht die Regel für den Sinus. Beim Kosinus gilt ${M('z_2 = 2π − z_1 ≈ 5,236')}. Richtig wären ${M('x_1 ≈ 1,016')} und ${M('x_2 ≈ 2,412')}.`,'Welche Symmetrieregel gilt beim Kosinus? Vergleiche mit Zeile 3.'),
+ FS('sin(x + 2) = 0,5',['z = x + 2','sin(z) = 0,5 &nbsp;⇒&nbsp; z_1 = '+pf(1,6)+' ≈ 0,524','z_2 = π − z_1 ≈ 2,618','x = z + 2','x_1 ≈ 2,524 &nbsp; und &nbsp; x_2 ≈ 4,618'],3,F(3),'Setze x₁ ≈ 2,524 in z = x + 2 ein. Kommt z₁ heraus?',
+  `In Zeile 4 ist die Rücksubstitution falsch. Aus ${M('z = x + 2')} folgt ${M('x = z − 2')}. Richtig wären ${M('x_1 ≈ −1,476')} und ${M('x_2 ≈ 0,618')}.`,`Setze ein Ergebnis der letzten Zeile in ${M('z = x + 2')} ein: Kommt der z-Wert heraus?`),
+ FS('sin(2x − 1) = 0,4',['z = 2x − 1','sin(z) = 0,4 &nbsp;⇒&nbsp; z_1 ≈ 0,412','z_2 = '+fr('p_z',2)+' − z_1 = '+fr('π',2)+' − 0,412 ≈ 1,159','x = '+fr('z + 1',2),'x_1 ≈ 0,706 &nbsp; und &nbsp; x_2 ≈ 1,080'],2,F(4),'Vor z steht kein Faktor. Welche Periodenlänge hat sin(z)?',
+  `In Zeile 3 ist die Periodenlänge für ${M('z')} falsch: ${M('p_z = 2π')}, also ${M('z_2 = π − 0,412 ≈ 2,730')}. Richtig wären ${M('x_1 ≈ 0,706')} und ${M('x_2 ≈ 1,865')}.`,`Welche Periodenlänge hat ${M('sin(z)')}? Vergleiche mit Zeile 3.`),
+ FS('cos(0,5x + 1) = 0,2',['z = 0,5x','cos(z) = 0,2 &nbsp;⇒&nbsp; z_1 ≈ 1,369','z_2 = 2π − z_1 ≈ 4,914','x = '+fr('z','0,5')+' = 2z','x_1 ≈ 2,739 &nbsp; und &nbsp; x_2 ≈ 9,828'],0,F(0),'Vergleiche z mit dem Argument in der Gleichung.',
+  `In Zeile 1 fehlt der Summand: ${M('z = 0,5x + 1')}. Dann ${M('x = '+fr('z − 1','0,5')+' = 2·(z − 1)')}, also ${M('x_1 ≈ 0,739')} und ${M('x_2 ≈ 7,827')}.`,'Vergleiche die Substitution in Zeile 1 mit dem Argument in der Gleichung.')]);}
+V('u3w.2',[Gu3w2('cos',2,2,P/4,1),Gu3w2('sin',4,3,-P/2,2),Gu3w2('sin',2,2,P/6,-1),Gu3w2('cos',6,.5,P/3,3)]);
+/* Abschnitt 5 */
+V('u4.0',[Gquad('cos',1,1,-2),Gquad('sin',2,1,-1),Gquad('cos',1,-3,2),Gquad('sin',2,-3,-2)]);
+V('u4.1',[Gu41('cos',2,-3,0),Gu41('sin',2,-3,0),Gu41('cos',2,3,0),Gu41('cos',2,-5,1)]);
+V('u4.2',[Gtan('tan(x) = −'+rt(3),-q3),Gtan(rt(3)+'·tan(x) = −1',-q3/3),Gtan('2·tan(x) = 2',1),Gtan('tan(x) − '+rt(3)+' = 0',q3)]);
+V('u4w.0',[Gquad('sin',2,-1,-1),Gquad('cos',2,1,-1),Gquad('sin',2,3,1),Gquad('cos',2,-3,1)]);
+{const Z1='Die Substitution ist richtig durchgeführt.';
+V('u4w.1',[
+ FS('2·sin²(x) + cos(x) = 1',['2·(1 − cos²(x)) + cos(x) = 1','2 − cos²(x) + cos(x) = 1','−cos²(x) + cos(x) + 1 = 0','z = cos(x): &nbsp; z² − z − 1 = 0'],1,
+  ['sin²(x) = 1 − cos²(x) ist richtig eingesetzt.','','Zeile 3 folgt richtig aus Zeile 2.',Z1],'Multipliziere die Klammer in Zeile 1 selbst aus.',
+  `Beim Ausmultiplizieren muss die 2 mit beiden Summanden der Klammer multipliziert werden: ${M('2·(1 − cos²(x)) = 2 − 2·cos²(x)')}.`,'Multipliziere die Klammer in Zeile 1 selbst aus und vergleiche mit Zeile 2.'),
+ FS('cos²(x) − sin(x) = 1',['1 − sin²(x) − sin(x) = 1','−sin²(x) − sin(x) = 0','z = sin(x): &nbsp; z² − z = 0','z_1 = 0 &nbsp; und &nbsp; z_2 = 1'],2,
+  ['cos²(x) = 1 − sin²(x) ist richtig eingesetzt.','Hier wurde nur 1 subtrahiert. Das stimmt.','','Zeile 4 löst die Gleichung aus Zeile 3 richtig.'],'Setze z = 1 in Zeile 2 ein.',
+  `Beim Multiplizieren mit ${M('−1')} müssen alle Vorzeichen wechseln: ${M('z² + z = 0')}.`,'Multipliziere Zeile 2 selbst mit (−1) und vergleiche mit Zeile 3.'),
+ FS('sin²(x) + 3·cos(x) = 3',['1 − cos²(x) + 3·cos(x) = 3','cos²(x) + 3·cos(x) − 2 = 0','z = cos(x): &nbsp; z² + 3z − 2 = 0'],1,
+  ['sin²(x) = 1 − cos²(x) ist richtig eingesetzt.','',Z1],'Bringe in Zeile 1 selbst alles auf eine Seite.',
+  `Bringt man alles auf die rechte Seite, wechseln alle Vorzeichen: ${M('0 = cos²(x) − 3·cos(x) + 2')}.`,'Bringe in Zeile 1 alles auf eine Seite und vergleiche die Vorzeichen mit Zeile 2.'),
+ FS('2·sin²(x) = 3·cos(x)',['2·(cos²(x) − 1) = 3·cos(x)','2·cos²(x) − 3·cos(x) − 2 = 0','z = cos(x): &nbsp; 2z² − 3z − 2 = 0','z_1 = 2 &nbsp; und &nbsp; z_2 = −'+fr(1,2)],0,
+  ['','Zeile 2 folgt richtig aus Zeile 1.',Z1,'Die Lösungsformel wurde richtig angewendet.'],'Stelle sin²(x) + cos²(x) = 1 selbst nach sin²(x) um.',
+  `Aus ${M('sin²(x) + cos²(x) = 1')} folgt ${M('sin²(x) = 1 − cos²(x)')}, nicht ${M('cos²(x) − 1')}.`,'Stelle sin²(x) + cos²(x) = 1 nach sin²(x) um und vergleiche mit Zeile 1.')]);}
+const RB=(eq,A,c,w,e,t2)=>({q:`Löse die Gleichung ${M(eq)} jetzt richtig ${IV}.`,A,c,w,e,t2});
+V('u4w.2',[
+ RB('2·sin²(x) + cos(x) = 1',[0,TP,2*P/3,4*P/3],x=>2*S_(x)**2+C_(x)-1,'0 und 2π gehören zum Intervall.',
+  `${M('2 − 2·cos²(x) + cos(x) = 1')} ${M('→ '+'2z² − z − 1 = 0')} ${M('→ '+'z_1 = 1')}, ${M('z_2 = −'+fr(1,2))}. ${M('cos(x) = 1')}: ${M('x = 0')} und ${M('x = 2π')}. ${M('cos(x) = −'+fr(1,2))}: ${M('x = '+pf(2,3))} und ${M('x = '+pf(4,3))}.`,M('2 − 2·cos²(x) + cos(x) = 1')),
+ RB('cos²(x) − sin(x) = 1',[0,P,TP,1.5*P],x=>C_(x)**2-S_(x)-1,'Gib 0; 1; 2 für 0, π und 2π ein.',
+  `${M('−sin²(x) − sin(x) = 0')} ${M('→ '+'z² + z = 0')} ${M('→ '+'z·(z + 1) = 0')}. ${M('sin(x) = 0')}: ${M('0, π, 2π')}. ${M('sin(x) = −1')}: ${M(pf(3,2))}.`,M('z² + z = 0')),
+ RB('sin²(x) + 3·cos(x) = 3',[0,TP],x=>S_(x)**2+3*C_(x)-3,'0 und 2π gehören zum Intervall.',
+  `${M('cos²(x) − 3·cos(x) + 2 = 0')} ${M('→ '+'z² − 3z + 2 = 0')} ${M('→ '+'z_1 = 2')} ${BL} (keine Lösung), ${M('z_2 = 1')}. ${M('cos(x) = 1')}: ${M('x = 0')} und ${M('x = 2π')}.`,M('z² − 3z + 2 = 0')),
+ RB('2·sin²(x) = 3·cos(x)',[P/3,5*P/3],x=>2*S_(x)**2-3*C_(x),'',
+  `${M('2·(1 − cos²(x)) = 3·cos(x)')} ${M('→ '+'2z² + 3z − 2 = 0')} ${M('→ '+'z_1 = '+fr(1,2))}, ${M('z_2 = −2')} ${BL} (keine Lösung). ${M('cos(x) = '+fr(1,2))}: ${M('x = '+pf(1,3))} und ${M('x = '+pf(5,3))}.`,M('2·(1 − cos²(x)) = 3·cos(x)'))]);
+/* Abschnitt 6 */
+V('u5.0',[Gnp1('sin',2,1),Gnp1('cos',1,-1),Gnp1('cos',2,-1),Gnp1('sin',1,1)]);
+V('u5.1',[Gnp2('cos',1,'1'),Gnp2('sin',1,'1'),Gnp2('cos',-q3,rt(3)),Gnp2('sin',Math.SQRT2,rt(2))]);
+V('u5w.0',[
+ FS('cos²(x) + 0,5·cos(x) = 0',['cos(x)·(cos(x) + 0,5) = 0','cos(x) = 0: &nbsp; x = '+pf(1,2)+', '+pf(3,2),'cos(x) = 0,5: &nbsp; x = '+pf(1,3)+', '+pf(5,3)],2,
+  ['Ausklammern ist richtig.','cos(x) = 0 hat bei π/2 und 3π/2 Lösungen.',''],'Setze x = π/3 in die Ausgangsgleichung ein.',
+  `Aus ${M('cos(x) + 0,5 = 0')} folgt ${M('cos(x) = −0,5')}: ${M('x = '+pf(2,3))} und ${M('x = '+pf(4,3))}.`,`Löse ${M('cos(x) + 0,5 = 0')} selbst nach ${M('cos(x)')} auf.`,' '+IV),
+ FS('sin(x)·cos(x) = cos(x)',['sin(x)·cos(x) = cos(x) &nbsp; | : cos(x)','sin(x) = 1','x = '+pf(1,2)],0,
+  ['','Das Teilen ist richtig ausgeführt. Das Problem ist, dass geteilt wurde.','sin(x) = 1 hat im Intervall nur die Lösung π/2.'],'Setze x = 3π/2 in die Ausgangsgleichung ein.',
+  `Beim Teilen durch ${M('cos(x)')} gehen alle Lösungen mit ${M('cos(x) = 0')} verloren.`,`Setze ${M('x = '+pf(3,2))} in die Ausgangsgleichung ein. Ist das eine Lösung?`,' '+IV),
+ FS('2·sin²(x) − sin(x) = 0',['sin(x)·(2·sin(x) − 1) = 0','sin(x) = 0: &nbsp; x = 0, 2π','sin(x) = '+fr(1,2)+': &nbsp; x = '+pf(1,6)+', '+pf(5,6)],1,
+  ['Ausklammern ist richtig.','','sin(x) = 1/2 hat bei π/6 und 5π/6 Lösungen.'],'Setze x = π in die Ausgangsgleichung ein.',
+  `${M('sin(x) = 0')} hat im Intervall drei Lösungen: ${M('0')}, ${M('π')} und ${M('2π')}.`,`Wo ist ${M('sin(x) = 0')}? Denk an den Graphen von 0 bis 2π.`,' '+IV),
+ FS('sin(x)·cos(x) − sin(x) = 0',['sin(x)·(cos(x) − 1) = 0','sin(x) = 0: &nbsp; x = 0, π, 2π','cos(x) = −1: &nbsp; x = π'],2,
+  ['Ausklammern ist richtig.','sin(x) = 0 hat bei 0, π und 2π Lösungen.',''],'Prüfe den zweiten Faktor: Wann ist cos(x) − 1 = 0?',
+  `Aus ${M('cos(x) − 1 = 0')} folgt ${M('cos(x) = 1')}, also ${M('x = 0')} und ${M('x = 2π')}.`,`Löse ${M('cos(x) − 1 = 0')} selbst nach ${M('cos(x)')} auf.`,' '+IV)]);
+V('u5w.1',[
+ RB('cos²(x) + 0,5·cos(x) = 0',[P/2,1.5*P,2*P/3,4*P/3],x=>C_(x)**2+.5*C_(x),'',
+  `${M('cos(x)·(cos(x) + 0,5) = 0')}. ${M('cos(x) = 0')}: ${M(pf(1,2))} und ${M(pf(3,2))}. ${M('cos(x) = −0,5')}: ${M(pf(2,3))} und ${M(pf(4,3))}.`,M('cos(x)·(cos(x) + 0,5) = 0')),
+ RB('sin(x)·cos(x) = cos(x)',[P/2,1.5*P],x=>S_(x)*C_(x)-C_(x),'',
+  `${M('sin(x)·cos(x) − cos(x) = 0')} ${M('→ '+'cos(x)·(sin(x) − 1) = 0')}. ${M('cos(x) = 0')}: ${M(pf(1,2))} und ${M(pf(3,2))}. ${M('sin(x) = 1')}: ${M(pf(1,2))}, diese Lösung kennst du schon.`,M('cos(x)·(sin(x) − 1) = 0')),
+ RB('2·sin²(x) − sin(x) = 0',[0,P,TP,P/6,5*P/6],x=>2*S_(x)**2-S_(x),'Gib 0; 1; 2 für 0, π und 2π ein.',
+  `${M('sin(x)·(2·sin(x) − 1) = 0')}. ${M('sin(x) = 0')}: ${M('0, π, 2π')}. ${M('sin(x) = '+fr(1,2))}: ${M(pf(1,6))} und ${M(pf(5,6))}.`,M('sin(x)·(2·sin(x) − 1) = 0')),
+ RB('sin(x)·cos(x) − sin(x) = 0',[0,P,TP],x=>S_(x)*C_(x)-S_(x),'Gib 0; 1; 2 für 0, π und 2π ein.',
+  `${M('sin(x)·(cos(x) − 1) = 0')}. ${M('sin(x) = 0')}: ${M('0, π, 2π')}. ${M('cos(x) = 1')}: ${M('0')} und ${M('2π')}, diese Lösungen kennst du schon.`,M('sin(x)·(cos(x) − 1) = 0'))]);
+/* Abschnitt 7 */
+V('u6.0',[Gnp2('sin',Math.SQRT2,rt(2),1),Gnp2('sin',-q3,rt(3),1),Gnp2('sin',-Math.SQRT2,rt(2),1),Gnp2('sin',q3,rt(3),1)]);
+V('u6.1',[Gu61('cos',-1,0),Gu61('sin',1,0),Gu61('sin',-3,-2),Gu61('cos',3,2)]);
+V('u6w.0',[
+ FS('sin(2x) = '+rt(2)+'·cos(x)',['2·sin(x)·cos(x) = '+rt(2)+'·cos(x)','2·sin(x) = '+rt(2),'sin(x) = '+fr(rt(2),2)+': &nbsp; x = '+pf(1,4)+', '+pf(3,4)],1,
+  ['sin(2x) = 2·sin(x)·cos(x) ist richtig eingesetzt.','','Zeile 3 folgt richtig aus Zeile 2.'],'Setze x = π/2 in die Ausgangsgleichung ein.',
+  `In Zeile 2 wurde durch ${M('cos(x)')} geteilt. Dabei gehen die Lösungen mit ${M('cos(x) = 0')} verloren.`,`Setze ${M('x = '+pf(1,2))} in die Ausgangsgleichung ein. Ist das eine Lösung?`,' '+IV),
+ FS('cos(2x) = cos(x)',['2·cos²(x) − 1 = cos(x)','2·cos²(x) − cos(x) − 1 = 0','z = cos(x): &nbsp; 2z² − z − 1 = 0 &nbsp;⇒&nbsp; z_1 = 1, &nbsp; z_2 = −'+fr(1,2),'x = 0, 2π, '+pf(2,3)+', '+pf(5,3)],3,
+  ['cos(2x) = 2·cos²(x) − 1 ist richtig eingesetzt.','Hier wurde nur cos(x) subtrahiert. Das stimmt.','Die Lösungsformel wurde richtig angewendet.',''],'Setze x = 5π/3 in cos(x) ein.',
+  `In Zeile 4 ist die Symmetrie beim Kosinus falsch angewendet: Zu ${M('cos(x) = −'+fr(1,2))} gehören ${M(pf(2,3))} und ${M('2π − '+pf(2,3)+' = '+pf(4,3))}.`,`Setze ${M('x = '+pf(5,3))} in ${M('cos(x)')} ein. Kommt ${M('−'+fr(1,2))} heraus?`,' '+IV),
+ FS('cos(2x) + sin(x) = 1',['1 − 2·sin²(x) + sin(x) = 1','−2·sin²(x) + sin(x) = 0','sin(x)·(−2·sin(x) + 1) = 0','sin(x) = 0 &nbsp; oder &nbsp; sin(x) = −'+fr(1,2)],3,
+  ['cos(2x) = 1 − 2·sin²(x) ist richtig eingesetzt.','Hier wurde nur 1 subtrahiert. Das stimmt.','Ausklammern ist richtig.',''],'Löse den zweiten Faktor selbst nach sin(x) auf.',
+  `Aus ${M('−2·sin(x) + 1 = 0')} folgt ${M('sin(x) = '+fr(1,2))}, nicht ${M('−'+fr(1,2))}.`,`Löse ${M('−2·sin(x) + 1 = 0')} selbst nach ${M('sin(x)')} auf.`,' '+IV),
+ FS('cos(2x) + 5·sin(x) = 3',['2·sin²(x) − 1 + 5·sin(x) = 3','2·sin²(x) + 5·sin(x) − 4 = 0','z = sin(x): &nbsp; 2z² + 5z − 4 = 0'],0,
+  ['','Zeile 2 folgt richtig aus Zeile 1.','Die Substitution ist richtig durchgeführt.'],'Vergleiche Zeile 1 mit den Formeln für cos(2x).',
+  `Für ${M('cos(2x)')} gilt ${M('cos(2x) = 1 − 2·sin²(x)')}. Die Form ${M('2·sin²(x) − 1')} gibt es nicht.`,`Welche drei Formen für ${M('cos(2x)')} kennst du? Vergleiche mit Zeile 1.`,' '+IV)]);
+V('u6w.1',[
+ RB('sin(2x) = '+rt(2)+'·cos(x)',[P/2,1.5*P,P/4,3*P/4],x=>S_(2*x)-Math.SQRT2*C_(x),'',
+  `${M('2·sin(x)·cos(x) − '+rt(2)+'·cos(x) = 0')} ${M('→ '+'cos(x)·(2·sin(x) − '+rt(2)+') = 0')}. ${M('cos(x) = 0')}: ${M(pf(1,2))} und ${M(pf(3,2))}. ${M('sin(x) = '+fr(rt(2),2))}: ${M(pf(1,4))} und ${M(pf(3,4))}.`,M('cos(x)·(2·sin(x) − '+rt(2)+') = 0')),
+ RB('cos(2x) = cos(x)',[0,TP,2*P/3,4*P/3],x=>C_(2*x)-C_(x),'0 und 2π gehören zum Intervall.',
+  `${M('2z² − z − 1 = 0')} ${M('→ '+'z_1 = 1')}, ${M('z_2 = −'+fr(1,2))}. ${M('cos(x) = 1')}: ${M('0')} und ${M('2π')}. ${M('cos(x) = −'+fr(1,2))}: ${M(pf(2,3))} und ${M(pf(4,3))}.`,M('2z² − z − 1 = 0')),
+ RB('cos(2x) + sin(x) = 1',[0,P,TP,P/6,5*P/6],x=>C_(2*x)+S_(x)-1,'Gib 0; 1; 2 für 0, π und 2π ein.',
+  `${M('sin(x)·(−2·sin(x) + 1) = 0')}. ${M('sin(x) = 0')}: ${M('0, π, 2π')}. ${M('sin(x) = '+fr(1,2))}: ${M(pf(1,6))} und ${M(pf(5,6))}.`,M('sin(x)·(−2·sin(x) + 1) = 0')),
+ RB('cos(2x) + 5·sin(x) = 3',[P/6,5*P/6],x=>C_(2*x)+5*S_(x)-3,'',
+  `${M('1 − 2·sin²(x) + 5·sin(x) = 3')} ${M('→ '+'2z² − 5z + 2 = 0')} ${M('→ '+'z_1 = 2')} ${BL} (keine Lösung), ${M('z_2 = '+fr(1,2))}. ${M('sin(x) = '+fr(1,2))}: ${M(pf(1,6))} und ${M(pf(5,6))}.`,M('1 − 2·sin²(x) + 5·sin(x) = 3'))]);
+
+/* Kurztests (ohne Sterne und Tipps; Antworten der Auswahlfragen werden je Version gemischt) */
+V('k1.0',[
+ {a:1,o:[[M('x·cos('+pf(1,3)+') = 1'),'Hier steht x nicht im Argument des Kosinus. cos(π/3) ist nur die Zahl 1/2, die Gleichung ist linear.'],[M('3·cos(2x) = 1'),''],[M('sin²('+pf(1,4)+') + x = 2'),'sin²(π/4) ist eine Zahl. Die Variable steht nicht in einer Winkelfunktion.'],[M('y = 2·cos(x)'),'Das ist eine Funktionsgleichung. Es wird nichts nach x aufgelöst.']],e:'Die gesuchte Variable steht im Argument einer Winkelfunktion.'},
+ {a:2,o:[[M('tan('+pf(1,4)+')·x = 3'),'tan(π/4) ist die Zahl 1. Die Gleichung ist linear.'],[M('x² = sin(1)'),'sin(1) ist eine Zahl. Die Variable steht nicht in einer Winkelfunktion.'],[M('sin(x) + 0,5 = 0'),''],[M('f(x) = tan(x)'),'Das ist eine Funktionsgleichung. Es wird nichts nach x aufgelöst.']],e:'Die gesuchte Variable steht im Argument einer Winkelfunktion.'},
+ {a:0,o:[[M('cos(x) = 0,3'),''],[M('x·sin(2) = 1'),'sin(2) ist eine Zahl. Die Gleichung ist linear.'],[M('x + cos(π) = 0'),'cos(π) ist die Zahl −1. Die Variable steht nicht in einer Winkelfunktion.'],[M('g(x) = 3·sin(x) + 1'),'Das ist eine Funktionsgleichung. Es wird nichts nach x aufgelöst.']],e:'Die gesuchte Variable steht im Argument einer Winkelfunktion.'},
+ {a:3,o:[[M(fr('x','sin('+pf(1,6)+')')+' = 4'),'sin(π/6) ist die Zahl 1/2. Die Gleichung ist linear.'],[M('2x + sin(0) = 1'),'sin(0) ist die Zahl 0. Die Variable steht nicht in einer Winkelfunktion.'],[M('h(x) = cos(2x)'),'Das ist eine Funktionsgleichung. Es wird nichts nach x aufgelöst.'],[M('4·tan(x) = 2'),'']],e:'Die gesuchte Variable steht im Argument einer Winkelfunktion.'}]);
+V('k1.1',[Gk11(8,5,0),Gk11(15,2,1),Gk11(6,4,0),Gk11(20,6,1)]);
+{const q=s=>`Wie oft erreicht das Pendel aus dem Einstieg innerhalb der ersten Schwingung die Auslenkung ${s}?`,U='Unendlich oft erst, wenn man alle Schwingungen betrachtet.',Z='Die Masse kommt auf dem Weg nach oben und auf dem Weg nach unten vorbei.';
+V('k1.2',[
+ {q:q('4 cm'),a:0,o:K12O(0,['','4 cm ist die Amplitude. Diesen Wert erreicht das Pendel nur im höchsten Punkt.','Das Pendel schwingt 4 cm über die Ruhelage. Den höchsten Punkt erreicht es einmal.',U]),e:'4 cm ist die Amplitude. Diesen Wert erreicht das Pendel nur im höchsten Punkt, also einmal pro Schwingung.'},
+ {q:q('−1 cm'),a:1,o:K12O(1,[Z,'','−1 cm liegt zwischen −4 cm und 4 cm. Das Pendel kommt dort vorbei.',U]),e:'Einmal auf dem Weg nach oben, einmal auf dem Weg nach unten.'},
+ {q:q('5 cm'),a:2,o:K12O(2,['Das Pendel schwingt nur 4 cm um die Ruhelage.','Das Pendel schwingt nur 4 cm um die Ruhelage.','',U]),e:'Die Amplitude ist 4 cm. Die Auslenkung 5 cm wird nie erreicht.'},
+ {q:q('0 cm'),a:1,o:K12O(1,[Z,'','Die Masse geht durch die Ruhelage hindurch.',U]),e:'Das Pendel geht auf dem Weg nach oben und auf dem Weg nach unten durch die Ruhelage.'}]);}
+V('k2.0',[Gk20(.3),Gk20(.8),Gk20(1.1),Gk20(.2)]);
+V('k2.1',[Gk21(-4,2,-3),Gk21(8,4,-2),Gk21(-2,.5,1.2),Gk21(10,5,-3)]);
+V('k2.2',[Gk22('2·cos(x) − 1 = 0',.5),Gk22('2·cos(x) − '+rt(3)+' = 0',q3/2),Gk22('2·cos(x) + '+rt(2)+' = 0',-Math.SQRT2/2),Gk22('2·cos(x) + '+rt(3)+' = 0',-q3/2)]);
+V('k2.3',[Gk23(2),Gk23(4),Gk23(.5),Gk23(6)]);
+V('k2b.0',[Gk2b0(3,.5),Gk2b0(4,-.5),Gk2b0(.5,.5),Gk2b0(2,-.5)]);
+V('k2b.1',[Gk2b1(1.5,6),Gk2b1(.2,3),Gk2b1(2,5),Gk2b1(.4,2)]);
+V('k2b.2',[Gk2b2(2,2,2,3),Gk2b2(4,3,-1,1),Gk2b2(2,.5,1,0),Gk2b2(6,4,1,4)]);
+V('k2b.3',[Gk2b3('cos',.5),Gk2b3('sin',-.5),Gk2b3('cos',-.5),Gk2b3('sin',Math.SQRT2/2)]);
+V('k3.0',[Gk30('cos',3,P/4,sg(P/4),.6),Gk30('sin',4,-P/6,sg(-P/6),-.2),Gk30('cos',.5,'1',' + 1',.4),Gk30('sin',5,P/3,sg(P/3),.1)]);
+V('k3.1',[Gk31(2,P/3,5*P/6),Gk31(3,-P/4,3*P/4),Gk31(.5,P/6,5*P/6),Gk31(4,-P/2,P/6)]);
+V('k3.2',[Gk32('cos',-P/3,.5),Gk32('sin',P/6,.5),Gk32('cos',P/2,-.5),Gk32('sin',-P/4,-.5)]);
+V('k3.3',[Gk33('sin',2,P/4,.5),Gk33('cos',4,-P/2,.5),Gk33('sin',.5,P/6,.5),Gk33('cos',3,-P/3,-.5)]);
+V('k4.0',[Gk40('sin',2,-.5),Gk40('cos',.8,-1.5),Gk40('sin',-4,1),Gk40('cos',1.5,2)]);
+V('k4.1',[Gk41(4,'cos',2,1),Gk41(5,'sin',3,0),Gk41(2,'cos',4,-1),Gk41(1,'sin',2,-1)]);
+V('k4.2',[Gk42('cos',-.5,3),Gk42('sin',-.5,2),Gk42('cos',.5,-3),Gk42('sin',1,-4)]);
+V('k4.3',[Gk43(q3),Gk43(q3/3),Gk43(2),Gk43(.5)]);
+V('k4.4',[Gk44(q3),Gk44(-1),Gk44(q3/3),Gk44(-q3/3)]);
+{const D=(f,a)=>`Beide Seiten durch ${M(f+'(x)')} teilen.`,DT=f=>`Dabei gehen alle Lösungen mit ${f}(x) = 0 verloren.`,AK=f=>`Alles auf eine Seite bringen und ${M(f+'(x)')} ausklammern.`,UK=(f,n)=>[`Auf beiden Seiten ${M(f+'⁻¹')} anwenden.`,`Die Umkehrfunktion hilft erst, wenn der ${n} allein steht.`],WZ=['Auf beiden Seiten die Wurzel ziehen.','Rechts steht kein Quadrat. Die Wurzel hilft hier nicht.'],SB=f=>[`Die Substitution ${M('z = '+f+'(x)')}.`,'Es kommen zwei verschiedene Winkelfunktionen vor. Eine Substitution allein hilft nicht.'],N='Jetzt jeden Faktor einzeln null setzen.';
+V('k5.0',[
+ {q:`Was ist der beste erste Schritt bei ${M('sin²(x) = 0,5·sin(x)')}?`,a:1,o:[[D('sin'),DT('sin')],[AK('sin'),''],WZ,UK('sin','Sinus')],e:`${M('sin(x)·(sin(x) − 0,5) = 0')}. ${N}`},
+ {q:`Was ist der beste erste Schritt bei ${M('cos(x)·sin(x) = 3·sin(x)')}?`,a:1,o:[[D('sin'),DT('sin')],[AK('sin'),''],SB('cos'),UK('cos','Kosinus')],e:`${M('sin(x)·(cos(x) − 3) = 0')}. ${N} ${M('cos(x) = 3')} ist dabei unmöglich.`},
+ {q:`Was ist der beste erste Schritt bei ${M('2·cos²(x) = cos(x)')}?`,a:1,o:[[D('cos'),DT('cos')],[AK('cos'),''],WZ,UK('cos','Kosinus')],e:`${M('cos(x)·(2·cos(x) − 1) = 0')}. ${N}`},
+ {q:`Was ist der beste erste Schritt bei ${M('4·sin(x)·cos(x) = sin(x)')}?`,a:1,o:[[D('sin'),DT('sin')],[AK('sin'),''],SB('cos'),UK('sin','Sinus')],e:`${M('sin(x)·(4·cos(x) − 1) = 0')}. ${N}`}]);}
+V('k5.1',[Gk51('cos',1,-.5,['1','0,5'],'Beim Ausklammern bleibt vom ersten Summanden cos(x) übrig, nicht 1.'),Gk51('sin',2,1,['0','−2'],'Aus 2·sin(x) + 1 = 0 folgt sin(x) = −1/2.'),Gk51('cos',4,-1,['0','4'],'Aus 4·cos(x) − 1 = 0 folgt cos(x) = 1/4.'),Gk51('sin',1,-.8,['1','0,8'],'Beim Ausklammern bleibt vom ersten Summanden sin(x) übrig, nicht 1.')]);
+{const R=(eq,A,c,e,w)=>({q:`Bestimme alle Lösungen von ${M(eq)} ${IV}.`,A,c,e,w});
+V('k5.2',[
+ R('(cos(x) − 1)·(cos(x) + 0,5) = 0',[0,TP,2*P/3,4*P/3],x=>(C_(x)-1)*(C_(x)+.5),`${M('cos(x) = 1')}: ${M('x = 0')} und ${M('x = 2π')}. ${M('cos(x) = −0,5')}: ${M('x = '+pf(2,3))} und ${M('x = '+pf(4,3))}.`,'0 und 2π gehören zum Intervall.'),
+ R('(sin(x) − 1)·(sin(x) + 0,5) = 0',[P/2,7*P/6,11*P/6],x=>(S_(x)-1)*(S_(x)+.5),`${M('sin(x) = 1')}: ${M('x = '+pf(1,2))} (Hochpunkt, nur eine Lösung). ${M('sin(x) = −0,5')}: ${M('x = '+pf(7,6))} und ${M('x = '+pf(11,6))}.`),
+ R('(cos(x) + 1)·(cos(x) − 0,5) = 0',[P,P/3,5*P/3],x=>(C_(x)+1)*(C_(x)-.5),`${M('cos(x) = −1')}: ${M('x = π')} (Tiefpunkt, nur eine Lösung). ${M('cos(x) = 0,5')}: ${M('x = '+pf(1,3))} und ${M('x = '+pf(5,3))}.`),
+ R('(2·cos(x) − 1)·(sin(x) − 1) = 0',[P/3,5*P/3,P/2],x=>(2*C_(x)-1)*(S_(x)-1),`${M('cos(x) = '+fr(1,2))}: ${M('x = '+pf(1,3))} und ${M('x = '+pf(5,3))}. ${M('sin(x) = 1')}: ${M('x = '+pf(1,2))} (Hochpunkt, nur eine Lösung).`)]);
+const Z0={sin:`${M('sin(x) = 0')}: ${M('x = 0')}, ${M('x = π ≈ 3,14')}, ${M('x = 2π ≈ 6,28')}`,cos:`${M('cos(x) = 0')}: ${M('x = '+fr('π',2)+' ≈ 1,57')}, ${M('x = '+fr('3π',2)+' ≈ 4,71')}`};
+const R3=(eq,fa,f,lin,k,A,c)=>({q:`Bestimme alle Lösungen von ${M(eq)} ${IV}.`,A,c,e:`${M(fa)}. ${Z0[f]}. ${M(lin+' = 0')}: ${M('x = '+k)}.`});
+V('k5.3',[R3('cos(x) − x·cos(x) = 0','cos(x)·(1 − x) = 0','cos','1 − x',1,[P/2,1.5*P,1],x=>C_(x)-x*C_(x)),R3('x·sin(x) − 2·sin(x) = 0','sin(x)·(x − 2) = 0','sin','x − 2',2,[0,2,P,TP],x=>x*S_(x)-2*S_(x)),
+ R3('3·cos(x) − x·cos(x) = 0','cos(x)·(3 − x) = 0','cos','3 − x',3,[P/2,1.5*P,3],x=>3*C_(x)-x*C_(x)),R3('x·sin(x) − 4·sin(x) = 0','sin(x)·(x − 4) = 0','sin','x − 4',4,[0,4,P,TP],x=>x*S_(x)-4*S_(x))]);}
+{const RP=(a,b)=>`${M('cos(2x)')} durch ${M(a)} ersetzen.`,c1='1 − 2·sin²(x)',c2='2·cos²(x) − 1';
+V('k6.0',[
+ {q:`Was ist der beste erste Schritt bei ${M('sin(2x) = sin(x)')}?`,a:3,o:[['Durch '+M('sin(x)')+' teilen.','Die Argumente sind verschieden (2x und x), und beim Teilen gehen Lösungen verloren.'],[`Auf beiden Seiten ${M('sin⁻¹')} anwenden.`,'Daraus folgt nur 2x = x. Die Lösungen über die Symmetrie gehen verloren.'],[`Die Substitution ${M('z = sin(x)')}.`,'Dann steht links immer noch sin(2x).'],[`${M('sin(2x)')} durch ${M('2·sin(x)·cos(x)')} ersetzen.`,'']],e:`Erst gleiche Argumente herstellen. Danach lässt sich ${M('sin(x)')} ausklammern.`},
+ {q:`Was ist der beste erste Schritt bei ${M('cos(2x) = sin(x)')}?`,a:0,o:[[RP(c1),''],[RP(c2),'Dann stünden cos²(x) und sin(x) gemischt in der Gleichung.'],[`Die Substitution ${M('z = sin(x)')}.`,'Dann steht links immer noch cos(2x).'],[`Auf beiden Seiten ${M('cos⁻¹')} anwenden.`,'Rechts steht kein Kosinus. Die Umkehrfunktion hilft nicht.']],e:`Mit ${M('cos(2x) = '+c1)} kommt nur noch der Sinus vor. Danach hilft ${M('z = sin(x)')}.`},
+ {q:`Was ist der beste erste Schritt bei ${M('sin(2x) + cos(x) = 0')}?`,a:0,o:[[`${M('sin(2x)')} durch ${M('2·sin(x)·cos(x)')} ersetzen.`,''],['Durch '+M('cos(x)')+' teilen.','Die Argumente sind verschieden, und beim Teilen gehen Lösungen verloren.'],[`Die Substitution ${M('z = cos(x)')}.`,'Dann steht immer noch sin(2x) in der Gleichung.'],[`Die Substitution ${M('z = sin(2x)')}.`,'Dann steht immer noch cos(x) in der Gleichung.']],e:`Erst gleiche Argumente herstellen. Danach lässt sich ${M('cos(x)')} ausklammern.`},
+ {q:`Was ist der beste erste Schritt bei ${M('2 + cos(2x) = 3·cos(x)')}?`,a:1,o:[['Durch '+M('cos(x)')+' teilen.','Die Argumente sind verschieden, und beim Teilen gehen Lösungen verloren.'],[RP(c2),''],[`Auf beiden Seiten ${M('cos⁻¹')} anwenden.`,'Links steht eine Summe. Die Umkehrfunktion lässt sich nicht gliedweise anwenden.'],[RP(c1),'Dann stünden sin²(x) und cos(x) gemischt in der Gleichung.']],e:`Mit ${M('cos(2x) = '+c2)} kommt nur noch der Kosinus vor. Danach hilft ${M('z = cos(x)')}.`}]);
+const F4=(eq,sin)=>({q:`Welche Formel für ${M('cos(2x)')} passt bei ${M(eq)} am besten?`,a:sin?0:1,
+  o:[[M(c1),sin?'':'Dann stünden sin²(x) und cos(x) gemischt in der Gleichung. Wähle die Form, in der nur der Kosinus vorkommt.'],[M(c2),sin?'Dann stünden cos²(x) und sin(x) gemischt in der Gleichung. Wähle die Form, in der nur der Sinus vorkommt.':''],[M('cos²(x) − sin²(x)'),'Hier kommen beide Winkelfunktionen vor.'],[M('2·sin(x)·cos(x)'),'Das ist die Formel für sin(2x).']],
+  e:`Mit ${M('cos(2x) = '+(sin?c1:c2))} kommt nur noch der ${sin?'Sinus':'Kosinus'} vor. Danach hilft ${M('z = '+(sin?'sin(x)':'cos(x)'))}.`});
+V('k6.1',[F4('cos(2x) − cos(x) = 0',0),F4('cos(2x) = 4·sin(x) − 1',1),F4('3·cos(x) + cos(2x) = 1',0),F4('cos(2x) − 5·sin(x) = 3',1)]);
+const W=(eq,np,f,e)=>({q:`Nach dem Einsetzen steht ${M(eq)}. Wie geht es weiter?`,a:np?0:1,
+  o:[[M(np||f+'(x)')+' ausklammern (Nullprodukt).',np?'':'Wegen des konstanten Summanden entsteht kein Nullprodukt.'],[M('z = '+f+'(x)')+' setzen und die Lösungsformel anwenden.',np?'Es kommen sin(x) und cos(x) vor. Eine Substitution allein hilft nicht.':''],['Durch '+M(np||f+'(x)')+' teilen.',np?`Dabei gehen alle Lösungen mit ${np} = 0 verloren.`:'Beim Teilen gehen Lösungen verloren, und der konstante Summand bleibt.'],['Auf beiden Seiten '+M((np||f+'(x)').replace('(x)','⁻¹'))+' anwenden.','Die Umkehrfunktion hilft erst, wenn die Winkelfunktion allein steht.']],e});
+V('k6.2',[W('2·sin²(x) + 3·sin(x) − 2 = 0','','sin',`Quadrat und konstanter Summand: ${M('2z² + 3z − 2 = 0')} mit ${M('z = sin(x)')}.`),W('2·sin(x)·cos(x) − cos(x) = 0','cos(x)','cos',`Kein konstanter Summand: ${M('cos(x)·(2·sin(x) − 1) = 0')}.`),
+ W('2·cos²(x) − 3·cos(x) + 1 = 0','','cos',`Quadrat und konstanter Summand: ${M('2z² − 3z + 1 = 0')} mit ${M('z = cos(x)')}.`),W('2·sin(x)·cos(x) + sin(x) = 0','sin(x)','sin',`Kein konstanter Summand: ${M('sin(x)·(2·cos(x) + 1) = 0')}.`)]);}
+V('k6.3',[Gk63(-1,'1'),Gk63(q3,rt(3)),Gk63(-Math.SQRT2,rt(2)),Gk63(-q3,rt(3))]);
+V('k6.4',[Gk64('sin(2x) − '+rt(2)+'·cos(x) = 0','cos(x)·(2·sin(x) − '+rt(2)+') = 0','2·sin(x) − '+rt(2),'sin',Math.SQRT2/2),Gk64('2·sin(2x) − sin(x) = 0','sin(x)·(4·cos(x) − 1) = 0','4·cos(x) − 1','cos',.25),
+ Gk64('2·sin(2x) + sin(x) = 0','sin(x)·(4·cos(x) + 1) = 0','4·cos(x) + 1','cos',-.25),Gk64('sin(2x) − 1,2·cos(x) = 0','cos(x)·(2·sin(x) − 1,2) = 0','2·sin(x) − 1,2','sin',.6)]);
+
+/* ---------- Sterne und Tipps (Freigabe 14.12.2026); Tipp 2 gilt für Version 1, die übrigen Versionen bringen ihren eigenen mit ---------- */
+const MT=(k,st,t1,t2,fs)=>{META[k]=Object.assign({t1,t2},st?{st}:{},fs?{fs:1}:{});};
+const FST1='Rechne jede Zeile selbst nach. Stimmt die Umformung, stimmen Periodenlänge und Symmetrieregel?';
+/* Abschnitt 1 · Federpendel (Zahlen kommen aus der interaktiven Grafik: keine Versionen) */
+MT('a1.0',1,'Die Stoppuhr misst 10 volle Schwingungen. Wie lange dauert dann eine?',`Teile die gemessene Zeit durch 10, zum Beispiel ${M('T = '+fr('7,55',10))}&nbsp;s.`);
+MT('a1.1',1,'Die Amplitude ist der Abstand von der Ruhelage bis zum tiefsten (oder höchsten) Punkt, nicht von ganz unten bis ganz oben.','Lies am Maßstab ab, wo der tiefste Punkt liegt und wo die Ruhelage.');
+MT('a1.2',1,'Wo startet die Masse zur Zeit 0? Welche der vier Grundformen startet dort?',`Start im tiefsten Punkt, also bei ${M('−4')}. Welche Grundform beginnt unten?`);
+MT('a1.3',1,`Die Periodenlänge ist die Schwingungsdauer, und es gilt ${M('p = '+fr('2π','b'))}.`,`${M('0,755 = '+fr('2π','b'))}, nach ${M('b')} auflösen.`);
+/* Abschnitt 2 */
+MT('u2.0',1,`Erst durch den Faktor vor dem Sinus teilen. Die erste Lösung liefert ${M('sin⁻¹')}, die zweite die Symmetrie.`,`${M('sin(x) = 0,7')} ${M('→ '+'x_1 = sin⁻¹(0,7)')}`);
+MT('u2.1',2,`${M('p = '+fr('2π','b'))}. Beim Kosinus liegt ${M('x_2')} eine Streifenbreite vor dem Periodenende: ${M('x_2 = p − x_1')}.`,`${M('cos(2x) = '+fr(1,2))} ${M('→ '+'2x = cos⁻¹('+fr(1,2)+')')}`);
+MT('u2w.0',2,`Erst den Summanden, dann den Faktor wegschaffen. ${M('x_2 = '+fr('p',2)+' − x_1')} mit der Periodenlänge dieser Funktion, nicht mit ${M('2π')}.`,`${M('sin(0,5x) = '+fr(1,2))}, ${M('p = '+fr('2π','0,5'))}`);
+MT('u2w.1',2,`Achte auf das Vorzeichen. Der Taschenrechner liefert einen negativen Winkel, ${M('x_2 = π − x_1')} gilt trotzdem.`,`${M('sin(x) = '+fr(2,'−4'))} ${M('→ '+'x_1 = sin⁻¹(−0,5)')}`);
+MT('u2w.2',2,FST1,`Berechne selbst ${M('p')} und ${M(fr('p',2))} für ${M('sin(2x)')} und vergleiche mit dem Rechenweg.`,1);
+MT('a2.0',2,`${M('h(t) = 40')} setzen und umformen, bis der Kosinus allein steht. Die Periodenlänge ist die Zeit für eine Runde.`,M('−25·cos('+fr('π',5)+'·t) + 30 = 40'));
+/* Abschnitt 3 */
+MT('uk.0',2,`Umformen, bis der Kosinus allein steht. ${M('p = '+fr('2π','b'))}. Beide Lösungen der ersten Periode um ganze Perioden verschieben.`,`${M('cos(2x) = '+fr('1,5','−3'))}, ${M('p = '+fr('2π',2))}`);
+MT('uk.1',1,`Erst ${M('x_1')} und ${M('x_2')} in der ersten Periode, dann zu beiden ${M('k·2π')} addieren.`,`${M('sin(x) = 0,8')} ${M('→ '+'x_1 = sin⁻¹(0,8)')}`);
+MT('ukw.0',2,'Erst den Summanden, dann den Faktor wegschaffen. Die Periodenlänge dieser Funktion bestimmt die zweite Lösung und den Abstand der Lösungen.',`${M('sin(0,5x) = '+fr(1,2))}, ${M('p = '+fr('2π','0,5'))}`);
+MT('ukw.1',3,'Prüfe, ob der Wert ein Hoch- oder Tiefpunkt ist. Was liefert dann die Symmetrieregel?',`${M('cos(3x) = −1')} ${M('→ '+'3x = π')}, ${M('p = '+fr('2π',3))}`);
+MT('ukw.2',2,'Rechne jede Zeile selbst nach. Achte besonders auf die Periodenlänge und darauf, um wie viel verschoben wird.',`Berechne ${M('p')} für ${M('cos(2x)')} selbst und vergleiche mit der letzten Zeile.`,1);
+/* Abschnitt 4 */
+MT('u3.0',1,`${M('z')} ist das ganze Argument. Für die Rücksubstitution ${M('z = …')} nach ${M('x')} auflösen.`,'Bei der Rücksubstitution zuerst 2 addieren, dann durch 4 teilen (Klammer setzen).');
+MT('u3.1',2,`Argument durch ${M('z')} ersetzen. Für ${M('z')} gelten die Symmetrieregeln mit ${M('2π')}, danach rücksubstituieren.`,`${M('sin(z) = '+fr(1,2))} mit ${M('z = x − 1')}`);
+MT('u3w.0',3,`Substituieren, ${M('z_1')} und ${M('z_2')} bestimmen, rücksubstituieren. Dann mit ${M('p_x')} nach rechts und nach links verschieben, bis alle Lösungen im Intervall gefunden sind.`,`${M('cos(z) = '+fr(1,2))} mit ${M('z = 2x + '+fr('π',2))}, ${M('p_x = '+fr('2π',2))}`);
+MT('u3w.1',2,'Rechne jede Zeile selbst nach, besonders die Periodenlänge für z und die Rücksubstitution.',`Setze ein Ergebnis der letzten Zeile in ${M('z = 2x + 1')} ein: Kommt der z-Wert heraus?`,1);
+MT('u3w.2',2,`Substituieren, für ${M('z')} mit ${M('2π')} rechnen, rücksubstituieren, beide x-Lösungen mit ${M('p_x')} verschieben.`,`${M('sin(z) = '+fr(1,2))} mit ${M('z = 2x − '+fr('π',3))}`);
+MT('a3.0',3,`${M('U(t) = 230')} setzen, das Argument substituieren, wie gewohnt rechnen. Am Ende in ms umrechnen.`,`${M('sin(z) = '+fr(230,325))} mit ${M('z = 100π·t − '+fr('2π',3))}`);
+/* Abschnitt 5 */
+const QT1=`Die Winkelfunktion durch ${M('z')} ersetzen, die quadratische Gleichung lösen und prüfen, ob jedes ${M('z')} zwischen ${M('−1')} und ${M('1')} liegt.`;
+MT('u4.0',2,QT1,M('z² − z − 2 = 0'));
+MT('u4.1',2,`Das Quadrat mit dem trigonometrischen Pythagoras ersetzen, sodass nur noch eine Winkelfunktion vorkommt. Diese dann durch ${M('z')} ersetzen.`,M('2·(1 − cos²(x)) + 3·cos(x) = 0'));
+MT('u4.2',1,`Der Tangens hat die Periodenlänge ${M('π')} und pro Periode nur eine Lösung. Einen negativen Taschenrechnerwert ins Intervall schieben.`,M('x_1 = tan⁻¹(−1)'));
+MT('u4w.0',2,QT1+' Auch die Randwerte des Intervalls können Lösungen sein.',M('2z² − z − 1 = 0'));
+MT('u4w.1',2,'Rechne jede Zeile selbst nach, besonders das Einsetzen des trigonometrischen Pythagoras und die Vorzeichen.',`Stelle ${M('sin²(x) + cos²(x) = 1')} nach ${M('cos²(x)')} um und vergleiche mit Zeile 1.`,1);
+MT('u4w.2',0,'Rechne richtig zu Ende: Quadrat ersetzen, substituieren, quadratische Gleichung lösen, jedes z prüfen.',M('1 − sin²(x) + 2·sin(x) = 2'));
+/* Abschnitt 6 */
+MT('u5.0',1,'Kein konstanter Summand: ausklammern, dann jeden Faktor null setzen.',M('cos(x)·(cos(x) + 1) = 0'));
+MT('u5.1',2,'Gemeinsamen Faktor ausklammern, nicht durch eine Winkelfunktion teilen.',M('sin(x)·(2·cos(x) − 1) = 0'));
+MT('u5w.0',2,'Können bei einer Umformung Lösungen verloren gehen? Rechne jede Zeile selbst nach.',`Setze ${M('x = 0')} in die Ausgangsgleichung ein. Ist das eine Lösung?`,1);
+MT('u5w.1',0,'Alles auf eine Seite, ausklammern, jeden Faktor null setzen.',M('sin(x)·(sin(x) − 1) = 0'));
+/* Abschnitt 7 */
+MT('u6.0',2,`Mit ${M('sin(2x) = 2·sin(x)·cos(x)')} gleiche Argumente herstellen, dann ausklammern.`,M('2·sin(x)·cos(x) − sin(x) = 0'));
+MT('u6.1',2,`${M('cos(2x)')} durch die Form ersetzen, in der nur die Winkelfunktion vorkommt, die schon in der Gleichung steht. Dann substituieren.`,M('2·cos²(x) − 1 + cos(x) = 0'));
+MT('u6w.0',2,'Ist jede Zeile richtig aus der vorherigen umgeformt?','Multipliziere Zeile 2 selbst mit (−1) und vergleiche mit Zeile 3.',1);
+MT('u6w.1',0,'Doppelwinkelformel passend einsetzen, dann substituieren oder ausklammern.',M('2z² − 3z + 1 = 0'));
+MT('a6.0',3,`${M('w = 30')} einsetzen, nach ${M('sin(2α)')} auflösen, ${M('u = 2α')} substituieren. Beim Sinus gibt es zwei Lösungen.`,M('30 = '+fr('20²','9,81')+'·sin(2α)'));
+
+/* ---------- Neue Fehlersuche-Aufgaben (Version 1) ---------- */
+QZ.u2w.qs.push({t:'mc',q:`Finde den Fehler. Gelöst werden soll ${M('3·sin(2x) = 1,5')}.${calc(['sin(2x) = 0,5','2x = sin⁻¹(0,5) = '+pf(1,6)+' &nbsp;⇒&nbsp; x_1 = '+pf(1,12),'p = '+fr('2π',2)+' = π','x_2 = π − x_1 = π − '+pf(1,12)+' = '+pf(11,12)])}In welcher Zeile steckt der Fehler?`,a:3,
+ o:[['Zeile 1','Durch 3 teilen ergibt 0,5. Das stimmt.'],['Zeile 2','sin⁻¹(0,5) = π/6, durch 2 geteilt π/12. Das stimmt.'],['Zeile 3','p = 2π/2 = π stimmt.'],['Zeile 4',''],['Die Rechnung stimmt.','Setze x = 11π/12 in die Gleichung ein: 3 · sin(11π/6) ergibt −1,5, nicht 1,5.']],
+ e:`In Zeile 4 steht die Regel für den Kosinus (${M('p − x_1')}). Beim Sinus gilt ${M('x_2 = '+fr('p',2)+' − x_1 = '+pf(1,2)+' − '+pf(1,12)+' = '+pf(5,12))}.`});
+QZ.ukw.qs.push({t:'mc',q:`Finde den Fehler. Gelöst werden soll ${M('cos(2x) = '+fr(1,2))} in${RR}.${calc(['2x = cos⁻¹('+fr(1,2)+') = '+pf(1,3)+' &nbsp;⇒&nbsp; x_1 = '+pf(1,6),'p = '+fr('2π',2)+' = π &nbsp;⇒&nbsp; x_2 = p − x_1 = '+pf(5,6),'x_1k = '+pf(1,6)+' + k·2π &nbsp; und &nbsp; x_2k = '+pf(5,6)+' + k·2π'])}In welcher Zeile steckt der Fehler?`,a:2,
+ o:[['Zeile 1','cos⁻¹(1/2) = π/3, durch 2 geteilt π/6. Das stimmt.'],['Zeile 2','p = π und x₂ = p − x₁ stimmen.'],['Zeile 3',''],['Die Rechnung stimmt.','Der Abstand zweier Lösungen ist die Periodenlänge. Welche steht in Zeile 2?']],
+ e:`In Zeile 3 muss um die Periodenlänge ${M('p = π')} verschoben werden: ${M('x_1k = '+pf(1,6)+' + k·π')} und ${M('x_2k = '+pf(5,6)+' + k·π')} mit ${M('k ∈ ℤ')}.`});
+
+/* ---------- Laufzeit: Versionen, Teilaufgaben, Abschnitte ---------- */
+let SV=()=>({});   /* Zugriff auf den Lernstand S, wird in der Oberfläche gesetzt */
+const isKT=id=>/^k\d/.test(id),isU=id=>/^(u|a\d)/.test(id);
+/* Teilaufgaben: aufeinanderfolgende Fragen mit gleichem grp bilden eine Aufgabe (a, b) */
+const qMeta=(Z,j)=>{let u=0,part=-1;for(let i=0;i<=j;i++){const q=Z.qs[i],p=Z.qs[i-1];if(q.grp&&p&&p.grp===q.grp)part++;else{u++;part=q.grp?0:-1;}}return {u,part};};
+const gStart=(id,j)=>{const qs=QZ[id].qs;while(j>0&&qs[j].grp&&qs[j-1].grp===qs[j].grp)j--;return j;};
+const gParts=(id,j0)=>{const qs=QZ[id].qs,r=[j0];let j=j0+1;while(qs[j0].grp&&j<qs.length&&qs[j].grp===qs[j0].grp)r.push(j++);return r;};
+const gKey=k=>{const[id,j]=k.split('.');return id+'.'+gStart(id,+j);};
+const verOf=k=>((SV().ver||{})[gKey(k)])||1;
+const hasVer=k=>{const[id,j0]=gKey(k).split('.');return gParts(id,+j0).some(j=>(VER[id+'.'+j]||[]).length);};
+/* Antwortreihenfolge der Kurztestfragen je Version mischen (fest, keine Zufallszahlen zur Laufzeit) */
+const PERM=(n,v,k)=>{let h=v*7919;for(const c of k)h=(h*31+c.charCodeAt(0))%100003;const p=[...Array(n).keys()];for(let i=n-1;i>0;i--){h=(h*1103+12345)%100003;const r=h%(i+1);[p[i],p[r]]=[p[r],p[i]];}return p;};
+/* aktuelle Version einer Aufgabe: Version 1 = QZ, sonst mit den Feldern aus VER überschrieben */
+const Q=k=>{const[id,j]=k.split('.'),b=QZ[id].qs[+j],v=verOf(k),L=VER[k];let q=b;if(v>1&&L&&L[v-2])q=Object.assign({},b,L[v-2]);
+  if(v>1&&isKT(id)&&q.t==='mc'&&q.o){const Pm=PERM(q.o.length,v,k);q=Object.assign({},q,{o:Pm.map(i=>q.o[i]),a:Pm.indexOf(q.a)});}return q;};
+const metaOf=k=>META[k]||{},stOf=k=>(META[gKey(k)]||{}).st||0;
+const STV=(id,j)=>isU(id)&&stOf(id+'.'+j)&&typeof window!=='undefined'&&window.LP?' '+LP.sterne(stOf(id+'.'+j)):'';
+const QSEC={a1:'1',k1:'1',u2:'2',u2w:'2',a2:'2',k2:'2',uk:'3',ukw:'3',k2b:'3',u3:'4',u3w:'4',a3:'4',k3:'4',u4:'5',u4w:'5',k4:'5',u5:'6',u5w:'6',k5:'6',u6:'7',u6w:'7',a6:'7',k6:'7'};
+const TITEL=(id,j)=>{const Z=QZ[id],mt=qMeta(Z,j),o=qOff(id),t=Z.title.split(RR).join(' ℝ').replace(/^(Weitere )?Übungen · /,'').replace(/^Aufgabe: /,'');
+  return 'Abschnitt '+QSEC[id]+' · '+t+(Z.qs.length>1||o?', Aufgabe '+(mt.u+o)+(mt.part>=0?' '+String.fromCharCode(97+mt.part)+')':''):'');};
+/* Kursbezogene Abzeichen (freigegeben 14.12.2026) und Kursverzierung „Sinuswelle“ (freigegeben 13.12.2026) */
+/* Abschnitt 5 gehört zu zwei Abzeichen: Der Baustein kennt bisher nur eine Gruppe je Übung (Entscheidung von Stefan offen) */
+const GRUPPE=id=>({u3:'sub',u4:'sub',u5:'wel',u6:'gott',u6w:'gott'}[id]||'');
+const KABZ=[
+ {name:'Substitutions­star',bedingung:'Alle Basis-Übungen aus den Abschnitten 4 und 5 (Substitution) auf Anhieb gelöst.',gruppe:'sub',
+  motiv:'<path d="M42 41 H58 L42 59 H58" stroke-width="4.4" stroke-linejoin="round"/><path d="M30.3 42.8 A21 21 0 0 1 68.2 39.5" stroke-width="3.6"/><path d="M62.5 36.4 L68.2 39.5 L68.4 33.0" stroke-width="3.6" stroke-linejoin="round"/><path d="M69.7 57.2 A21 21 0 0 1 31.8 60.5" stroke-width="3.6"/><path d="M37.5 63.6 L31.8 60.5 L31.6 67.0" stroke-width="3.6" stroke-linejoin="round"/>'},
+ {name:'Wellen­reiter',bedingung:'Alle Basis-Übungen aus Abschnitt 6 auf Anhieb gelöst.',gruppe:'wel',
+  motiv:'<path d="M26.0 50.0 L27.0 48.0 L28.0 46.1 L29.0 44.3 L30.0 42.5 L31.0 40.9 L32.0 39.4 L33.0 38.1 L34.0 37.0 L35.0 36.1 L36.0 35.5 L37.0 35.1 L38.0 35.0 L39.0 35.1 L40.0 35.5 L41.0 36.1 L42.0 37.0 L43.0 38.1 L44.0 39.4 L45.0 40.9 L46.0 42.5 L47.0 44.3 L48.0 46.1 L49.0 48.0 L50.0 50.0 L51.0 52.0 L52.0 53.9 L53.0 55.7 L54.0 57.5 L55.0 59.1 L56.0 60.6 L57.0 61.9 L58.0 63.0 L59.0 63.9 L60.0 64.5 L61.0 64.9 L62.0 65.0 L63.0 64.9 L64.0 64.5 L65.0 63.9 L66.0 63.0 L67.0 61.9 L68.0 60.6 L69.0 59.1 L70.0 57.5 L71.0 55.7 L72.0 53.9 L73.0 52.0 L74.0 50.0" stroke-width="4.6"/>'},
+ {name:'Gonio-Gott',bedingung:'Alle Basis- und Vertiefungs-Übungen aus Abschnitt 7 auf Anhieb gelöst.',gruppe:'gott',
+  motiv:'<path d="M29 66 L29 40 L39.5 52 L50 33 L60.5 52 L71 40 L71 66 Z" fill="#fff" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><circle cx="29" cy="38" r="3.6" fill="#fff" stroke="none"/><circle cx="50" cy="31" r="3.6" fill="#fff" stroke="none"/><circle cx="71" cy="38" r="3.6" fill="#fff" stroke="none"/><path d="M33.0 58.0 L33.9 57.3 L34.9 56.6 L35.8 55.9 L36.8 55.3 L37.7 54.8 L38.7 54.4 L39.6 54.1 L40.6 53.9 L41.5 53.8 L42.4 53.9 L43.4 54.1 L44.3 54.4 L45.3 54.8 L46.2 55.3 L47.2 55.9 L48.1 56.6 L49.1 57.3 L50.0 58.0 L50.9 58.7 L51.9 59.4 L52.8 60.1 L53.8 60.7 L54.7 61.2 L55.7 61.6 L56.6 61.9 L57.6 62.1 L58.5 62.2 L59.4 62.1 L60.4 61.9 L61.3 61.6 L62.3 61.2 L63.2 60.7 L64.2 60.1 L65.1 59.4 L66.1 58.7 L67.0 58.0" stroke="#c4560a" stroke-width="2.6"/>'}];
+const VERZ={jeSeite:3,kachel:'<path d="M-6.75 0 C-4.5 -2.7 -2.25 -2.7 0 0 C2.25 2.7 4.5 2.7 6.75 0"/>'};
+
 /* ---------- Oberfläche ---------- */
 if(typeof document!=='undefined'){
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const KEY='lernpfad-gonio-v5',fresh=()=>({v:7,cur:0,q:{},best:{},chk:{},g:{},name:'',kl:''});let S=fresh();
+const KEY='lernpfad-gonio-v5',fresh=()=>({v:8,cur:0,q:{},best:{},chk:{},g:{},ver:{},name:'',kl:''});let S=fresh();SV=()=>S;
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.q)S=Object.assign(S,s);if(!S.g)S.g={};}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
-function mig(){const v=S.v||0;if(v>=7)return;if(v<6){Object.keys(S.q).forEach(k=>{if(/^(v2|es|e2|u[2-6]|k2)\./.test(k))delete S.q[k];});['v2','e2','u2','u3','u4','u5','u6','k2'].forEach(id=>delete S.best[id]);}
- Object.keys(S.q).forEach(k=>{if(/^es\./.test(k))delete S.q[k];});delete S.best.es;S.v=7;save();}
+function mig(){const v=S.v||0;if(v>=8)return;if(v<6){Object.keys(S.q).forEach(k=>{if(/^(v2|es|e2|u[2-6]|k2)\./.test(k))delete S.q[k];});['v2','e2','u2','u3','u4','u5','u6','k2'].forEach(id=>delete S.best[id]);}
+ if(v<7){Object.keys(S.q).forEach(k=>{if(/^es\./.test(k))delete S.q[k];});delete S.best.es;}
+ /* v8 (Leitfaden 11): Aufgaben, die schon bearbeitet sind, bleiben in Version 1 */
+ S.ver=S.ver||{};Object.keys(S.q).forEach(k=>{const[id,j]=k.split('.');if(QZ[id]&&QZ[id].qs[+j]){const g=gKey(k);if(!S.ver[g])S.ver[g]=1;}});S.v=8;save();}
 try{const s0=JSON.parse(localStorage.getItem(KEY));if(s0&&s0.q&&!s0.v)S.v=0;}catch(e){}mig();
 document.addEventListener('toggle',e=>{if(e.target.open)setTimeout(redraw,30);},true);
 let draws=[],stops=[];const W={};
@@ -1335,18 +1894,19 @@ W.beweis=el=>{const R='#d64545',G='#14946a',V='#7b3fe4',B='#2a6fdb',O='#f07a1a',
 
 /* --- Quiz-Logik --- */
 function paint(el,msg){paint_(el,msg);kpSync(el);}
-function paint_(el,msg){const k=el.dataset.k,[id,j]=k.split('.'),q=QZ[id].qs[+j],st=S.q[k]||{t:0},fb=$('.fb',el),done=!!st.ok||st.t>=2,w=st.w||[];
+function paint_(el,msg){const k=el.dataset.k,[id,j]=k.split('.'),q=Q(k),st=S.q[k]||{t:0},fb=$('.fb',el),done=!!st.ok||st.t>=2||!!st.gave,w=st.w||[];
   $$('input',el).forEach(i=>i.disabled=done);const cb=$('[data-check]',el);if(cb)cb.disabled=done;
   if(q.t==='guess'){$('[data-sol]',el).hidden=true;if(!st.t){fb.hidden=true;return;}const r=q.fb(st.v);fb.hidden=false;fb.className='fb '+r[0];fb.innerHTML=r[1];return;}
-  if(q.pc){const pi=$('#in-'+id+'-'+j+'-p'),pb=$('[data-pcheck]',el),pf=$('.fbp',el),pt=st.pt||0,pd=!!st.pok||pt>=2;pi.disabled=pb.disabled=pd;
+  if(q.pc){const pi=$('#in-'+id+'-'+j+'-p'),pb=$('[data-pcheck]',el),pf=$('.fbp',el),pt=st.pt||0,pd=!!st.pok||pt>=2||!!st.gave;pi.disabled=pb.disabled=pd;
     if(pt){pf.hidden=false;pf.className='fbp '+(st.pok?'ok':pd?'bad':'warn');pf.innerHTML=st.pok?'<strong>Richtig.</strong> '+q.pe:pd?'<strong>Leider nicht richtig.</strong> Richtig ist '+q.pe+'. Rechne damit weiter.':'<strong>Noch nicht richtig.</strong> '+tf(q.pw||'')+' Du hast noch einen Versuch.';}else pf.hidden=true;}
   $$('.opt',el).forEach(b=>{const i=+b.dataset.i;b.disabled=done||w.includes(i);if(b.disabled)b.classList.remove('sel');b.classList.toggle('wrong',w.includes(i));b.classList.toggle('right',!!(st.ok||st.sol)&&i===q.a);});
-  $('[data-sol]',el).hidden=!(st.t>=2&&!st.ok&&!st.sol);
-  if(!st.t){fb.hidden=true;return;}
+  $('[data-sol]',el).hidden=!((st.t>=2&&!st.ok&&!st.sol)||(isU(id)&&!done&&window.LP&&LP.loesungFrei(k)));const rd=$('[data-redo]',el);if(rd)rd.hidden=!done;const tz=$('.qtipz',el);if(tz)tz.hidden=done;
+  if(!st.t&&!st.gave){fb.hidden=true;return;}
   fb.hidden=false;fb.className='fb '+(st.ok?'ok':done?'bad':'warn');
-  fb.innerHTML=st.ok?`<strong>Richtig${st.t>1?' im zweiten Versuch':''}.</strong> ${q.e||''}`:done?`<strong>Leider nicht richtig.</strong> ${tf(msg||'')}${st.sol?`<div class="solu"><strong>Lösung:</strong> ${q.e||''}</div>`:''}`:`<strong>Noch nicht richtig.</strong> ${tf(msg||'')} Du hast noch einen Versuch.`;
+  fb.innerHTML=st.ok?`<strong>Richtig${st.t>1?' im zweiten Versuch':''}.</strong> ${q.e||''}`:st.gave&&st.t<2?`<strong>Lösung angezeigt.</strong> ${hasVer(k)?'Mit „↻ Aufgabe neu“ bekommst du neue Zahlen.':'Mit „↻ Aufgabe neu“ kannst du die Aufgabe noch einmal rechnen.'}<div class="solu"><strong>Lösung:</strong> ${q.e||''}</div>`:done?`<strong>Leider nicht richtig.</strong> ${tf(msg||'')}${st.sol?`<div class="solu"><strong>Lösung:</strong> ${q.e||''}</div>`:''}`:`<strong>Noch nicht richtig.</strong> ${tf(msg||'')} Du hast noch einen Versuch.`;
+  punct(fb);
   if(q.fig&&(st.ok||st.sol)){const cv=document.createElement('canvas');cv.className='cv52';cv.style.marginTop='10px';fb.appendChild(cv);const d=()=>plot(cv,q.fig());draws.push(d);d();}}
-function grade(el,choice){const k=el.dataset.k,[id,j]=k.split('.'),q=QZ[id].qs[+j],st=S.q[k]||(S.q[k]={t:0});if(st.ok||st.t>=2)return;let ok=false,msg='';
+function grade(el,choice){const k=el.dataset.k,[id,j]=k.split('.'),q=Q(k),st=S.q[k]||(S.q[k]={t:0});if(st.ok||st.t>=2||st.gave)return;let ok=false,msg='';
   if(q.t==='guess'){const v=pn($('#in-'+id+'-'+j+'-0').value);if(isNaN(v)){paintTmp(el,'Trage eine Zahl ein. Raten ist ausdrücklich erlaubt.');return;}st.v=v;st.t=1;st.ok=1;save();paint(el);return;}
   if(q.t==='mc'){if(choice==null){const se=$('.opt.sel',el);if(!se){paintTmp(el,'Wähle zuerst eine Antwort aus.');return;}choice=+se.dataset.i;}$$('.opt',el).forEach(o=>o.classList.remove('sel'));if((st.w||[]).includes(choice))return;ok=choice===q.a;if(!ok){msg=q.o[choice][1];(st.w=st.w||[]).push(choice);}}
   else if(q.t==='num'){ok=true;for(let i=0;i<q.f.length;i++){const f=q.f[i],raw=$('#in-'+id+'-'+j+'-'+i).value;let good;
@@ -1368,18 +1928,39 @@ function grade(el,choice){const k=el.dataset.k,[id,j]=k.split('.'),q=QZ[id].qs[+
     for(const p of parts){const v=pn(p);if(isNaN(v)){paintTmp(el,`„${p.replace(/[<>&]/g,'')}“ kann ich nicht lesen. Benutze Zahlen wie 0,52 oder Brüche wie 7/6.`);return;}
       const cand=q.unit==='π'&&!/π|pi/i.test(p)?[v*P,v]:[v];const idx=A.findIndex(a=>cand.some(c=>Math.abs(c-a)<=tol));if(idx>=0){A.splice(idx,1);hit++;}else bad++;}
     ok=!A.length&&!bad;if(!ok)msg=`${hit} von ${q.A.length} Lösungen gefunden${bad?`, ${bad} Wert${bad>1?'e passen':' passt'} nicht`:''}. ${q.w||''}`;}
-  st.t++;if(ok)st.ok=1;save();paint(el,msg);foot(el.closest('.quiz'));
+  st.t++;if(ok)st.ok=1;save();if(window.LP){if(isU(id)){LP.melden('versuch',{id:k,richtig:ok});wdhNeu();}if(isKT(id))LP.kurztestLaeuft(true);}paint(el,msg);foot(el.closest('.quiz'));
   const Z=QZ[id];if(Z.gate&&Z.qs.every((x,i)=>{const t=S.q[id+'.'+i]||{t:0};return t.ok||t.t>=2;}))unlock(Z.gate);}
-function gradeP(el){const k=el.dataset.k,[id,j]=k.split('.'),q=QZ[id].qs[+j],st=S.q[k]||(S.q[k]={t:0});if(st.pok||(st.pt||0)>=2)return;const v=pn($('#in-'+id+'-'+j+'-p').value);
+function gradeP(el){const k=el.dataset.k,[id,j]=k.split('.'),q=Q(k),st=S.q[k]||(S.q[k]={t:0});if(st.pok||(st.pt||0)>=2||st.gave)return;const v=pn($('#in-'+id+'-'+j+'-p').value);
   if(isNaN(v)){const pf=$('.fbp',el);pf.hidden=false;pf.className='fbp warn';pf.textContent='Trage eine Zahl ein, zum Beispiel 4pi/5 oder 2,51.';return;}st.pt=(st.pt||0)+1;if(Math.abs(v-q.p)<=(q.tol||.012))st.pok=1;save();paint(el);}
 function gates(){$$('[data-need]').forEach(e=>e.hidden=!S.g[e.dataset.need]);$$('[data-lock]').forEach(e=>e.hidden=!!S.g[e.dataset.lock]);}
 function unlock(k){if(S.g[k])return;S.g[k]=1;save();gates();requestAnimationFrame(redraw);}
 function paintTmp(el,m){const fb=$('.fb',el);fb.hidden=false;fb.className='fb warn';fb.innerHTML=m;}
 function foot(qz){const id=qz.dataset.quiz,Z=QZ[id];if(Z.ns)return;const sts=Z.qs.map((q,j)=>S.q[id+'.'+j]||{t:0}),ok=sts.filter(s=>s.ok).length,fin=sts.every(s=>s.ok||s.t>=2),n=Z.qs.length;
   if(ok>0||fin){S.best[id]=Math.max(S.best[id]||0,ok);save();}
+  if(fin&&isKT(id)&&window.LP){S.ktr=S.ktr||{};if(!S.ktr[id]){S.ktr[id]=1;save();LP.melden('kurztest',{id,prozent:Math.round(ok/n*100),bestanden:ok/n>=.75});LP.kurztestLaeuft(false);}}
   $('.res',qz).innerHTML=fin?`Ergebnis: <strong>${ok} von ${n}</strong>${Z.app?'':` (${Math.round(ok/n*100)} %) – ${ok/n>=.75?'bestanden':'noch nicht bestanden. Setze den Test zurück und versuche es noch einmal.'}`}`:`${ok} von ${n} gelöst`;nav();}
 
 SECS.forEach(s=>{const m=s.t.match(/^(\d) (.*)/);s.n=m?m[1]:{'Start &amp; Überblick':'<svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true" style="margin-left:2px"><path d="M1.5 .8 L9.2 5 L1.5 9.2 Z" fill="currentColor"/></svg>','Fit-Check':'?',Zusammenfassung:'✓'}[s.t];if(m)s.t=m[2];});
+/* ----- Versionen, Tipps, Abzeichen (Leitfaden 11) ----- */
+function newVer(k,noRender){const g=gKey(k),[id,j0]=g.split('.');S.ver=S.ver||{};const nv=hasVer(k)?(verOf(k)%5)+1:1;
+  gParts(id,+j0).forEach(j=>{delete S.q[id+'.'+j];if(isU(id)&&window.LP)LP.melden('zurueck',{id:id+'.'+j,version:nv});});S.ver[g]=nv;save();if(!noRender)rerender(id);wdhNeu();}
+const wdhNeu=()=>{if(window.LP)$$('[data-wdh]').forEach(e=>LP.wiederholung(e,e.dataset.wdh));};
+/* Satzzeichen direkt nach einer kurzen Formel ohne „=“ (z. B. einem Intervall) nicht allein in die nächste Zeile rutschen lassen */
+function punct(root){if(!root)return;$$('.m',root).forEach(m=>{const n=m.nextSibling;if(!n||n.nodeType!==3||!/^[.,:;?!)]/.test(n.data)||m.parentNode.classList.contains('mw')||/[=≈]/.test(m.textContent)||m.textContent.length>40)return;
+  const w=document.createElement('span');w.className='mw';m.replaceWith(w);w.appendChild(m);w.appendChild(document.createTextNode(n.data[0]));n.data=n.data.slice(1);});}
+function wireQ(root){$$('.q',root).forEach(e=>{kpInit(e);punct($('.qt',e));paint(e);const k=e.dataset.k,id=k.split('.')[0];
+  if(isU(id)&&window.LP){LP.melden('anzeige',{id:k,version:verOf(k)});const m=metaOf(k),tz=$('.qtipz',e);if(tz&&m.t1)LP.tipps(tz,k,{t1:m.t1,t2:Q(k).t2||m.t2,frei:()=>paint(e)});}});}
+function rerender(id){const qz=$(`[data-quiz="${id}"]`);if(!qz)return;const y=scrollY;if(kpOpenQ&&qz.contains(kpOpenQ))kpOpenQ=null;
+  const t=document.createElement('div');t.innerHTML=quiz(id);const nq=t.querySelector('.quiz');qz.replaceWith(nq);wireQ(nq);foot(nq);requestAnimationFrame(redraw);scrollTo(0,y);}
+/* Startversion zufällig (1–5) für jede Aufgabe mit Versionen, die noch keine hat */
+function verZufall(){S.ver=S.ver||{};let n=0;for(const id of Object.keys(QZ))QZ[id].qs.forEach((x,j)=>{const g=gKey(id+'.'+j);if(g===id+'.'+j&&!S.ver[g]&&hasVer(g)){S.ver[g]=1+Math.floor(Math.random()*5);n++;}});if(n)save();}
+function lpInit(){verZufall();if(!window.LP)return;
+  const springe=k=>{const id=k.split('.')[0],i=SECS.findIndex(s=>s.n===QSEC[id]);if(i<0)return;show(i);const el=$(`[data-k="${k}"]`);if(!el)return;const d=el.closest('details');if(d)d.open=true;setTimeout(()=>el.scrollIntoView({block:'center'}),60);};
+  LP.kurs({schluessel:KEY,kursAbzeichen:KABZ,verzierung:VERZ,springe,neueVersion:k=>{newVer(k,1);springe(k);}});
+  for(const [id,sec] of Object.entries(QSEC)){if(isKT(id))LP.kurztest({id,abschnitt:sec});
+    else QZ[id].qs.forEach((q,j)=>{const k=id+'.'+j,g=META[gKey(k)]||{};
+      LP.uebung({id:k,abschnitt:sec,sterne:g.st||0,stufe:QZ[id].lvl==='Basis'?'basis':'vertiefung',versionen:hasVer(k),fehlersuche:!!(metaOf(k).fs||g.fs),gruppe:GRUPPE(id),titel:TITEL(id,j)});});}}
+const lpProto=()=>{if(!window.LP)return '';const P=LP.protokoll(),u=P.uebungen.filter(x=>x.ergebnis);return `<h3>Übungen: mit oder ohne Hilfe</h3>${u.length?`<table class="res"><tr><th>Übung</th><th>beendet</th><th>Version</th></tr>${u.map(x=>`<tr><td>${x.titel}</td><td>${x.ergebnis}</td><td>${x.version}</td></tr>`).join('')}</table>`:'<p>Noch keine Übung abgeschlossen.</p>'}<h3>Abzeichen</h3><p>${P.abzeichen.length?P.abzeichen.map(a=>a.replace(/\u00ad/g,'')).join(', '):'noch keine'}</p>`;};
 function nav(){const T=SECS.filter(s=>s.q),ok=s=>S.best[s.q]!=null&&S.best[s.q]/QZ[s.q].qs.length>=.75,n=T.filter(ok).length;
   $('#nav').innerHTML=SECS.map((s,i)=>`<button data-go="${i}" class="${i===S.cur?'on':''}${s.q&&ok(s)?' done':''}"><span class="num">${s.q&&ok(s)?'✓':s.n}</span><span class="nt">${s.t}</span>${s.min?`<span class="mins">${s.min} min</span>`:''}</button>`).join('');
   $('#pbar').style.width=(n/T.length*100)+'%';$('#ptxt').textContent=n+' von '+T.length+' Tests bestanden';}
@@ -1387,7 +1968,7 @@ function show(i){stops.splice(0).forEach(f=>f());draws=[];S.cur=i;save();nav();
   $('#main').innerHTML=SECS[i].h()+`<div class="pager">${i?`<button class="btn sec" data-go="${i-1}">← ${SECS[i-1].t}</button>`:i===0?'<button class="linkbtn" data-go="2">direkt zum Abschnitt 1</button>':'<span></span>'}${i<SECS.length-1?`<button class="btn orange" data-go="${i+1}">${SECS[i+1].t} →</button>`:''}</div>`;
   {const m=$('#main'),h=$('h2',m),sc=SECS[i];if(i>0){{const t0=h.firstChild;if(t0&&t0.nodeType===3)t0.textContent=t0.textContent.replace(/^\d · /,'');}const d=document.createElement('div');d.className='sec-head';d.innerHTML='<div class="sec-badge">'+sc.n+'</div>';m.insertBefore(d,h);d.appendChild(h);}}
   $('#app').classList.remove('open');
-  $$('[data-w]').forEach(e=>W[e.dataset.w](e));$$('.q').forEach(e=>{kpInit(e);paint(e);});$$('.quiz').forEach(foot);gates();if(i===SECS.length-1)fin();
+  $$('[data-w]').forEach(e=>W[e.dataset.w](e));wireQ($('#main'));$$('.quiz').forEach(foot);wdhNeu();gates();if(i===SECS.length-1)fin();
   requestAnimationFrame(redraw);scrollTo(0,0);}
 $('#menu').onclick=()=>$('#app').classList.add('open');$('#ovl').onclick=()=>$('#app').classList.remove('open');
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
@@ -1399,8 +1980,10 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
   if(t.classList.contains('opt')&&q){if(t.closest('.quiz.test')){$$('.opt',q).forEach(o=>o.classList.toggle('sel',o===t));}else grade(q,+t.dataset.i);}
   else if('pcheck' in t.dataset)gradeP(q);
   else if('check' in t.dataset)grade(q);
-  else if('sol' in t.dataset){S.q[q.dataset.k].sol=1;save();paint(q);}
-  else if('reset' in t.dataset){const id=t.closest('.quiz').dataset.quiz;Object.keys(S.q).forEach(k=>{if(k.startsWith(id+'.'))delete S.q[k];});save();show(S.cur);}});
+  else if('sol' in t.dataset){const k=q.dataset.k,st=S.q[k]||(S.q[k]={t:0});if(!st.ok){if(st.t<2)st.gave=1;if(window.LP&&isU(k.split('.')[0])&&!st.sol){LP.melden('loesung',{id:k});wdhNeu();}}st.sol=1;save();paint(q);}
+  else if('redo' in t.dataset){newVer(q.dataset.k);}
+  else if('reset' in t.dataset){const id=t.closest('.quiz').dataset.quiz,gs=new Set();QZ[id].qs.forEach((x,j)=>{const k=id+'.'+j;if(isKT(id)||(isU(id)&&S.q[k]))gs.add(gKey(k));});
+    gs.forEach(g=>newVer(g,true));Object.keys(S.q).forEach(k=>{if(k.startsWith(id+'.'))delete S.q[k];});if(S.ktr)delete S.ktr[id];save();rerender(id);}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('.q input')){const q=e.target.closest('.q');if(e.target.id.endsWith('-p'))gradeP(q);else grade(q);}});
 
 /* ---------- Mathe-Tastatur: je Aufgabe über das Tastatursymbol ein- und ausblenden ----------
@@ -1452,7 +2035,7 @@ function kKey(st,key){const inp=st.tgt;if(!inp||inp.disabled)return;let c=st.cur
       else{/* am Anfang des Zählers: Bruch auflösen, Zähler und Nenner bleiben als Zeichen stehen */const rest=[...f.n.it,...f.d.it];P.it.splice(k,1,...rest);st.cur={L:P,i:k};}}}
   else ins(key);
   kSync(st,inp);kRender(st,inp);}
-function kpKeys(q){const ins=$$('input[type=text]',q),k=q.dataset.k,[id,j]=k.split('.'),qq=QZ[id].qs[+j];const vars=new Set();
+function kpKeys(q){const ins=$$('input[type=text]',q),k=q.dataset.k,[id,j]=k.split('.'),qq=Q(k);const vars=new Set();
   (qq.f||[]).forEach(f=>{if(f.v)vars.add(f.v);});const vk=[...vars].sort();
   const K=[['7','8','9','+','π','bs'],['4','5','6','−','k','left'],['1','2','3','·','frac','right'],['0',','].concat(qq.t==='set'?[';']:[],vk,vk.length?['(',')']:[])];
   const lab={bs:'<span aria-hidden="true">⌫&#xFE0E;</span>',left:'<span aria-hidden="true">←</span>',right:'<span aria-hidden="true">→</span>',frac:'<span class="kfr" aria-hidden="true"><i></i><b></b><i></i></span>'};
@@ -1498,7 +2081,7 @@ function resTable(fold){const row=([n,id])=>{const N=QZ[id].qs.length,b=S.best[i
   const tab=g=>`<table class="res"><tr><th>Teil</th><th>Ergebnis</th><th></th></tr>${g.r.map(row).join('')}</table>`;
   return PRG.map(g=>{const done=g.r.filter(([,id])=>S.best[id]!=null).length,head=`${g.t} <span class="muted small">(${done} von ${g.r.length} bearbeitet)</span>`;
     return fold&&g.f?`<details class="more"><summary><span class="plus"></span>${head}</summary>${tab(g)}</details>`:`<h4>${head}</h4>${g.n?`<p class="small muted">${g.n}</p>`:''}${tab(g)}`;}).join('');}
-function proto(){const esc=s=>String(s||'').replace(/[<>&]/g,'');return `<h2>Ergebnisprotokoll: Selbstlernkurs Goniometrische Gleichungen</h2><p><strong>Name:</strong> ${esc(S.name)||'–'} &nbsp; <strong>Klasse:</strong> ${esc(S.kl)||'–'} &nbsp; <strong>Datum:</strong> ${new Date().toLocaleDateString('de-DE')}</p>${resTable()}<h3>Selbsteinschätzung: Das kann ich …</h3><table>${CHK.map((c,i)=>`<tr><td>${S.chk[i]?'☑':'☐'}</td><td>… ${c}</td></tr>`).join('')}</table>`;}
+function proto(){const esc=s=>String(s||'').replace(/[<>&]/g,'');return `<h2>Ergebnisprotokoll: Selbstlernkurs Goniometrische Gleichungen</h2><p><strong>Name:</strong> ${esc(S.name)||'–'} &nbsp; <strong>Klasse:</strong> ${esc(S.kl)||'–'} &nbsp; <strong>Datum:</strong> ${new Date().toLocaleDateString('de-DE')}</p>${resTable()}${lpProto()}<h3>Selbsteinschätzung: Das kann ich …</h3><table>${CHK.map((c,i)=>`<tr><td>${S.chk[i]?'☑':'☐'}</td><td>… ${c}</td></tr>`).join('')}</table>`;}
 const SHEET_PDF='SHEET_PDF_B64',HAND_TTF='HAND_TTF_B64',KT=['k1','k2','k2b','k3','k4','k5','k6'];
 async function saveFile(name,mk){let data;try{data=await mk();}catch(e){return 'fail';}
   try{if(window.claude&&window.claude.use){const d=await window.claude.use('downloads');if(d){await d.save({filename:name,data});return 'ok';}}}catch(e){return e&&e.code==='declined'?'declined':'fail';}
@@ -1533,20 +2116,22 @@ function fin(){sheetUI();$('#chk').innerHTML=CHK.map((c,i)=>`<label class="chk">
   $('#creset').onclick=()=>$('#sb-reset').click();}
 const modal=h=>{$('#mbody').innerHTML=h;$('#modal').hidden=false;},mclose=()=>{$('#modal').hidden=true;};
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal'||(e.target.dataset&&'close' in e.target.dataset))mclose();});
-const mkCode=()=>btoa(unescape(encodeURIComponent(JSON.stringify(S))));
-function loadCode(c){try{const s=JSON.parse(decodeURIComponent(escape(atob(String(c).trim()))));if(!s||typeof s.q!=='object')throw 0;S=Object.assign(fresh(),s);if(!s.v)S.v=0;mig();save();mclose();show(Math.min(S.cur||0,SECS.length-1));return true;}catch(e){return false;}}
+const mkCode=()=>btoa(unescape(encodeURIComponent(JSON.stringify(Object.assign({},S,window.LP?{lp:LP.stand()}:{})))));
+function loadCode(c){try{const s=JSON.parse(decodeURIComponent(escape(atob(String(c).trim()))));if(!s||typeof s.q!=='object')throw 0;S=Object.assign(fresh(),s);if(!s.v)S.v=0;mig();if(S.lp&&window.LP)LP.stand(S.lp);delete S.lp;verZufall();save();mclose();show(Math.min(S.cur||0,SECS.length-1));return true;}catch(e){return false;}}
 $('#sb-save').onclick=()=>{$('#app').classList.remove('open');modal(`<h3>Fortschritt speichern</h3><p>Dein Fortschritt liegt automatisch in diesem Browser. Für ein anderes Gerät speicherst du ihn als Datei oder kopierst den Code.</p><textarea id="sv-code" readonly></textarea><div class="row"><button class="btn sm" id="sv-file">Als Datei speichern</button><button class="btn sec sm" id="sv-copy">Code kopieren</button><button class="btn sec sm" data-close>Schließen</button></div><p class="small muted" id="sv-msg">Startet kein Download, läuft der Selbstlernkurs über einen Link, der Downloads sperrt. Kopiere dann den Code und bewahre ihn auf.</p>`);
   const ta=$('#sv-code'),ms=$('#sv-msg');ta.value=mkCode();
   $('#sv-file').onclick=()=>{saveFile('Selbstlernkurs_Goniometrie_Fortschritt.txt',()=>new Blob([ta.value],{type:'text/plain'}));};
   $('#sv-copy').onclick=()=>{const sel=()=>{ta.focus();ta.select();ms.textContent='Der Code ist markiert. Kopiere ihn mit Strg+C.';};try{navigator.clipboard.writeText(ta.value).then(()=>{ms.textContent='Code kopiert.';},sel);}catch(e){sel();}};};
 $('#sb-reset').onclick=()=>{$('#app').classList.remove('open');modal(`<h3>Alles zurücksetzen?</h3><p>Damit werden <strong>alle Eingaben und Ergebnisse</strong> in diesem Browser gelöscht: Kurztests, Übungen, Fit-Check, Checkliste, Name und Klasse. Der Selbstlernkurs beginnt danach wieder von vorn.</p><p class="small muted">Tipp: Wenn du deinen Stand behalten willst, sichere ihn vorher mit „<span class="ico">💾</span> Speichern“.</p><div class="row"><button class="btn sm" id="rs-go" style="background:var(--red)">Ja, alles löschen</button><button class="btn sec sm" data-close>Abbrechen</button></div>`);
-  $('#rs-go').onclick=()=>{S=fresh();save();mclose();show(0);window.scrollTo(0,0);};};
+  $('#rs-go').onclick=()=>{S=fresh();verZufall();save();if(window.LP)LP.zuruecksetzen();mclose();show(0);window.scrollTo(0,0);};};
 $('#sb-load').onclick=()=>{$('#app').classList.remove('open');modal(`<h3>Fortschritt laden</h3><p>Wähle die gespeicherte Datei aus oder füge den Code ein. Der aktuelle Fortschritt in diesem Browser wird dabei ersetzt.</p><input type="file" id="ld-file" accept=".txt,text/plain"><textarea id="ld-code" placeholder="Code hier einfügen"></textarea><div class="row"><button class="btn sm" id="ld-go">Laden</button><button class="btn sec sm" data-close>Abbrechen</button></div><p class="small muted" id="ld-msg" role="status"></p>`);
   const bad=()=>{$('#ld-msg').textContent='Das ist kein gültiger Fortschritt. Prüfe, ob Datei oder Code vollständig sind.';};
   $('#ld-file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#ld-code').value=String(r.result).trim();};r.readAsText(f);};
   $('#ld-go').onclick=()=>{if(!loadCode($('#ld-code').value))bad();};};
 $('#sb-proto').onclick=()=>{show(SECS.length-1);$('#pshow').click();};
 setDesign(document.documentElement.dataset.design||'classic',true);
+lpInit();
+/* nur für die Tests (tests/loesungen.js) */window.GG={Q,S:()=>S,show,newVer,verOf,hasVer,gKey,gParts,save,SECS,rerender,META,VER};
 show(Math.min(S.cur||0,SECS.length-1));
 }
 </script>
