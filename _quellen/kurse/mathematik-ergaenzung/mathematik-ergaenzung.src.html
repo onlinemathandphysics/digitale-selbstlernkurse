@@ -448,7 +448,12 @@ ul.tips ul{margin:4px 0 0;padding-left:18px}
 /* Handy: Gauß-Beispiel kompakter, damit Markierung und Knopf zusammen auf den Bildschirm passen */
 @media (max-width:560px){.exb .matbig:has(.gs){font-size:1rem;padding:0}.exb .matbig .gs{row-gap:0;margin:0}.exb .matbig .gs .gc{padding:2px 4px}.gexp{margin:0 0 4px;line-height:1.4}}
 .matw .gs input.mi{width:3.4em;text-align:center;padding:5px 4px}
-@media (max-width:560px){.gs{column-gap:3px}.gs .gc{padding:3px 4px}.matw .gs input.mi{width:2.5em;padding:5px 2px}.gs .go{padding-left:5px;font-size:.85em}}
+/* Zeilenbeschriftung I, II, III kleiner und schmaler (Stefan, 14.12.2026) */
+.gs .gl{font-size:.8em;letter-spacing:-.06em;padding-right:3px}
+@media (max-width:560px){.gs{column-gap:2px}.gs .gc{padding:3px 2px;min-width:1.1em}.matw .gs input.mi{width:2.5em;padding:5px 2px}.gs .go{padding-left:3px;font-size:.75em;letter-spacing:-.03em}
+ .gs .gl{font-size:.78em;letter-spacing:-.1em;padding-right:1px}.gs .gr{padding-left:5px;margin-left:2px}
+ .steps .matbig:has(.gs){font-size:.82rem}:root[data-design=clean] .steps.sol{padding:6px 8px}}
+@media (max-width:400px){.steps .matbig:has(.gs){font-size:.78rem}.gs .go{font-size:.76em;letter-spacing:-.05em}.steps .gs .gc{padding:3px 1px}.steps .gs .gr{padding-left:3px}}
 
 .rom{font-family:KaTeX_Main,'Times New Roman',serif;white-space:nowrap}
 </style>
