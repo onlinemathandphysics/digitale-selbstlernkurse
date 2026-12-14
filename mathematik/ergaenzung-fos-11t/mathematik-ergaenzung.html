@@ -1070,7 +1070,7 @@ ul.tips ul{margin:4px 0 0;padding-left:18px}
 var dz=null;try{dz=localStorage.getItem('gonio-design');}catch(e){}if(dz!=='classic'&&dz!=='heft')dz='clean';if(dz!=='classic')document.documentElement.dataset.design=dz;</script>
 <div class="app" id="app">
   <aside>
-    <div class="brand"><div class="brand-logo"><svg viewBox="0 0 42 42" width="42" height="42" aria-label="Parabel"><path d="M13.3 26Q21 42.4 28.7 26Z" fill="currentColor" opacity=".38"/><path d="M5 26H37" stroke="currentColor" stroke-width="1.4" opacity=".55" stroke-linecap="round"/><path d="M8 9Q21 61.5 34 9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><circle cx="13.3" cy="26" r="2.3" fill="currentColor"/><circle cx="28.7" cy="26" r="2.3" fill="currentColor"/></svg></div><div><h1>Mathematik Ergänzung</h1><small>Selbstlernkurs · FOS 11T</small><small class="stand">Stand: 14.12.2026, 01:48 Uhr</small></div></div>
+    <div class="brand"><div class="brand-logo"><svg viewBox="0 0 42 42" width="42" height="42" aria-label="Parabel"><path d="M13.3 26Q21 42.4 28.7 26Z" fill="currentColor" opacity=".38"/><path d="M5 26H37" stroke="currentColor" stroke-width="1.4" opacity=".55" stroke-linecap="round"/><path d="M8 9Q21 61.5 34 9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><circle cx="13.3" cy="26" r="2.3" fill="currentColor"/><circle cx="28.7" cy="26" r="2.3" fill="currentColor"/></svg></div><div><h1>Mathematik Ergänzung</h1><small>Selbstlernkurs · FOS 11T</small><small class="stand">Stand: 14.12.2026, 11:50 Uhr</small></div></div>
     <div class="progress"><div class="progress-bar"><span id="pbar"></span></div><small id="ptxt"></small><div class="side-btns"><button id="sb-save"><span class="ico">💾</span> Speichern</button><button id="sb-load"><span class="ico">📂</span> Laden</button><button id="sb-proto"><span class="ico">📄</span> Protokoll</button><button id="sb-reset"><span class="ico">🗑️</span> Zurücksetzen</button></div><a class="sb-imp" href="../../impressum.html" target="_blank" rel="noopener">Impressum und Datenschutz</a></div>
     <div class="dsw" role="group" aria-label="Design der Seite"><span class="dsw-l">Design</span><div class="dsw-b"><button data-design="classic">Classic</button><button data-design="heft">Heft</button><button data-design="clean">Clean</button></div></div>
     <nav id="nav" class="einzeilig" aria-label="Abschnitte"></nav>
@@ -1173,8 +1173,13 @@ function pruefeSammlungen(){
   if(Object.values(ab).some(l=>l.length&&l.every(hat)))verdient('tiefgang');
   const f=m.filter(x=>x.fehlersuche);if(f.length&&f.every(x=>hat(x.id)))verdient('fehlersucher');
   const t=Object.keys(KT);if(m.length&&m.every(x=>hat(x.id))&&t.every(k=>S.kt[k]&&S.kt[k].bestanden))verdient('alles');
-  (C.kursAbzeichen||[]).slice(0,3).forEach((a,n)=>{const g=m.filter(x=>x.gruppe===a.gruppe);
-    if(a.gruppe&&g.length&&g.every(x=>S.u[x.id]&&S.u[x.id].jeAnhieb))verdient('kurs'+(n+1));});}
+  /* Kursbezogene Abzeichen: eigene Bedingung des Kurses (pruefe) oder, wenn keine angegeben ist, „jede Übung der Gruppe einmal auf Anhieb“ */
+  (C.kursAbzeichen||[]).slice(0,3).forEach((a,n)=>{if(S.abz['kurs'+(n+1)])return;
+    if(typeof a.pruefe==='function'){let w=false;try{w=!!a.pruefe(lage());}catch(e){}if(w)verdient('kurs'+(n+1));return;}
+    const g=m.filter(x=>x.gruppe===a.gruppe);if(a.gruppe&&g.length&&g.every(x=>S.u[x.id]&&S.u[x.id].jeAnhieb))verdient('kurs'+(n+1));});}
+/* Lernstand für eigene Bedingungen der Kurse (nur lesen) */
+const lage=()=>({uebungen:Object.values(M).map(x=>{const u=S.u[x.id]||{};return {id:x.id,abschnitt:x.abschnitt,stufe:x.stufe,gruppe:x.gruppe,sterne:x.sterne,fehlersuche:!!x.fehlersuche,geloest:!!u.je,anhieb:!!u.jeAnhieb};}),
+  kurztests:Object.values(KT).map(k=>{const t=S.kt[k.id]||{};return {id:k.id,abschnitt:k.abschnitt,versuche:t.n||0,bestanden:!!t.bestanden,bester:t.bester||0};})});
 function melden(typ,d){if(!S)return;d=d||{};const m=M[d.id]||{},u=d.id?U(d.id):null;
   switch(typ){
   case 'anzeige':case 'zurueck':{                       /* Aufgabe (neu) angezeigt bzw. zurückgesetzt, d.version = aktuelle Version */
@@ -1199,7 +1204,7 @@ function melden(typ,d){if(!S)return;d=d||{};const m=M[d.id]||{},u=d.id?U(d.id):n
     if(u.offen&&u.runde>u.offenRunde&&!u.loes)u.offen=false;
     pruefeSammlungen();break;}
   case 'kurztest':{                                      /* nach der Auswertung: d.prozent, d.bestanden */
-    const k=S.kt[d.id]||(S.kt[d.id]={n:0,erstBestanden:false});k.n++;
+    const k=S.kt[d.id]||(S.kt[d.id]={n:0,erstBestanden:false});k.n++;k.bester=Math.max(k.bester||0,+d.prozent||0);
     if(k.n===1){k.erstBestanden=!!d.bestanden;if(d.prozent>=100)verdient('volltreffer');}
     else if(d.bestanden&&!k.erstBestanden)verdient('comeback');
     if(d.bestanden)k.bestanden=true;pruefeSammlungen();break;}
@@ -2154,7 +2159,7 @@ u12bw:{title:'Weitere Übungen · Anwendungen',lvl:'Vertiefung',qs:[
 
 /* ---------- Kurztest 1.2 ---------- */
 k12:{title:'Kurztest 1.2 · Umwandeln',qs:[
- {t:'mc',q:`Was ergibt ${M('(x + 4)²')}?`,a:2,o:[[M('x² + 16'),'Es fehlt das Mischglied 2·x·4 = 8x.'],[M('x² + 4x + 16'),'Das Mischglied ist 2·x·4 = 8x.'],[M('x² + 8x + 16'),''],[M('x² + 8x + 8'),'4² = 16.']],e:`${M('(x + 4)² = x² + 2·4·x + 4² = x² + 8x + 16')}.`},
+ {t:'mc',q:`Welche allgemeine Form gehört zu ${M('f(x) = (x + 4)² − 5')}?`,a:2,o:[[M('f(x) = x² + 11'),'Es fehlt das Mischglied 2·x·4 = 8x.'],[M('f(x) = x² + 4x + 11'),'Das Mischglied ist 2·x·4 = 8x.'],[M('f(x) = x² + 8x + 11'),''],[M('f(x) = x² + 8x − 5'),'Auch 4² = 16 gehört dazu: 16 − 5 = 11.']],e:`${M('(x + 4)² − 5 = x² + 8x + 16 − 5 = x² + 8x + 11')}.`},
  {t:'mc',q:`Welche allgemeine Form gehört zu ${M('f(x) = −(x − 1)² + 3')}?`,a:0,o:[[M('f(x) = −x² + 2x + 2'),''],[M('f(x) = −x² − 2x + 2'),'−(x² − 2x + 1): Aus −2x wird +2x.'],[M('f(x) = −x² + 2x + 4'),'Das Minus gilt auch für die 1: 3 − 1 = 2.'],[M('f(x) = x² − 2x + 4'),'Das Minus vor der Klammer gilt für alle drei Glieder.']],e:`${M('−(x² − 2x + 1) + 3 = −x² + 2x − 1 + 3 = −x² + 2x + 2')}.`},
  {t:'mc',q:'Welcher Funktionsterm gehört zum abgebildeten Graphen?',g:GQ(x=>x*x-4*x+3,[-2,5],[-2,5],{lx:3.6,lpos:'e'}),a:3,o:[[M('f(x) = x² + 4x + 3'),'Mit b = 4 läge der Scheitel bei x_S = −2.'],[M('f(x) = x² − 4x − 1'),'c ist der y-Achsenabschnitt. Der Graph schneidet die y-Achse bei 3.'],[M('f(x) = −x² + 4x + 3'),'Die Parabel ist nach oben geöffnet: a > 0.'],[M('f(x) = x² − 4x + 3'),'']],
   e:`y-Achsenabschnitt ${M(Kc('c')+' = 3')}, nach oben geöffnet, Scheitel bei ${M('x_S = 2 = −'+fr(Kb('(−4)'),'2·'+Ka('1')))}.`},
@@ -3995,8 +4000,10 @@ VER['k11.4']=[[2,1,-2,2],[-.5,0,2,2],[1/3,-1,-1,2],[-2,1,3,2]].map(([a,xs,ys,px]
   return kMC(`Lies am Graphen den Scheitelpunkt ${M('S')} und den markierten Punkt ${M('P')} ab. Wie groß ist ${M(Ka('a'))}?`,M(Ka('a')+' = '+vN(a)),[[M(Ka('a')+' = '+vN(1/a)),'Kehrwert: Rechne a aus '+vC(py)+' = a·'+vC(d*d)+(ys<0?' − '+vC(-ys):' + '+vC(ys))+' aus.'],[M(Ka('a')+' = '+vN(a*d)),'Das Quadrat fehlt: (x − x_S)² = '+vC(d*d)+'.'],[M(Ka('a')+' = '+vN(-a)),'Die Parabel ist nach '+vOp(a)+' geöffnet.']],
     `${M(vN(py)+' = '+Ka('a')+'·'+vN(d*d)+vYt(ys,0,vN,1))} ${M('⇒ '+Ka('a')+' = '+vN(a))}.`,{g:Object.assign(GQ(qf(a,xs,ys),[xs-3,xs+3],a>0?[ys-1,ys+5]:[ys-5,ys+1],{lx:xs-2.4,lpos:'e'}),{pts:[{x:xs,y:ys,t:'S',pos:a>0?'se':'ne'},{x:px,y:py,col:'#7b3fe4',t:'P',pos:'nw'}]})});});
 /* k12 */
-VER['k12.0']=[-5,6,-3,7].map(p=>{const s=p<0?'−':'+',P=Math.abs(p);
-  return kMC(`Was ergibt ${M('(x '+s+' '+P+')²')}?`,M('x² '+s+' '+2*P+'x + '+P*P),[[M('x² + '+P*P),'Es fehlt das Mischglied 2·x·'+P+' = '+2*P+'x.'],[M('x² '+s+' '+P+'x + '+P*P),'Das Mischglied ist 2·x·'+P+' = '+2*P+'x.'],[M('x² '+s+' '+2*P+'x + '+2*P),P+'² = '+P*P+'.']],`${M('(x '+s+' '+P+')² = x² '+s+' 2·'+P+'·x + '+P+'² = x² '+s+' '+2*P+'x + '+P*P)}.`);});
+/* Frage 1: Scheitelpunktform mit a = 1 ausmultiplizieren (nicht nur die binomische Formel wie im Fit-Check 1.1) */
+VER['k12.0']=[[5,3],[-6,-30],[3,-4],[-7,-40]].map(([p,q])=>{const P=Math.abs(p),B=-2*p,C=p*p+q,Y=vYt(q,0,vN,1);
+  return kMC(`Welche allgemeine Form gehört zu ${M('f(x) = ('+vXM(p)+')²'+Y)}?`,M('f(x) = '+vP(1,B,C)),[[M('f(x) = '+vP(1,0,C)),'Es fehlt das Mischglied 2·x·'+P+' = '+2*P+'x.'],[M('f(x) = '+vP(1,-p,C)),'Das Mischglied ist 2·x·'+P+' = '+2*P+'x.'],[M('f(x) = '+vP(1,B,q)),'Auch '+P+'² = '+p*p+' gehört dazu: '+p*p+vYt(q,0,vC,1)+' = '+vC(C)+'.']],
+    `${M('('+vXM(p)+')²'+Y+' = '+vP(1,B,p*p)+Y+' = '+vP(1,B,C))}.`);});
 VER['k12.1']=[[3,2],[-2,1],[1,-4],[-1,5]].map(([p,q])=>{const A=-1,B=2*p,C=-p*p+q;
   return kMC(`Welche allgemeine Form gehört zu ${M('f(x) = −('+vXM(p)+')² '+(q<0?'− '+(-q):'+ '+q))}?`,M('f(x) = '+vP(A,B,C)),[[M('f(x) = '+vP(A,-B,C)),'Das Minus vor der Klammer dreht auch das Vorzeichen des Mischglieds.'],[M('f(x) = '+vP(A,B,p*p+q)),'Das Minus gilt auch für '+p*p+': '+vC(q)+' − '+p*p+' = '+vC(C)+'.'],[M('f(x) = '+vP(1,-B,p*p+q)),'Das Minus vor der Klammer gilt für alle drei Glieder.']],
     `${M('−('+vP(1,-2*p,p*p)+')'+vYt(q,0,vN,1)+' = '+vP(A,B,-p*p)+vYt(q,0,vN,1)+' = '+vP(A,B,C))}.`);});
