@@ -27,6 +27,7 @@ const res=await p.evaluate(async([ANS,IVA])=>{const out=[];const de2=v=>String(M
   else if(q.t==='match'){q.a.forEach((a,i)=>{I(i).value=wrong?(a==='A'?'B':'A'):a;});}
   else if(q.t==='sketch'){el._sk={o:wrong?(q.o==='up'?'down':'up'):q.o,z:wrong?[5.5]:q.z.slice()};}
   else if(q.t==='mat'){let n=0;q.rows.forEach(r=>r.c.forEach((c,ci)=>{if(c===null){I(n++).value=wrong?'99':String(r.a[ci]).replace('.',',');}}));}
+  else if(q.t==='par'){q.f.forEach((f,i)=>{I(i).value=wrong?'t+'+(17+t):f.a;});}
   else{q.f.forEach((f,i)=>{I(i).value=wrong?String(f.a+7+t):de2(f.a);});}
   el.querySelector('[data-check]').click();};
  const pages=SECS.map((s,i)=>i).filter(i=>i>0&&!SECS[i].fin);let VV=1;
