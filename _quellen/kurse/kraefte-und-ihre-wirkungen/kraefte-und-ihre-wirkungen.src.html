@@ -2157,7 +2157,7 @@ const T_fgl=p=>{const FG=p.m*G,L=FG/p.s;return {t:'num',q:`${p.n} hat die Masse 
   e:ES([['F_G = m·g','Gewichtskraft'],['F_G = '+nz(p.m)+' kg · 9,81 N/kg ≈ '+nz(FG,1)+' N','Einsetzen. Für die Länge mit dem genauen Wert weiterrechnen.'],['Länge = '+fr(nz(FG)+' N',p.s+' N')+' · 1 cm ≈ '+nz(L,1)+' cm','1 cm steht für '+p.s+' N. Erst jetzt runden.']]),
   t2:`${M('F_G = '+nz(p.m)+' kg · 9,81 N/kg')}, danach ${M('Länge = '+fr('F_G',p.s+' N')+' · 1 cm')}.`};};
 QZ.u3={title:'Übungen · Kräfte darstellen',app:1,qs:[
- V5('u3.0',T_fg,[{n:'Eine Holzkiste',art:'kiste',m:12,s:20},{n:'Ein Paket',art:'paket',m:8,s:20},{n:'Ein Sack Blumenerde',art:'sack',m:25,s:50},{n:'Ein Umzugskarton',art:'karton',m:35,s:50},{n:'Eine Werkzeugkiste',art:'werkzeug',m:5,s:10}]),
+ V5('u3.0',T_fg,[{n:'Eine Holzkiste',art:'kiste',m:12,s:20},{n:'Ein Paket',art:'paket',m:8,s:20},{n:'Ein Sack Blumenerde',art:'sack',m:22,s:50},{n:'Ein Umzugskarton',art:'karton',m:35,s:50},{n:'Eine Werkzeugkiste',art:'werkzeug',m:5,s:10}]),
  V5('u3.1',T_abl,[{n:4,d:1,s:30},{n:5,d:-1,s:40},{n:7,d:1,s:15},{n:3,d:-1,s:60},{n:9,d:1,s:10}])]};
 QZ.u3w={title:'Übungen · Kräfte darstellen',app:1,qs:[
  V5('u3w.0',T_fgl,[{n:'Eine Schultasche',m:6,s:20},{n:'Ein Getränkekasten',m:18,s:50},{n:'Eine Katze',m:4,s:10},{n:'Ein Fahrrad',m:12,s:25},{n:'Ein Hund',m:30,s:50}])]};
@@ -2546,7 +2546,7 @@ KV('k3.6',[
 
 /* Kurztest 4 · Kräfte entlang einer Linie */
 {const P=[[3,2],[2,4],[1,3],[5,2],[4,4]].map(F=>({F,q:KTXT('eine Kiste',F)}));P[0].pi=PIMV;QZ.k4.qs[0]=T_kette(P[0]);VER['k4.0']=P.slice(1).map(T_kette);
- const P2=[[5,-2],[6,-1],[3,-5],[7,-4],[2,-6]].map(F=>({F,q:F===null?'':`Jetzt wirken ${M('F_1 = '+F[0]*10+' N')} nach rechts und ${M('F_2 = '+(-F[1]*10)+' N')} nach links. Konstruiere ${M(FV('r'))} und gib den Betrag an. Maßstab: 1 Kästchen ≙ 10 N.`}));QZ.k4.qs[1]=T_kette(P2[0]);VER['k4.1']=P2.slice(1).map(T_kette);
+ const P2=[[5,-2],[6,-1],[3,-5],[7,-4],[2,-6]].map(F=>({F,q:`Auf einen Wagen wirken ${M('F_1 = '+F[0]*10+' N')} nach rechts und ${M('F_2 = '+(-F[1]*10)+' N')} nach links. Konstruiere ${M(FV('r'))} und gib den Betrag an. Maßstab: 1 Kästchen ≙ 10 N.`}));QZ.k4.qs[1]=T_kette(P2[0]);VER['k4.1']=P2.slice(1).map(T_kette);
  const L3=[['F','1'],['F','2'],['F','R']],P3=[[4,3,-5],[5,1,-3],[3,3,-8],[4,2,-9],[6,3,-4]].map(F=>({F,lab:L3,q:`Auf einen Schlitten wirken drei Kräfte entlang einer Linie: ${M('F_1 = '+F[0]*10+' N')} und ${M('F_2 = '+F[1]*10+' N')} nach rechts, die Reibungskraft ${M('F_R = '+(-F[2]*10)+' N')} nach links. Konstruiere die resultierende Kraft ${M(FV('r'))} und gib ihren Betrag an. Maßstab: 1 Kästchen ≙ 10 N.`}));
  QZ.k4.qs[2]=T_kette(P3[0]);VER['k4.2']=P3.slice(1).map(T_kette);
  const T4=p=>({t:'num',q:`Zwei Freunde schieben ein liegen gebliebenes Auto an. Sie drücken mit ${M(p[0]+' N')} und ${M(p[1]+' N')} nach vorn. Die Reibung wirkt mit ${M(p[2]+' N')} entgegen. Berechne die resultierende Kraft.`,f:[{l:'F_r =',a:p[0]+p[1]-p[2],u:'N',h:[[p[0]+p[1]+p[2],null,'Die Reibung wirkt entgegen. Sie wird abgezogen.'],[p[0]+p[1],null,'Du hast die Reibung vergessen.']]}],hint:HN,e:`${M('F_r = '+p[0]+' N + '+p[1]+' N − '+p[2]+' N = '+(p[0]+p[1]-p[2])+' N')} nach vorn.`});
