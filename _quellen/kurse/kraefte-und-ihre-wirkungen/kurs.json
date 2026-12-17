@@ -28,6 +28,29 @@
      "Lernbereich 1 · Grundlagen der Mechanik I."
     ]
    ]
+  },
+  {
+   "datei": "naturwissenschaften/vorklasse-f10-b11-nichttechnik/kraefte-und-ihre-wirkungen.html",
+   "schluessel": "vknw",
+   "teile_aus": "physik/vorklasse-f10-b11-t/kraefte-und-ihre-wirkungen.html",
+   "ersetzen": [
+    [
+     "Selbstlernkurs · Naturwissenschaften 12",
+     "Selbstlernkurs · Naturwissenschaften Vorklasse"
+    ],
+    [
+     "const KEY='selbstlernkurs-kraefte-v1'",
+     "const KEY='selbstlernkurs-kraefte-nw-vorklasse-v1'"
+    ],
+    [
+     "const VAR='nw'",
+     "const VAR='vknw'"
+    ],
+    [
+     "Lernbereich 1 · Physikalische Grundlagen.",
+     "Lernbereich 2 · Kräfte und ihre Wirkungen."
+    ]
+   ]
   }
  ],
  "teile": {
