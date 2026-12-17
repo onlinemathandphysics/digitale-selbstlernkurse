@@ -1,5 +1,6 @@
 # Test für den Kurs „Kräfte und ihre Wirkungen“ (Playwright, Python). Sucht Umbrüche in Formeln (nicht nach „=“/„≈“/Komma) und Folgepfeile im Text,
-# bei 390 px und 1280 px, alle Abschnitte, Schritte aufgedeckt, Lösungen eingeblendet. Aufruf: python3 kraefte_umbrueche.py <kursdatei.html> [clean|heft|classic]
+# bei 390 px und 1280 px, alle Abschnitte, Schritte aufgedeckt, Lösungen eingeblendet, in allen fünf Versionen (Leitfaden 11.3).
+# Aufruf: python3 kraefte_umbrueche.py <kursdatei.html> [clean|heft|classic] [Versionen, z. B. 1,2,3,4,5]
 import sys,json
 from playwright.sync_api import sync_playwright
 JS=r"""
@@ -24,4 +25,7 @@ with sync_playwright() as p:
   b=p.chromium.launch()
   for w in [390,1280]:
     pg=b.new_page(viewport={'width':w,'height':900});pg.goto('file://'+f);pg.evaluate("localStorage.clear();localStorage.setItem('gonio-design','"+(sys.argv[2] if len(sys.argv)>2 else 'clean')+"')");pg.reload();pg.wait_for_timeout(600);pg.evaluate("window.SOLVE=1")
-    r=pg.evaluate(JS);print(w,len(r));[print('  ',x) for x in r[:60]];pg.close()
+    for v in (sys.argv[3].split(',') if len(sys.argv)>3 else '12345'):
+      pg.evaluate("v=>{S.q={};Object.keys(QZ).forEach(id=>QZ[id].qs.forEach((x,j)=>{const k=id+'.'+j;S.ver[k]=hasVer(k)?v:1;}));}",int(v))
+      r=pg.evaluate(JS);print(w,'v'+str(v),len(r));[print('  ',x) for x in r[:60]]
+    pg.close()
