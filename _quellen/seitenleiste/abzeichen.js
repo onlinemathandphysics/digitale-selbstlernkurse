@@ -1,4 +1,4 @@
-/* Gemeinsamer Baustein „Sterne, Tipps, Abzeichen, Wiederholung“ (Leitfaden_Didaktik_Gestaltung.md, Abschnitt 11; freigegeben 13.12.2026).
+/* Gemeinsamer Baustein „Sterne, Tipps, Abzeichen, Wiederholung“ (Leitfaden_Didaktik_Gestaltung.md, Abschnitt 11; freigegeben 13.12.2026; Bedingungen der Abzeichen 1, 3 und 8 gelockert am 17.12.2026).
    Schnittstelle und Einbindung: Leitfaden_Technik.md, T9. Der Kurs meldet nur Ereignisse; Zählregeln, Speicherung, die neun Standard-Abzeichen,
    Fenster und Wiederholungskasten liegen hier, damit sie in allen Kursen gleich sind. Eingesetzt wird die Datei von bauen.py bzw.
    design_aktualisieren.py in <script id="lp-abzeichen-js"> des Kurses (nur wenn der Kurs dieses Element hat). Regeltest: tests/abzeichen_regeln.js */
@@ -48,14 +48,14 @@ ${o.kurs&&!o.platzhalter?(KSTERNE[o.kurs]||[]).map(([x,y])=>KSTERN(x,y)).join(''
 /* ---------- Die neun Standard-Abzeichen (in allen Kursen gleich) ---------- */
 const MOTIV={"serie": "<path d=\"M50 27 C58 37 66 44 64 56 C63 66 57 72 50 72 C42 72 36 66 36 57 C36 50 40 46 44 41 C44 48 47 51 50 52 C53 44 48 36 50 27 Z\" fill=\"#fff\" stroke=\"none\"/>", "sterne3": "<g transform=\"translate(50 52) scale(.8) translate(-50 -50)\"><path d=\"M26 71 L46 33 L55 50 L61 44 L74 71 Z\" fill=\"#fff\" stroke=\"none\"/><path d=\"M40 45 L43.5 48 L46.5 43.5 L49.5 48 L52 45\" stroke=\"rgba(0,0,0,.22)\" stroke-width=\"1.6\"/><path d=\"M46 34 V19\" stroke-width=\"3.2\"/><path d=\"M46 19 L58 23.5 L46 28 Z\" fill=\"#fff\" stroke-width=\"2\"/></g>", "volltreffer": "<circle cx=\"50\" cy=\"50\" r=\"21\" stroke-width=\"4.5\"/><circle cx=\"50\" cy=\"50\" r=\"12.5\" stroke-width=\"4.5\"/><circle cx=\"50\" cy=\"50\" r=\"4.5\" fill=\"#fff\" stroke=\"none\"/>", "dran": "<path d=\"M50 28 C40 28 35 36 35 43 C35 50 40 53 43 57 V61 H57 V57 C60 53 65 50 65 43 C65 36 60 28 50 28 Z\" stroke-width=\"4.5\"/><path d=\"M44 67 H56 M46 73 H54\" stroke-width=\"4.5\"/><path d=\"M43.5 44 L48.5 49 L57 39\" stroke-width=\"4.5\"/>", "comeback": "<g transform=\"rotate(35 50 50)\"><path d=\"M50 22 C58.5 30 61 42 58.5 59 H41.5 C39 42 41.5 30 50 22 Z M54.8 41 A4.8 4.8 0 1 0 45.2 41 A4.8 4.8 0 1 0 54.8 41 Z\" fill=\"#fff\" fill-rule=\"evenodd\" stroke=\"none\"/><path d=\"M41.6 49 L33.5 62 L41.8 60.5 Z M58.4 49 L66.5 62 L58.2 60.5 Z\" fill=\"#fff\" stroke=\"none\"/><path d=\"M44.5 63 C45.5 70 50 77 50 77 C50 77 54.5 70 55.5 63 Z\" fill=\"#fff\" fill-opacity=\".8\" stroke=\"none\"/></g>", "anlauf": "<path d=\"M66 52 A17 17 0 1 1 59 37\" stroke-width=\"5\"/><path d=\"M53 30 L60 37 L52 42\" stroke-width=\"5\"/><path d=\"M46.6 46.2 C46.6 42.6 53.4 42.6 53.4 46.2 C53.4 49.6 46.6 52 46.6 55.6 H53.8\" stroke-width=\"3.3\"/>", "tiefgang": "<circle cx=\"50\" cy=\"31\" r=\"4.5\" stroke-width=\"4\"/><path d=\"M50 36 V71 M41 43 H59\" stroke-width=\"4.5\"/><path d=\"M33 57 C35 70 65 70 67 57\" stroke-width=\"4.5\"/><path d=\"M29 61 L33 56 L38 60 M71 61 L67 56 L62 60\" stroke-width=\"4\"/>", "fehlersucher": "<circle cx=\"46\" cy=\"46\" r=\"15\" stroke-width=\"5\"/><path d=\"M57 57 L69 69\" stroke-width=\"7\"/><path d=\"M41 41 L51 51 M51 41 L41 51\" stroke-width=\"3.5\"/>", "alles": "<path d=\"M32.50 47.40 L34.51 52.23 L39.73 52.65 L35.75 56.06 L36.97 61.15 L32.50 58.42 L28.03 61.15 L29.25 56.06 L25.27 52.65 L30.49 52.23 Z M67.50 47.40 L69.51 52.23 L74.73 52.65 L70.75 56.06 L71.97 61.15 L67.50 58.42 L63.03 61.15 L64.25 56.06 L60.27 52.65 L65.49 52.23 Z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"1.6\"/><path d=\"M50.00 32.50 L53.84 41.72 L63.79 42.52 L56.21 49.02 L58.52 58.73 L50.00 53.52 L41.48 58.73 L43.79 49.02 L36.21 42.52 L46.16 41.72 Z\" fill=\"#fff\" stroke=\"#fff\" stroke-width=\"2\"/>"};
 const STANDARD=[
- ['serie','Fünfer\u00adserie','Fünf Übungen hintereinander auf Anhieb gelöst. Eine Übung mit Tipp zählt nicht mit, unterbricht die Serie aber nicht.'],
+ ['serie','Dreier\u00adserie','Drei Übungen hintereinander auf Anhieb gelöst. Eine Übung mit Tipp zählt nicht mit, unterbricht die Serie aber nicht.'],
  ['sterne3','Gipfel\u00adstürmer','Eine ★★★-Übung auf Anhieb gelöst.'],
- ['volltreffer','Voll\u00adtreffer','Einen Kurztest im ersten Versuch zu 100 % gelöst.'],
+ ['volltreffer','Voll\u00adtreffer','Einen Kurztest zu 100 % gelöst, egal in welchem Versuch.'],
  ['dran','Drange\u00adblieben','Beide Tipps genutzt und die Übung danach selbst gelöst.'],
  ['comeback','Comeback','Einen Kurztest bestanden, der beim ersten Versuch nicht geklappt hat.'],
  ['anlauf','Zweiter Anlauf','Nach „Lösung anzeigen“ dieselbe Übung mit neuen Zahlen auf Anhieb gelöst.'],
  ['tiefgang','Tiefgang','Alle Vertiefungsübungen eines Abschnitts gelöst.'],
- ['fehlersucher','Fehler\u00adsucher','Alle Fehlersuche-Aufgaben des Kurses gelöst.'],
+ ['fehlersucher','Fehler\u00adsucher','Drei Fehlersuche-Aufgaben des Kurses gelöst.'],
  ['alles','Alles geschafft','Alle Übungen des Kurses gelöst und alle Kurztests bestanden.']];
 
 /* ---------- Sterne ---------- */
@@ -83,12 +83,14 @@ function pruefeSammlungen(){
   const m=Object.values(M),ab={},hat=i=>S.u[i]&&S.u[i].je;
   m.filter(x=>x.stufe==='vertiefung').forEach(x=>{(ab[x.abschnitt]=ab[x.abschnitt]||[]).push(x.id);});
   if(Object.values(ab).some(l=>l.length&&l.every(hat)))verdient('tiefgang');
-  const f=m.filter(x=>x.fehlersuche);if(f.length&&f.every(x=>hat(x.id)))verdient('fehlersucher');
+  if(m.filter(x=>x.fehlersuche&&hat(x.id)).length>=3)verdient('fehlersucher');   /* drei gelöste Fehlersuche-Aufgaben (17.12.2026) */
   const t=Object.keys(KT);if(m.length&&m.every(x=>hat(x.id))&&t.every(k=>S.kt[k]&&S.kt[k].bestanden))verdient('alles');
-  /* Kursbezogene Abzeichen: eigene Bedingung des Kurses (pruefe) oder, wenn keine angegeben ist, „jede Übung der Gruppe einmal auf Anhieb“ */
+  /* Kursbezogene Abzeichen: eigene Bedingung des Kurses (pruefe) oder jede Übung der Gruppe einmal gelöst (zaehlt:'geloest', auch mit Tipp)
+     bzw. einmal auf Anhieb (zaehlt:'anhieb'; gilt auch ohne Angabe, damit bestehende Kurse sich nicht ändern) */
   (C.kursAbzeichen||[]).slice(0,3).forEach((a,n)=>{if(S.abz['kurs'+(n+1)])return;
     if(typeof a.pruefe==='function'){let w=false;try{w=!!a.pruefe(lage());}catch(e){}if(w)verdient('kurs'+(n+1));return;}
-    const g=m.filter(x=>x.gruppe===a.gruppe);if(a.gruppe&&g.length&&g.every(x=>S.u[x.id]&&S.u[x.id].jeAnhieb))verdient('kurs'+(n+1));});}
+    const g=m.filter(x=>x.gruppe===a.gruppe),ok=a.zaehlt==='geloest'?x=>hat(x.id):x=>S.u[x.id]&&S.u[x.id].jeAnhieb;
+    if(a.gruppe&&g.length&&g.every(ok))verdient('kurs'+(n+1));});}
 /* Lernstand für eigene Bedingungen der Kurse (nur lesen) */
 const lage=()=>({uebungen:Object.values(M).map(x=>{const u=S.u[x.id]||{};return {id:x.id,abschnitt:x.abschnitt,stufe:x.stufe,gruppe:x.gruppe,sterne:x.sterne,fehlersuche:!!x.fehlersuche,geloest:!!u.je,anhieb:!!u.jeAnhieb};}),
   kurztests:Object.values(KT).map(k=>{const t=S.kt[k.id]||{};return {id:k.id,abschnitt:k.abschnitt,versuche:t.n||0,bestanden:!!t.bestanden,bester:t.bester||0};})});
@@ -110,14 +112,15 @@ function melden(typ,d){if(!S)return;d=d||{};const m=M[d.id]||{},u=d.id?U(d.id):n
     if(u.geloest)break;u.geloest=true;if(!u.loes)u.je=true;   /* abgetippte Lösung zählt nicht als gelöst */
     const anhieb=erster&&u.tipps===0&&u.neu&&!u.loes;
     if(!u.loes)u.erg=u.tipps?'tipp':'ohne';
-    if(anhieb){u.jeAnhieb=true;S.serie++;if(S.serie>=5)verdient('serie');if(m.sterne===3)verdient('sterne3');
+    if(anhieb){u.jeAnhieb=true;S.serie++;if(S.serie>=3)verdient('serie');if(m.sterne===3)verdient('sterne3');
       if(u.offen&&m.versionen!==false&&u.runde>u.offenRunde)verdient('anlauf');}
     if(u.tipps>=2&&!u.loes)verdient('dran');
     if(u.offen&&u.runde>u.offenRunde&&!u.loes)u.offen=false;
     pruefeSammlungen();break;}
   case 'kurztest':{                                      /* nach der Auswertung: d.prozent, d.bestanden */
     const k=S.kt[d.id]||(S.kt[d.id]={n:0,erstBestanden:false});k.n++;k.bester=Math.max(k.bester||0,+d.prozent||0);
-    if(k.n===1){k.erstBestanden=!!d.bestanden;if(d.prozent>=100)verdient('volltreffer');}
+    if(d.prozent>=100)verdient('volltreffer');                /* jeder Versuch zählt (17.12.2026) */
+    if(k.n===1)k.erstBestanden=!!d.bestanden;
     else if(d.bestanden&&!k.erstBestanden)verdient('comeback');
     if(d.bestanden)k.bestanden=true;pruefeSammlungen();break;}
   }
