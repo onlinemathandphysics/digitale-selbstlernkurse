@@ -1,0 +1,20 @@
+{
+ "titel": "Kurvendiskussion trigonometrischer Funktionen",
+ "quelltext": "kurvendiskussion-trigonometrie.src.html",
+ "ausgaben": [
+  {
+   "datei": "mathematik/additum-fosbos-12t/kurvendiskussion-trigonometrie.html",
+   "teile_aus": "mathematik/additum-fosbos-12t/goniometrische-gleichungen.html"
+  }
+ ],
+ "teile": {
+  "PDFLIB_SRC": [
+   "<script type=\"text/plain\" id=\"pdflib-src\">",
+   "</script>"
+  ],
+  "HAND_TTF_B64": [
+   ",HAND_TTF='",
+   "'"
+  ]
+ }
+}
