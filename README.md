@@ -24,6 +24,7 @@ Der Übungskurs erarbeitet keine Theorie und hat keine PDF-Zusammenfassung. Zu j
 |---|---|---|
 | LB 2 – Trigonometrie | Quiz: Allgemeine Sinusfunktion | `quiz-allgemeine-sinusfunktion.html` |
 | LB 2 – Trigonometrie | Selbstlernkurs: Goniometrische Gleichungen | `goniometrische-gleichungen.html` |
+| LB 2 – Trigonometrie | Selbstlernkurs: Kurvendiskussion trigonometrischer Funktionen | `kurvendiskussion-trigonometrie.html` |
 
 ### Physik
 
@@ -68,6 +69,7 @@ mathematik/
   additum-fosbos-12t/
     index.html                      Übersicht Additum 12T
     goniometrische-gleichungen.html
+    kurvendiskussion-trigonometrie.html
     quiz-allgemeine-sinusfunktion.html
 physik/
   vorklasse-f10-b11-t/
