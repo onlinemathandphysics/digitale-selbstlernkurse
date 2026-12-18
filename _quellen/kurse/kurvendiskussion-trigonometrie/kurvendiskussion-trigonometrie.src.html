@@ -769,9 +769,9 @@ MT('u3w.2',2,'Die Steigung ist f′(x). Der Kosinus ist höchstens 1. Für welch
  ADD('u3w',[B(4,1),B(2,5),B(6,3),B(3,-1),B(8,1)]);}
 MT('u3w.3',2,'Schreibe als Potenz: 1 durch Klammer hoch n ist Klammer hoch −n. Dann wie gewohnt die Kettenregel.');
 MT('u3w.4',0,'Wurzel als Potenz: √(…) = (…) hoch 1/2. Dann Potenzregel und mal die innere Ableitung.');
-/* ---------- Abschnitt 4: Kettenregel mit beliebiger innerer Funktion ---------- */
-QZ.u4={title:'Übungen · Innere Funktion ist ein Term',lvl:'Basis',qs:[]};
-QZ.u4w={title:'Weitere Übungen · Innere Funktion ist ein Term',lvl:'Vertiefung',qs:[]};
+/* ---------- Abschnitt 3 (Teil 2): Kettenregel mit beliebiger innerer Funktion; wird unten mit Teil 1 zusammengeführt ---------- */
+QZ.t4={title:'Übungen · Innere Funktion ist ein Term',lvl:'Basis',qs:[]};
+QZ.t4w={title:'Weitere Übungen · Innere Funktion ist ein Term',lvl:'Vertiefung',qs:[]};
 /* Polynom als Text und Funktion: Glieder [Faktor, Exponent] */
 const PS=T=>SUM(T.map(([c,e])=>[c,e===0?'':e===1?'x':'x^{'+e+'}',1]));
 const PF=T=>x=>T.reduce((s,[c,e])=>s+c*x**e,0);
@@ -781,10 +781,10 @@ const KPOL=(T,n,grp,pre)=>{const L=PS(T),u=PF(T),D=PD(T),du=PF(D),Ls=PS(D);retur
   h:[[x=>n*u(x)**(n-1),'Die innere Ableitung fehlt: Multipliziere mit der Ableitung der Klammer, '+Ls+'.'],[x=>n*u(x)**(n-1)*D.reduce((s,[c,e])=>e===0?s+c:s,0),'Die innere Ableitung ist hier ein Term mit x, keine Zahl.']],
   rows:[['u(x) = '+IN(L)+", &nbsp; u'(x) = "+IN(Ls),'innen die Klammer'],["f'(x) = "+AU(n+'·(')+IN(L)+AU(')^{'+(n-1)+'}')+' · '+IN('('+Ls+')'),'äußere Ableitung mal innere Ableitung (in Klammern)'],["f'(x) = "+(n===1?'':n+'·')+'('+Ls+')·'+PW(L,n-1),'geordnet']],
   t2:`Innen steht ${M(IN(L))}, die innere Ableitung ist ${M(IN(Ls))}. Setze sie in Klammern.`});};
-ADD('u4',[KPOL([[1,3],[2,1]],2,'u4a','Leite ab.<br>a) &nbsp; '),KPOL([[1,2],[-3,0]],4,'u4a','Leite ab.<br>a) &nbsp; '),KPOL([[1,3],[-1,1]],2,'u4a','Leite ab.<br>a) &nbsp; '),KPOL([[2,2],[1,1]],3,'u4a','Leite ab.<br>a) &nbsp; '),KPOL([[1,2],[5,0]],5,'u4a','Leite ab.<br>a) &nbsp; ')]);
-ADD('u4',[KPOL([[1,2],[-1,0]],3,'u4a','b) &nbsp; '),KPOL([[1,3],[1,0]],4,'u4a','b) &nbsp; '),KPOL([[3,2],[-2,1]],2,'u4a','b) &nbsp; '),KPOL([[1,4],[-2,0]],3,'u4a','b) &nbsp; '),KPOL([[1,2],[4,1]],3,'u4a','b) &nbsp; ')]);
-MT('u4.0',1,'Außen steht die Potenz, innen die Klammer. Die innere Ableitung ist jetzt ein Term mit x: Setze ihn in Klammern.');
-MT('u4.1',0,'Gleiches Vorgehen: Potenzregel außen, die Klammer bleibt, mal die Ableitung der Klammer.');
+ADD('t4',[KPOL([[1,3],[2,1]],2,'u4a','Leite ab.<br>a) &nbsp; '),KPOL([[1,2],[-3,0]],4,'u4a','Leite ab.<br>a) &nbsp; '),KPOL([[1,3],[-1,1]],2,'u4a','Leite ab.<br>a) &nbsp; '),KPOL([[2,2],[1,1]],3,'u4a','Leite ab.<br>a) &nbsp; '),KPOL([[1,2],[5,0]],5,'u4a','Leite ab.<br>a) &nbsp; ')]);
+ADD('t4',[KPOL([[1,2],[-1,0]],3,'u4a','b) &nbsp; '),KPOL([[1,3],[1,0]],4,'u4a','b) &nbsp; '),KPOL([[3,2],[-2,1]],2,'u4a','b) &nbsp; '),KPOL([[1,4],[-2,0]],3,'u4a','b) &nbsp; '),KPOL([[1,2],[4,1]],3,'u4a','b) &nbsp; ')]);
+MT('t4.0',1,'Außen steht die Potenz, innen die Klammer. Die innere Ableitung ist jetzt ein Term mit x: Setze ihn in Klammern.');
+MT('t4.1',0,'Gleiches Vorgehen: Potenzregel außen, die Klammer bleibt, mal die Ableitung der Klammer.');
 /* Winkelfunktion mit Polynom innen */
 const KTRIG=(fn,a,T,grp,pre)=>{const L=PS(T),u=PF(T),D=PD(T),du=PF(D),Ls=PS(D),g=fn==='sin'?C_:fn==='cos'?x=>-S_(x):x=>1+T_(x)**2;
   const outer=arg=>fn==='sin'?cf(a)+'cos('+arg+')':fn==='cos'?cf(-a)+'sin('+arg+')':cf(a)+'(1 + tan²('+arg+'))';
@@ -792,10 +792,10 @@ const KTRIG=(fn,a,T,grp,pre)=>{const L=PS(T),u=PF(T),D=PD(T),du=PF(D),Ls=PS(D),g
    h:[[x=>a*g(u(x)),'Die innere Ableitung '+Ls+' fehlt.'],[x=>a*g(du(x))*du(x),'In die äußere Ableitung kommt die innere Funktion selbst, nicht ihre Ableitung.'],...(fn==='cos'?[[x=>-a*g(u(x))*du(x),'Vorzeichen: (cos(x))′ = −sin(x).']]:[])],
    rows:[['u(x) = '+IN(L)+", &nbsp; u'(x) = "+IN(Ls),'innen das Argument'],["f'(x) = "+AU(outer(IN(L)))+' · '+IN('('+Ls+')'),'äußere Ableitung (Argument bleibt) mal innere Ableitung'],["f'(x) = "+(fn==='cos'?'−':'')+'('+(Math.abs(a)===1?Ls:PS(D.map(([c,e])=>[c*Math.abs(a),e])))+')·'+(fn==='sin'?'cos':fn==='cos'?'sin':'(1 + tan²')+'('+L+')'+(fn==='tan'?')':''),'geordnet']],
    t2:`Innen steht ${M(IN(L))} mit der Ableitung ${M(IN(Ls))}. Außen: ${M(fn==='sin'?'(sin(x))′ = cos(x)':fn==='cos'?'(cos(x))′ = −sin(x)':'(tan(x))′ = 1 + tan²(x)')}.`});};
-ADD('u4',[KTRIG('sin',1,[[1,2],[-3,0]],'u4b','Leite ab.<br>a) &nbsp; '),KTRIG('sin',1,[[2,3],[1,0]],'u4b','Leite ab.<br>a) &nbsp; '),KTRIG('tan',1,[[1,2],[-4,1]],'u4b','Leite ab.<br>a) &nbsp; '),KTRIG('sin',1,[[1,3],[-2,1]],'u4b','Leite ab.<br>a) &nbsp; '),KTRIG('sin',1,[[1,2],[1,1]],'u4b','Leite ab.<br>a) &nbsp; ')]);
-ADD('u4',[KTRIG('cos',1,[[2,3],[0,0]],'u4b','b) &nbsp; '),KTRIG('cos',1,[[1,2],[2,0]],'u4b','b) &nbsp; '),KTRIG('cos',1,[[1,4],[0,0]],'u4b','b) &nbsp; '),KTRIG('tan',1,[[1,3],[0,0]],'u4b','b) &nbsp; '),KTRIG('cos',1,[[3,2],[-1,1]],'u4b','b) &nbsp; ')]);
-MT('u4.2',2,'Erst innen und außen bestimmen. Dann außen ableiten (das Argument bleibt stehen) und mit der inneren Ableitung multiplizieren.');
-MT('u4.3',0,'Beim Kosinus kommt außen ein Minus dazu. Die innere Ableitung ist ein Term mit x.');
+ADD('t4',[KTRIG('sin',1,[[1,2],[-3,0]],'u4b','Leite ab.<br>a) &nbsp; '),KTRIG('sin',1,[[2,3],[1,0]],'u4b','Leite ab.<br>a) &nbsp; '),KTRIG('tan',1,[[1,2],[-4,1]],'u4b','Leite ab.<br>a) &nbsp; '),KTRIG('sin',1,[[1,3],[-2,1]],'u4b','Leite ab.<br>a) &nbsp; '),KTRIG('sin',1,[[1,2],[1,1]],'u4b','Leite ab.<br>a) &nbsp; ')]);
+ADD('t4',[KTRIG('cos',1,[[2,3],[0,0]],'u4b','b) &nbsp; '),KTRIG('cos',1,[[1,2],[2,0]],'u4b','b) &nbsp; '),KTRIG('cos',1,[[1,4],[0,0]],'u4b','b) &nbsp; '),KTRIG('tan',1,[[1,3],[0,0]],'u4b','b) &nbsp; '),KTRIG('cos',1,[[3,2],[-1,1]],'u4b','b) &nbsp; ')]);
+MT('t4.2',2,'Erst innen und außen bestimmen. Dann außen ableiten (das Argument bleibt stehen) und mit der inneren Ableitung multiplizieren.');
+MT('t4.3',0,'Beim Kosinus kommt außen ein Minus dazu. Die innere Ableitung ist ein Term mit x.');
 /* Vertiefung 3: Potenzen von Winkelfunktionen */
 const KW=(fn,a,n,grp,pre)=>{const s=fn==='sin',g=s?S_:C_,dg=s?C_:x=>-S_(x),dF=x=>a*n*g(x)**(n-1)*dg(x);
   const pw=n===2?'':'^{'+(n-1)+'}',res=s?cf(a*n)+'sin'+pw+'(x)·cos(x)':cf(-a*n)+'cos'+pw+'(x)·sin(x)';
@@ -803,36 +803,36 @@ const KW=(fn,a,n,grp,pre)=>{const s=fn==='sin',g=s?S_:C_,dg=s?C_:x=>-S_(x),dF=x=
    h:[[x=>a*n*g(x)**(n-1),'Die innere Ableitung fehlt: '+(s?'(sin(x))′ = cos(x)':'(cos(x))′ = −sin(x)')+'.'],[x=>a*n*dg(x)**(n-1),'Das Innere (der '+(s?'Sinus':'Kosinus')+') bleibt in der äußeren Ableitung stehen.'],[x=>-dF(x),'Prüfe das Vorzeichen.']],
    rows:[['f(x) = '+cf(a)+'('+IN(fn+'(x)')+')^{'+n+'}','Potenz einer Winkelfunktion: außen die Potenz, innen '+M(fn+'(x)')],["f'(x) = "+AU(cf(a*n)+'(')+IN(fn+'(x)')+AU(')'+(n-1===1?'':'^{'+(n-1)+'}'))+' · '+IN(s?'cos(x)':'(−sin(x))'),'äußere mal innere Ableitung'],["f'(x) = "+res,'geordnet']],
    t2:`${M(fn+'^{'+n+'}(x) = ('+fn+'(x))^{'+n+'}')}. Außen ableiten ergibt ${M(n+'·('+fn+'(x))'+(n-1===1?'':'^{'+(n-1)+'}'))}, dann mal die Ableitung von ${M(fn+'(x)')}.`});};
-ADD('u4w',[KW('sin',1,3,'u4c','Leite ab.<br>a) &nbsp; '),KW('sin',2,2,'u4c','Leite ab.<br>a) &nbsp; '),KW('sin',1,4,'u4c','Leite ab.<br>a) &nbsp; '),KW('sin',3,2,'u4c','Leite ab.<br>a) &nbsp; '),KW('sin',-1,3,'u4c','Leite ab.<br>a) &nbsp; ')]);
-ADD('u4w',[KW('cos',1,2,'u4c','b) &nbsp; '),KW('cos',1,3,'u4c','b) &nbsp; '),KW('cos',4,2,'u4c','b) &nbsp; '),KW('cos',2,3,'u4c','b) &nbsp; '),KW('cos',-1,4,'u4c','b) &nbsp; ')]);
-MT('u4w.0',2,'sin³(x) = (sin(x))³: Außen steht die Potenz, innen der Sinus. Außen ableiten, der Sinus bleibt stehen, mal (sin(x))′.');
-MT('u4w.1',0,'Beim Kosinus ist die innere Ableitung −sin(x). Achte auf das Vorzeichen.');
+ADD('t4w',[KW('sin',1,3,'u4c','Leite ab.<br>a) &nbsp; '),KW('sin',2,2,'u4c','Leite ab.<br>a) &nbsp; '),KW('sin',1,4,'u4c','Leite ab.<br>a) &nbsp; '),KW('sin',3,2,'u4c','Leite ab.<br>a) &nbsp; '),KW('sin',-1,3,'u4c','Leite ab.<br>a) &nbsp; ')]);
+ADD('t4w',[KW('cos',1,2,'u4c','b) &nbsp; '),KW('cos',1,3,'u4c','b) &nbsp; '),KW('cos',4,2,'u4c','b) &nbsp; '),KW('cos',2,3,'u4c','b) &nbsp; '),KW('cos',-1,4,'u4c','b) &nbsp; ')]);
+MT('t4w.0',2,'sin³(x) = (sin(x))³: Außen steht die Potenz, innen der Sinus. Außen ableiten, der Sinus bleibt stehen, mal (sin(x))′.');
+MT('t4w.1',0,'Beim Kosinus ist die innere Ableitung −sin(x). Achte auf das Vorzeichen.');
 /* Vertiefung 4: Ableitung umformen mit sin(2x) = 2·sin(x)·cos(x) (Pool) */
 {const G=(f,a,o,e,t2)=>({t:'mc',q:`Leite ${M('f(x) = '+f)} ab und forme mit ${M('sin(2x) = 2·sin(x)·cos(x)')} um. Welche Darstellung von ${M("f'(x)")} ist richtig?`,a,o,e,t2});
- ADD('u4w',[
+ ADD('t4w',[
   G('cos²(x)',1,[[M('2·sin(2x)'),'Prüfe das Vorzeichen: (cos(x))′ = −sin(x).'],[M('−sin(2x)'),''],[M('−2·cos(x)'),'Die innere Ableitung von cos(x) fehlt.'],[M('2·cos(2x)'),'Nach der Kettenregel steht ein Produkt aus sin(x) und cos(x) da.']],`${M("f'(x) = 2·cos(x)·(−sin(x)) = −2·sin(x)·cos(x) = −sin(2x)")}.`,`${M("f'(x) = 2·cos(x)·(−sin(x))")}. Vergleiche mit ${M('2·sin(x)·cos(x)')}.`),
   G('sin²(x)',2,[[M('2·sin(x)'),'Die innere Ableitung cos(x) fehlt.'],[M('−sin(2x)'),'Prüfe das Vorzeichen: (sin(x))′ = cos(x).'],[M('sin(2x)'),''],[M('2·cos(2x)'),'Nach der Kettenregel steht 2·sin(x)·cos(x) da.']],`${M("f'(x) = 2·sin(x)·cos(x) = sin(2x)")}.`,`${M("f'(x) = 2·sin(x)·cos(x)")}. Das kennst du.`),
   G('3·sin²(x)',0,[[M('3·sin(2x)'),''],[M('6·sin(2x)'),'2·sin(x)·cos(x) ergibt sin(2x); die 6 enthält schon die 2.'],[M('6·cos(x)'),'Die innere Ableitung fehlt, und der Sinus bleibt stehen.'],[M('3·cos(2x)'),'Nach der Kettenregel steht ein Produkt aus sin(x) und cos(x) da.']],`${M("f'(x) = 3·2·sin(x)·cos(x) = 3·sin(2x)")}.`,`${M("f'(x) = 6·sin(x)·cos(x) = 3·(2·sin(x)·cos(x))")}.`),
   G('−2·cos²(x)',3,[[M('−2·sin(2x)'),'Minus mal minus ergibt plus.'],[M('4·cos(x)'),'Die innere Ableitung von cos(x) fehlt.'],[M('−4·sin(2x)'),'Prüfe das Vorzeichen und den Faktor.'],[M('2·sin(2x)'),'']],`${M("f'(x) = −2·2·cos(x)·(−sin(x)) = 4·sin(x)·cos(x) = 2·sin(2x)")}.`,`${M("f'(x) = −4·cos(x)·(−sin(x))")}.`),
   G('5·cos²(x)',2,[[M('5·sin(2x)'),'Prüfe das Vorzeichen.'],[M('−10·sin(2x)'),'2·sin(x)·cos(x) ergibt sin(2x); die 10 enthält schon die 2.'],[M('−5·sin(2x)'),''],[M('−10·cos(x)'),'Die innere Ableitung fehlt.']],`${M("f'(x) = 5·2·cos(x)·(−sin(x)) = −5·sin(2x)")}.`,`${M("f'(x) = −10·sin(x)·cos(x) = −5·(2·sin(x)·cos(x))")}.`)]);}
-MT('u4w.2',2,'Erst mit der Kettenregel ableiten. Dann ein Produkt 2·sin(x)·cos(x) suchen und durch sin(2x) ersetzen.');
+MT('t4w.2',2,'Erst mit der Kettenregel ableiten. Dann ein Produkt 2·sin(x)·cos(x) suchen und durch sin(2x) ersetzen.');
 /* Vertiefung 5: Fehlersuche */
-ADD('u4w',[
+ADD('t4w',[
  FSU(`Jan leitet ${M('f(x) = (x² + 1)³')} ab.`,["f'(x) = 3·(x² + 1)²·2","f'(x) = 6·(x² + 1)²"],0,{1:'Die Zeile folgt aus Zeile 1; der Fehler liegt davor.'},`Die innere Ableitung von ${M('x² + 1')} ist ${M('2x')}, nicht 2: ${M("f'(x) = 3·(x² + 1)²·2x = 6x·(x² + 1)²")}.`,`Welche Ableitung hat ${M('x² + 1')}?`),
  FSU(`Lina leitet ${M('f(x) = sin(x³)')} ab.`,["u(x) = x³, &nbsp; u'(x) = 3x²","f'(x) = cos(3x²)·3x²"],1,{0:'Das stimmt.'},`In die äußere Ableitung kommt ${M('u(x) = x³')}, nicht ${M("u'(x)")}: ${M("f'(x) = cos(x³)·3x²")}.`,`Was steht in der äußeren Ableitung im Argument?`),
  FSU(`Tim leitet ${M('f(x) = cos²(x)')} ab.`,['f(x) = (cos(x))²',"f'(x) = 2·cos(x)·sin(x)"],1,{0:'Die Umformung stimmt.'},`Die innere Ableitung ist ${M('(cos(x))′ = −sin(x)')}: ${M("f'(x) = −2·cos(x)·sin(x)")}.`,`Welche Ableitung hat ${M('cos(x)')}?`),
  FSU(`Ela leitet ${M('f(x) = cos(x² − 2x)')} ab.`,["u'(x) = 2x − 2","f'(x) = −sin(x² − 2x)·(2x − 2)"],-1,{0:'Stimmt.',1:'Äußere Ableitung mit unverändertem Argument mal innere Ableitung: stimmt.'},`Alles richtig.`,'Rechne jede Zeile selbst nach.'),
  FSU(`Ole leitet ${M('f(x) = (2x³ − x)⁴')} ab.`,["u'(x) = 6x² − 1","f'(x) = 4·(2x³ − x)³","f'(x) = 4·(6x² − 1)·(2x³ − x)³"],1,{0:'Stimmt.',2:'Diese Zeile stimmt sogar; der Fehler liegt in Zeile 2, wo die innere Ableitung fehlt.'},`In Zeile 2 fehlt der Faktor ${M("u'(x) = 6x² − 1")}. Zeile 3 ist dann richtig.`,'Steht in Zeile 2 wirklich äußere mal innere Ableitung?')]);
-MT('u4w.3',2,'Zähle die Schalen. Steht in der äußeren Ableitung das unveränderte Innere? Hat jede Schale ihren Faktor?',1);
+MT('t4w.3',2,'Zähle die Schalen. Steht in der äußeren Ableitung das unveränderte Innere? Hat jede Schale ihren Faktor?',1);
 /* Vertiefung 6: zweifach verkettet (★★★) */
 {const G=(fs,F,dF,rows,t2,h,ts)=>({t:'num',q:`Leite ab: ${M('f(x) = '+fs)}. Achtung, hier stecken drei Schalen ineinander.`,hint:HT,f:[TF("f'(x) =",dF,h,Object.assign({F},ts?{ts}:{}))],e:LW(rows),t2});
- ADD('u4w',[
+ ADD('t4w',[
   G('sin²(3x − 1)',x=>S_(3*x-1)**2,x=>6*S_(3*x-1)*C_(3*x-1),[['Schalen: '+AU('(…)²')+', dann '+IN('sin(…)')+', dann '+zc('3x − 1'),'von außen nach innen'],["f'(x) = "+AU('2·sin(3x − 1)')+' · '+IN('cos(3x − 1)')+' · '+zc('3'),'jede Schale liefert einen Faktor'],["f'(x) = 6·sin(3x − 1)·cos(3x − 1)",'zusammenfassen; gleichwertig '+M('3·sin(6x − 2)')]],`Außen: ${M('2·sin(3x − 1)')}. Dann ${M('(sin(3x − 1))′ = cos(3x − 1)·3')}.`,[[x=>2*S_(3*x-1)*C_(3*x-1),'Die innerste Ableitung 3 fehlt.'],[x=>6*S_(3*x-1),'Die Ableitung des Sinus fehlt.']]),
   G('(2 + cos(2x))³',x=>(2+C_(2*x))**3,x=>-6*(2+C_(2*x))**2*S_(2*x),[['Schalen: '+AU('(…)³')+', dann '+IN('2 + cos(…)')+', dann '+zc('2x'),'von außen nach innen'],["f'(x) = "+AU('3·(2 + cos(2x))²')+' · '+IN('(−sin(2x))')+' · '+zc('2'),'jede Schale liefert einen Faktor'],["f'(x) = −6·sin(2x)·(2 + cos(2x))²",'zusammenfassen']],`Außen: ${M('3·(2 + cos(2x))²')}. Dann ${M('(2 + cos(2x))′ = −sin(2x)·2')}.`,[[x=>-3*(2+C_(2*x))**2*S_(2*x),'Die innerste Ableitung 2 fehlt.'],[x=>3*(2+C_(2*x))**2,'Die Ableitung von 2 + cos(2x) fehlt.']]),
   G('cos³(x²)',x=>C_(x*x)**3,x=>-6*x*C_(x*x)**2*S_(x*x),[['Schalen: '+AU('(…)³')+', dann '+IN('cos(…)')+', dann '+zc('x²'),'von außen nach innen'],["f'(x) = "+AU('3·cos²(x²)')+' · '+IN('(−sin(x²))')+' · '+zc('2x'),'jede Schale liefert einen Faktor'],["f'(x) = −6x·cos²(x²)·sin(x²)",'zusammenfassen']],`Außen: ${M('3·cos²(x²)')}. Dann ${M('(cos(x²))′ = −sin(x²)·2x')}.`,[[x=>-3*C_(x*x)**2*S_(x*x),'Die innerste Ableitung 2x fehlt.']]),
   G(rt('1 + sin(2x)'),x=>Math.sqrt(1+S_(2*x)),x=>C_(2*x)/Math.sqrt(1+S_(2*x)),[['f(x) = (1 + sin(2x))^{\\tfrac{1}{2}}','Wurzel als Potenz'],["f'(x) = "+AU(fr(1,2)+'·(1 + sin(2x))^{−\\tfrac{1}{2}}')+' · '+IN('cos(2x)')+' · '+zc('2'),'jede Schale liefert einen Faktor'],["f'(x) = "+fr('cos(2x)',rt('1 + sin(2x)')),'zusammenfassen']],`${M(rt('1 + sin(2x)')+' = (1 + sin(2x))^{\\tfrac{1}{2}}')}. Außen die Potenz, dann der Sinus, dann ${M('2x')}.`,[[x=>C_(2*x)/(2*Math.sqrt(1+S_(2*x))),'Die innerste Ableitung 2 fehlt.']],[.2,.5,1.1]),
   G('tan²(3x)',x=>T_(3*x)**2,x=>6*T_(3*x)*(1+T_(3*x)**2),[['Schalen: '+AU('(…)²')+', dann '+IN('tan(…)')+', dann '+zc('3x'),'von außen nach innen'],["f'(x) = "+AU('2·tan(3x)')+' · '+IN('(1 + tan²(3x))')+' · '+zc('3'),'jede Schale liefert einen Faktor'],["f'(x) = 6·tan(3x)·(1 + tan²(3x))",'zusammenfassen']],`Außen: ${M('2·tan(3x)')}. Dann ${M('(tan(3x))′ = (1 + tan²(3x))·3')}.`,[[x=>2*T_(3*x)*(1+T_(3*x)**2),'Die innerste Ableitung 3 fehlt.']],[.1,.2,-.15])]);}
-MT('u4w.4',3,'Drei Schalen: Leite von außen nach innen ab. Jede Schale liefert einen Faktor, das Innere jeder Schale bleibt dabei stehen.');
+MT('t4w.4',3,'Drei Schalen: Leite von außen nach innen ab. Jede Schale liefert einen Faktor, das Innere jeder Schale bleibt dabei stehen.');
 /* Vertiefung 7: negative und gebrochene Hochzahlen mit Polynom innen */
 {const A=(c,T,n)=>{const L=PS(T),u=PF(T),D=PD(T),du=PF(D),Ls=PS(D);return KR({grp:'u4n',F:x=>c*u(x)**(-n),q:`Leite ab.<br>a) &nbsp; ${M('f(x) = '+fr(EX(c),PW(L,n)))}`,dF:x=>-n*c*u(x)**(-n-1)*du(x),
   h:[[x=>-n*c*u(x)**(-n-1),'Die innere Ableitung '+Ls+' fehlt.']],
@@ -842,13 +842,24 @@ MT('u4w.4',3,'Drei Schalen: Leite von außen nach innen ab. Jede Schale liefert 
   h:[[x=>1/(2*Math.sqrt(u(x))),'Die innere Ableitung '+Ls+' fehlt.']],
   rows:[['f(x) = ('+L+')^{\\tfrac{1}{2}}','Wurzel als Potenz'],["f'(x) = "+AU(fr(1,2)+'·(')+IN(L)+AU(')^{−\\tfrac{1}{2}}')+' · '+IN('('+Ls+')'),'Potenzregel außen, mal innere Ableitung'],["f'(x) = "+fr(Ls,'2·'+SQ(L)),'als Bruch'+(D.every(([k])=>k%2===0)?'; kürzen möglich':'')]],
   t2:`${M(SQ(L)+' = ('+L+')^{\\tfrac{1}{2}}')}. Innere Ableitung: ${M(Ls)}.`});};
- ADD('u4w',[A(1,[[1,2],[1,0]],1),A(2,[[1,2],[-3,0]],1),A(1,[[1,3],[2,0]],2),A(4,[[1,2],[1,1]],1),A(3,[[2,2],[5,0]],2)]);
- ADD('u4w',[B([[1,2],[9,0]]),B([[1,2],[1,1]]),B([[2,3],[1,0]]),B([[1,4],[3,0]]),B([[3,2],[-2,1],[5,0]])]);}
-MT('u4w.5',2,'Schreibe als Potenz mit negativer Hochzahl. Dann Kettenregel; die innere Ableitung ist ein Term mit x.');
-MT('u4w.6',0,'Wurzel als Potenz mit Hochzahl 1/2. Dann Kettenregel; die innere Ableitung ist ein Term mit x.');
-/* ---------- Abschnitt 5: Hoch-, Tief- und Wendepunkte von a·sin(b·x + c) + d ---------- */
-QZ.u5={title:'Übungen · Hoch-, Tief- und Wendepunkte',lvl:'Basis',qs:[]};
-QZ.u5w={title:'Weitere Übungen · Hoch-, Tief- und Wendepunkte',lvl:'Vertiefung',qs:[]};
+ ADD('t4w',[A(1,[[1,2],[1,0]],1),A(2,[[1,2],[-3,0]],1),A(1,[[1,3],[2,0]],2),A(4,[[1,2],[1,1]],1),A(3,[[2,2],[5,0]],2)]);
+ ADD('t4w',[B([[1,2],[9,0]]),B([[1,2],[1,1]]),B([[2,3],[1,0]]),B([[1,4],[3,0]]),B([[3,2],[-2,1],[5,0]])]);}
+MT('t4w.5',2,'Schreibe als Potenz mit negativer Hochzahl. Dann Kettenregel; die innere Ableitung ist ein Term mit x.');
+MT('t4w.6',0,'Wurzel als Potenz mit Hochzahl 1/2. Dann Kettenregel; die innere Ableitung ist ein Term mit x.');
+/* ---------- Abschnitte 3 und 4 zusammengeführt (Stefan, 18.12.2026) ----------
+   MIG9: alte gespeicherte Kennung → neue Kennung (für die Übernahme des Lernstands, Speicherstand v9) */
+const MIG9={},OLDID={t4:'u4',t4w:'u4w',t4k:'k4'};
+const MERGE=(nid,src,fix,mig)=>{const qs=[],ver={},meta={};src.forEach((ok,n)=>{const[id,j]=ok.split('.');let q=QZ[id].qs[+j],L=VER[ok];const fx=fix&&fix[ok];if(fx){q=fx(q);L=L&&L.map(fx);}
+  qs.push(q);if(L)ver[nid+'.'+n]=L;if(META[ok])meta[nid+'.'+n]=META[ok];if(mig!==false)MIG9[(OLDID[id]||id)+'.'+j]=nid+'.'+n;});return{qs,ver,meta};};
+const MSET=(ids,parts)=>{Object.keys(VER).concat(Object.keys(META)).forEach(k=>{if(ids.includes(k.split('.')[0])){delete VER[k];delete META[k];}});
+  parts.forEach(([nid,P])=>{QZ[nid].qs=P.qs;Object.assign(VER,P.ver);Object.assign(META,P.meta);});};
+{const zuB=q=>Object.assign({},q,{q:q.q.replace('c) &nbsp; ','b) &nbsp; ')});
+ const A=MERGE('u3',['u3.0','u3.2','u3.3','u3.4','t4.0','t4.1','t4.2','t4.3','u3.6'],{'u3.2':zuB});
+ const B=MERGE('u3w',['u3w.0','u3w.2','t4w.0','t4w.1','t4w.2','t4w.3','t4w.4','t4w.5','t4w.6']);
+ MSET(['u3','u3w','t4','t4w'],[['u3',A],['u3w',B]]);delete QZ.t4;delete QZ.t4w;}
+/* ---------- Abschnitt 4: Hoch-, Tief- und Wendepunkte von a·sin(b·x + c) + d ---------- */
+QZ.u4={title:'Übungen · Hoch-, Tief- und Wendepunkte',lvl:'Basis',qs:[]};
+QZ.u4w={title:'Weitere Übungen · Hoch-, Tief- und Wendepunkte',lvl:'Vertiefung',qs:[]};
 const PTF=(n,x,y,hx,hy)=>[{l:M('x_{'+n+'} ='),a:x,tol:.012,h:hx||[]},{l:M('y_{'+n+'} ='),a:y,tol:.012,h:hy||[]}];
 const PT=(n,x,y,xs,ys)=>n+'('+(xs||XP(x))+' | '+(ys||EX(y))+')';
 /* Aufgabe 1: a·sin(x) + d */
@@ -857,8 +868,8 @@ const PT=(n,x,y,xs,ys)=>n+'('+(xs||XP(x))+' | '+(ys||EX(y))+')';
    f:[...PTF(HOP,H,yH,[[T,.012,'Hier liegt der Tiefpunkt. Prüfe mit f′′.']]),...PTF(TIP,T,yT,[[H,.012,'Hier liegt der Hochpunkt.']])],
    e:LW([["f'(x) = "+cf(a)+'cos(x) = 0','notwendige Bedingung'],['x = '+fr('π',2)+' &nbsp; oder &nbsp; x = '+fr('3π',2),'Nullstellen des Kosinus in '+M('[0; 2π]')],["f''(x) = "+cf(-a)+'sin(x)','zweite Ableitung'],["f''("+XP(H)+') = '+EX(-Math.abs(a))+' < 0',M(HOP)],["f''("+XP(T)+') = '+EX(Math.abs(a))+' > 0',M(TIP)],[PT(HOP,H,yH)+', &nbsp; '+PT(TIP,T,yT),'y-Werte durch Einsetzen in '+M('f')]]),
    t2:`${M("f'(x) = "+cf(a)+'cos(x)')}. Wo ist ${M('cos(x) = 0')}?`};};
- ADD('u5',[G(2,1),G(3,-1),G(-2,1),G(4,0),G(-1,3)]);}
-MT('u5.0',1,'Notwendige Bedingung f′(x) = 0 ergibt eine goniometrische Gleichung. Mit f′′ entscheidest du, ob HOP oder TIP.');
+ ADD('u4',[G(2,1),G(3,-1),G(-2,1),G(4,0),G(-1,3)]);}
+MT('u4.0',1,'Notwendige Bedingung f′(x) = 0 ergibt eine goniometrische Gleichung. Mit f′′ entscheidest du, ob HOP oder TIP.');
 /* Aufgabe 2: a·cos(2x) + d mit Nullstellen, Extrem- und Wendestellen */
 {const G=(a,d)=>{const z=-d/a,ac=Math.acos(z),N0=[ac/2,P-ac/2,P+ac/2,TP-ac/2].map(x=>Math.round(x*1e9)/1e9),HO=a>0?[0,P,TP]:[P/2,1.5*P],TI=a>0?[P/2,1.5*P]:[0,P,TP],W=[P/4,.75*P,1.25*P,1.75*P];
   const f='f(x) = '+cf(a)+'cos(2x)'+(d<0?' − ':' + ')+EX(Math.abs(d)),lst=L=>L.map(XP).join('; ');
@@ -868,10 +879,10 @@ MT('u5.0',1,'Notwendige Bedingung f′(x) = 0 ergibt eine goniometrische Gleichu
     e:LW([["f'(x) = "+cf(-2*a)+'sin(2x) = 0','Kettenregel, notwendige Bedingung'],['x = 0; '+fr('π',2)+'; π; '+fr('3π',2)+'; 2π','sin(2x) = 0'],["f''(x) = "+cf(-4*a)+'cos(2x)','Vorzeichen entscheidet'],[HOP+': x = '+lst(HO)+'; &nbsp; '+TIP+': x = '+lst(TI),a>0?"f''(0) < 0":"f''(0) > 0"]]),t2:`${M("f'(x) = "+cf(-2*a)+'sin(2x)')}. Wo ist ${M('sin(2x) = 0')}?`},
    {t:'set',unit:'π',grp:'u5b',q:`c) &nbsp; Bestimme die x-Werte der Wendepunkte.`,A:W,hint:HPI,w:'Es gibt vier Wendestellen im Intervall.',
     e:LW([["f''(x) = "+cf(-4*a)+'cos(2x) = 0','notwendige Bedingung'],['x = '+lst(W),'cos(2x) = 0 für 2x = '+fr('π',2)+', '+fr('3π',2)+', '+fr('5π',2)+', '+fr('7π',2)],["f'''(x) = "+cf(8*a)+'sin(2x) ≠ 0','an diesen Stellen ist sin(2x) = ±1']]),t2:`${M("f''(x) = "+cf(-4*a)+'cos(2x)')}. Wo ist ${M('cos(2x) = 0')}?`}];};
- const V=[G(2,1),G(2,-1),G(-4,2),G(4,-2),G(-2,-1)];[0,1,2].forEach(i=>ADD('u5',V.map(v=>v[i])));}
-MT('u5.1',2,'f(x) = 0 nach cos(2x) auflösen. Das Argument 2x läuft im Intervall von 0 bis 4π: zwei Perioden, also bis zu vier Lösungen.');
-MT('u5.2',0,'f′(x) = 0 mit der Kettenregel; das Vorzeichen von f′′ entscheidet zwischen HOP und TIP.');
-MT('u5.3',0,'f′′(x) = 0; f′′′ an diesen Stellen ist nicht null.');
+ const V=[G(2,1),G(2,-1),G(-4,2),G(4,-2),G(-2,-1)];[0,1,2].forEach(i=>ADD('u4',V.map(v=>v[i])));}
+MT('u4.1',2,'f(x) = 0 nach cos(2x) auflösen. Das Argument 2x läuft im Intervall von 0 bis 4π: zwei Perioden, also bis zu vier Lösungen.');
+MT('u4.2',0,'f′(x) = 0 mit der Kettenregel; das Vorzeichen von f′′ entscheidet zwischen HOP und TIP.');
+MT('u4.3',0,'f′′(x) = 0; f′′′ an diesen Stellen ist nicht null.');
 /* Vertiefung 3: a·cos(b·x + c) + d, erster HOP und erster TIP für x > 0 */
 {const G=(a,b,c,d)=>{const first=z=>{let x=(z-c)/b;const p=TP/b;while(x<=1e-9)x+=p;while(x-p>1e-9)x-=p;return x;},H=first(a>0?0:P),T=first(a>0?P:0),yH=Math.abs(a)+d,yT=d-Math.abs(a);
   const L=LIN(b,c),f='f(x) = '+cf(a)+'cos('+L+')'+(d?(d<0?' − ':' + ')+EX(Math.abs(d)):''),XS=(x,z)=>{const k=Math.round((b*x+c-z)/TP),pp=z+k*TP,cs=Math.abs(c)<1e-12?'':EX(-c);let s=cs;if(Math.abs(pp)>1e-12)s=cs?cs+(pp<0?' − ':' + ')+XP(Math.abs(pp)):XP(pp);if(!s)s='0';return b===1?s:fr(s,NUMX(b));};
@@ -879,29 +890,29 @@ MT('u5.3',0,'f′′(x) = 0; f′′′ an diesen Stellen ist nicht null.');
    f:[...PTF(HOP,H,yH,[[(0-c)/b,.012,'Das ist eine Stelle mit x ≤ 0. Addiere die Periodenlänge.']]),...PTF(TIP,T,yT,[[(P-c)/b,.012,'Prüfe, ob es links davon noch einen Tiefpunkt mit x > 0 gibt: Ziehe die Periodenlänge ab.']])],
    e:LW([["f'(x) = "+cf(-a*b)+'sin('+L+') = 0','Kettenregel, notwendige Bedingung'],[L+' = k·π','sin = 0'],[(a>0?HOP:TIP)+': '+L+' = 0 + k·2π, &nbsp; '+(a>0?TIP:HOP)+': '+L+' = π + k·2π','grafisch: Kosinus hat bei 0 seinen HOP, bei π seinen TIP'],[PT(HOP,H,yH,XS(H,a>0?0:P)+' ≈ '+dez(H))+', &nbsp; '+PT(TIP,T,yT,XS(T,a>0?P:0)+' ≈ '+dez(T)),'kleinste positive Lösungen, Periodenlänge '+M('p = '+fr('2π',NUMX(b)))]]),
    t2:`Grafisch: ${M('cos(z)')} hat bei ${M('z = 0')} einen Hochpunkt und bei ${M('z = π')} (oder ${M('−π')}) einen Tiefpunkt. Setze ${M(L+' = 0')}.`};};
- ADD('u5w',[G(2,3,-4,3),G(3,2,-1,1),G(-2,2,1,0),G(4,1,2,-1),G(1,4,-3,2)]);}
-MT('u5w.0',2,'Der Kosinus hat seinen Hochpunkt, wo das Argument 0 (+ k·2π) ist, seinen Tiefpunkt bei π (+ k·2π). Gesucht sind die kleinsten positiven x.');
+ ADD('u4w',[G(2,3,-4,3),G(3,2,-1,1),G(-2,2,1,0),G(4,1,2,-1),G(1,4,-3,2)]);}
+MT('u4w.0',2,'Der Kosinus hat seinen Hochpunkt, wo das Argument 0 (+ k·2π) ist, seinen Tiefpunkt bei π (+ k·2π). Gesucht sind die kleinsten positiven x.');
 /* Vertiefung 4: Fehlersuche */
-ADD('u5w',[
+ADD('u4w',[
  FSU(`Gesucht sind die Extremstellen von ${M('f(x) = 3·sin(2x)')} ${IV}.`,["f'(x) = 6·cos(2x) = 0",'2x = '+fr('π',2)+' &nbsp; ⇒ &nbsp; x = '+fr('π',4),'Extremstelle: &nbsp; x = '+fr('π',4)],2,{0:'Kettenregel stimmt.',1:'Diese Lösung stimmt, ist aber nicht die einzige.'},`Es fehlen Lösungen: ${M('2x')} läuft bis ${M('4π')}. ${M('cos(2x) = 0')} gilt für ${M('2x = '+fr('π',2)+', '+fr('3π',2)+', '+fr('5π',2)+', '+fr('7π',2))}, also ${M('x = '+fr('π',4)+', '+fr('3π',4)+', '+fr('5π',4)+', '+fr('7π',4))}.`,'Wie viele Lösungen hat cos(2x) = 0 im Intervall?'),
  FSU(`Gesucht ist die Art der Extremstelle ${M('x = '+fr('π',2))} von ${M('f(x) = 2·sin(x) + 1')}.`,["f''(x) = −2·sin(x)","f''("+fr('π',2)+') = −2',HOP+" &nbsp; wegen &nbsp; f''("+fr('π',2)+') < 0'],-1,{0:'Stimmt.',1:'Stimmt.',2:'f′′ < 0 heißt rechtsgekrümmt: Hochpunkt. Stimmt.'},`Alles richtig: Bei ${M(fr('π',2))} liegt ein ${HOP}.`,'Rechne jede Zeile selbst nach.'),
  FSU(`Gesucht sind die Extremstellen von ${M('f(x) = cos(x − 1)')} ${IV}.`,["f'(x) = −sin(x − 1) = 0",'x − 1 = 0 &nbsp; oder &nbsp; x − 1 = π','x = 1 &nbsp; oder &nbsp; x = 1 + π'],-1,{0:'Stimmt.',1:'Stimmt: sin ist null bei 0 und π (im passenden Bereich).',2:'Stimmt, beide liegen im Intervall.'},`Alles richtig: ${M('x = 1')} und ${M('x = 1 + π')}.`,'Rechne jede Zeile selbst nach.'),
  FSU(`Gesucht ist die Art der Extremstelle ${M('x = π')} von ${M('f(x) = 4·cos(x)')}.`,["f''(x) = −4·cos(x)","f''(π) = −4·cos(π) = 4",HOP+" &nbsp; wegen &nbsp; f''(π) > 0"],2,{0:'Stimmt.',1:'cos(π) = −1, also 4. Stimmt.'},`${M("f''(π) > 0")} bedeutet linksgekrümmt: Bei ${M('x = π')} liegt ein ${TIP}.`,'Welche Krümmung bedeutet f′′ > 0?'),
  FSU(`Gesucht sind die Wendestellen von ${M('f(x) = sin(3x)')} ${IV}.`,["f''(x) = −9·sin(3x) = 0",'3x = k·π','x = k·π, &nbsp; also &nbsp; x = 0; π; 2π'],2,{0:'Stimmt.',1:'Stimmt.'},`Beim Auflösen muss durch 3 geteilt werden: ${M('x = k·'+fr('π',3))}, also ${M('x = 0; '+fr('π',3)+'; '+fr('2π',3)+'; …; 2π')}.`,'Was passiert beim Auflösen nach x?')]);
-MT('u5w.1',2,'Rechne jede Zeile selbst nach. Wurden alle Lösungen im Intervall gefunden? Stimmt die Deutung von f′′?',1);
+MT('u4w.1',2,'Rechne jede Zeile selbst nach. Wurden alle Lösungen im Intervall gefunden? Stimmt die Deutung von f′′?',1);
 /* Vertiefung 5: größte Steigung (nach Buch Übung 17 d) */
 {const G=(a,k)=>{const m=a*k*P,L=[];for(let n=0;2*n/k<=1+1e-9;n++)L.push(2*n/k);
   return [{t:'num',grp:'u5s',q:`Der Graph von ${M('f(x) = '+cf(a)+'sin('+(k===1?'':k)+'πx)')} wird im Intervall ${M('[0; 1]')} betrachtet.<br>a) &nbsp; Wie groß ist die größte Steigung?`,hint:HXN,f:[{l:M('m_max ='),a:m,tol:.02,h:[[a,.02,'Das ist der größte Funktionswert. Die Steigung liefert f′(x).'],[a*k,.02,'Die innere Ableitung ist '+k+'π, nicht '+k+'.']]}],
     e:LW([["f'(x) = "+(a*k===1?'':a*k)+'π·cos('+(k===1?'':k)+'πx)','Kettenregel'],['m_max = '+(a*k===1?'':a*k)+'π ≈ '+dez(m),'der Kosinus ist höchstens 1']]),t2:`${M("f'(x) = "+(a*k)+'π·cos('+k+'πx)')}.`},
    {t:'set',grp:'u5s',q:`b) &nbsp; An welchen Stellen in ${M('[0; 1]')} tritt diese größte Steigung auf?`,A:L,hint:'Trenne die Stellen mit Strichpunkt, Brüche wie <strong>2/3</strong> sind erlaubt.',w:'Der Kosinus ist 1, wenn das Argument 0, 2π, 4π, … ist.',
     e:LW([[k+'πx = n·2π','cos = 1'],['x = '+L.map(x=>EX(x)).join('; '),'nach x auflösen, im Intervall']]),t2:`${M('cos('+k+'πx) = 1')} für ${M(k+'πx = 0, 2π, …')}.`}];};
- const V=[G(4,3),G(2,4),G(3,5),G(5,2),G(1,6)];[0,1].forEach(i=>ADD('u5w',V.map(v=>v[i])));}
-MT('u5w.2',2,'Die Steigung ist f′(x). Sie ist am größten, wo der Kosinus in f′ den Wert 1 hat.');
-MT('u5w.3',0,'cos(z) = 1 für z = 0, 2π, 4π, …');
+ const V=[G(4,3),G(2,4),G(3,5),G(5,2),G(1,6)];[0,1].forEach(i=>ADD('u4w',V.map(v=>v[i])));}
+MT('u4w.2',2,'Die Steigung ist f′(x). Sie ist am größten, wo der Kosinus in f′ den Wert 1 hat.');
+MT('u4w.3',0,'cos(z) = 1 für z = 0, 2π, 4π, …');
 
-/* ---------- Abschnitt 6: Überlagerung ---------- */
-QZ.u6={title:'Übungen · Überlagerungen',lvl:'Basis',qs:[]};
-QZ.u6w={title:'Weitere Übungen · Überlagerungen',lvl:'Vertiefung',qs:[]};
+/* ---------- Abschnitt 5: Überlagerung ---------- */
+QZ.u5={title:'Übungen · Überlagerungen',lvl:'Basis',qs:[]};
+QZ.u5w={title:'Weitere Übungen · Überlagerungen',lvl:'Vertiefung',qs:[]};
 /* numerisch: Nullstellen von g in [lo; hi] */
 const ROOTS=(g,lo,hi,n=4000)=>{const R=[];let px=lo,pv=g(lo);if(Math.abs(pv)<1e-12)R.push(lo);for(let i=1;i<=n;i++){const x=lo+(hi-lo)*i/n,v=g(x);if(Math.abs(v)<1e-12){R.push(x);}else if(pv*v<0&&Math.abs(pv)>1e-12){let a=px,b=x;for(let k=0;k<60;k++){const m=(a+b)/2;if(g(a)*g(m)<=0)b=m;else a=m;}R.push((a+b)/2);}px=x;pv=v;}return uniq(R.map(x=>Math.round(x*1e10)/1e10));};
 const uniq=L=>{const U=[];L.forEach(x=>{if(!U.some(u=>Math.abs(u-x)<1e-7))U.push(x);});return U;};
@@ -913,16 +924,16 @@ const YS=(m,x,r)=>{const a=m*x,s1=Math.abs(a)<1e-12?'':XP(a),s2=Math.abs(r)<1e-1
   return {t:'num',q:`Bestimme Hoch- und Tiefpunkt von ${M(f)} ${IV} exakt.`,hint:HXN,f:[...PTF(HOP,H,A),...PTF(TIP,T,-A)],
    e:LW([["f'(x) = "+cf(a)+'cos(x)'+(b>0?' − ':' + ')+(Math.abs(b)===1?'':EX(Math.abs(b))+'·')+'sin(x) = 0','notwendige Bedingung'],['tan(x) = '+EX(t),'nach '+M('sin(x)')+' auflösen, durch '+M('cos(x)')+' teilen ('+M('cos(x) = 0')+' liefert keine Lösung)'],['x_1 = '+XP(Math.min(H,T))+', &nbsp; x_2 = '+XP(Math.max(H,T)),'Tangens hat die Periodenlänge π'],[PT(HOP,H,A)+', &nbsp; '+PT(TIP,T,-A),'Art mit f′′ oder am Funktionswert; y-Werte einsetzen']]),
    t2:`${M("f'(x) = "+cf(a)+'cos(x)'+(b>0?' − ':' + ')+(Math.abs(b)===1?'':EX(Math.abs(b))+'·')+'sin(x) = 0')}. Bringe den Sinus auf eine Seite und teile durch ${M('cos(x)')}.`};};
- ADD('u6',[G(1,1),G(q3,1,rt(3)+'·sin(x)'),G(1,q3,'sin(x)',rt(3)+'·cos(x)'),G(1,-1),G(-1,1)]);}
-MT('u6.0',2,'Setze f′(x) = 0. Bringe Sinus und Kosinus auf verschiedene Seiten und teile durch cos(x): Es entsteht tan(x) = Zahl.');
+ ADD('u5',[G(1,1),G(q3,1,rt(3)+'·sin(x)'),G(1,q3,'sin(x)',rt(3)+'·cos(x)'),G(1,-1),G(-1,1)]);}
+MT('u5.0',2,'Setze f′(x) = 0. Bringe Sinus und Kosinus auf verschiedene Seiten und teile durch cos(x): Es entsteht tan(x) = Zahl.');
 /* Aufgabe 2: m·x + a·sin(x) bzw. m·x + a·cos(x) */
 {const G=(m,a,fn,as)=>{const s=fn==='sin',F=x=>m*x+a*(s?S_(x):C_(x)),d=x=>m+a*(s?C_(x):-S_(x)),dd=x=>a*(s?-S_(x):-C_(x)),R=ROOTS(d,0,TP),H=R.find(x=>dd(x)<0),T=R.find(x=>dd(x)>0);
   const yH=YS(m,H,F(H)-m*H),yT=YS(m,T,F(T)-m*T),f='f(x) = '+cfx(m)+'x'+(a<0?' − ':' + ')+(as||(Math.abs(a)===1?'':EX(Math.abs(a))+'·'))+fn+'(x)',z=s?-m/a:m/a;
   return {t:'num',q:`Bestimme Hoch- und Tiefpunkt von ${M(f)} ${IV}. Die y-Werte darfst du auf 2 Nachkommastellen runden.`,hint:HXN,f:[...PTF(HOP,H,F(H)),...PTF(TIP,T,F(T))],
    e:LW([["f'(x) = "+EX(m)+(s?(a<0?' − ':' + ')+(as||(Math.abs(a)===1?'':EX(Math.abs(a))+'·'))+'cos(x)':(a>0?' − ':' + ')+(as||(Math.abs(a)===1?'':EX(Math.abs(a))+'·'))+'sin(x)')+' = 0','notwendige Bedingung'],[(s?'cos(x)':'sin(x)')+' = '+EX(z),'auflösen'],['x_1 = '+XP(R[0])+', &nbsp; x_2 = '+XP(R[1]),'zwei Lösungen in '+M('[0; 2π]')],[PT(HOP,H,0,null,yH+' ≈ '+dez(F(H)))+', &nbsp; '+PT(TIP,T,0,null,yT+' ≈ '+dez(F(T))),'Art mit '+M("f''(x) = "+(s?cf(-a)+'sin(x)':cf(-a)+'cos(x)'))]]),
    t2:`${M("f'(x) = 0")} ${M('⇒ '+(s?'cos(x)':'sin(x)')+' = '+EX(z))}.`};};
- ADD('u6',[G(1,2,'sin'),G(1,-2,'sin'),G(2,4,'sin'),G(1,q2,'sin',rt(2)+'·'),G(-1,2,'cos')]);}
-MT('u6.1',2,'f′(x) = 0 nach der Winkelfunktion auflösen. Die Art (HOP oder TIP) entscheidet f′′. Beim y-Wert gehört das x selbst dazu.');
+ ADD('u5',[G(1,2,'sin'),G(1,-2,'sin'),G(2,4,'sin'),G(1,q2,'sin',rt(2)+'·'),G(-1,2,'cos')]);}
+MT('u5.1',2,'f′(x) = 0 nach der Winkelfunktion auflösen. Die Art (HOP oder TIP) entscheidet f′′. Beim y-Wert gehört das x selbst dazu.');
 /* Vertiefung 3: keine Extrempunkte, Wendestellen in ]0; 2π[ */
 {const G=(m,a,fn,neg)=>{const s=fn==='sin',arg=neg?'−x':'x',sg=neg?-1:1,g=x=>s?S_(sg*x):C_(sg*x);
   /* f(x) = m·x + a·g(±x): f' = m + a·sg·g'(sg x), f'' = a·g''(sg x) */
@@ -933,17 +944,17 @@ MT('u6.1',2,'f′(x) = 0 nach der Winkelfunktion auflösen. Die Art (HOP oder TI
     e:`${M("f'(x) = "+d1s)}: Der Betrag des Winkelterms ist höchstens ${M(EX(Math.abs(a)))} und damit kleiner als ${M(EX(Math.abs(m)))}. ${M("f'(x)")} wird nie null.`,t2:`Welche Werte kann ${M(d1s.replace(/^.*?\s[+−]\s/,''))} höchstens annehmen?`},
    {t:'set',unit:'π',grp:'u6k',q:`b) &nbsp; Bestimme die Wendestellen im Intervall ${M(']0; 2π[')}.`,A:W,hint:HPI,w:'Setze f′′(x) = 0.',
     e:LW([["f''(x) = "+(s?cf(-a)+'sin('+arg+')':cf(-a)+'cos('+arg+')')+' = 0','zweimal ableiten'],['x = '+W.map(XP).join('; '),'Nullstellen im Intervall']]),t2:`${M("f''(x) = "+(s?cf(-a)+'sin('+arg+')':cf(-a)+'cos('+arg+')'))}.`}];};
- const V=[G(2,1,'sin',1),G(3,2,'cos'),G(4,3,'sin'),G(-3,1,'cos'),G(-2,1,'sin')];[0,1].forEach(i=>ADD('u6w',V.map(v=>v[i])));}
-MT('u6w.0',2,'Welche Werte kann der Winkelterm in f′(x) höchstens annehmen? Kann f′(x) dann null werden?');
-MT('u6w.1',0,'Wendestellen: f′′(x) = 0.');
+ const V=[G(2,1,'sin',1),G(3,2,'cos'),G(4,3,'sin'),G(-3,1,'cos'),G(-2,1,'sin')];[0,1].forEach(i=>ADD('u5w',V.map(v=>v[i])));}
+MT('u5w.0',2,'Welche Werte kann der Winkelterm in f′(x) höchstens annehmen? Kann f′(x) dann null werden?');
+MT('u5w.1',0,'Wendestellen: f′′(x) = 0.');
 /* Vertiefung 4: Fehlersuche */
-ADD('u6w',[
+ADD('u5w',[
  FSU(`Gesucht sind die Extremstellen von ${M('f(x) = sin(x) + cos(x)')} ${IV}.`,["f'(x) = cos(x) − sin(x) = 0",'tan(x) = 1','x = '+fr('π',4)],2,{0:'Stimmt.',1:'Durch cos(x) geteilt: stimmt.'},`Der Tangens hat die Periodenlänge π: Auch ${M('x = '+fr('5π',4))} ist eine Lösung.`,'Welche Periodenlänge hat der Tangens?'),
  FSU(`Gesucht sind die Extremstellen von ${M('f(x) = 2·cos(x) + sin(x)')}.`,["f'(x) = −2·sin(x) + cos(x)","−2·sin(x) + cos(x) = 0 &nbsp; ⇒ &nbsp; tan(x) = 2",'x ≈ 1,11 + k·π'],1,{0:'Stimmt.',2:'Folgt aus Zeile 2; der Fehler liegt davor.'},`${M('cos(x) = 2·sin(x)')} ergibt ${M('tan(x) = '+fr(1,2))}, also ${M('x ≈ 0,46 + k·π')}.`,'Löse Zeile 2 Schritt für Schritt nach tan(x) auf.'),
  FSU(`Gesucht sind die Extremstellen von ${M('f(x) = x + 2·sin(x)')} ${IV}.`,["f'(x) = 1 + 2·cos(x) = 0",'cos(x) = −'+fr(1,2),'x = '+fr('2π',3)+' &nbsp; und &nbsp; x = '+fr('4π',3)],-1,{0:'Stimmt.',1:'Stimmt.',2:'Kosinus: x₂ = 2π − x₁. Stimmt.'},'Alles richtig.','Rechne jede Zeile selbst nach.'),
  FSU(`Gesucht sind die Extremstellen von ${M('f(x) = 2x − tan(x)')} in ${M(']−'+fr('π',2)+'; '+fr('π',2)+'[')}.`,["f'(x) = 2 − (1 + tan²(x)) = 1 − tan²(x)",'tan²(x) = 1 &nbsp; ⇒ &nbsp; tan(x) = 1','x = '+fr('π',4)],1,{0:'(tan(x))′ = 1 + tan²(x): stimmt.',2:'Folgt aus Zeile 2; dort fehlt schon etwas.'},`Beim Wurzelziehen gibt es zwei Lösungen: ${M('tan(x) = ±1')}, also auch ${M('x = −'+fr('π',4))}.`,'Wie viele Lösungen hat tan²(x) = 1?'),
  FSU(`Gesucht sind die Extremstellen von ${M('f(x) = cos(x) − sin(x)')} ${IV}.`,["f'(x) = −sin(x) − cos(x) = 0",'tan(x) = −1','x = '+fr('3π',4)+' &nbsp; und &nbsp; x = '+fr('7π',4)],-1,{0:'Stimmt.',1:'Durch −cos(x) geteilt: stimmt.',2:'Der Tangens hat die Periode π. Stimmt.'},'Alles richtig.','Rechne jede Zeile selbst nach.')]);
-MT('u6w.2',2,'Wurde durch einen Term geteilt, der null sein kann? Hat der Tangens die richtige Periodenlänge? Gibt es eine zweite Lösung?',1);
+MT('u5w.2',2,'Wurde durch einen Term geteilt, der null sein kann? Hat der Tangens die richtige Periodenlänge? Gibt es eine zweite Lösung?',1);
 /* Vertiefung 5: mit Tangens (Ableitung nur angegeben) */
 {const G=(m,neg)=>{/* f(x) = m·x − tan(x) (neg=false) bzw. tan(x) − m·x */const s=neg?-1:1,F=x=>s*(m*x-T_(x)),t=Math.sqrt(m-1),x0=Math.atan(t),H=s>0?x0:-x0,T=-H;
   const f=neg?'f(x) = tan(x) − '+cfx(m)+'x':'f(x) = '+cfx(m)+'x − tan(x)',yS=x=>{const a=s*m*x,r=-s*T_(x);return YS(1,a,r);};
@@ -951,20 +962,20 @@ MT('u6w.2',2,'Wurde durch einen Term geteilt, der null sein kann? Hat der Tangen
    f:[...PTF(HOP,H,F(H)),...PTF(TIP,T,F(T))],
    e:LW([["f'(x) = "+(neg?'1 + tan²(x) − '+EX(m):EX(m)+' − (1 + tan²(x))')+' = 0','notwendige Bedingung'],['tan²(x) = '+EX(m-1)+' &nbsp; ⇒ &nbsp; tan(x) = ±'+EX(t),'zwei Lösungen'],['x = ±'+XP(x0),'im Intervall je eine'],[PT(HOP,H,0,null,yS(H)+' ≈ '+dez(F(H)))+', &nbsp; '+PT(TIP,T,0,null,yS(T)+' ≈ '+dez(F(T))),'Art mit '+M("f''(x) = "+(neg?'':'−')+'2·tan(x)·(1 + tan²(x))')+' oder am Verlauf']]),
    t2:`${M("f'(x) = 0")} ${M('⇒ tan²(x) = '+EX(m-1))}. Ziehe die Wurzel: plus und minus.`};};
- ADD('u6w',[G(2),G(4),G(4/3),G(2,1),G(4,1)]);}
-MT('u6w.3',2,'(tan(x))′ = 1 + tan²(x). Setze f′(x) = 0 und löse nach tan(x) auf: es gibt zwei Werte (±).');
+ ADD('u5w',[G(2),G(4),G(4/3),G(2,1),G(4,1)]);}
+MT('u5w.3',2,'(tan(x))′ = 1 + tan²(x). Setze f′(x) = 0 und löse nach tan(x) auf: es gibt zwei Werte (±).');
 /* Vertiefung 6 (★★★): cos(2x) + 2·sin(x) und Verwandte */
 {const G=(k,c,d)=>{/* f(x) = k·cos(2x) + c·sin(x) + d */const F=x=>k*C_(2*x)+c*S_(x)+d,d1=x=>-2*k*S_(2*x)+c*C_(x),d2=x=>-4*k*C_(2*x)-c*S_(x),R=ROOTS(d1,0,TP).filter(x=>x>1e-9&&x<TP-1e-9),HO=R.filter(x=>d2(x)<0),TI=R.filter(x=>d2(x)>0);
   const f='f(x) = '+cf(k)+'cos(2x)'+(c<0?' − ':' + ')+(Math.abs(c)===1?'':EX(Math.abs(c))+'·')+'sin(x)'+(d?(d<0?' − ':' + ')+EX(Math.abs(d)):''),r=c/(4*k);
   return {t:'num',q:`Bestimme die x-Werte aller Hoch- und Tiefpunkte von ${M(f)} ${IV}.`,hint:HPI,f:[{l:M(HOP)+':',set:1,A:HO,unit:'π'},{l:M(TIP)+':',set:1,A:TI,unit:'π'}],
    e:LW([["f'(x) = "+cf(-2*k)+'sin(2x)'+(c<0?' − ':' + ')+(Math.abs(c)===1?'':EX(Math.abs(c))+'·')+'cos(x)','Kettenregel'],["f'(x) = "+cf(-4*k)+'sin(x)·cos(x)'+(c<0?' − ':' + ')+(Math.abs(c)===1?'':EX(Math.abs(c))+'·')+'cos(x)','sin(2x) = 2·sin(x)·cos(x)'],["f'(x) = "+cf(-4*k)+'cos(x)·(sin(x)'+(r<0?' + ':' − ')+EX(Math.abs(r))+') = 0','cos(x) ausklammern'],['cos(x) = 0 &nbsp; oder &nbsp; sin(x) = '+EX(r),'Satz vom Nullprodukt'],['x = '+R.map(XP).join('; '),'alle Lösungen in '+M('[0; 2π]')],[HOP+': '+HO.map(XP).join('; ')+'; &nbsp; '+TIP+': '+TI.map(XP).join('; '),'Art mit f′′ oder Funktionswerten vergleichen']]),
    t2:`Mit ${M('sin(2x) = 2·sin(x)·cos(x)')} wird ${M("f'(x) = "+cf(-4*k)+'sin(x)·cos(x)'+(c<0?' − ':' + ')+(Math.abs(c)===1?'':EX(Math.abs(c))+'·')+'cos(x)')}. Klammere ${M('cos(x)')} aus.`};};
- ADD('u6w',[G(1,2,0),G(1,-2,0),G(1,-2*q3,0),G(-1,-2,0),G(1,2*q2,0)]);}
-MT('u6w.4',3,'Ableiten, dann sin(2x) = 2·sin(x)·cos(x) einsetzen und cos(x) ausklammern. Ein Produkt ist null, wenn ein Faktor null ist.');
+ ADD('u5w',[G(1,2,0),G(1,-2,0),G(1,-2*q3,0),G(-1,-2,0),G(1,2*q2,0)]);}
+MT('u5w.4',3,'Ableiten, dann sin(2x) = 2·sin(x)·cos(x) einsetzen und cos(x) ausklammern. Ein Produkt ist null, wenn ein Faktor null ist.');
 
-/* ---------- Abschnitt 7: Anwendungen ---------- */
-QZ.u7={title:'Übungen · Anwendungen',lvl:'Basis',qs:[]};
-QZ.u7w={title:'Weitere Übungen · Anwendungen',lvl:'Vertiefung',qs:[]};
+/* ---------- Abschnitt 6: Anwendungen ---------- */
+QZ.u6={title:'Übungen · Anwendungen',lvl:'Basis',qs:[]};
+QZ.u6w={title:'Weitere Übungen · Anwendungen',lvl:'Vertiefung',qs:[]};
 const EH=u=>'\\;\\mathrm{'+u+'}';
 const EF=(z,n)=>'\\;\\dfrac{\\mathrm{'+z+'}}{\\mathrm{'+n+'}}';
 /* Aufgabe 1: Federpendel */
@@ -973,41 +984,41 @@ const EF=(z,n)=>'\\;\\dfrac{\\mathrm{'+z+'}}{\\mathrm{'+n+'}}';
    f:[{l:M('v_max ≈'),a:v,tol:.06,u:M(EF('cm','s')),h:[[A,.06,'Das ist die größte Auslenkung. Die Geschwindigkeit ist s′(t).'],[w,.06,'Der Faktor '+EX(A)+' vor dem Sinus gehört auch dazu.']]},{l:M('t_1 ='),a:t1,tol:.006,u:M(EH('s')),h:[[T/2,.006,'Bei T/2 geht die Masse durch die Ruhelage, dort ist sie am schnellsten.'],[T,.006,'Das ist eine volle Schwingung.']]}],
    e:LW([["v(t) = s'(t) = "+EX(A)+'·'+fr('2π',dn(T))+'·cos('+fr('2π',dn(T))+'·t)','Kettenregel'],['v_max = '+fr(EX(2*A)+'π',dn(T))+' ≈ '+de(v,1)+EF('cm','s'),'Kosinus höchstens 1: Durchgang durch die Ruhelage'],['v(t_1) = 0 &nbsp; ⇒ &nbsp; '+fr('2π',dn(T))+'·t_1 = '+fr('π',2),'Umkehrpunkt: Geschwindigkeit null'],['t_1 = '+dn(t1)+EH('s'),'eine Viertelschwingung']]),
    t2:`${M("v(t) = s'(t) = "+EX(A)+'·'+fr('2π',dn(T))+'·cos('+fr('2π',dn(T))+'·t)')}. Am Umkehrpunkt ist ${M('v = 0')}.`};};
- ADD('u7',[G(4,1),G(3,.5),G(5,2),G(2,.6),G(6,1.2)]);}
-MT('u7.0',2,'Die Geschwindigkeit ist die Ableitung der Auslenkung. Am größten ist sie, wo der Kosinus 1 ist; am Umkehrpunkt ist sie null.');
+ ADD('u6',[G(4,1),G(3,.5),G(5,2),G(2,.6),G(6,1.2)]);}
+MT('u6.0',2,'Die Geschwindigkeit ist die Ableitung der Auslenkung. Am größten ist sie, wo der Kosinus 1 ist; am Umkehrpunkt ist sie null.');
 /* Aufgabe 2: Kondensator am Wechselstrom */
 {const G=(C,f)=>{const I=C*1e-6*325*TP*f;
   return {t:'num',q:`Ein Kondensator mit ${M('C = '+de(C,1).replace(',0','')+EH('\\mu F'))} liegt an der Wechselspannung ${M('U(t) = 325·sin(2π·'+f+'·t)')} (${M('U')} in V, ${M('t')} in s). Für die Stromstärke gilt ${M("I(t) = C·U'(t)")}. Berechne die Amplitude ${M('\\hat{I}')} der Stromstärke.`,hint:'Auf 3 Nachkommastellen gerundet. 1 µF = 0,000001 F.',
    f:[{l:M('\\hat{I} ≈'),a:I,tol:.002,u:M(EH('A')),h:[[C*1e-6*325,.002,'Die innere Ableitung 2π·'+f+' fehlt.'],[C*325*TP*f,1,'Rechne µF in F um: 1 µF = 0,000001 F.']]}],
    e:LW([["U'(t) = 325·2π·"+f+'·cos(2π·'+f+'·t)','Kettenregel'],["I(t) = C·U'(t) = "+de(C*1e-6,7).replace(/0+$/,'')+'·325·2π·'+f+'·cos(2π·'+f+'·t)','einsetzen, C in F'],['\\hat{I} ≈ '+de(I,3)+EH('A'),'Faktor vor dem Kosinus']]),
    t2:`${M("U'(t) = 325·2π·"+f+'·cos(2π·'+f+'·t)')}. Multipliziere den Faktor vor dem Kosinus mit ${M('C')} in Farad.`};};
- ADD('u7',[G(2,50),G(3.5,50),G(2,25),G(4.7,50),G(1.5,60)]);}
-MT('u7.1',2,'U(t) mit der Kettenregel ableiten. Die Amplitude ist der Faktor vor dem Kosinus; C in Farad einsetzen.');
+ ADD('u6',[G(2,50),G(3.5,50),G(2,25),G(4.7,50),G(1.5,60)]);}
+MT('u6.1',2,'U(t) mit der Kettenregel ableiten. Die Amplitude ist der Faktor vor dem Kosinus; C in Farad einsetzen.');
 /* Vertiefung 3: Fehlersuche bei der Deutung */
 {const G=(q,a,o,e,t2)=>({t:'mc',q:q+' Welche Aussage ist falsch?',a,o,e,t2});
- ADD('u7w',[
+ ADD('u6w',[
   G(`Die Tageslänge ${M('D(t)')} (in h, ${M('t')} in Tagen) hat am 21. Juni ihren Hochpunkt.`,2,[[M("D'(t)")+' ist am 21. Juni null.','Das stimmt: waagrechte Tangente im Hochpunkt.'],[M("D'(t)")+' hat die Einheit '+M(EF('h','Tag'))+'.','Das stimmt.'],['Am 21. Juni werden die Tage am schnellsten länger.',''],['Am Wendepunkt ändert sich die Tageslänge am stärksten.','Das stimmt.']],`Am Hochpunkt ist ${M("D'(t) = 0")}: Die Tageslänge ändert sich dort kaum.`,'Was bedeutet D′(t) = 0?'),
   G(`Ein Pendel schwingt mit ${M('s(t) = 4·sin(2π·t)')} (cm, s).`,1,[['Im Umkehrpunkt ist die Geschwindigkeit null.','Das stimmt.'],['Wo die Auslenkung am größten ist, ist auch die Geschwindigkeit am größten.',''],['In der Ruhelage ist die Geschwindigkeit am größten.','Das stimmt.'],[M("s''(t)")+' ist die Beschleunigung.','Das stimmt.']],`Bei größter Auslenkung kehrt die Masse um: ${M('v = 0')}.`,'Wo ist s′(t) = 0?'),
   G(`Für die Wassertemperatur gilt ${M('T(t)')} (in °C, ${M('t')} in Monaten).`,3,[[M("T'(t) > 0")+': Das Wasser wird wärmer.','Das stimmt.'],[M("T'(t)")+' hat die Einheit '+M(EF('°C','Monat'))+'.','Das stimmt.'],['Am Hochpunkt von '+M('T')+' ist '+M("T'(t) = 0")+'.','Das stimmt.'],[M("T'(t)")+' gibt die Temperatur zum Zeitpunkt '+M('t')+' an.','']],`${M("T'(t)")} ist die Änderungsrate: um wie viel Grad pro Monat sich die Temperatur ändert, nicht die Temperatur selbst.`,'Was misst eine Ableitung?'),
   G(`Für die Höhe einer Riesenradgondel gilt ${M('h(t)')} (in m, ${M('t')} in min).`,0,[[M("h'(t)")+' ist am größten, wenn die Gondel ganz oben ist.',''],['Ganz oben ist '+M("h'(t) = 0")+'.','Das stimmt.'],[M("h'(t)")+' hat die Einheit '+M(EF('m','min'))+'.','Das stimmt.'],['Auf Höhe der Achse steigt die Gondel am schnellsten.','Das stimmt.']],`Ganz oben ist ${M("h'(t) = 0")}. Am schnellsten steigt die Gondel auf Höhe der Achse (Wendepunkt).`,'Wo ist h′(t) am größten: am Hochpunkt oder am Wendepunkt?'),
   G(`Für die Spannung gilt ${M('U(t) = 325·sin(100π·t)')} und ${M("I(t) = C·U'(t)")}.`,2,[['Wenn '+M('U')+' maximal ist, ist '+M('I = 0')+'.','Das stimmt: U′ = 0 im Hochpunkt.'],[M('I')+' ist bei '+M('t = 0')+' maximal.','Das stimmt: Dort steigt U am stärksten.'],[M('I')+' hat eine andere Periodendauer als '+M('U')+'.',''],[M('I(t)')+' verläuft wie ein Kosinus.','Das stimmt.']],`Beim Ableiten bleibt das Argument ${M('100π·t')} gleich, also auch die Periodendauer ${M('T = 0,02')} s.`,'Ändert die Kettenregel das Argument?')]);}
-MT('u7w.0',2,'f′ ist die Änderungsrate. Am HOP und TIP ist sie null, am Wendepunkt ist sie am größten (oder kleinsten).',1);
+MT('u6w.0',2,'f′ ist die Änderungsrate. Am HOP und TIP ist sie null, am Wendepunkt ist sie am größten (oder kleinsten).',1);
 /* Vertiefung 4 (★★★): Sauerstoff im Fluss (Prüfungsaufgabe, nach Buch Übung 24) */
 {const G=(tn,tx,kn,kx)=>{const a=(kx-kn)/2,d=(kx+kn)/2,c=P/2-P/12*tx,tA=(tx+6)%24,r=a*P/12;
   return {t:'num',q:`<em>Prüfungsaufgabe (nach KM Bayern):</em> An einer Messstelle schwankt die Sauerstoffkonzentration eines Flusses im Lauf eines Tages sinusförmig zwischen ${M(de(kn,1)+EF('mg','l'))} um ${tn}:00 Uhr und ${M(de(kx,1)+EF('mg','l'))} um ${tx}:00 Uhr. Ein passender Funktionsterm ist ${M('k(t) = '+de(a,1)+'·sin('+fr('π',12)+'·t'+(c<0?' − ':' + ')+XP(Math.abs(c))+') + '+de(d,1))} (${M('t')} in h seit 0 Uhr).<br>Zu welcher Uhrzeit nimmt die Konzentration am stärksten ab, und wie stark?`,hint:'Uhrzeit als ganze Stunde (0 bis 23), Abnahme auf 2 Nachkommastellen.',
    f:[{l:M('t ='),a:tA,tol:.1,mod:24,u:'Uhr',h:[[(tn+6)%24,.1,'Zu dieser Uhrzeit nimmt die Konzentration am stärksten zu.'],[tx,.1,'Beim Maximum ist k′(t) = 0.']]},{l:'Abnahme '+M('≈'),a:r,tol:.012,u:M(EF('mg','l·h')),h:[[a,.02,'Das ist die Amplitude. Die Änderungsrate ist k′(t).']]}],
    e:LW([["k'(t) = "+de(a,1)+'·'+fr('π',12)+'·cos('+fr('π',12)+'·t'+(c<0?' − ':' + ')+XP(Math.abs(c))+')','Kettenregel'],['stärkste Abnahme: '+M("k'")+' minimal','Kosinus = −1, also Wendepunkt im fallenden Teil'],['t = '+tx+' + 6 = '+(tx+6)+(tx+6>=24?' − 24 = '+tA:''),'grafisch: Mitte zwischen Maximum ('+tx+' Uhr) und nächstem Minimum'],['Abnahme = '+de(a,1)+'·'+fr('π',12)+' ≈ '+de(r,2)+EF('mg','l·h'),'Betrag von '+M("k'")+' an dieser Stelle']]),
    t2:`Die Abnahme ist am stärksten, wo ${M("k'(t)")} am kleinsten ist: ${M('cos(…) = −1')}. Grafisch liegt diese Stelle in der Mitte zwischen Maximum und folgendem Minimum.`};};
- ADD('u7w',[G(4,16,4.2,11.8),G(5,17,3.6,10.4),G(3,15,4.8,12),G(2,14,5,11.4),G(6,18,4,12.4)]);}
-MT('u7w.1',3,'Größte Abnahme heißt: k′(t) ist am kleinsten (am stärksten negativ). Wo ist die Ableitung extremal?');
+ ADD('u6w',[G(4,16,4.2,11.8),G(5,17,3.6,10.4),G(3,15,4.8,12),G(2,14,5,11.4),G(6,18,4,12.4)]);}
+MT('u6w.1',3,'Größte Abnahme heißt: k′(t) ist am kleinsten (am stärksten negativ). Wo ist die Ableitung extremal?');
 /* Vertiefung 5 (★★★): Tageslänge in verschiedenen Städten */
 {const G=(st,a,d,g)=>{const w=TP/365,c=g/(a*w*60),z=Math.acos(c),t1=80-z/w,t2=80+z/w;
   return {t:'num',q:`Die Tageslänge in ${st} lässt sich vereinfacht beschreiben durch ${M('D(t) = '+de(a,1)+'·sin('+fr('2π',365)+'·(t − 80)) + '+de(d,1))} (${M('D')} in h, ${M('t')} in Tagen, ${M('t = 1')} am 1. Januar). In welchem Zeitraum im Frühjahr nimmt die Tageslänge um mehr als ${g} Minuten pro Tag zu? Gib die Nummern des ersten und des letzten Tages an.`,hint:'Ganze Tage, gerundet.',
    f:[{l:'vom Tag',a:t1,tol:1.2,h:[[80-z,1.5,'Du hast vergessen, durch 2π/365 zu teilen.']]},{l:'bis zum Tag',a:t2,tol:1.2}],
    e:LW([["D'(t) = "+de(a,1)+'·'+fr('2π',365)+'·cos('+fr('2π',365)+'·(t − 80))','in h pro Tag; mal 60 ergibt Minuten pro Tag'],[de(a,1)+'·'+fr('2π',365)+'·60·cos(…) = '+g,'Grenze: '+g+' min pro Tag'],['cos(…) = '+de(c,4)+' &nbsp; ⇒ &nbsp; '+fr('2π',365)+'·(t − 80) = ±'+de(z,4),'zwei Lösungen um die Tagundnachtgleiche'],['t ≈ '+de(t1,1)+' &nbsp; und &nbsp; t ≈ '+de(t2,1),'dazwischen ist '+M("D'")+' größer'],['vom '+Math.round(t1)+'. bis zum '+Math.round(t2)+'. Tag','gerundet']]),
    t2:`${M("D'(t)")} in Minuten pro Tag: ${M(de(a,1)+'·'+fr('2π',365)+'·60·cos('+fr('2π',365)+'·(t − 80))')}. Setze das gleich ${M(String(g))}.`};};
- ADD('u7w',[G('Weiden',4.1,12.2,3),G('Hamburg',4.8,12.3,4),G('Oslo',6.5,12.4,5),G('Rom',3.1,12.2,2),G('Madrid',2.9,12.2,2)]);}
-MT('u7w.2',3,'Die Zunahme pro Tag ist D′(t), in Minuten also D′(t)·60. Setze das gleich der Grenze und löse die goniometrische Gleichung; die Lösungen liegen symmetrisch um Tag 80.');
+ ADD('u6w',[G('Weiden',4.1,12.2,3),G('Hamburg',4.8,12.3,4),G('Oslo',6.5,12.4,5),G('Rom',3.1,12.2,2),G('Madrid',2.9,12.2,2)]);}
+MT('u6w.2',3,'Die Zunahme pro Tag ist D′(t), in Minuten also D′(t)·60. Setze das gleich der Grenze und löse die goniometrische Gleichung; die Lösungen liegen symmetrisch um Tag 80.');
 /* ---------- Kurztests (ohne Sterne und Tipps; Antworten der Auswahlfragen werden je Version gemischt) ---------- */
 const MCQ=(q,a,o,e)=>({t:'mc',q,a,o,e});
 const KTS=(id,title,L)=>{QZ[id]={title,qs:[]};L.forEach(v=>ADD(id,v));};
@@ -1045,7 +1056,7 @@ KTS('k3','Kurztest 3 · Kettenregel',[
   return MCQ(`Welche Steigung hat der Graph von ${M('f(x) = sin('+k+'πx)')} im Ursprung?`,ok,D,`${M("f'(x) = "+k+'π·cos('+k+'πx)')}, ${M("f'(0) = "+k+'π')}.`);}),
  [['cos','3x + 1','−sin(3x + 1)','−sin(3)','−sin(x)','cos(3x + 1)'],['sin','2x − 5','cos(2x − 5)','cos(2)','cos(x)','−cos(2x − 5)'],['cos','4 − x','−sin(4 − x)','−sin(−1)','−sin(x)','sin(4 − x)'],['tan','3x','1 + tan²(3x)','1 + tan²(3)','1 + tan²(x)','tan²(3x)'],['sin','πx + 1','cos(πx + 1)','cos(π)','cos(x)','sin(πx + 1)']].map(([fn,L,ok_,w1,w2,w3],i)=>{const ok=[0,2,3,1,0][i],D=[[M(w1),'In die äußere Ableitung kommt die innere Funktion selbst, nicht ihre Ableitung.'],[M(w2),'Das Argument bleibt beim Ableiten erhalten.'],[M(w3),fn==='tan'?'(tan(x))′ = 1 + tan²(x).':'Prüfe die Ableitung von '+fn+'.']];D.splice(ok,0,[M(ok_),'']);
   return MCQ(`Bei ${M('f(x) = '+fn+'('+L+')')} lautet die äußere Ableitung mit eingesetzter innerer Funktion, also ${M("v'(u(x))")}:`,ok,D,`${M("v'(u(x)) = "+ok_)}; dazu kommt noch der Faktor ${M("u'(x)")}.`);})]);
-KTS('k4','Kurztest 4 · Innere Funktion ist ein Term',[
+KTS('t4k','Kurztest (alt) · Innere Funktion ist ein Term',[
  [[[1,2],[1,0],3],[[1,3],[-2,0],2],[[2,2],[-1,0],4],[[1,2],[-3,1],3],[[1,4],[1,0],2]].map(([t1,t0,n],i)=>{const T=[t1,t0],L=PS(T),D=PD(T),Ls=PS(D),ok=[1,2,0,3,1][i],W=[[M(n+'·('+L+')^{'+(n-1)+'}'),'Die innere Ableitung '+Ls+' fehlt.'],[M(n+'·('+Ls+')^{'+(n-1)+'}'),'Die Klammer bleibt beim äußeren Ableiten unverändert stehen.'],[M(n+'·('+L+')^{'+(n-1)+'}·'+EX(D[0][0])),'Die innere Ableitung ist ein Term mit x: '+Ls+'.']];W.splice(ok,0,[M(n+'·('+L+')^{'+(n-1)+'}·('+Ls+')'),'']);
   return MCQ(`Leite ab: ${M('f(x) = ('+L+')^{'+n+'}')}`,ok,W,`Äußere Ableitung mal innere Ableitung ${M(Ls)}.`);}),
  [['cos','x²','2x'],['sin','x³','3x²'],['cos','2x²','4x'],['sin','x² + x','2x + 1'],['tan','x²','2x']].map(([fn,u,du],i)=>{const ok=[3,1,2,0,3][i],o=fn==='sin'?'cos('+u+')':fn==='cos'?'−sin('+u+')':'(1 + tan²('+u+'))',W=[[M(o),'Die innere Ableitung '+du+' fehlt.'],[M(fn==='sin'?'cos('+du+')·('+du+')':fn==='cos'?'−sin('+du+')·('+du+')':'(1 + tan²('+du+'))·('+du+')'),'In die äußere Ableitung kommt '+u+', nicht '+du+'.'],[M(fn==='cos'?'sin('+u+')·('+du+')':fn==='sin'?'−cos('+u+')·('+du+')':'tan²('+u+')·('+du+')'),fn==='cos'?'Vorzeichen: (cos(x))′ = −sin(x).':fn==='sin'?'(sin(x))′ = cos(x).':'(tan(x))′ = 1 + tan²(x).']];W.splice(ok,0,[M(o+'·('+du+')'),'']);
@@ -1054,7 +1065,7 @@ KTS('k4','Kurztest 4 · Innere Funktion ist ein Term',[
   return MCQ(`${M('('+fn+'^{'+n+'}(x))′ =')}`,ok,W,`${M(fn+'^{'+n+'}(x) = ('+fn+'(x))^{'+n+'}')}: ${M(n+'·('+fn+'(x))'+pw+'·'+in_)}.`);}),
  [['sin','3x',3,2],['cos','2x',2,2],['sin','4x',4,3],['cos','5x',5,2],['sin','2x',2,4]].map(([fn,arg,b,n],i)=>{const s=fn==='sin',ok=[2,0,1,3,2][i],pw=n-1===1?'':'^{'+(n-1)+'}',c=n*b,o=s?'cos('+arg+')':'sin('+arg+')',r=(s?'':'−')+c+'·'+fn+pw+'('+arg+')·'+o,W=[[M((s?'':'−')+n+'·'+fn+pw+'('+arg+')·'+o),'Die innerste Ableitung '+b+' fehlt.'],[M((s?'':'−')+c+'·'+fn+pw+'('+arg+')'),'Die Ableitung von '+fn+' fehlt.'],[M(n+'·'+fn+pw+'('+arg+')·'+b),'Es fehlt ein Faktor: die Ableitung von '+fn+'.']];W.splice(ok,0,[M(r),'']);
   return MCQ(`${M('('+fn+'^{'+n+'}('+arg+'))′ =')} (drei Schalen)`,ok,W,`Drei Faktoren: ${M(n+'·'+fn+pw+'('+arg+')')}, ${M(s?'cos('+arg+')':'(−sin('+arg+'))')} und ${M(String(b))}.`);})]);
-KTS('k5','Kurztest 5 · Hoch-, Tief- und Wendepunkte',[
+KTS('k4','Kurztest 4 · Hoch-, Tief- und Wendepunkte',[
  [[2,3,1],[4,2,-1],[3,4,2],[5,2,0],[2,5,-3]].map(([a,b,d],i)=>{const ok=[1,2,0,3,1][i],W=[[M(cf(a)+'sin('+b+'x)'+(d?(d<0?' − ':' + ')+Math.abs(d):'')+' = 0'),'Das ist die Gleichung für die Nullstellen.'],[M(cf(-a*b*b)+'sin('+b+'x) = 0'),'Das ist die Bedingung für Wendestellen.'],[M(cf(a*b)+'cos(x) = 0'),'Das Argument '+b+'x bleibt beim Ableiten erhalten.']];W.splice(ok,0,[M(cf(a*b)+'cos('+b+'x) = 0'),'']);
   return MCQ(`Mit welcher Gleichung findest du die Extremstellen von ${M('f(x) = '+cf(a)+'sin('+b+'x)'+(d?(d<0?' − ':' + ')+Math.abs(d):''))}?`,ok,W,`Notwendige Bedingung ${M("f'(x) = 0")} mit ${M("f'(x) = "+cf(a*b)+'cos('+b+'x)')}.`);}),
  [[P/6,2*P/3],[P/8,P/2],[P/4,P],[P/12,P/3],[P/10,2*P/5]].map(([x,p],i)=>{const ok=[0,3,2,1,0][i],W=[[M(XP(x+p/2)),'Eine halbe Periode weiter liegt ein Tiefpunkt.'],[M(XP(p)),'Das ist nur die Periodenlänge.'],[M(XP(x+P)),'Verschiebe um die Periodenlänge p, nicht um π.']].filter(w=>w[0]!==M(XP(x+p)));while(W.length<3)W.push([M(XP(2*x)),'Verschiebe um die Periodenlänge.']);W.splice(ok,0,[M(XP(x+p)),'']);
@@ -1063,7 +1074,7 @@ KTS('k5','Kurztest 5 · Hoch-, Tief- und Wendepunkte',[
   return MCQ(`Für eine Stelle ${M('x_0')} gilt ${M("f'(x_0) = 0")} und ${M("f''(x_0) = "+EX(v))}. Was liegt bei ${M('x_0')}?`,ok,W,`${M("f''(x_0) "+(v<0?'<':'>')+' 0')}: ${v<0?'rechtsgekrümmt, also '+HOP:'linksgekrümmt, also '+TIP}.`);}),
  [2,3,4,6,1].map((b,i)=>{const p=TP/b,ok=[2,0,1,3,2][i],W=[[M(XP(p/4)),'Dort liegt ein Hochpunkt, f′ = 0.'],[M(XP(3*p/4)),'Dort liegt ein Tiefpunkt.'],[M(XP(p/8)),'Setze f′′(x) = 0.']];W.splice(ok,0,[M(XP(p/2)),'']);
   return MCQ(`An welcher Stelle hat ${M('f(x) = sin('+(b===1?'':b)+'x)')} im Intervall ${M(']0; '+XP(p)+'[')} einen Wendepunkt?`,ok,W,`${M("f''(x) = "+cf(-b*b)+'sin('+(b===1?'':b)+'x) = 0')} in der Mitte der Periode: ${M('x = '+XP(p/2))}.`);})]);
-KTS('k6','Kurztest 6 · Überlagerungen',[
+KTS('k5','Kurztest 5 · Überlagerungen',[
  [[1,2],[3,1],[1,-2],[2,1],[1,3]].map(([a,b],i)=>{/* f = a·sin + b·cos, f' = a cos − b sin = 0 ⇒ tan = a/b */const t=a/b,ok=[1,3,0,2,1][i],W=[[M('tan(x) = '+EX(b/a)),'Kehrwert: Bringe sin(x) auf eine Seite und teile durch cos(x).'],[M('tan(x) = '+EX(-t)),'Prüfe das Vorzeichen.'],[M('tan(x) = '+EX(b===1?a+1:t*2)),'Rechne noch einmal: f′(x) = 0 nach sin(x) und cos(x) sortieren.']];W.splice(ok,0,[M('tan(x) = '+EX(t)),'']);
   return MCQ(`Für die Extremstellen von ${M('f(x) = '+cf(a)+'sin(x)'+(b<0?' − ':' + ')+(Math.abs(b)===1?'':Math.abs(b)+'·')+'cos(x)')} entsteht welche Gleichung?`,ok,W,`${M("f'(x) = "+cf(a)+'cos(x)'+(b>0?' − ':' + ')+(Math.abs(b)===1?'':Math.abs(b)+'·')+'sin(x) = 0')} ${M('⇒ tan(x) = '+EX(t))}.`);}),
  [[1,P/4],[q3,P/3],[-1,3*P/4],[1/q3,P/6],[-q3,2*P/3]].map(([t,x],i)=>{const ok=[0,2,1,3,0][i],W=[[M(XP(x)+' und '+XP(P-x)),'Das wäre die Regel für den Sinus. Der Tangens hat die Periodenlänge π.'],[M(XP(x)),'Es gibt eine zweite Lösung: + π.'],[M(XP(x)+' und '+XP(TP-x)),'Das wäre die Regel für den Kosinus.']];W.splice(ok,0,[M(XP(x)+' und '+XP(x+P)),'']);
@@ -1072,7 +1083,7 @@ KTS('k6','Kurztest 6 · Überlagerungen',[
   return MCQ(`Warum hat der Graph von ${M('f(x) = '+cfx(m)+'x + '+fn+'(x)')} keine Hoch- und Tiefpunkte?`,ok,W,`Der Winkelterm liegt zwischen ${M('−1')} und ${M('1')}, also ist ${M("f'(x)")} immer ${m>0?'positiv':'negativ'}.`);}),
  [2,3,5,4,6].map((b,i)=>{const ok=[3,1,0,2,3][i],W=[[M('1 + tan²('+b+'x)'),'Die innere Ableitung '+b+' fehlt.'],[M(b+'·tan²('+b+'x)'),'In der Klammer fehlt die 1.'],[M(b+' + tan²('+b+'x)'),'Der Faktor '+b+' gilt für die ganze Klammer.']];W.splice(ok,0,[M(b+'·(1 + tan²('+b+'x))'),'']);
   return MCQ(`${M('(tan('+b+'x))′ =')}`,ok,W,`Äußere Ableitung ${M('1 + tan²('+b+'x)')} mal innere Ableitung ${M(String(b))}.`);})]);
-KTS('k7','Kurztest 7 · Anwendungen',[
+KTS('k6','Kurztest 6 · Anwendungen',[
  [['die Tageslänge '+M('D(t)'),M("D'(t) = 0"),'Die Tageslänge ändert sich in diesem Moment nicht.','Die Tageslänge ist 0.','Die Tageslänge nimmt gerade am stärksten zu.'],['die Höhe '+M('h(t)')+' einer Gondel',M("h'(t) > 0"),'Die Gondel steigt gerade.','Die Gondel ist oberhalb der Achse.','Die Gondel ist ganz oben.'],['die Temperatur '+M('T(t)'),M("T'(t) < 0"),'Die Temperatur sinkt gerade.','Es hat Minusgrade.','Die Temperatur ist am niedrigsten.'],['die Auslenkung '+M('s(t)')+' eines Pendels',M("s'(t) = 0"),'Die Masse steht im Umkehrpunkt kurz still.','Die Masse ist in der Ruhelage.','Die Masse ist am schnellsten.'],['der Wasserstand '+M('w(t)'),M("w'(t) > 0"),'Das Wasser steigt gerade.','Es ist Flut, das Wasser steht am höchsten.','Das Wasser fällt gerade.']].map(([x,c,ok_,w1,w2],i)=>{const ok=[0,2,1,3,0][i],W=[[w1,'Das beschreibt den Funktionswert, nicht die Ableitung.'],[w2,i===0?'Dann wäre D′ am größten, nicht null.':'Lies die Bedingung noch einmal.'],['Das lässt sich nicht deuten.','Die Ableitung ist die momentane Änderungsrate.']];W.splice(ok,0,[ok_,'']);
   return MCQ(`Die Funktion beschreibt ${x}. Was bedeutet ${c}?`,ok,W.slice(0,4),`Die Ableitung ist die momentane Änderungsrate: ${ok_}`);}),
  [['h','t','\\mathrm{m}','\\mathrm{s}','\\dfrac{\\mathrm{m}}{\\mathrm{s}}','\\dfrac{\\mathrm{s}}{\\mathrm{m}}','\\mathrm{m}·\\mathrm{s}'],['k','t','\\dfrac{\\mathrm{mg}}{\\mathrm{l}}','\\mathrm{h}','\\dfrac{\\mathrm{mg}}{\\mathrm{l}·\\mathrm{h}}','\\dfrac{\\mathrm{l}·\\mathrm{h}}{\\mathrm{mg}}','\\dfrac{\\mathrm{mg}·\\mathrm{h}}{\\mathrm{l}}'],['T','t','^\\circ\\mathrm{C}','\\mathrm{Monat}','\\dfrac{^\\circ\\mathrm{C}}{\\mathrm{Monat}}','\\dfrac{\\mathrm{Monat}}{^\\circ\\mathrm{C}}','^\\circ\\mathrm{C}·\\mathrm{Monat}'],['D','t','\\mathrm{h}','\\mathrm{Tag}','\\dfrac{\\mathrm{h}}{\\mathrm{Tag}}','\\dfrac{\\mathrm{Tag}}{\\mathrm{h}}','\\mathrm{h}·\\mathrm{Tag}'],['U','t','\\mathrm{V}','\\mathrm{s}','\\dfrac{\\mathrm{V}}{\\mathrm{s}}','\\dfrac{\\mathrm{s}}{\\mathrm{V}}','\\mathrm{V}·\\mathrm{s}']].map(([f,x,fu,xu,ok_,sw,pr],i)=>{const ok=[2,1,3,0,2][i],W=[[M(fu)+' (wie '+M(f)+')','Die Ableitung gibt eine Änderung pro Zeiteinheit an.'],[M(sw),'Zähler und Nenner sind vertauscht.'],[M(pr),'Änderung pro Zeit heißt teilen, nicht multiplizieren.']];W.splice(ok,0,[M(ok_),'']);
@@ -1087,6 +1098,8 @@ KTS('k7','Kurztest 7 · Anwendungen',[
   MCQ(`Die Tageslänge hat am 21. Juni ihr Maximum und am 21. Dezember ihr Minimum. Wann nimmt sie am stärksten ab?`,1,[['am 21. Juni','Dort ist D′ = 0.'],['um den 23. September',''],['am 21. Dezember','Dort ist D′ = 0.'],['um den 21. März','Dort nimmt sie am stärksten zu.']],'In der Mitte zwischen Maximum und Minimum liegt der Wendepunkt im fallenden Teil: Herbst-Tagundnachtgleiche.'),
   MCQ(`Die Wassertemperatur eines Sees ist am 1. August am höchsten und am 1. Februar am niedrigsten (Sinusmodell). Wann steigt sie am schnellsten?`,3,[['am 1. August','Dort ist T′ = 0.'],['am 1. Februar','Dort ist T′ = 0.'],['Anfang November','Dort sinkt sie am schnellsten.'],['Anfang Mai','']],'Mitte zwischen Minimum (Februar) und Maximum (August): Wendepunkt im steigenden Teil, Anfang Mai.'),
   MCQ(`Ein Riesenrad: ${M('h(t)')} ist die Höhe einer Gondel. Wo steigt sie am schnellsten?`,0,[['auf Höhe der Achse, auf dem Weg nach oben',''],['ganz unten','Dort ist h′ = 0.'],['ganz oben','Dort ist h′ = 0.'],['auf Höhe der Achse, auf dem Weg nach unten','Dort sinkt sie am schnellsten.']],'Wendepunkt im steigenden Teil: auf Achshöhe, aufwärts.')]]);
+/* Kurztest 3 aus den alten Kurztests 3 und 4 (Abschnitte zusammengeführt); alte Ergebnisse werden nicht übernommen */
+{const K=MERGE('k3',['k3.1','k3.3','t4k.1','t4k.2'],null,false);MSET(['k3','t4k'],[['k3',K]]);delete QZ.t4k;}
 /* ---------- Laufzeit: Versionen, Teilaufgaben, Abschnitte ---------- */
 let SV=()=>({});   /* Zugriff auf den Lernstand S, wird in der Oberfläche gesetzt */
 const isKT=id=>/^k\d/.test(id),isU=id=>/^u\d/.test(id);
@@ -1101,19 +1114,19 @@ const Q=k=>{const[id,j]=k.split('.'),b=QZ[id].qs[+j],v=verOf(k),L=VER[k];let q=b
   if(v>1&&isKT(id)&&q.t==='mc'&&q.o){const Pm=PERM(q.o.length,v,k);q=Object.assign({},q,{o:Pm.map(i=>q.o[i]),a:Pm.indexOf(q.a)});}return q;};
 const metaOf=k=>META[k]||{},stOf=k=>(META[gKey(k)]||{}).st||0;
 const STV=(id,j)=>isU(id)&&stOf(id+'.'+j)&&typeof window!=='undefined'&&window.LP?' '+LP.sterne(stOf(id+'.'+j)):'';
-const QSEC={};[1,2,3,4,5,6,7].forEach(n=>{QSEC['u'+n]=QSEC['u'+n+'w']=QSEC['k'+n]=String(n);});
+const QSEC={};[1,2,3,4,5,6].forEach(n=>{QSEC['u'+n]=QSEC['u'+n+'w']=QSEC['k'+n]=String(n);});
 const TITEL=(id,j)=>{const Z=QZ[id],mt=qMeta(Z,j),o=qOff(id),t=Z.title.replace(/^(Weitere )?Übungen · /,'');
   return 'Abschnitt '+QSEC[id]+' · '+t+', Aufgabe '+(mt.u+o)+(mt.part>=0?' '+String.fromCharCode(97+mt.part)+')':'');};
 /* Kursbezogene Abzeichen (Motive von Stefan am 18.12.2026 ausgewählt) und Kursverzierung „Kettenglieder“ */
 const GRUPPE=id=>'';
 const KABZ=[
- {name:'Ketten­meister',bedingung:'Alle Basis- und Vertiefungs-Übungen der Abschnitte 3 und 4 gelöst, auch mit Tipp oder im zweiten Versuch.',
-  pruefe:L=>{const g=L.uebungen.filter(x=>x.abschnitt==='3'||x.abschnitt==='4');return g.length>0&&g.every(x=>x.geloest);},
+ {name:'Ketten­meister',bedingung:'Alle Basis- und Vertiefungs-Übungen in Abschnitt 3 (Kettenregel) gelöst, auch mit Tipp oder im zweiten Versuch.',
+  pruefe:L=>{const g=L.uebungen.filter(x=>x.abschnitt==='3');return g.length>0&&g.every(x=>x.geloest);},
   motiv:"<path d=\"M51.0 43.0 L54.0 45.5 L53.3 47.9 L49.5 48.5 L48.4 50.1 L49.1 53.9 L47.1 55.3 L43.8 53.3 L41.9 53.8 L40.0 57.2 L37.5 57.0 L36.2 53.3 L34.5 52.5 L30.9 53.9 L29.1 52.1 L30.5 48.5 L29.7 46.8 L26.0 45.5 L25.8 43.0 L29.2 41.1 L29.7 39.2 L27.7 35.9 L29.1 33.9 L32.9 34.6 L34.5 33.5 L35.1 29.7 L37.5 29.0 L40.0 32.0 L41.9 32.2 L44.9 29.7 L47.1 30.7 L47.1 34.6 L48.4 35.9 L52.3 35.9 L53.3 38.1 L50.8 41.1 Z\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"40\" cy=\"43\" r=\"4.6\" fill=\"#f58a2e\" stroke=\"none\"/><path d=\"M68.3 61.0 L70.1 63.9 L68.8 65.9 L65.3 65.4 L63.8 66.3 L62.6 69.6 L60.2 69.8 L58.5 66.8 L56.8 66.1 L53.6 67.3 L51.9 65.5 L53.2 62.3 L52.7 60.6 L49.7 58.7 L50.0 56.3 L53.4 55.3 L54.4 53.9 L54.0 50.4 L56.1 49.2 L58.9 51.2 L60.7 51.0 L63.2 48.5 L65.4 49.4 L65.6 52.9 L66.9 54.2 L70.3 54.6 L71.1 56.9 L68.5 59.2 Z\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"60.5\" cy=\"59\" r=\"3.4\" fill=\"#f58a2e\" stroke=\"none\"/>"},
- {name:'Kurven­jäger',bedingung:'Alle Basis-Übungen der Abschnitte 5 und 6 auf Anhieb gelöst.',
-  pruefe:L=>{const g=L.uebungen.filter(x=>(x.abschnitt==='5'||x.abschnitt==='6')&&x.stufe==='basis');return g.length>0&&g.every(x=>x.anhieb);},motiv:''},
- {name:'Follow the sun',bedingung:'Alle Übungen in Abschnitt 7 gelöst, auch mit Tipp oder im zweiten Versuch.',
-  pruefe:L=>{const g=L.uebungen.filter(x=>x.abschnitt==='7');return g.length>0&&g.every(x=>x.geloest);},motiv:"<circle cx=\"50\" cy=\"38\" r=\"7.5\" fill=\"#fff\" stroke=\"none\"/><path d=\"M60.5 38.0 L64.0 38.0\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M57.4 45.4 L59.9 47.9\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M50.0 48.5 L50.0 52.0\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M42.6 45.4 L40.1 47.9\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M39.5 38.0 L36.0 38.0\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M42.6 30.6 L40.1 28.1\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M50.0 27.5 L50.0 24.0\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M57.4 30.6 L59.9 28.1\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M26.0 69.0 L26.8 69.0 L27.6 68.9 L28.4 68.7 L29.2 68.5 L30.0 68.2 L30.8 67.9 L31.6 67.5 L32.4 67.0 L33.2 66.5 L34.0 66.0 L34.8 65.4 L35.6 64.9 L36.4 64.2 L37.2 63.6 L38.0 63.0 L38.8 62.4 L39.6 61.8 L40.4 61.1 L41.2 60.6 L42.0 60.0 L42.8 59.5 L43.6 59.0 L44.4 58.5 L45.2 58.1 L46.0 57.8 L46.8 57.5 L47.6 57.3 L48.4 57.1 L49.2 57.0 L50.0 57.0 L50.8 57.0 L51.6 57.1 L52.4 57.3 L53.2 57.5 L54.0 57.8 L54.8 58.1 L55.6 58.5 L56.4 59.0 L57.2 59.5 L58.0 60.0 L58.8 60.6 L59.6 61.1 L60.4 61.8 L61.2 62.4 L62.0 63.0 L62.8 63.6 L63.6 64.2 L64.4 64.9 L65.2 65.4 L66.0 66.0 L66.8 66.5 L67.6 67.0 L68.4 67.5 L69.2 67.9 L70.0 68.2 L70.8 68.5 L71.6 68.7 L72.4 68.9 L73.2 69.0 L74.0 69.0\" fill=\"none\" stroke-width=\"3.2\"/>"}];
+ {name:'Kurven­jäger',bedingung:'Alle Basis-Übungen der Abschnitte 4 und 5 auf Anhieb gelöst.',
+  pruefe:L=>{const g=L.uebungen.filter(x=>(x.abschnitt==='4'||x.abschnitt==='5')&&x.stufe==='basis');return g.length>0&&g.every(x=>x.anhieb);},motiv:''},
+ {name:'Follow the sun',bedingung:'Alle Übungen in Abschnitt 6 gelöst, auch mit Tipp oder im zweiten Versuch.',
+  pruefe:L=>{const g=L.uebungen.filter(x=>x.abschnitt==='6');return g.length>0&&g.every(x=>x.geloest);},motiv:"<circle cx=\"50\" cy=\"38\" r=\"7.5\" fill=\"#fff\" stroke=\"none\"/><path d=\"M60.5 38.0 L64.0 38.0\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M57.4 45.4 L59.9 47.9\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M50.0 48.5 L50.0 52.0\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M42.6 45.4 L40.1 47.9\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M39.5 38.0 L36.0 38.0\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M42.6 30.6 L40.1 28.1\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M50.0 27.5 L50.0 24.0\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M57.4 30.6 L59.9 28.1\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M26.0 69.0 L26.8 69.0 L27.6 68.9 L28.4 68.7 L29.2 68.5 L30.0 68.2 L30.8 67.9 L31.6 67.5 L32.4 67.0 L33.2 66.5 L34.0 66.0 L34.8 65.4 L35.6 64.9 L36.4 64.2 L37.2 63.6 L38.0 63.0 L38.8 62.4 L39.6 61.8 L40.4 61.1 L41.2 60.6 L42.0 60.0 L42.8 59.5 L43.6 59.0 L44.4 58.5 L45.2 58.1 L46.0 57.8 L46.8 57.5 L47.6 57.3 L48.4 57.1 L49.2 57.0 L50.0 57.0 L50.8 57.0 L51.6 57.1 L52.4 57.3 L53.2 57.5 L54.0 57.8 L54.8 58.1 L55.6 58.5 L56.4 59.0 L57.2 59.5 L58.0 60.0 L58.8 60.6 L59.6 61.1 L60.4 61.8 L61.2 62.4 L62.0 63.0 L62.8 63.6 L63.6 64.2 L64.4 64.9 L65.2 65.4 L66.0 66.0 L66.8 66.5 L67.6 67.0 L68.4 67.5 L69.2 67.9 L70.0 68.2 L70.8 68.5 L71.6 68.7 L72.4 68.9 L73.2 69.0 L74.0 69.0\" fill=\"none\" stroke-width=\"3.2\"/>"}];
 {let d='';for(let i=0;i<=60;i++){const x=27+i*47/60,y=49-16*Math.sin(i/60*TP);d+=(i?' L':'M')+x.toFixed(1)+' '+y.toFixed(1);}
  KABZ[1].motiv=`<path d="${d}" fill="none" stroke-width="4"/><circle cx="38.75" cy="33" r="4.8" fill="#fff" stroke="none"/><circle cx="62.25" cy="65" r="4.8" fill="#fff" stroke="none"/><circle cx="50.5" cy="49" r="3.8" fill="none" stroke-width="2.6"/>`;
 }
@@ -1176,11 +1189,10 @@ const SECS=[
  <div class="goals">
   <div><strong>1 · Ableitung von Sinus und Kosinus</strong><br>Du entdeckst am Graphen, warum aus dem Sinus der Kosinus wird.</div>
   <div><strong>2 · Verkettung</strong><br>Du erkennst innere und äußere Funktion.</div>
-  <div><strong>3 · Kettenregel</strong><br>Du leitest verkettete Funktionen wie ${M('sin(3x − 1)')} ab.</div>
-  <div><strong>4 · Innere Funktion ist ein Term</strong><br>Du leitest auch ${M('(x² − 3)⁴')} und ${M('sin²(x)')} ab.</div>
-  <div><strong>5 · Hoch-, Tief- und Wendepunkte</strong><br>Du untersuchst ${M('a·sin(b·x + c) + d')} mit der Ableitung.</div>
-  <div><strong>6 · Überlagerungen</strong><br>Du untersuchst Summen wie ${M('2·cos(x) + sin(x)')} und Funktionen mit dem Tangens.</div>
-  <div><strong>7 · Anwendungen</strong><br>Du deutest ${M("f'")} und ${M("f''")} bei Tageslänge, Pendel und Wechselstrom.</div>
+  <div><strong>3 · Kettenregel</strong><br>Du leitest verkettete Funktionen wie ${M('sin(3x − 1)')}, ${M('(x² − 3)⁴')} und ${M('sin²(x)')} ab.</div>
+  <div><strong>4 · Hoch-, Tief- und Wendepunkte</strong><br>Du untersuchst ${M('a·sin(b·x + c) + d')} mit der Ableitung.</div>
+  <div><strong>5 · Überlagerungen</strong><br>Du untersuchst Summen wie ${M('2·cos(x) + sin(x)')} und Funktionen mit dem Tangens.</div>
+  <div><strong>6 · Anwendungen</strong><br>Du deutest ${M("f'")} und ${M("f''")} bei Tageslänge, Pendel und Wechselstrom.</div>
  </div>
  ${box('plain','So arbeitest du mit dem Selbstlernkurs',`<div class="howto">
   <div><span class="ic" data-h="÷">🧮</span><div><b>Material bereitlegen</b><br>Heft, Zettel, Stift und Taschenrechner. Der Taschenrechner steht auf <strong>RAD</strong>. Bearbeite die Abschnitte der Reihe nach. In der Leiste steht bei jedem Abschnitt, wie lange er ungefähr dauert.</div></div>
@@ -1286,7 +1298,7 @@ const SECS=[
  ${quiz('u2')}${more('u2w')}
  ${quiz('k2')}`},
 
-{t:'3 Kettenregel',q:'k3',min:45,h:()=>`
+{t:'3 Kettenregel',q:'k3',min:55,h:()=>`
  <h2>3 · Woher kommt der Extra-Faktor?</h2>
  <p>Leite ${M('f(x) = (2x + 1)³')} auf zwei Wegen ab.</p>
  ${steps([['f(x) = 8x³ + 12x² + 6x + 1','Weg 1: ausmultiplizieren'],["f'(x) = 24x² + 24x + 6 = 6·(2x + 1)²",'ableiten und wieder zusammenfassen'],["f'(x) \\stackrel{?}{=} 3·(2x + 1)²",'Weg 2: nur „außen“ mit der Potenzregel ableiten'],['6·(2x + 1)² = '+AB('2')+'·3·(2x + 1)²','Weg 2 liefert nur die Hälfte. Es fehlt ein Faktor '+M(AB('2'))+'.']])}
@@ -1296,17 +1308,9 @@ const SECS=[
  <h3>Beispiele</h3>
  <p>a) ${M('f(x) = (x − 5)⁶')} &nbsp; b) ${M('g(x) = (2 − 3x)³')} &nbsp; c) ${M('h(x) = cos(4x − π)')} &nbsp; d) ${M('k(x) = tan(2x)')}</p>
  ${steps([["f'(x) = "+AU('6·(')+IN('x − 5')+AU(')⁵')+' · '+IN('1')+' = 6·(x − 5)⁵','a) innere Ableitung 1'],["g'(x) = "+AU('3·(')+IN('2 − 3x')+AU(')²')+' · '+IN('(−3)')+' = −9·(2 − 3x)²','b) innere Ableitung −3: auf das Vorzeichen achten'],["h'(x) = "+AU('−sin(')+IN('4x − π')+AU(')')+' · '+IN('4')+' = −4·sin(4x − π)','c) '+M('(cos)′ = −sin')+', innere Ableitung 4'],["k'(x) = "+AU('(1 + tan²(')+IN('2x')+AU('))')+' · '+IN('2')+' = 2 + 2·tan²(2x)','d) '+M('(tan)′ = 1 + tan²')+', innere Ableitung 2']])}
- <h3>Übungen</h3>
- ${ZETTEL}
- ${quiz('u3')}
- ${POW}
- ${more('u3w')}
- ${quiz('k3')}`},
-
-{t:'4 Innere Funktion ist ein Term',q:'k4',min:40,h:()=>`
- <h2>4 · Und wenn das Innere keine Gerade ist?</h2>
+ <h3 class="teil2">Und wenn das Innere keine Gerade ist?</h3>
  <p>Bei ${M('sin(x²)')} ist die innere Funktion ${M(IN('x²'))}. Ihre Ableitung ${M(IN('2x'))} ist keine Zahl mehr, sondern ein Term. Die Kettenregel bleibt dieselbe: Die innere Ableitung wird als Faktor angehängt, in Klammern, wenn sie eine Summe ist.</p>
- <h3>Schale für Schale ableiten</h3>
+ <h4>Schale für Schale ableiten</h4>
  <p>Stell dir die Funktion wie eine Zwiebel vor. Man leitet von außen nach innen ab; jede Schale liefert einen Faktor.</p>
  ${wid('schalen','Schalen von außen nach innen')}
  ${box('merke','Merke – Kettenregel mit beliebiger innerer Funktion',`<ul><li>Die innere Ableitung kann ein Term sein: ${M("(sin("+IN('x²')+"))′ = "+AU('cos(')+IN('x²')+AU(')')+' · '+IN('2x'))}.</li><li>Ist sie eine Summe, kommt sie in Klammern: ${M("((x² − 3)⁴)′ = 4·(x² − 3)³·(2x)")}.</li><li>Potenzen von Winkelfunktionen: ${M("(sin²(x))′ = 2·sin(x)·cos(x)")}.</li><li>Mehrere Schalen: von außen nach innen ableiten, jede Schale liefert einen Faktor.</li></ul>`)}
@@ -1315,11 +1319,13 @@ const SECS=[
  ${steps([["f'(x) = "+AU('−sin(')+IN('x³')+AU(')')+' · '+IN('3x²')+' = −3x²·sin(x³)','a) außen cos, innen '+M('x³')],["g'(x) = "+AU('3·(')+IN('sin(x)')+AU(')²')+' · '+IN('cos(x)')+' = 3·sin²(x)·cos(x)','b) '+M('sin³(x) = (sin(x))³')+': außen die Potenz, innen der Sinus'],["h'(x) = "+AU('(1 + tan²(')+IN('x² − 4x')+AU('))')+' · '+IN('(2x − 4)'),'c) innere Ableitung als Summe in Klammern']])}
  <h3>Übungen</h3>
  ${ZETTEL}
- ${quiz('u4')}${more('u4w')}
- ${quiz('k4')}`},
+ ${quiz('u3')}
+ ${POW}
+ ${more('u3w')}
+ ${quiz('k3')}`},
 
-{t:'5 Hoch-, Tief- und Wendepunkte',q:'k5',min:45,h:()=>`
- <h2>5 · Wo liegen Hoch-, Tief- und Wendepunkte?</h2>
+{t:'4 Hoch-, Tief- und Wendepunkte',q:'k4',min:45,h:()=>`
+ <h2>4 · Wo liegen Hoch-, Tief- und Wendepunkte?</h2>
  <p>Mit der Ableitung kannst du jetzt jede Funktion der Form ${M('f(x) = a·sin(b·x + c) + d')} vollständig untersuchen. Die Gleichungen, die dabei entstehen, sind goniometrische Gleichungen, und die kannst du schon lösen.</p>
  <h3>Was die Ableitungen über den Graphen verraten</h3>
  ${wid('trio','f, f′ und f′′ untereinander')}
@@ -1329,11 +1335,11 @@ const SECS=[
  ${steps([["f'(x) = 6·cos(2x), &nbsp; f''(x) = −12·sin(2x), &nbsp; f'''(x) = −24·cos(2x)",'Kettenregel, innere Ableitung 2'],['3·sin(2x) = 0 &nbsp; ⇒ &nbsp; 2x = 0; π; 2π &nbsp; ⇒ &nbsp; x = 0; '+fr('π',2)+'; π','Nullstellen: '+M('2x')+' läuft von 0 bis '+M('2π')],['6·cos(2x) = 0 &nbsp; ⇒ &nbsp; 2x = '+fr('π',2)+'; '+fr('3π',2)+' &nbsp; ⇒ &nbsp; x = '+fr('π',4)+'; '+fr('3π',4),'notwendige Bedingung für Extremstellen'],["f''("+fr('π',4)+') = −12 < 0, &nbsp; f\'\'('+fr('3π',4)+') = 12 > 0','Art bestimmen'],[HOP+'('+fr('π',4)+' | 3), &nbsp; '+TIP+'('+fr('3π',4)+' | −3)','y-Werte: '+M('f('+fr('π',4)+') = 3·sin('+fr('π',2)+') = 3')],["−12·sin(2x) = 0 &nbsp; ⇒ &nbsp; x = "+fr('π',2)+" &nbsp; (im Inneren), &nbsp; f'''("+fr('π',2)+') = 24 ≠ 0','Wendestelle'],[WEP+'('+fr('π',2)+' | 0)','dort ist der Graph am steilsten']])}
  <h3>Übungen</h3>
  ${ZETTEL}
- ${quiz('u5')}${more('u5w')}
- ${quiz('k5')}`},
+ ${quiz('u4')}${more('u4w')}
+ ${quiz('k4')}`},
 
-{t:'6 Überlagerungen',q:'k6',min:45,h:()=>`
- <h2>6 · Was passiert, wenn sich zwei Schwingungen überlagern?</h2>
+{t:'5 Überlagerungen',q:'k5',min:45,h:()=>`
+ <h2>5 · Was passiert, wenn sich zwei Schwingungen überlagern?</h2>
  <p>Addiert man zwei Funktionen, spricht man von einer <strong>Überlagerung</strong> (Superposition). Das kommt in der Physik ständig vor, zum Beispiel bei zwei Tönen.</p>
  ${wid('ueber','Überlagerung zweier Schwingungen')}
  ${box('merke','Merke – Überlagerungen untersuchen',`<ul><li>Bei ${M("f'(x) = 0")} stehen oft Sinus und Kosinus zugleich in der Gleichung. Sortiere so, dass auf jeder Seite nur einer steht, und teile durch ${M('cos(x)')}: Es entsteht ${M('tan(x) = Zahl')}.</li><li>Prüfe getrennt, ob ${M('cos(x) = 0')} eine Lösung ist (durch null darf man nicht teilen).</li><li>Der Tangens hat die Periodenlänge ${M('π')}: In ${M('[0; 2π]')} gibt es zwei Lösungen, ${M('x_1')} und ${M('x_1 + π')}.</li><li>Steht ${M('x')} auch außerhalb einer Winkelfunktion (z. B. ${M('x + 2·sin(x)')}), wird ${M("f'(x) = 0")} nach der Winkelfunktion aufgelöst.</li><li>Kann ${M("f'(x)")} nie null werden, gibt es keine Extrempunkte.</li></ul>`)}
@@ -1343,11 +1349,11 @@ const SECS=[
  <details class="more"><summary><span class="plus"></span>Für Interessierte: Warum ist die Summe wieder eine Welle?</summary><p>Jede Summe ${M('a·cos(x) + b·sin(x)')} lässt sich als ${M(rt('a² + b²')+'·sin(x + c)')} schreiben. Im Beispiel ist die Amplitude ${M(rt('2² + 1²')+' = '+rt(5)+' ≈ 2,24')}, genau der y-Wert des Hochpunkts.</p></details>
  <h3>Übungen</h3>
  ${ZETTEL}
- ${quiz('u6')}${more('u6w')}
- ${quiz('k6')}`},
+ ${quiz('u5')}${more('u5w')}
+ ${quiz('k5')}`},
 
-{t:'7 Anwendungen',q:'k7',min:45,h:()=>`
- <h2>7 · Wann werden die Tage am schnellsten länger?</h2>
+{t:'6 Anwendungen',q:'k6',min:45,h:()=>`
+ <h2>6 · Wann werden die Tage am schnellsten länger?</h2>
  <p>Jetzt beantworten wir die Frage vom Anfang. Die Ableitung einer Größe ist ihre <strong>Änderungsrate</strong>: um wie viel sie sich pro Zeiteinheit ändert.</p>
  ${wid('tag','Tageslänge in Weiden')}
  ${box('merke','Merke – Ableitungen deuten',`<ul><li>${M("f'(t)")} gibt an, wie schnell sich ${M('f')} gerade ändert. Einheit: Einheit von ${M('f')} pro Einheit von ${M('t')}, zum Beispiel ${M(EF('min','Tag'))} oder ${M(EF('cm','s'))}.</li><li>Im ${HOP} und ${TIP} ist ${M("f'(t) = 0")}: Dort ändert sich ${M('f')} gerade nicht.</li><li>Im Wendepunkt ändert sich ${M('f')} am stärksten (stärkste Zunahme oder Abnahme).</li><li>Bei Schwingungen: Ort ${M('s(t)')}, Geschwindigkeit ${M("v(t) = s'(t)")}, Beschleunigung ${M("a(t) = v'(t) = s''(t)")}.</li></ul>`)}
@@ -1357,8 +1363,8 @@ const SECS=[
  <p>Am Umkehrpunkt ist die Geschwindigkeit null und die Beschleunigung am größten. In der Ruhelage ist es genau umgekehrt.</p>
  <details class="more"><summary><span class="plus"></span>Wechselstrom am Kondensator</summary><p>An einem Kondensator mit der Kapazität ${M('C')} liegt die Spannung ${M('U(t) = 325·sin(100π·t)')} (${M('U')} in V, ${M('t')} in s). Die Stromstärke ist ${M("I(t) = C·U'(t)")}. Mit der Kettenregel:</p><p class="ctr">${M("I(t) = C·325·100π·cos(100π·t)")}</p><p>Die Stromstärke verläuft also wie ein Kosinus: Sie ist am größten, wenn die Spannung durch null geht, und null, wenn die Spannung am größten ist. Die Periodendauer ${M('T = 0,02')} s bleibt gleich, denn das Argument ändert sich beim Ableiten nicht. Für ${M('C = 2'+EH('\\mu F'))} ist die Amplitude ${M('0,000002·325·100π ≈ 0,204')} A.</p></details>
  <h3>Übungen</h3>
- ${quiz('u7')}${more('u7w')}
- ${quiz('k7')}`},
+ ${quiz('u6')}${more('u6w')}
+ ${quiz('k6')}`},
 
 {t:'Zusammenfassung',h:()=>`
  <h2>Zusammenfassung und Ergebnisprotokoll</h2>
@@ -1376,20 +1382,26 @@ const SECS=[
  <div class="sheetcard" id="sheet"></div>`}
 ];
 const PRG=[
- {t:'Fit-Check und Kurztests',n:'Für die PDF-Zusammenfassung muss jeder Kurztest bestanden sein (ab 75 %).',r:[['Fit-Check','fit'],['Kurztest 1 · Ableitung von Sinus und Kosinus','k1'],['Kurztest 2 · Verkettung','k2'],['Kurztest 3 · Kettenregel','k3'],['Kurztest 4 · Innere Funktion ist ein Term','k4'],['Kurztest 5 · Hoch-, Tief- und Wendepunkte','k5'],['Kurztest 6 · Überlagerungen','k6'],['Kurztest 7 · Anwendungen','k7']]},
- {t:'Übungen (Basis)',r:[1,2,3,4,5,6,7].map(n=>['Abschnitt '+n+' · '+QZ['u'+n].title.replace(/^Übungen · /,''),'u'+n])},
- {t:'Weitere Übungen · Vertiefung',f:1,r:[1,2,3,4,5,6,7].map(n=>['Abschnitt '+n+' · '+QZ['u'+n+'w'].title.replace(/^Weitere Übungen · /,''),'u'+n+'w'])}];
+ {t:'Fit-Check und Kurztests',n:'Für die PDF-Zusammenfassung muss jeder Kurztest bestanden sein (ab 75 %).',r:[['Fit-Check','fit'],['Kurztest 1 · Ableitung von Sinus und Kosinus','k1'],['Kurztest 2 · Verkettung','k2'],['Kurztest 3 · Kettenregel','k3'],['Kurztest 4 · Innere Funktion ist ein Term','k4'],['Kurztest 5 · Hoch-, Tief- und Wendepunkte','k4'],['Kurztest 6 · Überlagerungen','k5'],['Kurztest 7 · Anwendungen','k6']]},
+ {t:'Übungen (Basis)',r:[1,2,3,4,5,6].map(n=>['Abschnitt '+n+' · '+QZ['u'+n].title.replace(/^Übungen · /,''),'u'+n])},
+ {t:'Weitere Übungen · Vertiefung',f:1,r:[1,2,3,4,5,6].map(n=>['Abschnitt '+n+' · '+QZ['u'+n+'w'].title.replace(/^Weitere Übungen · /,''),'u'+n+'w'])}];
 const CHK=['Sinus, Kosinus und Tangens ableiten und erklären, warum aus dem Sinus der Kosinus wird.','bei einer verketteten Funktion innere und äußere Funktion angeben.','mit der Kettenregel ableiten, auch wenn die innere Funktion ein Term ist.','Nullstellen, Hoch-, Tief- und Wendepunkte von Funktionen wie a·sin(b·x + c) + d bestimmen.','Überlagerungen wie 2·cos(x) + sin(x) und Funktionen mit dem Tangens untersuchen.','die erste und zweite Ableitung in Anwendungen deuten.'];
 /* ---------- Oberfläche ---------- */
 if(typeof document!=='undefined'){
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const KEY='selbstlernkurs-kurvendiskussion-trigonometrie-v1',fresh=()=>({v:8,cur:0,q:{},best:{},chk:{},g:{},ver:{},name:'',kl:''});let S=fresh();SV=()=>S;
+const KEY='selbstlernkurs-kurvendiskussion-trigonometrie-v1',fresh=()=>({v:9,cur:0,q:{},best:{},chk:{},g:{},ver:{},name:'',kl:''});let S=fresh();SV=()=>S;
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.q)S=Object.assign(S,s);if(!S.g)S.g={};}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
-function mig(){const v=S.v||0;if(v>=8)return;if(v<6){Object.keys(S.q).forEach(k=>{if(/^(v2|es|e2|u[2-6]|k2)\./.test(k))delete S.q[k];});['v2','e2','u2','u3','u4','u5','u6','k2'].forEach(id=>delete S.best[id]);}
+function mig(){const v=S.v||0;if(v>=9)return;if(v<8)mig8(v);mig9();S.v=9;save();}
+function mig8(v){if(v<6){Object.keys(S.q).forEach(k=>{if(/^(v2|es|e2|u[2-6]|k2)\./.test(k))delete S.q[k];});['v2','e2','u2','u3','u4','u5','u6','k2'].forEach(id=>delete S.best[id]);}
  if(v<7){Object.keys(S.q).forEach(k=>{if(/^es\./.test(k))delete S.q[k];});delete S.best.es;}
  /* v8 (Leitfaden 11): Aufgaben, die schon bearbeitet sind, bleiben in Version 1 */
- S.ver=S.ver||{};Object.keys(S.q).forEach(k=>{const[id,j]=k.split('.');if(QZ[id]&&QZ[id].qs[+j]){const g=gKey(k);if(!S.ver[g])S.ver[g]=1;}});S.v=8;save();}
+ S.ver=S.ver||{};Object.keys(S.q).forEach(k=>{const[id,j]=k.split('.');if(QZ[id]&&QZ[id].qs[+j]){const g=gKey(k);if(!S.ver[g])S.ver[g]=1;}});S.v=8;}
+/* v9 (18.12.2026): Abschnitte 3 und 4 zusammengeführt, 5 bis 7 werden zu 4 bis 6; Lernstand und Abzeichen-Daten umschreiben */
+function mig9(){const NK=k=>{if(MIG9[k])return MIG9[k];const[id,j]=k.split('.');if(/^(u3w?|u4w?|k3|k4)$/.test(id))return null;const m=/^([uk])([5-7])(w?)$/.exec(id);return m?m[1]+(+m[2]-1)+m[3]+(j!=null?'.'+j:''):k;};
+ const RK=o=>{const r={};Object.keys(o||{}).forEach(k=>{const n=NK(k);if(n)r[n]=o[k];});return r;};
+ S.q=RK(S.q);S.ver=RK(S.ver);S.best=RK(S.best);if(S.cur>=5)S.cur--;
+ try{const LK='lp-abzeichen:'+KEY,L=JSON.parse(localStorage.getItem(LK));if(L){L.u=RK(L.u);L.kt=RK(L.kt);localStorage.setItem(LK,JSON.stringify(L));}}catch(e){}}
 try{const s0=JSON.parse(localStorage.getItem(KEY));if(s0&&s0.q&&!s0.v)S.v=0;}catch(e){}mig();
 document.addEventListener('toggle',e=>{if(e.target.open)setTimeout(redraw,30);},true);
 let draws=[],stops=[];const W={};
@@ -1607,7 +1619,7 @@ W.stauch=el=>{stepW(el,{cv:'cv21',vars:[{name:'Sinus'}],slider:{lab:M('b'),min:.
    A.lab(String(de(b*r,2)).replace(/,?0+$/,''),r+.08,b*r/2,O,'left','middle',13);A.lab((b===1?'sin(x)':'sin('+de(b,1).replace(',0','')+'x)'),P*.62/b+.15,S_(b*(P*.62/b))+.1,Bc,'left','bottom');
    A.lab("m = "+de(b,1).replace(',0',''),.35,1.32,R,'left','bottom');}});};
 
-/* ---------- Abschnitt 4: Schalen von außen nach innen ---------- */
+/* ---------- Abschnitt 3: Schalen von außen nach innen ---------- */
 W.schalen=el=>{const G=s=>'\\fcolorbox{#14946a}{#e4f6ef}{$'+s+'$}',B=s=>'\\fcolorbox{#2a6fdb}{#e8f0fd}{$'+s+'$}',Vi=s=>'\\fcolorbox{#7b3fe4}{#f1eafd}{$'+s+'$}',KX=t=>'<span class="m">'+K(t)+'</span>';
   const L1=d=>KX('f(x) = '+G('\\left('+B('x^2 - 3')+'\\right)^4'))+(d?'<br>'+KX("f'(x) = "+d):'');
   const L2=d=>KX('f(x) = '+G('\\left('+B('\\sin\\left('+Vi('3x - 1')+'\\right)')+'\\right)^2'))+(d?'<br>'+KX("f'(x) = "+d):'');
@@ -1659,7 +1671,7 @@ W.spiel=el=>{const FK=[{k:'q',s:'x²'},{k:'c',s:'x³'},{k:'s',s:'sin(x)'},{k:'o'
     if(s){if(sel)put(s.dataset.slot,sel);return;}
     if(e.target.closest('[data-clr]')){if(busy)return;u=v=sel=null;show(false);}});
   show(false);};
-/* ---------- Abschnitt 5: Graphen-Trio f, f', f'' ---------- */
+/* ---------- Abschnitt 4: Graphen-Trio f, f', f'' ---------- */
 W.trio=el=>{const FN=[{a:2,b:1,n:'2·sin(x)',d1:'2·cos(x)',d2:'−2·sin(x)'},{a:3,b:2,n:'3·sin(2x)',d1:'6·cos(2x)',d2:'−12·sin(2x)'}];
   const crit=(F,ord)=>{const p=TP/F.b,L=[];for(let k=0;k<=4*F.b;k++){const x=k*p/4;if(x>TP+1e-9)break;L.push(x);}return L.filter((x,i)=>ord===1?(i%2===1):(i%2===0));};
   stepW(el,{cv:'cv-tr',vars:FN.map(F=>({name:M('f(x) = '+F.n)})),slider:{lab:M('x'),min:0,max:+TP.toFixed(3),step:.01,val:1,wide:'6,28',fmt:v=>de(v)},
@@ -1681,7 +1693,7 @@ W.trio=el=>{const FN=[{a:2,b:1,n:'2·sin(x)',d1:'2·cos(x)',d2:'−2·sin(x)'},{
     if(si===4){const x=sv;vl(x,tk('--ink'));p0.dot(x,f(x),Bc);p1.dot(x,f1(x),O);p2.dot(x,f2(x),Vi);const al=x>4.6?'right':'left',dx=x>4.6?-.12:.12;
      p0.lab('f ≈ '+de(f(x)),x+dx,a*1.05,Bc,al,'top',13);p1.lab("f' ≈ "+de(f1(x)),x+dx,a*b*1.05,O,al,'top',13);p2.lab("f'' ≈ "+de(f2(x)),x+dx,a*b*b*1.05,Vi,al,'top',13);}}});};
 
-/* ---------- Abschnitt 6: Überlagerung ---------- */
+/* ---------- Abschnitt 5: Überlagerung ---------- */
 W.ueber=el=>{const g=x=>2*C_(x),hh=S_,f=x=>g(x)+hh(x);
   stepW(el,{cv:'cv21',vars:[{name:''}],slider:{lab:M('x'),min:0,max:+TP.toFixed(3),step:.01,val:1,wide:'6,28',fmt:v=>de(v)},
    steps:()=>[
@@ -1697,7 +1709,7 @@ W.ueber=el=>{const g=x=>2*C_(x),hh=S_,f=x=>g(x)+hh(x);
     if(si===4){bar(sv,1);A.lab('f ≈ '+de(f(sv)),sv+(sv>4.6?-.15:.15),2.45,B,sv>4.6?'right':'left','top',13);}}});};
 const rc=s=>'\u001a'+s+'\u001b';
 
-/* ---------- Abschnitt 7: Tageslänge in Weiden ---------- */
+/* ---------- Abschnitt 6: Tageslänge in Weiden ---------- */
 const TAG={a:4.1,d:12.2,t0:80,w:TP/365},Dt=t=>TAG.a*S_(TAG.w*(t-TAG.t0))+TAG.d,D1=t=>TAG.a*TAG.w*C_(TAG.w*(t-TAG.t0))*60;
 const MON=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'],MT0=[0,31,59,90,120,151,181,212,243,273,304,334];
 const datum=t=>{t=Math.round(t);let m=11;while(m>0&&MT0[m]>=t)m--;return (t-MT0[m])+'. '+['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'][m];};
@@ -1719,7 +1731,7 @@ W.tag=el=>{stepW(el,{cv:'cv-tr',vars:[{name:''}],slider:{lab:M('t'),min:1,max:36
     if(si===4){Bp.dot(sv,D1(sv),O);Bp.seg(sv,-5.6,sv,5.6,mu,1,[3,4]);Bp.lab((D1(sv)<0?'':'+')+de(D1(sv),1)+' min pro Tag',sv+(sv>250?-6:6),4.6,O,sv>250?'right':'left','top',13);}}
    if(si===4){tan(sv,R);A.seg(sv,-1.5,sv,18.5,mu,1,[3,4]);A.lab(hm(Dt(sv)),sv+(sv>250?-6:6),17.8,Bc,sv>250?'right':'left','top',13);}}});};
 
-/* ---------- Abschnitt 7: Federpendel mit s, v, a ---------- */
+/* ---------- Abschnitt 6: Federpendel mit s, v, a ---------- */
 W.feder=el=>{el.insertAdjacentHTML('beforeend',`<canvas class="cv-fe"></canvas><div class="row"><button class="btn sm" data-a="go">Start</button><button class="btn sec sm" data-a="slow">Zeitlupe</button><span class="small muted">Hier ist ${M('v')} die Geschwindigkeit.</span></div>`);
   const cv=$('canvas',el),A=4,om=TP/2;let run=false,slow=false,tm=0,last=null;
   const s=t=>A*S_(om*t),v=t=>A*om*C_(om*t),a=t=>-A*om*om*S_(om*t);
@@ -1947,7 +1959,7 @@ function resTable(fold){const row=([n,id])=>{const N=QZ[id].qs.length,b=S.best[i
   return PRG.map(g=>{const done=g.r.filter(([,id])=>S.best[id]!=null).length,head=`${g.t} <span class="muted small">(${done} von ${g.r.length} bearbeitet)</span>`;
     return fold&&g.f?`<details class="more"><summary><span class="plus"></span>${head}</summary>${tab(g)}</details>`:`<h4>${head}</h4>${g.n?`<p class="small muted">${g.n}</p>`:''}${tab(g)}`;}).join('');}
 function proto(){const esc=s=>String(s||'').replace(/[<>&]/g,'');return `<h2>Ergebnisprotokoll: Selbstlernkurs Kurvendiskussion trigonometrischer Funktionen</h2><p><strong>Name:</strong> ${esc(S.name)||'–'} &nbsp; <strong>Klasse:</strong> ${esc(S.kl)||'–'} &nbsp; <strong>Datum:</strong> ${new Date().toLocaleDateString('de-DE')}</p>${resTable()}${lpProto()}<h3>Selbsteinschätzung: Das kann ich …</h3><table>${CHK.map((c,i)=>`<tr><td>${S.chk[i]?'☑':'☐'}</td><td>… ${c}</td></tr>`).join('')}</table>`;}
-const SHEET_PDF='',HAND_TTF='HAND_TTF_B64',KT=['k1','k2','k3','k4','k5','k6','k7'];
+const SHEET_PDF='',HAND_TTF='HAND_TTF_B64',KT=['k1','k2','k3','k4','k5','k6'];
 async function saveFile(name,mk){let data;try{data=await mk();}catch(e){return 'fail';}
   try{if(window.claude&&window.claude.use){const d=await window.claude.use('downloads');if(d){await d.save({filename:name,data});return 'ok';}}}catch(e){return e&&e.code==='declined'?'declined':'fail';}
   try{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=name;document.body.appendChild(a);a.click();a.remove();return 'ok';}catch(e){return 'fail';}}
