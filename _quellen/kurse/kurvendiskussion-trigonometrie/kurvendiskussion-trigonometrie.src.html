@@ -1022,20 +1022,19 @@ const STV=(id,j)=>isU(id)&&stOf(id+'.'+j)&&typeof window!=='undefined'&&window.L
 const QSEC={};[1,2,3,4,5,6,7].forEach(n=>{QSEC['u'+n]=QSEC['u'+n+'w']=QSEC['k'+n]=String(n);});
 const TITEL=(id,j)=>{const Z=QZ[id],mt=qMeta(Z,j),o=qOff(id),t=Z.title.replace(/^(Weitere )?Übungen · /,'');
   return 'Abschnitt '+QSEC[id]+' · '+t+', Aufgabe '+(mt.u+o)+(mt.part>=0?' '+String.fromCharCode(97+mt.part)+')':'');};
-/* Kursbezogene Abzeichen (Entwurf 18.12.2026, Freigabe durch Stefan steht aus) und Kursverzierung „Kettenglieder“ */
+/* Kursbezogene Abzeichen (Motive von Stefan am 18.12.2026 ausgewählt) und Kursverzierung „Kettenglieder“ */
 const GRUPPE=id=>'';
 const KABZ=[
  {name:'Ketten­meister',bedingung:'Alle Basis- und Vertiefungs-Übungen der Abschnitte 3 und 4 gelöst, auch mit Tipp oder im zweiten Versuch.',
   pruefe:L=>{const g=L.uebungen.filter(x=>x.abschnitt==='3'||x.abschnitt==='4');return g.length>0&&g.every(x=>x.geloest);},
-  motiv:'<defs><clipPath id="kmc"><circle cx="45.02" cy="44.07" r="5"/></clipPath></defs><g fill="none" stroke-width="4.6"><rect x="26.46" y="48.25" width="31" height="17" rx="8.5" transform="rotate(-40 41.96 56.75)"/><rect x="42.54" y="34.75" width="31" height="17" rx="8.5" transform="rotate(-40 58.04 43.25)"/></g><g fill="none" clip-path="url(#kmc)"><g stroke="#f58a2e" stroke-width="9" stroke-opacity="1"><rect x="26.46" y="48.25" width="31" height="17" rx="8.5" transform="rotate(-40 41.96 56.75)"/></g><g stroke="#fff" stroke-width="4.6"><rect x="26.46" y="48.25" width="31" height="17" rx="8.5" transform="rotate(-40 41.96 56.75)"/></g></g>'},
+  motiv:"<path d=\"M51.0 43.0 L54.0 45.5 L53.3 47.9 L49.5 48.5 L48.4 50.1 L49.1 53.9 L47.1 55.3 L43.8 53.3 L41.9 53.8 L40.0 57.2 L37.5 57.0 L36.2 53.3 L34.5 52.5 L30.9 53.9 L29.1 52.1 L30.5 48.5 L29.7 46.8 L26.0 45.5 L25.8 43.0 L29.2 41.1 L29.7 39.2 L27.7 35.9 L29.1 33.9 L32.9 34.6 L34.5 33.5 L35.1 29.7 L37.5 29.0 L40.0 32.0 L41.9 32.2 L44.9 29.7 L47.1 30.7 L47.1 34.6 L48.4 35.9 L52.3 35.9 L53.3 38.1 L50.8 41.1 Z\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"40\" cy=\"43\" r=\"4.6\" fill=\"#f58a2e\" stroke=\"none\"/><path d=\"M68.3 61.0 L70.1 63.9 L68.8 65.9 L65.3 65.4 L63.8 66.3 L62.6 69.6 L60.2 69.8 L58.5 66.8 L56.8 66.1 L53.6 67.3 L51.9 65.5 L53.2 62.3 L52.7 60.6 L49.7 58.7 L50.0 56.3 L53.4 55.3 L54.4 53.9 L54.0 50.4 L56.1 49.2 L58.9 51.2 L60.7 51.0 L63.2 48.5 L65.4 49.4 L65.6 52.9 L66.9 54.2 L70.3 54.6 L71.1 56.9 L68.5 59.2 Z\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"60.5\" cy=\"59\" r=\"3.4\" fill=\"#f58a2e\" stroke=\"none\"/>"},
  {name:'Kurven­jäger',bedingung:'Alle Basis-Übungen der Abschnitte 5 und 6 auf Anhieb gelöst.',
   pruefe:L=>{const g=L.uebungen.filter(x=>(x.abschnitt==='5'||x.abschnitt==='6')&&x.stufe==='basis');return g.length>0&&g.every(x=>x.anhieb);},motiv:''},
- {name:'Schwin­gungs­profi',bedingung:'Alle Übungen in Abschnitt 7 gelöst, auch mit Tipp oder im zweiten Versuch.',
-  pruefe:L=>{const g=L.uebungen.filter(x=>x.abschnitt==='7');return g.length>0&&g.every(x=>x.geloest);},motiv:''}];
+ {name:'Follow the sun',bedingung:'Alle Übungen in Abschnitt 7 gelöst, auch mit Tipp oder im zweiten Versuch.',
+  pruefe:L=>{const g=L.uebungen.filter(x=>x.abschnitt==='7');return g.length>0&&g.every(x=>x.geloest);},motiv:"<circle cx=\"50\" cy=\"38\" r=\"7.5\" fill=\"#fff\" stroke=\"none\"/><path d=\"M60.5 38.0 L64.0 38.0\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M57.4 45.4 L59.9 47.9\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M50.0 48.5 L50.0 52.0\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M42.6 45.4 L40.1 47.9\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M39.5 38.0 L36.0 38.0\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M42.6 30.6 L40.1 28.1\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M50.0 27.5 L50.0 24.0\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M57.4 30.6 L59.9 28.1\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M26.0 69.0 L26.8 69.0 L27.6 68.9 L28.4 68.7 L29.2 68.5 L30.0 68.2 L30.8 67.9 L31.6 67.5 L32.4 67.0 L33.2 66.5 L34.0 66.0 L34.8 65.4 L35.6 64.9 L36.4 64.2 L37.2 63.6 L38.0 63.0 L38.8 62.4 L39.6 61.8 L40.4 61.1 L41.2 60.6 L42.0 60.0 L42.8 59.5 L43.6 59.0 L44.4 58.5 L45.2 58.1 L46.0 57.8 L46.8 57.5 L47.6 57.3 L48.4 57.1 L49.2 57.0 L50.0 57.0 L50.8 57.0 L51.6 57.1 L52.4 57.3 L53.2 57.5 L54.0 57.8 L54.8 58.1 L55.6 58.5 L56.4 59.0 L57.2 59.5 L58.0 60.0 L58.8 60.6 L59.6 61.1 L60.4 61.8 L61.2 62.4 L62.0 63.0 L62.8 63.6 L63.6 64.2 L64.4 64.9 L65.2 65.4 L66.0 66.0 L66.8 66.5 L67.6 67.0 L68.4 67.5 L69.2 67.9 L70.0 68.2 L70.8 68.5 L71.6 68.7 L72.4 68.9 L73.2 69.0 L74.0 69.0\" fill=\"none\" stroke-width=\"3.2\"/>"}];
 {let d='';for(let i=0;i<=60;i++){const x=27+i*47/60,y=49-16*Math.sin(i/60*TP);d+=(i?' L':'M')+x.toFixed(1)+' '+y.toFixed(1);}
  KABZ[1].motiv=`<path d="${d}" fill="none" stroke-width="4"/><circle cx="38.75" cy="33" r="4.8" fill="#fff" stroke="none"/><circle cx="62.25" cy="65" r="4.8" fill="#fff" stroke="none"/><circle cx="50.5" cy="49" r="3.8" fill="none" stroke-width="2.6"/>`;
- let sp='M38 26 L38 29';for(let i=0;i<8;i++)sp+=' L'+(38+(i%2?6:-6))+' '+(31+i*2.6).toFixed(1);sp+=' L38 52 L38 54';let wv='M45 59.5';for(let i=1;i<=60;i++)wv+=' L'+(45+i*.5).toFixed(1)+' '+(59.5-13*Math.sin(i*.5/27*TP)).toFixed(1);
- KABZ[2].motiv=`<g fill="none" stroke-linejoin="round"><path d="M29 25 H47" stroke-width="3.6"/><path d="${sp}" stroke-width="2.6"/><path d="${wv}" stroke-width="3"/></g><rect x="31" y="54" width="14" height="11" rx="2" fill="#fff" stroke="none"/>`;}
+}
 const VERZ={jeSeite:3,kachel:'<ellipse cx="-3.1" cy="0" rx="3.2" ry="1.8"/><ellipse cx="3.1" cy="0" rx="3.2" ry="1.8"/>'};
 const HEROSVG=()=>`<svg viewBox="0 0 300 222" role="img" aria-label="Tageslänge in Weiden im Lauf des Jahres: im März steile Tangente, im Dezember waagrechte Tangente" style="font-family:Poppins,system-ui,sans-serif;font-size:10.5px"><defs><linearGradient id="hday" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd76a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd76a" stop-opacity=".08"/></linearGradient><radialGradient id="hsun" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#fff6c2"/><stop offset=".55" stop-color="#ffc94a"/><stop offset="1" stop-color="#f39a1e"/></radialGradient></defs>
 <rect x="0" y="0" width="300" height="222" rx="16" fill="#fff"/>
@@ -1429,7 +1428,7 @@ function panel(c,o){const{px,py,pw,ph,xr,yr}=o,X=x=>px+(x-xr[0])/(xr[1]-xr[0])*p
   if(o.mt){c.strokeStyle=ax;c.lineWidth=1;c.beginPath();for(let k=Math.ceil(xr[0]/xt);k*xt<=xr[1];k++){if(!k)continue;const p=Math.round(X(k*xt))+.5;if(p>px+pw-10)continue;c.moveTo(p,oy-3);c.lineTo(p,oy+3);}for(let k=Math.ceil(yr[0]/yt);k*yt<=yr[1]+1e-9;k++){if(!k)continue;const p=Math.round(Y(k*yt))+.5;if(p<py+10)continue;c.moveTo(ox-3,p);c.lineTo(ox+3,p);}c.stroke();}
   const LZ=o.lz||14;
   if(o.xlab!==false){(o.xticks||[[P/2,'π/2'],[P,'π'],[1.5*P,'3π/2'],[TP,'2π']]).forEach(([v,t])=>{const p=X(v);if(p<px+8||p>px+pw-10)return;c.strokeStyle=ax;c.beginPath();c.moveTo(p,oy-3);c.lineTo(p,oy+3);c.stroke();mtx(c,t,p,oy+5,{al:'center',bl:'top',col:ax,halo:bg,hw:3,size:LZ-1});});}
-  (o.xticks2||[]).forEach(([v,t])=>{const p=X(v);c.strokeStyle=tk('--c2');c.lineWidth=1.4;c.beginPath();c.moveTo(p,oy-5);c.lineTo(p,oy+1);c.stroke();mtx(c,t,p,oy-7,{al:'center',bl:'bottom',col:tk('--c2'),halo:bg,hw:3,size:LZ-1});});
+  (o.xticks2||[]).forEach(([v,t])=>{const p=X(v);c.strokeStyle=tk('--c2');c.lineWidth=1.4;c.beginPath();c.moveTo(p,oy-5);c.lineTo(p,oy+1);c.stroke();mtx(c,t,p,oy-7,{al:'center',bl:'bottom',col:tk('--c2'),halo:bg,hw:3,size:LZ+1});});
   (o.yticks||[]).forEach(([v,t])=>{const p=Y(v);c.strokeStyle=ax;c.beginPath();c.moveTo(ox-3,p);c.lineTo(ox+3,p);c.stroke();mtx(c,t,ox-6,p,{al:'right',bl:'middle',col:ax,halo:bg,hw:3,size:LZ-1});});
   if(o.yn)mtx(c,o.yn,ox+7,py+2,{al:'left',bl:'top',col:o.yncol||ax,halo:bg,hw:3,size:LZ});
   if(o.xn!==false)mtx(c,o.xn||'x',px+pw-4,o.xticks2?oy+6:oy-6,{al:'right',bl:o.xticks2?'top':'bottom',col:ax,halo:bg,hw:3,size:LZ});
@@ -1470,7 +1469,7 @@ W.plotter=el=>{const FN=[{f:S_,d:C_,n:'sin',dn:'cos(x)',dl:'cos(x)'},{f:C_,d:x=>
      {t:`Jetzt fährt die Tangente die ganze Kurve ab. Unten entsteht Punkt für Punkt der Graph der Steigungen.`,anim:4},
      {t:`Die Spur unten ist genau der Graph von ${M(F.dn)}: ${M("f'(x) = "+AB(F.dn))}. Verschiebe ${M('x_0')} mit dem Regler und vergleiche.`,pi:`${M('('+n+'(x))′ = '+F.dn)}`,sl:1}];},
    draw:({c,w,h},vi,si,tt,sv)=>{const F=FN[vi],xr=[-.45,TP+.45],yr=[-1.45,1.45],gap=22,xs_=xr[1]-xr[0],ys_=yr[1]-yr[0],u=Math.min((w-16)/xs_,(h-12-gap)/(2*ys_)),pw=u*xs_,ph=u*ys_,px=(w-pw)/2,py=(h-gap-2*ph)/2,O=tk('--c2'),R=tk('--red'),B=tk('--c1');
-    const XT=[1,2,3,4,5,6].map(k=>[k,String(k)]),X2=[[P,'π'],[TP,'2π']],YT=[[1,'1'],[-1,'−1']];
+    const XT=[1,2,3,4,5,6].map(k=>[k,String(k)]),X2=[[P/2,'π/2'],[P,'π'],[1.5*P,'3π/2'],[TP,'2π']],YT=[[1,'1'],[-1,'−1']];
     const A=panel(c,{px,py,pw,ph,xr,yr,xt:.5,yt:.5,mt:1,xticks:XT,xticks2:X2,yticks:YT,yn:'y',xn:'x'}),Bp=panel(c,{px,py:py+ph+gap,pw,ph,xr,yr,xt:.5,yt:.5,mt:1,xticks:XT,xticks2:X2,yticks:YT,yn:'m',yncol:O,xn:'x'});
     A.curve(F.f,B,2.8);A.lab(F.n+'(x)',vi?P:1.1,vi?.85:-.85,B,'center','middle');
     const step=si<5?si:null,xs=step!=null?PTS.slice(0,step+1):[],x0=step!=null?PTS[step]:si===5?tt*TP:sv;
@@ -1478,7 +1477,8 @@ W.plotter=el=>{const FN=[{f:S_,d:C_,n:'sin',dn:'cos(x)',dl:'cos(x)'},{f:C_,d:x=>
     if(si===6)Bp.curve(F.d,tk('--ink'),1.3,[5,4]);
     xs.forEach(x=>Bp.dot(x,F.d(x),O));
     const tan=(x,strong)=>{const m=F.d(x),y=F.f(x),L=1.2;A.seg(x-L,y-m*L,x+L,y+m*L,R,strong?2.4:1.5);A.dot(x,y,R,4.5);
-      if(strong&&Math.abs(m)>.05&&si<5){A.seg(x,y,x+1,y,O,2.2);A.seg(x+1,y,x+1,y+m,O,2.2);A.lab('1',x+.5,y-(m>0?.04:-.04),O,'center',m>0?'top':'bottom',13);A.lab(mval(m),x+1.08,y+m/2,O,'left','middle',13);}};
+      if(strong&&Math.abs(m)>.05&&si<5&&x>5){A.seg(x-1,y-m,x,y-m,O,2.2);A.seg(x,y-m,x,y,O,2.2);A.lab('1',x-.5,y-m-(m>0?.04:-.04),O,'center',m>0?'top':'bottom',13);A.lab(mval(m),x+.08,y-m/2,O,'left','middle',13);}
+      else if(strong&&Math.abs(m)>.05&&si<5){A.seg(x,y,x+1,y,O,2.2);A.seg(x+1,y,x+1,y+m,O,2.2);A.lab('1',x+.5,y-(m>0?.04:-.04),O,'center',m>0?'top':'bottom',13);A.lab(mval(m),x+1.08,y+m/2,O,'left','middle',13);}};
     xs.forEach(x=>tan(x,x===x0));if(step==null){tan(x0,true);Bp.dot(x0,F.d(x0),O,6);}
     Bp.seg(x0,yr[0],x0,yr[1],tk('--muted'),1,[3,4]);
     if(si===6){Bp.lab(F.dl,TP+.4,-1.3,tk('--ink'),'right','bottom');const m=F.d(x0);Bp.lab('m ≈ '+de(m),x0+(x0>5?-.15:.15),m+(m>1.1?-.3:.12),O,x0>5?'right':'left','bottom');}}});};
