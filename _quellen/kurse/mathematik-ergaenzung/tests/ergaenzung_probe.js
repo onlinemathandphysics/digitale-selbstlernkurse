@@ -1,7 +1,7 @@
 // Kurs Mathematik Ergänzung: mathematische Probe der hinterlegten Lösungen (Playwright).
 // Aufruf: node ergaenzung_probe.js <mathematik-ergaenzung.html>
 // Prüft: Nullstellen erfüllen die Gleichung und ihre Anzahl passt zur Diskriminante; Schnittpunkte liegen auf beiden Graphen
-// und es gibt keine weiteren; gezeichneter Graph = hinterlegte Funktion; bei Versionen auch Scheitelpunkt, Umformung und Punkte. Läuft über alle fünf Versionen.
+// und es gibt keine weiteren; gezeichneter Graph = hinterlegte Funktion; bei Versionen auch Scheitelpunkt, Umformung und Punkte; Aufgaben mit eigener Probe (chk). Läuft über alle fünf Versionen.
 // Erwartete Ausgabe: Anzahl geprüfter Aufgaben und „ok“.
 let pw;try{pw=require('playwright');}catch(e){pw=require('/opt/npm-tools/node_modules/playwright');}const {chromium,devices}=pw;
 const DATEI=process.argv[2];if(!DATEI){console.log('Aufruf: node '+require('path').basename(__filename)+' <mathematik-ergaenzung.html>'+(typeof EXTRA!=='undefined'?EXTRA:''));process.exit(1);}
@@ -18,6 +18,7 @@ const r=await p.evaluate(()=>{const out=[];let n=0;for(let VV=1;VV<=5;VV++){S.ve
    let cnt=0,prev=null;for(let x=-20;x<=20;x+=.001){const d=q.f1(x)-q.f2(x);if(Math.abs(d)<1e-9)continue;/* Rundungsrauschen an Berührpunkten ignorieren */if(prev!==null&&Math.sign(d)!==Math.sign(prev)&&d!==0)cnt++;prev=d;}
    if(cnt>q.A.length)out.push('pts weitere '+k+' '+cnt);}
  if(q.t==='term'&&q.g&&q.fn){n++;const f=q.g.fns[0].f;[-2,-1,0,1,2,3].forEach(x=>{if(Math.abs(f(x)-q.fn(x))>1e-9)out.push('graph≠fn '+k);});}
+ if(q.chk){n++;if(!q.chk())out.push('chk '+k+' V'+VV);}/* eigene Probe der Vorlage (Abschnitt 7: Punktprobe, Scheitel, gemeinsame Punkte) */
  if(q.t==='sketch'){n++;}
  if(q.t==='match'){n++;}
 });}S.ver={};return [n,out];});

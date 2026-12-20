@@ -14,7 +14,7 @@ const r=await p.evaluate(ansSrc=>{const ANS=eval('('+ansSrc+')');const out=[];co
   if(q.t==='term'){if(VV>1&&q.ans)need.push(q.ans.replace(/\^2/g,'²'));else if(ANS[id]&&ANS[id][+j])need.push(ANS[id][+j].replace(/\^2/g,'²'));else need.push('(fehlt)');if(q.sv)need.push(de2(q.sv[0]),de2(q.sv[1]));}
   else if(q.t==='sol')need.push(q.A.length?q.A.map(v=>frac(v,'-')).join('; '):'keine');
   else if(q.t==='pts')need.push(q.A.length?q.A.map(a=>'('+de2(a[0])+'|'+de2(a[1])+')').join('; '):'keine');
-  else if(q.t==='iv')need.push(q.L);
+  else if(q.t==='iv')need.push(q.ug?q.uans:q.L);
   else if(q.t==='mat')q.rows.forEach(r=>r.c.forEach((c,ci)=>{if(c===null)need.push(String(r.a[ci]).replace('.',','));}));
   else if(q.f)q.f.forEach(f=>need.push(typeof f.a==='number'?de2(f.a):String(f.a)));
   const s=need.join(' ').replace(/<[^>]+>/g,'').replace(/−/g,'-').replace(/\u0002/g,'/').replace(/[\u0000-\u001f]/g,'')/* Bruchmarken aus frac(): Zähler \u0001…\u0002 Nenner \u0003, eingegeben als a/b */.replace(/\s/g,'').replace(/\./g,',');/* Leerzeichen egal; intern gespeicherte Dezimalpunkte gibt man als Komma ein */const miss=[...new Set([...s].filter(c=>!chars.has(c)))];
