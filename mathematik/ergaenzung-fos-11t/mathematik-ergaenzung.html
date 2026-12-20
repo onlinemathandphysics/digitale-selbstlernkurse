@@ -361,17 +361,39 @@ table.tbl td .cv-nl{display:block;width:100%;min-width:150px}
 /* Bildschirmtastatur */
 .kbt{display:inline-grid;place-items:center;padding:6px 9px}.kbt svg{display:block}
 .kbt.on{border-color:var(--accent,#0e7490);color:var(--accent,#0e7490)}
-.kbd{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;max-width:420px;margin:10px 0 4px;padding:8px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+.kbd{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:100%;max-width:400px;margin:10px 0 4px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .kbd[hidden]{display:none}
-.kk{font:17px KaTeX_Main,serif;height:40px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;padding:0}
-.kk.kd{font-weight:600}
-.kk:active{transform:translateY(1px);background:var(--soft)}
-.kk sup{font-size:.7em}
-.kk i{font-family:KaTeX_Math,serif}
-.kbd{grid-template-columns:repeat(3,minmax(0,1fr)) 6px repeat(3,minmax(0,1fr))}
-.kbd>:nth-child(6n+4){grid-column:5}
-.kk.kw{font-family:inherit;font-size:13px;white-space:nowrap;padding-left:2px;padding-right:2px}
+/* Tasten wie im Gonio-Kurs (Stefan, 20.12.2026): Knöpfe des Designs, sechs gleich breite Spalten, Formelschrift */
+.kbd .kk{padding:0;height:42px;min-width:0;font:1.12em KaTeX_Main,"Times New Roman",serif;font-weight:400;display:grid;place-items:center;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.kbd .kvk,.kbd .kk i{font-family:KaTeX_Math,"Times New Roman",serif;font-style:italic}
+.kbd .kop{color:var(--ink2)}
+.kbd .kk sup{font-size:.7em}
+.kbd .kk.kw{font-family:system-ui,sans-serif;font-size:13px;white-space:nowrap}
+/* Bruchsymbol als eigener Block, sonst sitzt es auf der Grundlinie und hängt nach unten */
+.kbd .kfr{display:flex}
+@media (max-width:640px){.kbd{max-width:none}.kbd .kk{height:46px}}
 .kgap{display:block}
+/* Formelfeld bei eingeblendeter Tastatur (20.12.2026, wie im Gonio-Kurs): sieht aus wie das Eingabefeld, Brüche gestapelt */
+.mbx{display:inline-flex;align-items:center;flex-wrap:nowrap;white-space:nowrap;overflow-x:auto;overflow-y:hidden;min-height:2.7em;width:6.5em;max-width:100%;padding:2px 10px;box-sizing:border-box;
+  font:1.05em/1.2 KaTeX_Main,"Times New Roman",serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:8px;cursor:text;outline:none;vertical-align:middle}
+.mbx.wide{width:min(19em,70vw)}.mbx.mid{width:10em}.fld.grow .mbx{flex:1;min-width:0;width:auto}
+.mbx.mi{width:3.4em;padding:2px 4px;justify-content:center}
+.mbx.act{border-color:var(--blue);box-shadow:0 0 0 3px rgba(42,111,219,.15)}.mbx.dis{opacity:.6;cursor:default}
+.mbx .mkv{font-family:KaTeX_Math,"Times New Roman",serif;font-style:italic}
+.mbx .mko{margin:0 .18em}.mbx .ksc{margin:0 .45em 0 0}.mbx .mkw{font-family:inherit;font-family:system-ui,sans-serif;font-size:.86em;margin:0 .25em}
+.mbx sup{font-size:.7em;vertical-align:.55em;line-height:0}
+.mbx .kf{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;margin:0 .1em;font-size:.88em;line-height:1.15}
+.mbx .kfn,.mbx .kfd{display:block;text-align:center;padding:0 .2em;min-width:.8em}.mbx .kfb{display:block;border-top:1.3px solid currentColor;margin:1px 0}
+.mbx .kslot{min-height:1.1em;min-width:.9em;border:1px dashed #9aa3b8;border-radius:2px}
+.mbx .kcur{display:inline-block;width:0;height:1.15em;border-left:1.6px solid var(--blue);margin:0 -.8px;vertical-align:-.2em;animation:kblink 1.05s steps(1) infinite}
+@keyframes kblink{50%{opacity:0}}
+.kfr{display:inline-flex;flex-direction:column;align-items:center;gap:2px}.kfr i{display:block;width:11px;height:9px;border:1.4px solid currentColor;border-radius:1px}.kfr b{display:block;width:17px;border-top:1.6px solid currentColor}
+:root[data-design=heft] .mbx{border:0;border-bottom:2px solid rgba(36,87,181,.55);border-radius:0;background:transparent;padding:2px 4px}
+:root[data-design=heft] .mbx.act{border-bottom-color:var(--pen);background:rgba(255,255,255,.6);box-shadow:none}
+:root[data-design=heft] .mbx .kcur{border-left-color:var(--pen)}
+:root[data-design=clean] .mbx{border:1.5px solid #d2e3e6;border-radius:12px}
+:root[data-design=clean] .mbx.act{border-color:#0e7490;box-shadow:0 0 0 3px rgba(14,116,144,.14)}
+:root[data-design=clean] .mbx .kcur{border-left-color:#0e7490}
 /* Schrittnummern in Aufgaben (Skizze, Scheitelpunkt) im Stil der Abschnittsnummern */
 .skn{position:relative;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--orange),#ffb15c);color:#fff;font-size:14px;font-weight:800}
 :root[data-design=clean] .skn{border-radius:9px;background:linear-gradient(135deg,var(--vio),var(--coral));box-shadow:0 4px 10px rgba(14,116,144,.22);font-weight:600}
@@ -446,6 +468,13 @@ ul.tips ul{margin:4px 0 0;padding-left:18px}
 @media (max-width:400px){.steps .matbig:has(.gs){font-size:.78rem}.gs .go{font-size:.76em;letter-spacing:-.05em}.steps .gs .gc{padding:3px 1px}.steps .gs .gr{padding-left:3px}}
 
 .rom{font-family:KaTeX_Main,'Times New Roman',serif;white-space:nowrap}
+/* Abschnitt 7: Schar-Labor (Regler für k, Beobachtungen übereinander, damit nichts springt) */
+.slab .slseg{flex-wrap:wrap;gap:4px;align-self:flex-start;max-width:100%}
+.slab .slseg button{padding:6px 10px}
+.slrow{display:flex;align-items:center;gap:14px;width:100%;max-width:520px;align-self:center}
+.slk{display:inline-grid;flex:none}.slk>*{grid-area:1/1;white-space:nowrap}.slkw{visibility:hidden}
+.slf{min-height:1.9em;text-align:center}
+.slo{display:grid}.slo>*{grid-area:1/1;margin:0 auto}
 </style>
 <style id="sbfix">/* Seitenleiste: fest am Rand, eigener Scrollbereich. Der Lernpfad scrollt weiter als ganze Seite
    (damit Safari die Adressleiste verkleinert und ein Tipp auf die Statusleiste nach oben springt).
@@ -1075,7 +1104,7 @@ ul.tips ul{margin:4px 0 0;padding-left:18px}
 var dz=null;try{dz=localStorage.getItem('gonio-design');}catch(e){}if(dz!=='classic'&&dz!=='heft')dz='clean';if(dz!=='classic')document.documentElement.dataset.design=dz;</script>
 <div class="app" id="app">
   <aside>
-    <div class="brand"><div class="brand-logo"><svg viewBox="0 0 42 42" width="42" height="42" aria-label="Parabel"><path d="M13.3 26Q21 42.4 28.7 26Z" fill="currentColor" opacity=".38"/><path d="M5 26H37" stroke="currentColor" stroke-width="1.4" opacity=".55" stroke-linecap="round"/><path d="M8 9Q21 61.5 34 9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><circle cx="13.3" cy="26" r="2.3" fill="currentColor"/><circle cx="28.7" cy="26" r="2.3" fill="currentColor"/></svg></div><div><h1>Mathematik Ergänzung</h1><small>Selbstlernkurs · FOS 11T</small><small class="stand">Stand: 17.12.2026, 16:48 Uhr</small></div></div>
+    <div class="brand"><div class="brand-logo"><svg viewBox="0 0 42 42" width="42" height="42" aria-label="Parabel"><path d="M13.3 26Q21 42.4 28.7 26Z" fill="currentColor" opacity=".38"/><path d="M5 26H37" stroke="currentColor" stroke-width="1.4" opacity=".55" stroke-linecap="round"/><path d="M8 9Q21 61.5 34 9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><circle cx="13.3" cy="26" r="2.3" fill="currentColor"/><circle cx="28.7" cy="26" r="2.3" fill="currentColor"/></svg></div><div><h1>Mathematik Ergänzung</h1><small>Selbstlernkurs · FOS 11T</small><small class="stand">Stand: 20.12.2026, 22:22 Uhr</small></div></div>
     <div class="progress"><div class="progress-bar"><span id="pbar"></span></div><small id="ptxt"></small><div class="side-btns"><button id="sb-save"><span class="ico">💾</span> Speichern</button><button id="sb-load"><span class="ico">📂</span> Laden</button><button id="sb-proto"><span class="ico">📄</span> Protokoll</button><button id="sb-reset"><span class="ico">🗑️</span> Zurücksetzen</button></div><a class="sb-imp" href="../../impressum.html" target="_blank" rel="noopener">Impressum und Datenschutz</a></div>
     <div class="dsw" role="group" aria-label="Design der Seite"><span class="dsw-l">Design</span><div class="dsw-b"><button data-design="classic">Classic</button><button data-design="heft">Heft</button><button data-design="clean">Clean</button></div></div>
     <nav id="nav" class="einzeilig" aria-label="Abschnitte"></nav>
@@ -1404,8 +1433,11 @@ const cft=(c,t,x,y)=>mtx(c,t,x,y,{al:c.textAlign,bl:c.textBaseline,col:c.fillSty
 /* ===== ui1.js ===== */
 /* ================= Oberfläche: Grundlagen ================= */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const KEY='selbstlernkurs-mathe-ergaenzung-v1',fresh=()=>({v:1,cur:0,q:{},best:{},chk:{},name:'',kl:''});let S=fresh();
-try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.q)S=Object.assign(S,s);}catch(e){}
+const KEY='selbstlernkurs-mathe-ergaenzung-v1',fresh=()=>({v:1,lay:2,cur:0,q:{},best:{},chk:{},name:'',kl:''});let S=fresh();
+/* Stand vor dem 20.12.2026 (ohne lay): Abschnitt 7 mit zwei Seiten wurde vor der bisherigen Seite 7.1 (Index 13) eingefügt, die Checkliste hat nach Zeile 10 eine neue Zeile.
+   Seitenindex (fixCur, sobald die Seiten feststehen) und Häkchen einmalig umrechnen; Antworten, Kurztests, Versionen und Abzeichen hängen an den Aufgaben-IDs und bleiben, wie sie sind. */
+const migLay=s=>{if(!s||s.lay>=2)return s;s.migCur=1;if(s.chk&&typeof s.chk==='object'){const c={};for(const k in s.chk)c[+k>=10?+k+1:+k]=s.chk[k];s.chk=c;}s.lay=2;return s;};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.q)S=Object.assign(S,migLay(s));}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
 let draws=[],stops=[];const FIG={};
 const DESIGNS=['classic','heft','clean'];
@@ -1552,26 +1584,99 @@ const SKH=`<div class="skwrap"><canvas class="cv-sk" data-sk></canvas><div class
 /* Touch-Geräte: Handy-Tastatur unterdrücken, die eigene Tastatur geht beim Antippen eines Feldes auf. Ein-/Ausblenden gilt nur für die jeweilige Aufgabe. */
 const TOUCH=!!((window.matchMedia&&matchMedia('(pointer: coarse)').matches)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent)));
 const KBT='<button class="btn sec sm kbt" data-kbt type="button" title="Tastatur ein- oder ausblenden" aria-label="Tastatur ein- oder ausblenden"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 12.5h.01M10 12.5h.01M14 12.5h.01M18 12.5h.01M8 16h8"/></svg></button>';
-function kbd(q,n){const t=q.t,L=['7','8','9','4','5','6','1','2','3','0',',','/'];
+function kbd(q,n){const t=q.ug?'ug':q.t,L=['7','8','9','4','5','6','1','2','3','0',',','/'];
   const R={term:['+','−','⌫','(',')','←','x','^2','→'],sol:['+','−','⌫','(',')','←','^2',';','→','keine'],pts:['+','−','⌫','(',')','←','|',';','→','keine'],
-    iv:['[',']','⌫',';','−','←','∞','∪','→','ℝ','ℝ\\{ }','{ }'],mat:['−','','⌫','','','←','','','→'],par:['+','−','⌫','(',')','←','t','','→']}[t]||['+','−','⌫','(',')','←','','','→'];
+    iv:['[',']','⌫',';','−','←','∞','∪','→','ℝ','ℝ\\{ }','{ }'],mat:['−','','⌫','','','←','','','→'],par:['+','−','⌫','(',')','←',q.v||'t','','→'],ug:['<','>','⌫','≤','≥','←',q.ug||'k','−','→','oder','','']}[t]||['+','−','⌫','(',')','←','','','→'];
   const r=R.slice();if(n>1){while(r.length<9)r.push('');r.push('⇥');}
-  const cell=x=>x?`<button type="button" class="kk${/^\d$/.test(x)?' kd':''}${x==='keine'||x.length>3?' kw':''}" data-kk="${x}" aria-label="${x==='⇥'?'nächstes Feld':x==='⌫'?'löschen':x==='←'?'Cursor nach links':x==='→'?'Cursor nach rechts':x==='^2'?'hoch 2':x}">${x==='^2'?'□<sup>2</sup>':x==='x'?'<i>x</i>':x==='t'?'<i>t</i>':x==='⇥'?'⇥':x==='ℝ\\{ }'?'ℝ\\{&nbsp;}':x}</button>`:'<span class="kgap"></span>';
+  const cell=x=>x?`<button type="button" class="btn sec kk${/^[0-9,;]$/.test(x)?'':' kop'}${/^[xkt]$/.test(x)?' kvk':''}${x==='keine'||x.length>3?' kw':''}" data-kk="${x}" aria-label="${x==='⇥'?'nächstes Feld':x==='/'?'Bruch':x==='⌫'?'löschen':x==='←'?'Cursor nach links':x==='→'?'Cursor nach rechts':x==='^2'?'hoch 2':x}"><span>${x==='^2'?'□<sup>2</sup>':x==='x'?'<i>x</i>':x==='t'||x==='k'?'<i>'+x+'</i>':x==='⇥'?'⇥':x==='⌫'?'<span aria-hidden="true">⌫&#xFE0E;</span>':x==='/'?'<span class="kfr" aria-hidden="true"><i></i><b></b><i></i></span>':x==='ℝ\\{ }'?'ℝ\\{&nbsp;}':x}</span></button>`:'<span class="kgap"></span>';
   let h='';for(let k=0;k<4;k++){h+=L.slice(3*k,3*k+3).map(cell).join('')+(r.slice(3*k,3*k+3).concat(['','','']).slice(0,3)).map(cell).join('');}
   return `<div class="kbd" data-kbd hidden>${h}</div>`;}
 function applyKB(root){$$('.q',root||document).forEach(el=>{const kb=$('.kbd',el);if(!kb)return;const st=S.q[el.dataset.k]||{},done=!!st.ok||st.t>=2,vis=el._kb===true&&!done;kb.hidden=!vis;
   const none=el._kb===true||(TOUCH&&el._kb!==false);$$('input',el).forEach(i=>{if(none)i.setAttribute('inputmode','none');else i.removeAttribute('inputmode');if(!i.disabled)i.readOnly=TOUCH&&none;});
   const ks=$('.keys',el);if(ks)ks.hidden=vis||done;
+  if(vis)fOn(el);else fOff(el);
   const b=$('[data-kbt]',el);if(b){b.setAttribute('aria-pressed',vis?'true':'false');b.classList.toggle('on',vis);b.hidden=done;}});}
-function kbPress(btn){const el=btn.closest('.q');const ins=$$('input',el).filter(i=>!i.disabled);if(!ins.length)return;let inp=el._li&&ins.includes(el._li)?el._li:(ins.find(i=>!i.value)||ins[0]);
+function kbPress(btn){const el=btn.closest('.q');if(el._fs){fKey(el,btn.dataset.kk);return;}const ins=$$('input',el).filter(i=>!i.disabled);if(!ins.length)return;let inp=el._li&&ins.includes(el._li)?el._li:(ins.find(i=>!i.value)||ins[0]);
   const k=btn.dataset.kk,v=inp.value,s=inp.selectionStart??v.length,e=inp.selectionEnd??s;const set=(val,p)=>{inp.value=val;inp.focus();try{inp.setSelectionRange(p,p);}catch(_){}el._li=inp;};
   if(k==='⌫'){if(s===e&&s>0)set(v.slice(0,s-1)+v.slice(e),s-1);else set(v.slice(0,s)+v.slice(e),s);return;}
   if(k==='←'){set(v,Math.max(0,s-1));return;}if(k==='→'){set(v,Math.min(v.length,e+1));return;}
   if(k==='⇥'){const i=ins.indexOf(inp),nx=ins[(i+1)%ins.length];nx.focus();try{nx.setSelectionRange(nx.value.length,nx.value.length);}catch(_){}el._li=nx;return;}
   if(k==='keine'){set('keine',5);return;}
   if(k==='ℝ\\{ }'){set(v.slice(0,s)+'ℝ\\{}'+v.slice(e),s+3);return;}if(k==='{ }'){set(v.slice(0,s)+'{}'+v.slice(e),s+1);return;}if(k==='∪'){set(v.slice(0,s)+' ∪ '+v.slice(e),s+3);return;}
-  const t=k==='−'?'-':k===';'?'; ':k==='^2'?'²':k;set(v.slice(0,s)+t+v.slice(e),s+t.length);}
+  const t=k==='−'?'-':k===';'?'; ':k==='^2'?'²':k==='oder'?' oder ':k;set(v.slice(0,s)+t+v.slice(e),s+t.length);}
 document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('.q input')){const el=e.target.closest('.q');el._li=e.target;if(TOUCH&&el._kb===undefined&&$('.kbd',el)){el._kb=true;applyKB(el.parentNode);}}});
+/* ---------- Formelfeld bei eingeblendeter Bildschirmtastatur (Brüche gestapelt; Stefan, 20.12.2026, nach dem Vorbild des Gonio-Kurses) ----------
+   Solange die Tastatur einer Aufgabe offen ist, zeigt jedes Eingabefeld der Aufgabe seine Eingabe im Formelsatz, Brüche stehen gestapelt.
+   Die Taste „Bruch“ macht aus der Zahl (oder dem Term in Klammern) vor dem Cursor den Zähler; ← und → wandern durch Zähler und Nenner.
+   Ins verborgene Textfeld wird die Kurzschreibweise geschrieben (z. B. -3/4, (x+1)/2), die die Prüfung versteht. */
+const fList=(p,r)=>({it:[],p:p||null,r:r||null});
+const fAtom=c=>/^[0-9,xkt²³]$/.test(c);
+/* Kurzschreibweise -> Baum aus Zeichen und Brüchen */
+function fParse(s){s=String(s||'').replace(/\^2/g,'²').replace(/\^3/g,'³').replace(/[-–]/g,'−').replace(/\./g,',');const tk=[];
+  for(let i=0;i<s.length;i++){if(/\s/.test(s[i]))continue;const w=s.slice(i).match(/^(keine|oder)/i);if(w){tk.push(w[1].toLowerCase());i+=w[1].length-1;continue;}tk.push(s[i]);}
+  const grp=(a,i0)=>{const out=[];let i=i0;for(;i<a.length;i++){const c=a[i];if(c==='('){const r=grp(a,i+1);out.push({t:'g',it:r.out});i=r.i;}else if(c===')')return {out,i};else out.push({t:'c',v:c});}return {out,i};};
+  const fr=a=>{a=a.map(n=>n.t==='g'?{t:'g',it:fr(n.it)}:n);const o=[];for(let i=0;i<a.length;i++){const n=a[i];
+      if(n.t==='c'&&n.v==='/'){let num=[];const pv=o[o.length-1];if(pv&&pv.t==='g'){o.pop();num=pv.it;}else{while(o.length&&o[o.length-1].t==='c'&&fAtom(o[o.length-1].v))num.unshift(o.pop());}
+        let den=[];const nx=a[i+1];if(nx&&nx.t==='g'){den=nx.it;i++;}else{while(a[i+1]&&a[i+1].t==='c'&&/^[0-9,]$/.test(a[i+1].v))den.push(a[++i]);if(!den.length&&a[i+1]&&a[i+1].t==='c'&&fAtom(a[i+1].v))den.push(a[++i]);}
+        o.push({t:'f',n:num,d:den});}else o.push(n);}return o;};
+  const flat=a=>a.flatMap(n=>n.t==='g'?[{t:'c',v:'('},...flat(n.it),{t:'c',v:')'}]:n.t==='f'?[{t:'f',n:flat(n.n),d:flat(n.d)}]:[n]);
+  const mk=(a,p,r)=>{const L=fList(p,r);a.forEach(n=>{if(n.t==='f'){const f={t:'f',p:L};f.n=mk(n.n,f,'n');f.d=mk(n.d,f,'d');L.it.push(f);}else L.it.push({t:'c',v:n.v});});return L;};
+  return mk(flat(fr(grp(tk,0).out)));}
+/* Baum -> Kurzschreibweise; Zähler und Nenner nur in Klammern, wenn nötig */
+function fSer(L){return L.it.map(n=>{if(n.t==='c')return n.v==='−'?'-':n.v==='oder'?' oder ':n.v;const a=fSer(n.n),b=fSer(n.d);
+  return (/^[0-9,]+$|^[0-9,]*[xkt]$/.test(a)?a:'('+a+')')+'/'+(/^[0-9,]+$/.test(b)?b:'('+b+')');}).join('');}
+function fRender(st,inp){const box=st.box.get(inp),m=st.m.get(inp),act=inp===st.tgt;box.textContent='';
+  const lst=(L,el)=>{const c=st.cur;for(let i=0;i<=L.it.length;i++){if(act&&c.L===L&&c.i===i){const k=document.createElement('span');k.className='kcur';el.appendChild(k);}
+      if(i===L.it.length)break;const n=L.it[i];
+      if(n.t==='c'){const s=document.createElement('span'),v=n.v;s.className='kch '+(/^[0-9,]$/.test(v)?'mkd':/^[xkt]$/.test(v)?'mkv':/^(keine|oder)$/.test(v)?'mkw':/^[+−·<>≤≥=∪|]$/.test(v)?'mko':v===';'?'ksc':'mkb');
+        if(v==='²'||v==='³')s.innerHTML='<sup>'+(v==='²'?2:3)+'</sup>';else s.textContent=v;s._L=L;s._i=i;el.appendChild(s);}
+      else{const f=document.createElement('span');f.className='kf';const a=document.createElement('span');a.className='kfn';const b=document.createElement('span');b.className='kfb';const d=document.createElement('span');d.className='kfd';
+        a._L=n.n;d._L=n.d;lst(n.n,a);lst(n.d,d);f.append(a,b,d);el.appendChild(f);}}
+    if(!L.it.length&&L.p)el.classList.add('kslot');else el.classList.remove('kslot');};
+  lst(m,box);box.classList.toggle('act',act);box.classList.toggle('dis',inp.disabled);}
+const fSync=(st,inp)=>{inp.value=fSer(st.m.get(inp));};
+function fKey(el,key){const st=el._fs;if(!st)return;const ins=[...st.m.keys()].filter(i=>!i.disabled);if(!ins.length)return;if(!ins.includes(st.tgt)){st.tgt=ins[0];const M0=st.m.get(st.tgt);st.cur={L:M0,i:M0.it.length};}
+  const inp=st.tgt;let c=st.cur,L=c.L;const ins1=v=>{L.it.splice(c.i,0,{t:'c',v});c.i++;};
+  if(key==='/'||key==='frac'){let num=[];const pr=L.it[c.i-1];
+    if(pr&&pr.t==='c'&&pr.v===')'){/* (…) vor dem Cursor wird zum Zähler, ohne Klammern */let d=0,j=c.i-1;for(;j>=0;j--){const n=L.it[j];if(n.t==='c'&&n.v===')')d++;else if(n.t==='c'&&n.v==='('&&!--d)break;}
+      if(j>=0){num=L.it.slice(j+1,c.i-1);L.it.splice(j,c.i-j);c.i=j;}}
+    else while(c.i>0&&L.it[c.i-1].t==='c'&&fAtom(L.it[c.i-1].v)){num.unshift(L.it[c.i-1]);L.it.splice(c.i-1,1);c.i--;}
+    const f={t:'f',p:L};f.n=fList(f,'n');f.d=fList(f,'d');f.n.it=num;L.it.splice(c.i,0,f);st.cur=num.length?{L:f.d,i:0}:{L:f.n,i:0};}
+  else if(key==='←'){if(c.i>0){const n=L.it[c.i-1];if(n.t==='f')st.cur={L:n.d,i:n.d.it.length};else c.i--;}
+    else if(L.p){const f=L.p,P=f.p,k=P.it.indexOf(f);st.cur=L.r==='d'?{L:f.n,i:f.n.it.length}:{L:P,i:k};}}
+  else if(key==='→'){if(c.i<L.it.length){const n=L.it[c.i];if(n.t==='f')st.cur={L:n.n,i:0};else c.i++;}
+    else if(L.p){const f=L.p,P=f.p,k=P.it.indexOf(f);st.cur=L.r==='n'?{L:f.d,i:0}:{L:P,i:k+1};}}
+  else if(key==='↑'||key==='↓'){if(L.p&&L.r===(key==='↑'?'d':'n')){const f=L.p,T=key==='↑'?f.n:f.d;st.cur={L:T,i:Math.min(c.i,T.it.length)};}}
+  else if(key==='⌫'){if(c.i>0){const n=L.it[c.i-1];if(n.t==='f'){if(!n.n.it.length&&!n.d.it.length){L.it.splice(c.i-1,1);c.i--;}else st.cur={L:n.d,i:n.d.it.length};}else{L.it.splice(c.i-1,1);c.i--;}}
+    else if(L.p){const f=L.p,P=f.p,k=P.it.indexOf(f);if(L.r==='d')st.cur={L:f.n,i:f.n.it.length};
+      else{/* am Anfang des Zählers: Bruch auflösen, Zähler und Nenner bleiben als Zeichen stehen */const rest=[...f.n.it,...f.d.it];P.it.splice(k,1,...rest);st.cur={L:P,i:k};}}}
+  else if(key==='⇥'){fSync(st,inp);const i=ins.indexOf(inp),nx=ins[(i+1)%ins.length];st.tgt=nx;el._li=nx;const M0=st.m.get(nx);st.cur={L:M0,i:M0.it.length};fRender(st,inp);fRender(st,nx);return;}
+  else if(key==='keine'){const M0=st.m.get(inp);M0.it=[{t:'c',v:'keine'}];st.cur={L:M0,i:1};}
+  else if(key==='ℝ\\{ }'){['ℝ','\\','{','}'].forEach(ins1);c.i--;}
+  else if(key==='{ }'){['{','}'].forEach(ins1);c.i--;}
+  else ins1(key==='^2'?'²':key==='-'?'−':key);
+  fSync(st,inp);fRender(st,inp);}
+/* Formelfelder ein- bzw. ausblenden (aufgerufen von applyKB) */
+function fOn(el){const ins=$$('input',el).filter(i=>i.type==='text');if(!ins.length)return;let st=el._fs;
+  if(!st){st=el._fs={m:new Map(),box:new Map(),tgt:null,cur:null};
+    ins.forEach(i=>{const b=document.createElement('span');b.className='mbx '+[...i.classList].join(' ');b.tabIndex=0;b.setAttribute('role','textbox');
+      b.setAttribute('aria-label',(i.closest('label')||{}).textContent||i.placeholder||'Eingabe');b._inp=i;i.after(b);i.hidden=true;st.box.set(i,b);st.m.set(i,fParse(i.value));});
+    const free=ins.filter(i=>!i.disabled);st.tgt=el._li&&free.includes(el._li)?el._li:(free.find(i=>!i.value)||free[0]||ins[0]);const M0=st.m.get(st.tgt);st.cur={L:M0,i:M0.it.length};
+    const bx=st.box.get(st.tgt);if(bx&&!TOUCH)bx.focus({preventScroll:true});}
+  st.box.forEach((b,i)=>{b.tabIndex=i.disabled?-1:0;fRender(st,i);});}
+function fOff(el){const st=el._fs;if(!st)return;st.box.forEach((b,i)=>{fSync(st,i);b.remove();i.hidden=false;});delete el._fs;}
+/* Klick in ein Formelfeld: Feld wählen, Cursor an die angeklickte Stelle */
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.mbx');if(!t)return;const el=t.closest('.q'),st=el&&el._fs,inp=t._inp;if(!st||!inp||inp.disabled)return;
+  const old=st.tgt;st.tgt=inp;el._li=inp;const M0=st.m.get(inp);let cur={L:M0,i:M0.it.length};const ch=e.target.closest('.kch'),sl=e.target.closest('.kfn,.kfd');
+  if(ch){const r=ch.getBoundingClientRect();cur={L:ch._L,i:ch._i+(e.clientX>r.left+r.width/2?1:0)};}else if(sl&&sl._L)cur={L:sl._L,i:sl._L.it.length};
+  st.cur=cur;if(old&&old!==inp)fRender(st,old);fRender(st,inp);if(!TOUCH)t.focus({preventScroll:true});});
+/* Rechner-Tastatur im Formelfeld (Desktop) */
+document.addEventListener('keydown',e=>{const bx=document.activeElement;if(!bx||!bx.classList||!bx.classList.contains('mbx'))return;const el=bx.closest('.q'),st=el&&el._fs;if(!st)return;
+  if(st.tgt!==bx._inp){st.tgt=bx._inp;const M0=st.m.get(bx._inp);st.cur={L:M0,i:M0.it.length};}
+  const k=e.key,map={ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓',Backspace:'⌫',Tab:null,'/':'/','*':'·','-':'−','+':'+',',':',','.':',',';':';','(':'(',')':')','[':'[',']':']','|':'|','<':'<','>':'>','^':'^2','²':'^2'};
+  if(k==='Enter'){e.preventDefault();fSync(st,bx._inp);grade(el);return;}
+  let key=k in map?map[k]:(/^[0-9]$/.test(k)?k:null);if(!key&&/^[xkt]$/i.test(k)&&$(`.kbd [data-kk="${k.toLowerCase()}"]`,el))key=k.toLowerCase();
+  if(!key||e.ctrlKey||e.metaKey||e.altKey)return;e.preventDefault();fKey(el,key);});
 /* x^2 und x^3 gleich als hochgestellte Zahl anzeigen */
 document.addEventListener('input',e=>{const t=e.target;if(!t.matches||!t.matches('.q input')||!/\^[23]/.test(t.value))return;const p=t.selectionStart??t.value.length,before=t.value.slice(0,p),n=(before.match(/\^[23]/g)||[]).length;t.value=t.value.replace(/\^2/g,'²').replace(/\^3/g,'³');try{t.setSelectionRange(p-n,p-n);}catch(_){}});
 document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.kk'))e.preventDefault();});
@@ -1590,8 +1695,8 @@ function qHTML(id,j,q){const T=isT(id),Z=QZ[id],o=qOff(id),mt=qMeta(Z,j),nx=Z.qs
   const chk=`<button class="btn sm" data-check>Prüfen</button>${hasIn?KBT:''}`;
   if(q.t==='mc')h+=`<div class="opts${q.wide?'':' grid2'}">${q.o.map((o,i)=>`<button class="opt" data-i="${i}"><span class="ot">${/class="m"/.test(o[0])?o[0]:tf(o[0])}</span></button>`).join('')}</div>${T?'<button class="btn" data-check>Prüfen</button>':''}`;
   else if(q.t==='term')h+=`${q.sv?`<div class="skstep"><span class="skn">1</span>Berechne zuerst den Scheitelpunkt.</div><div class="fields svrow"><span class="svp"><i>S</i>(</span>${inp(id,j,1,'','xₛ')}<span class="svp">|</span>${inp(id,j,2,'','yₛ')}<span class="svp">)</span></div><div class="skstep"><span class="skn">2</span>Gib damit die Scheitelpunktform an.</div>`:''}<div class="fields"><label class="fld grow"><span>${M(q.l||'f(x) =')}</span>${inp(id,j,0)}</label>${chk}</div>${hintDiv(q.hint||FEX[q.form]||'Schreibweise: <strong>x^2</strong> für x², Kommazahlen mit Komma')}`;
-  else if(q.t==='sol'||q.t==='pts')h+=`<div class="fields"><label class="fld grow"><span>${q.t==='sol'?(q.nst?'Nullstellen:':M(q.l||'L = \\{')):'Schnittpunkte:'}</span>${inp(id,j,0)}${q.t==='sol'&&!q.l&&!q.nst?`<span>${M('\\}')}</span>`:''}</label>${chk}</div>${hintDiv(q.hint||(q.t==='sol'?(q.nst?HNST:HSOL):HPTS))}`;
-  else if(q.t==='iv')h+=`${q.sk?`<div class="skstep"><span class="skn">1</span>Löse die zugehörige Gleichung auf deinem Zettel.</div><div class="skstep"><span class="skn">2</span>Skizziere ${q.sk.lab?'den Graphen von '+M(q.sk.lab):'den Graphen'}: Nullstellen setzen, dann die Öffnung wählen.</div>${SKH}<div class="skstep"><span class="skn">3</span>Lies die Lösungsmenge ab.</div>`:''}<div class="fields"><label class="fld grow"><span>${M(q.l||'L =')}</span>${inp(id,j,0,'ivin')}</label>${chk}</div><div class="keys" data-for="in-${id}-${j}-0">${['[',']',';','-∞','∞','∪','ℝ','\\{ }','{ }','⌫'].map(k=>`<button class="key" data-key="${k}">${k==='\\{ }'?'ℝ\\{&nbsp;}':k}</button>`).join('')}</div>${hintDiv(q.hint||HIV)}`;
+  else if(q.t==='sol'||q.t==='pts')h+=`<div class="fields"><label class="fld grow"><span>${q.t==='sol'?(q.nst?'Nullstellen:':M(q.l||'L = \\{')):(q.pl||'Schnittpunkte:')}</span>${inp(id,j,0)}${q.t==='sol'&&!q.l&&!q.nst?`<span>${M('\\}')}</span>`:''}</label>${chk}</div>${hintDiv(q.hint||(q.t==='sol'?(q.nst?HNST:HSOL):HPTS))}`;
+  else if(q.t==='iv')h+=`${q.sk?`<div class="skstep"><span class="skn">1</span>Löse die zugehörige Gleichung auf deinem Zettel.</div><div class="skstep"><span class="skn">2</span>Skizziere ${q.sk.lab?'den Graphen von '+M(q.sk.lab):'den Graphen'}: Nullstellen setzen, dann die Öffnung wählen.</div>${SKH}<div class="skstep"><span class="skn">3</span>Lies die Lösungsmenge ab.</div>`:''}<div class="fields"><label class="fld grow"><span>${q.ul!==undefined?q.ul:M(q.l||'L =')}</span>${inp(id,j,0,'ivin')}</label>${chk}</div>${q.ug?'':`<div class="keys" data-for="in-${id}-${j}-0">${['[',']',';','-∞','∞','∪','ℝ','\\{ }','{ }','⌫'].map(k=>`<button class="key" data-key="${k}">${k==='\\{ }'?'ℝ\\{&nbsp;}':k}</button>`).join('')}</div>`}${hintDiv(q.hint||HIV)}`;
   else if(q.t==='match')h+=`<div class="mgrid">${q.gs.map((g,i)=>`<figure><figcaption>${'ABCDEF'[i]}</figcaption><canvas class="kcv" data-mg="${i}"></canvas></figure>`).join('')}</div><div class="mrows">${q.eq.map((e,i)=>`<label class="mrow"><span>${e}</span><select id="in-${id}-${j}-${i}"><option value="">–</option>${q.gs.map((g,k)=>`<option>${'ABCDEF'[k]}</option>`).join('')}</select></label>`).join('')}</div>${chk}${hintDiv(q.hint||'Wähle zu jeder Gleichung den passenden Graphen.')}`;
   else if(q.t==='sketch')h+=SKH+`${chk}${hintDiv(q.hint||'Bei einer doppelten Nullstelle setzt du nur einen Punkt. Gibt es keine Nullstelle, setzt du keinen.')}`;
   else if(q.t==='mat'){let n=0;const cells=q.rows.map(r=>r.c.map(v=>v===null?inp(id,j,n++,'mi','?'):M(de(v))));h+=`<div class="matw">${GSH(cells,q.rows.length===3,q.rows.some(r=>r.op)?q.rows.map(r=>r.op||''):null,q.rows.length===3&&!q.notri,false)}${chk}</div>${hintDiv(q.hint||HMAT)}`;}
@@ -1630,6 +1735,15 @@ function parseSet(raw){let s=String(raw).replace(/\s+/g,'').replace(/−/g,'-').
     if(mm){const a=INF(mm[2]),b=INF(mm[3]);if(isNaN(a)||isNaN(b))return null;const ca=mm[1]==='[',cb=mm[4]===']';if((ca&&a===-Infinity)||(cb&&b===Infinity))return 'INF';out.push({a,b,ca,cb});continue;}
     mm=part.match(/^\{([^}]*)\}$/);if(mm){const p=mm[1].split(';').map(pn);if(p.some(isNaN))return null;p.forEach(v=>out.push({a:v,b:v,ca:1,cb:1}));continue;}return null;}
   return out;}
+/* Antwort als Ungleichung in v lesen (Abschnitt 7.2); geht das nicht, als Intervall (auch mit „k ∈“) */
+function parseUgl(raw,v){const V=v.toLowerCase();let s=String(raw).replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/<=/g,'≤').replace(/>=/g,'≥').replace(/=</g,'≤').replace(/=>/g,'≥').toLowerCase();if(!s)return null;
+  if(/^(keine?|\{\}|leer|∅)$/.test(s))return [];const out=[];
+  for(const part of s.split(/oder|∨/)){let m;
+    if((m=part.match(new RegExp('^([^<>≤≥]+)([<≤])'+V+'([<≤])([^<>≤≥]+)$')))){const a=pn(m[1]),b=pn(m[4]);if(isNaN(a)||isNaN(b))return null;out.push({a,b,ca:m[2]==='≤',cb:m[3]==='≤'});continue;}
+    if((m=part.match(new RegExp('^'+V+'([<>≤≥])([^<>≤≥]+)$')))){const c=pn(m[2]);if(isNaN(c))return null;out.push(m[1]==='<'||m[1]==='≤'?{a:-Infinity,b:c,ca:0,cb:m[1]==='≤'}:{a:c,b:Infinity,ca:m[1]==='≥',cb:0});continue;}
+    if((m=part.match(new RegExp('^([^<>≤≥]+)([<>≤≥])'+V+'$')))){const c=pn(m[1]);if(isNaN(c))return null;out.push(m[2]==='<'||m[2]==='≤'?{a:c,b:Infinity,ca:m[2]==='≤',cb:0}:{a:-Infinity,b:c,ca:0,cb:m[2]==='≥'});continue;}
+    return null;}
+  return out;}
 const inSet=(S_,x)=>S_.some(p=>(x>p.a||(p.ca&&x===p.a))&&(x<p.b||(p.cb&&x===p.b))||(p.a===p.b&&x===p.a));
 function sameSet(A,B){const pts=[-1e6,1e6];[...A,...B].forEach(p=>[p.a,p.b].forEach(v=>{if(isFinite(v))pts.push(v,v-1e-4,v+1e-4);}));pts.sort((x,y)=>x-y);const n=pts.length;for(let i=0;i<n-1;i++)pts.push((pts[i]+pts[i+1])/2);return pts.every(x=>inSet(A,x)===inSet(B,x));}
 /* Zeile als Kombination zweier Zeilen? (Gauß) */
@@ -1658,9 +1772,10 @@ function grade(el,choice){const k=el.dataset.k,[id,j]=k.split('.'),q=Q(k),st=S.q
   else if(q.t==='pts'){const raw=val(0);if(!raw.trim()){paintTmp(el,'Trage die Schnittpunkte ein. '+HPTS);return;}const L=parsePts(raw);if(!L){paintTmp(el,'Das kann ich nicht lesen. '+HPTS);return;}st.v=[raw];
     const tol=q.tol||1e-6,eq=(p,r)=>Math.abs(p[0]-r[0])<=tol&&Math.abs(p[1]-r[1])<=tol;ok=L.length===q.A.length&&q.A.every(a=>L.some(p=>eq(p,a)));
     if(!ok){const xs=q.A.filter(a=>L.some(p=>Math.abs(p[0]-a[0])<=tol)).length;msg=(q.A.length&&xs===q.A.length&&L.length===q.A.length?'Die x-Werte stimmen. Prüfe die y-Werte: Setze die Schnittstellen in eine der beiden Funktionen ein. ':'')+(q.w||'');}}
-  else if(q.t==='iv'){if(q.sk&&!(el._sk&&el._sk.o)){paintTmp(el,'Skizziere zuerst den Graphen: Setze die Nullstellen und wähle die Öffnung.');return;}const raw=val(0);if(!raw.trim()){paintTmp(el,'Trage die Lösungsmenge ein. '+HIV);return;}const L=parseSet(raw);if(L==='INF'){paintTmp(el,'Bei ∞ steht immer eine offene Klammer, denn ∞ ist keine Zahl und gehört nicht dazu.');return;}if(!L){paintTmp(el,'Das kann ich nicht lesen. '+HIV);return;}st.v=[raw];
+  else if(q.t==='iv'){if(q.sk&&!(el._sk&&el._sk.o)){paintTmp(el,'Skizziere zuerst den Graphen: Setze die Nullstellen und wähle die Öffnung.');return;}const raw=val(0);if(!raw.trim()){paintTmp(el,q.ug?'Trage die Bedingung für '+M(q.ug)+' ein. '+(q.hint||''):'Trage die Lösungsmenge ein. '+HIV);return;}const L=q.ug?(parseUgl(raw,q.ug)||parseSet(String(raw).replace(new RegExp('^\\s*'+q.ug+'\\s*∈','i'),''))):parseSet(raw);if(L==='INF'){paintTmp(el,'Bei ∞ steht immer eine offene Klammer, denn ∞ ist keine Zahl und gehört nicht dazu.');return;}if(!L){paintTmp(el,'Das kann ich nicht lesen. '+(q.ug?q.hint:HIV));return;}st.v=[raw];
     const E=parseSet(q.L);ok=sameSet(L,E);
-    if(!ok){const op=L.map(p=>({...p,ca:0,cb:0})),Eo=E.map(p=>({...p,ca:0,cb:0}));if(L.length===E.length&&sameSet(op,Eo))msg='Die Grenzen stimmen. Prüfe, ob die Klammern offen oder geschlossen sein müssen: Gehören die Grenzen dazu?';else if(q.tol){const r=(A)=>A.map(p=>({...p,a:isFinite(p.a)?Math.round(p.a*100)/100:p.a,b:isFinite(p.b)?Math.round(p.b*100)/100:p.b}));if(sameSet(r(L),r(E)))ok=true;}if(!ok&&!msg)msg=q.w||'';}
+    if(!ok){const op=L.map(p=>({...p,ca:0,cb:0})),Eo=E.map(p=>({...p,ca:0,cb:0}));if(L.length===E.length&&sameSet(op,Eo))msg=q.ug?'Die Grenzen stimmen. Prüfe, ob '+M('<')+' oder '+M('≤')+' gilt: Gehört die Grenze dazu?':'Die Grenzen stimmen. Prüfe, ob die Klammern offen oder geschlossen sein müssen: Gehören die Grenzen dazu?';
+      else if(L.length===1&&E.length===1&&((isFinite(L[0].a)&&!isFinite(L[0].b)&&Math.abs(L[0].a-E[0].b)<1e-9&&!isFinite(E[0].a))||(isFinite(L[0].b)&&!isFinite(L[0].a)&&Math.abs(L[0].b-E[0].a)<1e-9&&!isFinite(E[0].b))))msg='Die Grenze stimmt, die Richtung nicht. Hast du beim Teilen durch eine negative Zahl das Zeichen umgedreht?';else if(q.tol){const r=(A)=>A.map(p=>({...p,a:isFinite(p.a)?Math.round(p.a*100)/100:p.a,b:isFinite(p.b)?Math.round(p.b*100)/100:p.b}));if(sameSet(r(L),r(E)))ok=true;}if(!ok&&!msg)msg=q.w||'';}
     if(q.sk){const s=el._sk;st.sk={o:s.o,z:s.z.slice()};const so=skCheck(s,q.sk);if(so){ok=false;msg=(msg?msg+' ':'')+'Skizze: '+so;}else if(!ok)msg='Die Skizze stimmt. '+msg;}}
   else if(q.t==='match'){const v=q.eq.map((e,i)=>val(i));if(v.some(x=>!x)){paintTmp(el,'Wähle zu jeder Gleichung einen Graphen.');return;}st.v=v;const n=v.filter((x,i)=>x===q.a[i]).length;ok=n===q.a.length;if(!ok)msg=`${n} von ${q.a.length} Zuordnungen stimmen. `+(q.w||'');}
   else if(q.t==='sketch'){const s=el._sk||{o:null,z:[]};if(!s.o){paintTmp(el,'Wähle noch, ob die Parabel nach oben oder nach unten offen ist.');return;}st.sk={o:s.o,z:s.z.slice()};
@@ -1668,7 +1783,7 @@ function grade(el,choice){const k=el.dataset.k,[id,j]=k.split('.'),q=Q(k),st=S.q
   else if(q.t==='mat'){const v=[];let n=0,bad=0;const R=q.rows.map(r=>r.c.map(c=>c===null?null:c));for(const [ri,r] of q.rows.entries())for(const [ci,c] of r.c.entries())if(c===null){const raw=val(n++);v.push(raw);const x=pn(raw);if(isNaN(x)){paintTmp(el,'Trage in jedes Feld eine Zahl ein.');return;}R[ri][ci]=x;}
     st.v=v;if(q.span)ok=spanOK(q,R);else ok=q.rows.every((r,ri)=>r.c.every((c,ci)=>c!==null||Math.abs(R[ri][ci]-r.a[ci])<1e-6));
     if(!ok)msg=q.w||'Mindestens ein Eintrag stimmt nicht.';}
-  else if(q.t==='par'){ok=true;const vals=[];for(let i=0;i<q.f.length;i++){const raw=val(i);vals.push(raw);const g=tparse(String(raw).replace(/^\s*[xyz]\s*=/i,'').replace(/t/gi,'x'));if(!raw.trim()||!g){paintTmp(el,'Trage in jedes Feld einen Term mit '+M('t')+' ein. '+HPAR);return;}if(!same(g,q.f[i].fn)){ok=false;if(!msg&&Math.abs(g(0)-q.f[i].fn(0))<1e-9)msg='Bei '+M('t = 0')+' stimmt '+M(q.f[i].l.replace(' =',''))+', prüfe den Teil mit '+M('t')+'.';}}st.v=vals;if(!ok&&!msg)msg=q.w||'Mindestens ein Term stimmt nicht.';}
+  else if(q.t==='par'){ok=true;const vals=[],V=q.v||'t',VR=new RegExp(V,'gi');for(let i=0;i<q.f.length;i++){const raw=val(i);vals.push(raw);const g=tparse(String(raw).replace(/^\s*[xyz](_?[sS])?\s*=/i,'').replace(VR,'x'));if(!raw.trim()||!g){paintTmp(el,'Trage in jedes Feld einen Term mit '+M(V)+' ein. '+(q.hint||HPAR));return;}if(!same(g,q.f[i].fn)){ok=false;(q.f[i].h||[]).forEach(h=>{if(!msg&&same(g,h[0]))msg=h[1];});if(!msg&&Math.abs(g(0)-q.f[i].fn(0))<1e-9)msg='Bei '+M(V+' = 0')+' stimmt '+M(q.f[i].l.replace(' =',''))+', prüfe den Teil mit '+M(V)+'.';}}st.v=vals;if(!ok&&!msg)msg=q.w||'Mindestens ein Term stimmt nicht.';}
   else{ok=true;const vals=[];for(let i=0;i<q.f.length;i++){const f=q.f[i],raw=val(i);vals.push(raw);const v=pn(raw);if(isNaN(v)){paintTmp(el,'Trage in jedes Feld eine Zahl ein. '+HN);return;}
       const good=Math.abs(v-f.a)<=(f.tol??1e-6);if(!good){ok=false;(f.h||[]).forEach(h=>{if(!msg&&Math.abs(v-h[0])<=(h[1]??1e-6))msg=h[2];});}}
     st.v=vals;if(!ok&&!msg)msg=q.w||(q.f.length>1?'Mindestens ein Wert stimmt nicht.':'');}
@@ -1930,7 +2045,7 @@ FIG.skz=(cv,o)=>{const[a,b,c]=o.p,f=x=>a*x*x+b*x+c,xs=-b/(2*a),ys=f(xs),z=(o.z||
   const T=(up?y1:y0)*.55,lx=Math.min(x1-.9,xs+Math.sqrt(Math.max(0,(T/ky-ys)/a)));/* Beschriftung am rechten Ast, gut weg von der x-Achse */
   /* nicht ganzzahlige Nullstellen werden unter der Achse beschriftet; ganze Zahlen in der Nähe dann nicht */
   const xskip=[];z.filter(v=>!Number.isInteger(v)).forEach(v=>{for(let k=Math.floor(v-.8);k<=v+.8;k++)if(Math.abs(k-v)<.8)xskip.push(k);});
-  kplot(cv,{x:[x0,x1],y:[y0,y1],noy:1,nogrid:1,xskip,maxw:o.w||340,maxh:230,
+  kplot(cv,{x:[x0,x1],y:[y0,y1],noy:1,nogrid:1,xskip,xn:o.xn,maxw:o.w||340,maxh:230,
     fns:[{f:g,lab:o.lab||'G_f',lx,lpos:'e'}],reg:bd.map(([u,v])=>({a:u,b:v,col,al:.14})),xband:bd.map(([u,v])=>({a:u,b:v,col})),
     pts:z.map((v,i)=>({x:v,y:0,col:z.length===1?'#2a6fdb':['#2a6fdb','#f07a1a'][i],hollow:!incl,t:Number.isInteger(v)?null:(o.zl?o.zl[i]:de(v)),pos:'s',d:10}))});};
 const SKZ=o=>pic('skz',o,'kcv skz');
@@ -2524,7 +2639,7 @@ u61w:{title:'Weitere Übungen · Ohne Gauß',lvl:'Vertiefung',qs:[
  {t:'num',lab:'Kiosk',img:['kiosk',{al:'Schulkiosk'},'cv52'],q:`Am Kiosk kosten zwei Brezen und ein Brötchen zusammen <span class="mw">${M('3,10')} €</span>, ein Brötchen und zwei Säfte <span class="mw">${M('3,90')} €</span> und eine Breze und ein Saft <span class="mw">${M('2,00')} €</span>. Was kostet jedes Teil? Löse mit dem Gauß-Verfahren.`,f:[{l:'Breze',a:.8,u:'€'},{l:'Brötchen',a:1.5,u:'€'},{l:'Saft',a:1.2,u:'€'}],
   e:sol([[['§','2B + R = 3,1','R + 2S = 3,9','B + S = 2'],'B: Breze, R: Brötchen, S: Saft. Kommt eine Unbekannte nicht vor, steht im Gauß-Schema eine 0.'],['<div class="matbig">'+MAT([[2,1,0,3.1],[0,1,2,3.9],[1,0,1,2]],['','','2·III − I'])+'</div>','Spalten B, R, S. In Zeile II steht vorne schon eine 0. Die 1 in Zeile III fällt weg mit 2·III − I.'],['<div class="matbig">'+MAT([[2,1,0,3.1],[0,1,2,3.9],[0,-1,2,0.9]],['','','III + II'])+'</div>','Die −1 in Zeile III fällt weg mit III + II.'],['<div class="matbig">'+MAT([[2,1,0,3.1],[0,1,2,3.9],[0,0,4,4.8]])+'</div>','Stufenform erreicht'],['4S = 4,8 ⇒ S = 1,2','aus Zeile III. Dann S in Zeile II einsetzen.'],['R + 2 · 1,2 = 3,9 ⇒ R = 1,5','R in Zeile I einsetzen'],['2B + 1,5 = 3,1 ⇒ 2B = 1,6 ⇒ B = 0,8',''],['','Eine Breze kostet <span class="mw">0,80 €</span>, ein Brötchen <span class="mw">1,50 €</span> und ein Saft <span class="mw">1,20 €</span>.']])},
  {t:'num',q:`Löse das Gleichungssystem.${LGS(['x + y + z = 1','2y + z = 2','4z = 2'])}`,f:[{l:'x =',a:-.25},{l:'y =',a:.75},{l:'z =',a:.5}],e:sol([['z = '+fr(2,4)+' = '+fr(1,2),''],['2y + '+fr(1,2)+' = 2 ⇒ 2y = '+fr(3,2)+' ⇒ y = '+fr(3,4),''],['x + '+fr(3,4)+' + '+fr(1,2)+' = 1 ⇒ x = 1 − '+fr(5,4)+' = −'+fr(1,4),'']])}]},
-k61:{title:'Kurztest 7.1 · Ohne Gauß',qs:[
+k61:{title:'Kurztest 8.1 · Ohne Gauß',qs:[
  {t:'mc',q:`Welche Lösung hat dieses Gleichungssystem?${LGS(['x + y + z = 10','y + z = 7','z = 4'])}`,a:2,o:[[M('(4 | 3 | 3)'),'Reihenfolge: (x | y | z).'],[M('(10 | 7 | 4)'),'Das sind die rechten Seiten.'],[M('(3 | 3 | 4)'),''],[M('(3 | 7 | 4)'),'y + 4 = 7 ergibt y = 3.']],e:`${M('z = 4')}, ${M('y = 3')}, ${M('x = 10 − 3 − 4 = 3')}.`},
  {t:'mc',q:`Was ergibt I + II?${LGS(['x + y − z = 2','−x + 2y + z = 4'])}`,a:0,o:[[M('3y = 6'),''],[M('3y + 2z = 6'),'−z + z = 0.'],[M('2x + 3y = 6'),'x + (−x) = 0.'],[M('y = 6'),'y + 2y = 3y.']],e:'x und z fallen weg: '+M('3y = 6')+'.'},
  {t:'mc',q:'Die Parabel geht durch die drei markierten Punkte. Welche Gleichung liefert der Punkt auf der y-Achse?',g:Object.assign(G2([[x=>x*x-x+1,'G_f',2.3,'w']],[-2,3],[-1,5]),{pts:[{x:0,y:1,t:'A',pos:'se'},{x:2,y:3,t:'B',pos:'e'},{x:-1,y:3,t:'C',pos:'w'}]}),a:1,o:[[M('a + b + c = 1'),'Bei A ist x = 0.'],[M('c = 1'),''],[M('a = 1'),'Mit x = 0 fallen a und b weg.'],[M('b + c = 1'),'Mit x = 0 fällt auch b·x weg.']],e:`${M('f(0) = c = 1')}. Ein Punkt auf der y-Achse liefert sofort ${M('c')}.`},
@@ -2545,7 +2660,7 @@ u62bw:{title:'Weitere Übungen · Gauß mit eigenen Umformungen',lvl:'Vertiefung
  {t:'num',q:`Löse mit dem Gauß-Verfahren.${LGS(['0,5x + y + z = 3','x − y + 2z = 4,5','2x + 2y − z = 3,5'])}`,f:[{l:'x =',a:2},{l:'y =',a:.5},{l:'z =',a:1.5}],w:'Tipp: Multipliziere I zuerst mit 2, dann stehen vor x nur ganze Zahlen.',
   e:`<div class="matbig">${MAT([[0.5,1,1,3],[1,-1,2,4.5],[2,2,-1,3.5]],['2·I','',''])}</div><div class="matbig">${MAT([[1,2,2,6],[1,-1,2,4.5],[2,2,-1,3.5]],['','II − I','III − 2·I'])}</div><div class="matbig">${MAT([[1,2,2,6],[0,-3,0,-1.5],[0,-2,-5,-8.5]])}</div>`+sol([['−3y = −1,5 ⇒ y = 0,5','aus Zeile II: z ist schon weggefallen. Dann y in Zeile III einsetzen.'],['−1 − 5z = −8,5 ⇒ z = 1,5','y und z in Zeile I einsetzen'],['x + 1 + 3 = 6 ⇒ x = 2','']])},
  {t:'mc',fs:1,wide:1,q:`Finde den Fehler. In einer der drei Umformungen steckt ein Rechenfehler. In welcher?<div class="matbig">${MAT([[1,2,-1,3],[2,3,1,9],[-1,1,2,4]],['','II − 2·I','III + I'],NT)}</div><div class="matbig">${MAT([[1,2,-1,3],[0,-1,3,3],[0,3,3,7]],['','','III + 3·II'],NT)}</div><div class="matbig">${MAT([[1,2,-1,3],[0,-1,3,3],[0,0,12,16]],null,NT)}</div>`,a:1,o:[['bei '+RM('II − 2·I'),'2 − 2·1 = 0, 3 − 2·2 = −1, 1 − 2·(−1) = 3, 9 − 2·3 = 3: alles richtig.'],['bei '+RM('III + I'),''],['bei '+RM('III + 3·II'),'Mit den Zahlen der zweiten Tabelle richtig gerechnet: 3 + 3·(−1) = 0, 3 + 3·3 = 12, 7 + 3·3 = 16.'],['nirgends, alles ist richtig','Prüfe in Zeile III die Spalte von z.']],e:`${RM('III + I')} in der Spalte von ${M('z')}: ${M('2 + (−1) = 1')}. In der zweiten Tabelle steht dort fälschlich ${M('3')} (Vorzeichenfehler).`}]},
-k62:{title:'Kurztest 7.2 · Gauß-Verfahren',qs:[
+k62:{title:'Kurztest 8.2 · Gauß-Verfahren',qs:[
  {t:'mc',q:`Welches Schema gehört zu diesem Gleichungssystem?${LGS(['2x − z = 1','y + 3z = 4','x + y = 2'])}`,a:1,o:[[MAT([[2,-1,0,1],[1,3,0,4],[1,1,0,2]],null,NT),'Fehlende Variablen: Koeffizient 0 an der richtigen Stelle.'],[MAT([[2,0,-1,1],[0,1,3,4],[1,1,0,2]],null,NT),''],[MAT([[2,0,1,1],[0,1,3,4],[1,1,0,2]],null,NT),'Das Vorzeichen von −z fehlt.'],[MAT([[2,0,-1,1],[0,1,3,4],[1,1,1,2]],null,NT),'In III kommt kein z vor.']],e:'Spalten in der Reihenfolge x, y, z.'},
  {t:'mc',q:`Mit welcher Umformung verschwindet ${M('x')} aus II?${LGS(['x + 2y − z = 1','3x − y + z = 4'])}`,a:3,o:[['II + 3·I','3x + 3x = 6x.'],['II − I','3x − x = 2x.'],['3·II − I','9x − x = 8x.'],['II − 3·I','']],e:'3x − 3·x = 0.'},
  {t:'mc',q:'Welches Schema hat Stufenform?',a:2,o:[[MAT([[1,2,1,4],[0,1,3,5],[0,2,1,3]],null,NT),'In III steht vor y noch eine 2.'],[MAT([[1,2,1,4],[2,1,3,5],[0,0,1,3]],null,NT),'In II steht vor x noch eine 2.'],[MAT([[1,2,1,4],[0,1,3,5],[0,0,2,6]],null,NT),''],[MAT([[0,0,1,3],[0,1,3,5],[1,2,1,4]],null,NT),'Die Stufen stehen auf dem Kopf.']],e:'Unter der Hauptdiagonale nur Nullen.'},
@@ -2574,7 +2689,7 @@ u63w:{title:'Weitere Übungen · Sonderfälle',lvl:'Vertiefung',qs:[
  {t:'num',grp:'s4',ctx:`Gegeben ist das Gleichungssystem mit einer Zahl ${M('k')}:${LGS(['x + y + z = 2','x + 2y + 2z = 5','2x + 3y + 3z = k'])}`,q:`Für welchen Wert von ${M('k')} hat das System unendlich viele Lösungen?`,f:[{l:'k =',a:7}],w:'Rechne mit k wie mit einer Zahl. Welche Zeile entsteht am Ende?',
   e:sol([['<div class="matbig">'+MAT([[1,1,1,2],[1,2,2,5],[2,3,3,'k']],['','II − I','III − 2·I'])+'</div>','k wird wie eine Zahl mitgeführt.'],['<div class="matbig">'+MAT([[1,1,1,2],[0,1,1,3],[0,1,1,'k − 4']],['','','III − II'])+'</div>',''],['<div class="matbig">'+MAT([[1,1,1,2],[0,1,1,3],[0,0,0,'k − 7']])+'</div>','Die letzte Zeile heißt 0 = k − 7.'],['k − 7 = 0 ⇒ k = 7','Nur für k = 7 steht 0 = 0 da: unendlich viele Lösungen.']])},
  {t:'mc',grp:'s4',q:`Wie viele Lösungen hat das System für ${M('k = 8')}?`,a:0,wide:1,o:[['keine',''],['genau eine','Links bleibt in der letzten Zeile immer 0. Genau eine Lösung gibt es für kein k.'],['unendlich viele','Das gilt nur für k = 7.'],['genau eine, nämlich z = 1','Die letzte Zeile heißt 0 = 8 − 7 = 1, z kommt darin nicht vor.']],e:`Für ${M('k = 8')} heißt die letzte Zeile ${M('0 = 1')}: Widerspruch, ${M('L = \\{ \\}')}. Für jedes ${M('k ≠ 7')} gibt es keine Lösung.`}]},
-k63:{title:'Kurztest 7.3 · Sonderfälle',qs:[
+k63:{title:'Kurztest 8.3 · Sonderfälle',qs:[
  {t:'mc',q:`Das Gauß-Verfahren endet mit dieser Stufenform:<div class="matbig">${MAT([[2,1,1,5],[0,3,1,7],[0,0,4,8]])}</div>Wie viele Lösungen hat das System?`,a:1,o:[['keine','Kein Widerspruch.'],['genau eine',''],['unendlich viele','4z = 8 legt z fest.'],['vier','Ein lineares Gleichungssystem hat 0, 1 oder unendlich viele Lösungen.']],e:'Normale Stufenform: genau eine Lösung.'},
  {t:'mc',q:`Das Gauß-Verfahren endet mit dieser Stufenform:<div class="matbig">${MAT([[1,2,-1,3],[0,1,2,4],[0,0,0,5]])}</div>Wie viele Lösungen hat das System?`,a:0,o:[['keine',''],['genau eine','Die letzte Zeile heißt 0 = 5.'],['unendlich viele','Dann müsste 0 = 0 stehen.'],['zwei','Ein lineares Gleichungssystem hat 0, 1 oder unendlich viele Lösungen.']],e:'0·x + 0·y + 0·z = 5 ist ein Widerspruch: keine Lösung.'},
  {t:'mc',q:`Das Gauß-Verfahren endet mit dieser Stufenform:<div class="matbig">${MAT([[1,1,1,6],[0,1,-1,1],[0,0,0,0]])}</div>Wie viele Lösungen hat das System?`,a:2,o:[['keine','0 = 0 ist immer wahr.'],['genau eine','Für z kann man jede Zahl wählen.'],['unendlich viele',''],['drei','Ein lineares Gleichungssystem hat 0, 1 oder unendlich viele Lösungen.']],e:'0 = 0 ist immer wahr: z ist frei wählbar, zu jedem z gibt es passende y und x.'},
@@ -2604,7 +2719,7 @@ u71aw:{title:'Weitere Übungen · Scheitelpunkt oder Nullstellen gegeben',lvl:'V
 u71b:{title:'Übungen · Welcher Ansatz?',lvl:'Basis',qs:[
  {t:'mc',q:`Gegeben sind der Scheitelpunkt ${M('S(2 | −1)')} und ${M('P(4 | 7)')}. Welcher Ansatz ist am schnellsten?`,a:0,o:[[M('f(x) = '+Ka('a')+'·(x − 2)² − 1'),''],[M('f(x) = '+Ka('a')+'·(x − 2)·(x − 4)'),'2 und 4 sind keine Nullstellen.'],[M('f(x) = ax² + bx + c'),'Geht, braucht aber drei Gleichungen.'],[M('f(x) = '+Ka('a')+'·(x + 2)² − 1'),'x − x_S = x − 2.']],e:'Scheitel bekannt: Scheitelpunktform, nur a fehlt.'},
  {t:'mc',q:`Gegeben sind die Nullstellen ${M('−1')} und ${M('5')} und ${M('P(0 | 10)')}. Welcher Ansatz ist am schnellsten?`,a:3,o:[[M('f(x) = '+Ka('a')+'·(x − 1)·(x − 5)'),'x − (−1) = x + 1.'],[M('f(x) = '+Ka('a')+'·(x − 2)² + 10'),'Der Scheitel ist nicht bekannt.'],[M('f(x) = ax² + bx + 10'),'Geht, braucht aber zwei Gleichungen.'],[M('f(x) = '+Ka('a')+'·(x + 1)·(x − 5)'),'']],e:'Nullstellen bekannt: Produktform, nur a fehlt.'}]},
-k71:{title:'Kurztest 8.1 · Scheitelpunkt oder Nullstellen gegeben',qs:[
+k71:{title:'Kurztest 9.1 · Scheitelpunkt oder Nullstellen gegeben',qs:[
  {t:'mc',q:'Welcher Ansatz passt am besten zu diesem Graphen?',g:G2([[qf(-1,1,2),'G_f',2.4,'e']],[-2,4],[-3,3]),a:2,o:[[M('f(x) = '+Ka('a')+'·(x − x_1)·(x − x_2)'),'Die Nullstellen liegen nicht auf Gitterpunkten.'],[M('f(x) = ax² + bx + c')+' mit drei Punkten','Geht, ist aber aufwendiger.'],[M('f(x) = '+Ka('a')+'·(x − 1)² + 2'),''],[M('f(x) = '+Ka('a')+'·(x + 1)² + 2'),'Der Scheitel liegt bei x = 1.']],e:'Scheitel S(1 | 2) gut ablesbar: Scheitelpunktform.'},
  {t:'mc',q:`Eine Parabel hat den Scheitelpunkt ${M('S(0 | 5)')} und geht durch ${M('P(1 | 3)')}. Wie groß ist ${M(Ka('a'))}?`,a:1,o:[[M('2'),'3 = a + 5.'],[M('−2'),''],[M('3'),'Setze P in den Ansatz ein.'],[M('−'+fr(1,2)),'Kehrwert.']],e:M('3 = '+Ka('a')+'·1² + 5 ⇒ '+Ka('a')+' = −2')+'.'},
  {t:'mc',q:`Wie groß ist ${M(Ka('a'))}?`,g:Object.assign(G2([[x=>.5*(x+1)*(x-3),'G_f',3.6,'w']],[-3,5],[-3,3]),{pts:[{x:1,y:-2,col:'#7b3fe4',t:'P',pos:'s'}]}),a:3,o:[[M('2'),'−2 = a·2·(−2) = −4a.'],[M('−'+fr(1,2)),'Die Parabel ist nach oben geöffnet.'],[M('1'),'(1 + 1)·(1 − 3) = −4.'],[M(fr(1,2)),'']],e:M('f(x) = '+Ka('a')+'·(x + 1)·(x − 3)')+', '+M('−2 = −4'+Ka('a'))+'.'},
@@ -2621,7 +2736,7 @@ u72aw:{title:'Weitere Übungen · Drei Punkte gegeben',lvl:'Vertiefung',qs:[
  {t:'term',lab:'Gewinn',form:'allg',img:['kiosk',{al:'Schulkiosk'},'cv52'],q:`Der Schulkiosk macht bei 3 ME Absatz 1,2 GE Gewinn, bei 4 ME 3 GE und bei 8 ME 2,2 GE. Bestimme ${M('G(x) = ax² + bx + c')}.`,l:'G(x) =',fn:P2(-.4,4.6,-9),hint:'Schreibweise: <strong>-0,3x^2+2,8x-5</strong>',e:sol([['9'+Ka('a')+' + 3'+Kb('b')+' + '+Kc('c')+' = 1,2','I: Setze (3 | 1,2) ein: 3 für x und 1,2 für G(x).'],['16'+Ka('a')+' + 4'+Kb('b')+' + '+Kc('c')+' = 3','II: Setze (4 | 3) ein.'],['64'+Ka('a')+' + 8'+Kb('b')+' + '+Kc('c')+' = 2,2','III: Setze (8 | 2,2) ein.'],['<div class="matbig">'+MAT([[9,3,1,1.2],[16,4,1,3],[64,8,1,2.2]],['','9·II − 16·I','9·III − 64·I'])+'</div>','Gauß-Schema. Vor a steht in Zeile I keine 1: Deshalb wird Zeile II bzw. III mit 9 multipliziert und davon das 16- bzw. 64-Fache von Zeile I abgezogen.'],['<div class="matbig">'+MAT([[9,3,1,1.2],[0,-12,-7,7.8],[0,-120,-55,-57]],['','','III − 10·II'])+'</div>','Die −120 fällt weg mit III − 10·II, denn −120 − 10 · (−12) = 0.'],['<div class="matbig">'+MAT([[9,3,1,1.2],[0,-12,-7,7.8],[0,0,15,-135]])+'</div>','Stufenform erreicht'],['15'+Kc('c')+' = −135 ⇒ '+Kc('c')+' = −9','aus Zeile III. Dann c in Zeile II einsetzen.'],['−12'+Kb('b')+' + 63 = 7,8 ⇒ −12'+Kb('b')+' = −55,2 ⇒ '+Kb('b')+' = 4,6','b und c in Zeile I einsetzen'],['9'+Ka('a')+' + 13,8 − 9 = 1,2','zusammenfassen: 13,8 − 9 = 4,8, dann | − 4,8'],['9'+Ka('a')+' = −3,6 ⇒ '+Ka('a')+' = −0,4','a, b und c in den Ansatz einsetzen'],['G(x) = −0,4x² + 4,6x − 9','']])},
  {t:'iv',lab:'Gewinn',q:`Bestimme die Gewinnzone für ${M('G(x) = −0,4x² + 4,6x − 9')}.`,L:']2.5;9[',hint:'Schreibweise: <strong>]1,5; 7[</strong>.',e:sol([['−0,4x² + 4,6x − 9 > 0','Gewinn heißt '+K4('gt','G(x)','0')+'.'],['−0,4x² + 4,6x − 9 = 0',S1('gt','<span class="mw">'+M('| · (−5)')+',</span> damit keine Kommazahlen mehr vorkommen')],['2x² − 23x + 45 = 0','2. Lösungsformel: '+ABC(2,-23,45)],[LF(2,-23,45),'Unter der Wurzel: 529 − 360 = 169'],['x_1,2 = '+fr('23 ± 13','4'),'einmal mit +, einmal mit −'],[X1('x_1 = 9')+UND+X2('x_2 = 2,5'),'Nullstellen'],S3('−0,4',0),['−0,4x² + 4,6x − 9 > 0',S4('gt','zwischen den Nullstellen')],[SKZ({p:[-.4,4.6,-9],z:[2.5,9],zl:['2,5','9'],k:'gt',lab:'G'}),''],['L = ]2,5; 9[',S5('gt','Bei einem Absatz zwischen '+M('2,5')+' ME und '+M('9')+' ME macht der Kiosk Gewinn.')]])},
  {t:'mc',q:`Liegen ${M('A(1 | 1,5)')}, ${M('B(0 | 4)')}, ${M('C(−1 | 7,5)')} und ${M('D(6 | 4)')} auf einer gemeinsamen Parabel?`,a:0,wide:1,o:[['Ja: Die Parabel durch A, B, C ist f(x) = 0,5x² − 3x + 4, und f(6) = 4.',''],['Nein, vier Punkte liegen nie auf einer Parabel.','Drei Punkte legen sie fest, der vierte kann zufällig passen.'],['Nein: f(6) = 22.','Rechne noch einmal: 18 − 18 + 4.'],['Das lässt sich ohne Zeichnung nicht entscheiden.','Einsetzen genügt.']],e:'Parabel durch A, B, C bestimmen und D einsetzen.'}]},
-k72:{title:'Kurztest 8.2 · Drei Punkte gegeben',qs:[
+k72:{title:'Kurztest 9.2 · Drei Punkte gegeben',qs:[
  {t:'mc',q:'Welcher Ansatz passt zu diesem Graphen?',g:G2([[P2(-.5,1.5,1),'G_f',3.6,'e']],[-2,5],[-2,4]),a:2,o:[[M('f(x) = '+Ka('a')+'·(x − x_S)² + y_S'),'Der Scheitel liegt nicht auf einem Gitterpunkt.'],[M('f(x) = '+Ka('a')+'·(x − x_1)·(x − x_2)'),'Die Nullstellen liegen nicht auf Gitterpunkten.'],[M('f(x) = ax² + bx + c')+' mit drei Gitterpunkten',''],['Man kann keine Gleichung bestimmen.','Drei Punkte genügen immer.']],e:'Weder Scheitel noch Nullstellen ablesbar: drei Gitterpunkte, zum Beispiel (0 | 1), (1 | 2), (2 | 2).'},
  {t:'mc',q:`Welches Gleichungssystem gehört zu ${M('A(0 | 2)')}, ${M('B(1 | 4)')}, ${M('C(−1 | 2)')}?`,a:1,wide:1,o:[[M('c = 2')+', '+M('a + b = 4')+', '+M('a − b = 2'),'Vergiss c nicht.'],[M('c = 2')+', '+M('a + b + c = 4')+', '+M('a − b + c = 2'),''],[M('a = 2')+', '+M('a + b + c = 4')+', '+M('a − b + c = 2'),'Bei x = 0 bleibt nur c.'],[M('c = 2')+', '+M('a + b + c = 4')+', '+M('−a − b + c = 2'),'(−1)² = 1.']],e:'Jeden Punkt in '+M('ax² + bx + c')+' einsetzen.'},
  {t:'mc',q:`Nach dem Einsetzen von ${M('c')} bleibt dieses Gleichungssystem. Welche Lösung hat es?${LGS(['a + b = 1','a − b = 3'],0)}`,a:2,o:[[M('a = 1, b = 0'),'1 − 0 ≠ 3.'],[M('a = 4, b = −3'),'Addieren ergibt 2a = 4.'],[M('a = 2, b = −1'),''],[M('a = −1, b = 2'),'Vertauscht.']],e:M('2a = 4 ⇒ a = 2, b = −1')+'.'},
@@ -2797,7 +2912,7 @@ setO('f9',2,3,'vier, eine davon zur Probe','Eine Probe ist sinnvoll, zum Bestimm
   {...tn[1],grp:'tennis',img:null},
   {...gw[0],grp:'gewinn',ctx:`Der Schulkiosk macht bei ${M('3')} ME Absatz ${M('1,2')} GE Gewinn, bei ${M('4')} ME ${M('3')} GE und bei ${M('8')} ME ${M('2,2')} GE.`,q:`Bestimme ${M('G(x) = ax² + bx + c')}.`},
   {...gw[1],grp:'gewinn',img:null,q:`Bestimme die Gewinnzone, also den Bereich mit ${M('G(x) > 0')}. Verwende die Funktion aus a).`}]},
- k9:{title:'Kurztest 9 · Weitere Anwendungen',qs:[KA[0],KA[1],KA[2],
+ k9:{title:'Kurztest 10 · Weitere Anwendungen',qs:[KA[0],KA[1],KA[2],
   {t:'mc',q:`Ein Gleichungssystem für die Preise ${M('K')}, ${M('W')} und ${M('L')} wird ins Gauß-Schema übertragen: Spalten ${M('K')}, ${M('W')}, ${M('L')}, rechts der Preis. Welche Zeile gehört zu ${M('2K + L = 4,2')}?`,a:1,o:[
    [MAT([[1,0,2,4.2]]),'K und L vertauscht: Die 2 gehört zu K, die 1 zu L.'],
    [MAT([[2,0,1,4.2]]),''],
@@ -2806,6 +2921,333 @@ setO('f9',2,3,'vier, eine davon zur Probe','Eine Probe ist sinnvoll, zum Bestimm
    e:`Kommt eine Unbekannte nicht vor, steht an ihrer Stelle eine ${M('0')}: ${M('2·K + 0·W + 1·L = 4,2')}.`},
   KB[0],KB[3]]}});
  ['ua3','ua4','ua4w','k9a','k9b'].forEach(k=>delete QZ[k]);}
+/* ===== content7.js ===== */
+/* ================= Inhalte: Abschnitt 7 · Funktionenscharen und Parameter (20.12.2026) =================
+   Parameter k magenta (#c2255c wie die quadratische Ergänzung in 1.2), im Index von f_k und G_k schwarz.
+   Schar f_k(x) = A·x² + B·x + C; A, B, C sind Polynome in k: [Zahl, Faktor bei k, Faktor bei k²].
+   Die Übungen entstehen aus Vorlagen: Version 1 hier, Versionen 2 bis 5 in versionen7.js (gleiche Vorlage, andere Zahlen). */
+const kc=s=>String(s).replace(/(?<![A-Za-zÄÖÜäöüß_\\{])k(?![A-Za-zäöüß])/g,KE('k'));
+const MK=s=>M(kc(s));
+/* Kommentare und Antworttexte: Formeln in «…» (k farbig), x-Achse/y-Achse ohne Umbruch */
+const cm=s=>typeof s!=='string'?s:s.replace(/«([^»]+)»/g,(m,f)=>MK(f)).replace(/\b([xy])-Achse/g,'<span class="mw">$1-Achse</span>');
+const KL='\\textcolor{#c2255c}{k}';
+const pInt=a=>Math.abs(a-Math.round(a))<1e-9;
+const pRat=a=>{for(let d=2;d<=60;d++){const n=a*d;if(Math.abs(n-Math.round(n))<1e-9)return [Math.round(n),d];}return null;};
+const pN=(x,dec)=>{const s=x<-1e-12?'−':'',a=Math.abs(x);if(pInt(a))return s+Math.round(a);if(dec)return s+de(a);const r=pRat(a);return r?s+fr(r[0],r[1]):s+de(a);};
+const pC=(x,dec)=>{const s=x<-1e-12?'−':'',a=Math.abs(x);if(pInt(a))return s+Math.round(a);if(dec)return s+de(a);const r=pRat(a);return r?s+r[0]+'/'+r[1]:s+de(a);};
+const pA=(x,dec)=>pC(x,dec).replace('−','-');
+const pB=(x,dec)=>x<-1e-12?'('+pN(x,dec)+')':pN(x,dec);
+const pBC=(x,dec)=>x<-1e-12?'('+pC(x,dec)+')':pC(x,dec);
+const k1=v=>Math.abs(Math.abs(v)-1)<1e-12;
+const kP=(p,k)=>(p[0]||0)+(p[1]||0)*k+(p[2]||0)*k*k;
+const kF=(A,B,C)=>(k,x)=>kP(A,k)*x*x+kP(B,k)*x+kP(C,k);
+/* f_k(x0) als Polynom in k */
+const kAt=(A,B,C,x0)=>[0,1,2].map(i=>(A[i]||0)*x0*x0+(B[i]||0)*x0+(C[i]||0));
+/* Polynom in k als Formeltext: „2k² − k + 3“ */
+/* cf: Zahl zuerst („36 − 4k“) */
+const kPT=(p,dec,cf)=>{let s='';(cf?[0,1,2]:[2,1,0]).forEach(e=>{const c=p[e]||0;if(Math.abs(c)<1e-12)return;const a=Math.abs(c),t=(e&&k1(a)?'':pN(a,dec))+(e===2?'k²':e===1?'k':'');s+=s?(c<0?' − ':' + ')+t:(c<0?'−':'')+t;});return s||'0';};
+/* Funktionsterm der Schar; mit x0: eingesetzt („k·2² − 2·2 + 1“) */
+const sT=(A,B,C,x0,dec)=>{let s='';const put=(neg,t)=>{s+=s?(neg?' − ':' + ')+t:(neg?'−':'')+t;},X=x0===undefined?null:(x0<0?'('+pN(x0,dec)+')':pN(x0,dec));
+  const mon=e=>X===null?(e===2?'x²':'x'):(e===2?X+'²':X);
+  [[A,2],[B,1]].forEach(([p,e])=>{const at=[2,1,0].filter(i=>Math.abs(p[i]||0)>1e-12);if(!at.length)return;
+    if(at.length>1){put(false,'('+kPT(p,dec,1)+')·'+mon(e));return;}
+    const i=at[0],c=p[i],a=Math.abs(c);
+    if(!i)put(c<0,(k1(a)?'':pN(a,dec)+(X===null?'':'·'))+mon(e));
+    else put(c<0,(k1(a)?'':pN(a,dec))+(i===2?'k²':'k')+'·'+mon(e));});
+  [2,1,0].forEach(i=>{const c=C[i]||0;if(Math.abs(c)<1e-12)return;const a=Math.abs(c);put(c<0,(i&&k1(a)?'':pN(a,dec))+(i===2?'k²':i===1?'k':''));});
+  return s||'0';};
+/* eingesetzte Zahlen ausgerechnet, Teil mit k angehängt: „9 − 18 + k“ */
+const subNum=(a,b,cK,x0,dec)=>{let s='';[a*x0*x0,b*x0].forEach(v=>{if(Math.abs(v)<1e-12)return;s+=s?(v<0?' − ':' + ')+pN(Math.abs(v),dec):pN(v,dec);});
+  [2,1,0].forEach(i=>{const c=cK[i]||0;if(Math.abs(c)<1e-12)return;const t=(i&&k1(c)?'':pN(Math.abs(c),dec))+(i===2?'k²':i===1?'k':'');s+=s?(c<0?' − ':' + ')+t:(c<0?'−':'')+t;});return s||'0';};
+/* Umformungsangaben: „| − 3“, „| : 4 bzw. | · 1/4“ */
+const opAdd=(c,dec)=>Math.abs(c)<1e-12?'':'«| '+(c>0?'− ':'+ ')+pN(Math.abs(c),dec)+'»';
+const opDiv=(d,dec)=>Math.abs(d-1)<1e-12?'':Math.abs(d+1)<1e-12?'«| · (−1)»':'«| : '+pB(d,dec)+'» bzw. «| · '+pB(1/d)+'»';
+/* lineare Gleichung p1·k + p0 = y Zeile für Zeile lösen */
+const linRows=(p0,p1,y,dec,fin)=>{const r=[],k=(y-p0)/p1,one=Math.abs(p1-1)<1e-12;let L=kPT([p0,p1],dec);
+  if(Math.abs(p0)>1e-12){r.push([L+' = '+pN(y,dec),opAdd(p0,dec)]);L=kPT([0,p1],dec);y=y-p0;}
+  if(!one)r.push([L+' = '+pN(y,dec),opDiv(p1,dec)]);
+  r.push(['k = '+pN(k,dec),fin||'']);return r;};
+const kRows=rows=>rows.map(r=>[r[0]&&!/^[\u0012\u0014<]/.test(r[0])?kc(r[0]):r[0],cm(r[1])]);
+/* Auswahlfragen: richtige Antwort vorn (Kurztests mischen je Version), kPos legt die Position fest */
+const pMC=(q,ok,wr,e,x)=>Object.assign({t:'mc',q:cm(q),a:0,o:[[cm(ok),'']].concat(wr.map(([t,m])=>[cm(t),m])),e},x||{});
+const kPos=(o,i)=>{const r=o.o.slice(),c=r.shift();r.splice(i,0,c);return Object.assign(o,{o:r,a:i});};
+const HK='Schreibweise: <strong>k-4</strong> oder <strong>2k+1</strong>';
+const HKS='Trenne die Werte mit Strichpunkt, zum Beispiel <strong>2; -1/2</strong>.';
+const HGP='Schreibweise: <strong>(2|4)</strong>. Mehrere Punkte trennst du mit Strichpunkt.';
+const SCH=t=>`Gegeben ist die Schar ${MK('f_k(x) = '+t)} mit ${MK('k ∈ ℝ')}.`;
+
+/* ---------- 7.1 Basis 1: Scheitelpunkt in Abhängigkeit von k (f_k(x) = x² + bx + k) ---------- */
+const gSk=b=>{const xs=-b/2,c0=xs*xs+b*xs,t=sT([1],[b],[0,1]),yT=kPT([c0,1]);
+  return {t:'par',v:'k',q:`${SCH(t)} Berechne den Scheitelpunkt ${M('S(x_S | y_S)')} von ${M('G_k')} in Abhängigkeit von ${MK('k')}.`,hint:HK,
+    f:[{l:'x_S =',fn:()=>xs,a:pA(xs),h:[[()=>-xs,'Vorzeichen: x_S = −b/(2a).']]},{l:'y_S =',fn:k=>k+c0,a:kPT([c0,1]).replace(/\s/g,'').replace(/−/g,'-'),h:[[k=>k-c0,'Prüfe das Zusammenfassen der Zahlen: Rechne die eingesetzten Glieder einzeln aus.'],[k=>-k+c0,'Prüfe die Vorzeichen.']]}],
+    w:'Der Teil mit '+MK('k')+' bleibt beim Zusammenfassen stehen.',
+    e:sol(kRows([['x_S = −'+fr(Kb(pB(b)),'2·'+Ka('1'))+' = '+pN(xs),`«${Ka('a')} = 1», «${Kb('b')} = ${pN(b)}», «${Kc('c')} = k». Mit «k» rechnest du wie mit einer Zahl. Dann «x_S» in «f_k(x)» einsetzen.`],
+      ['y_S = f_k('+pN(xs)+') = '+sT([1],[b],[0,1],xs)+' = '+subNum(1,b,[0,1],xs)+' = '+yT,''],
+      ['S('+pN(xs)+' | '+yT+')','In «x_S» kommt «k» nicht vor: Alle Scheitel liegen senkrecht übereinander, «k» verschiebt den Graphen nach oben oder unten.']])),
+    t2:MK('x_S = −'+fr(pB(b),'2·1'))+', dann '+M('x_S')+' in '+M('f_k(x)')+' einsetzen.',chk:()=>Math.abs(2*xs+b)<1e-9&&[0,1,-2].every(k=>Math.abs(xs*xs+b*xs+k-(k+c0))<1e-9)};};
+
+/* ---------- 7.1 Basis 2: Graphen den Werten von k zuordnen ---------- */
+const gMa=o=>{const gs=[0,1,2,3].map(g=>{const k=o.ks[o.L.indexOf('ABCD'[g])];return Object.assign(G2([[x=>o.f(k,x)]],o.X,o.Y),{maxw:220,maxh:240});});
+  return {t:'match',q:`Die vier Graphen gehören zur Schar ${MK('f_k(x) = '+o.t)}. Ordne jedem Wert von ${MK('k')} seinen Graphen zu.`,gs,eq:o.ks.map(k=>MK('k = '+pN(k))),a:o.L,
+    hint:'Wähle zu jedem Wert von '+MK('k')+' den passenden Graphen.',w:'Setze jeden Wert von '+MK('k')+' ein und bestimme einen besonderen Punkt, zum Beispiel den Scheitel.',
+    e:o.ks.map((k,i)=>MK('k = '+pN(k))+': '+o.why(k)+' → '+o.L[i]).join('. ')+'.',t2:o.t2};};
+const MA=[
+ {t:'(x − k)²',f:(k,x)=>(x-k)**2,ks:[-2,0,1,3],L:['C','A','D','B'],X:[-4,5],Y:[-1,7],why:k=>'Scheitel '+M('S('+pN(k)+' | 0)'),t2:'Für '+MK('k = 3')+' ist '+M('f_3(x) = (x − 3)²')+' mit dem Scheitel '+M('S(3 | 0)')+'.'},
+ {t:'−x² + k',f:(k,x)=>-x*x+k,ks:[-2,0,1,3],L:['B','D','A','C'],X:[-3,3],Y:[-5,4],why:k=>'Scheitel '+M('S(0 | '+pN(k)+')')+', nach unten geöffnet',t2:'Für '+MK('k = 3')+' ist '+M('f_3(x) = −x² + 3')+' mit dem Scheitel '+M('S(0 | 3)')+'.'},
+ {t:'x² − k',f:(k,x)=>x*x-k,ks:[-1,0,2,3],L:['D','B','C','A'],X:[-3,3],Y:[-4,4],why:k=>'Scheitel '+M('S(0 | '+pN(-k)+')'),t2:'Für '+MK('k = 2')+' ist '+M('f_2(x) = x² − 2')+' mit dem Scheitel '+M('S(0 | −2)')+'.'},
+ {t:'k·x²',f:(k,x)=>k*x*x,ks:[-1,.5,1,2],L:['A','C','B','D'],X:[-3,3],Y:[-4,4],why:k=>k<0?'nach unten geöffnet':k<1?'nach oben geöffnet, breiter als die Normalparabel':k>1?'nach oben geöffnet, schmaler als die Normalparabel':'Normalparabel',t2:'Für '+MK('k = 2')+' ist '+M('f_2(x) = 2x²')+': nach oben geöffnet und schmaler als die Normalparabel.'},
+ {t:'(x − 2)² + k',f:(k,x)=>(x-2)**2+k,ks:[-3,-1,0,2],L:['B','D','C','A'],X:[-1,5],Y:[-4,5],why:k=>'Scheitel '+M('S(2 | '+pN(k)+')'),t2:'Für '+MK('k = −3')+' ist '+M('f_{−3}(x) = (x − 2)² − 3')+' mit dem Scheitel '+M('S(2 | −3)')+'.'}];
+
+/* ---------- 7.1 Basis 3: Punkt liegt auf G_k (k kommt linear vor) ---------- */
+const gPu=(A,B,C,x0,y0)=>{const p=kAt(A,B,C,x0),k=(y0-p[0])/p[1],ps=kAt(A,B,C,y0),ks=(x0-ps[0])/ps[1],f=kF(A,B,C),P='P('+pN(x0)+' | '+pN(y0)+')',Pc='P('+pC(x0)+' | '+pC(y0)+')';
+  const h=[];if(isFinite(ks)&&Math.abs(ks-k)>1e-9)h.push([ks,1e-6,'Du hast x- und y-Wert vertauscht. Für x setzt du '+pC(x0)+' ein, für f_k(x) den Wert '+pC(y0)+'.']);
+  return {t:'num',q:`${SCH(sT(A,B,C))} Für welchen Wert von ${MK('k')} liegt der Punkt ${M(P)} auf ${M('G_k')}?`,f:[{l:MK('k ='),a:k,h}],
+    e:sol(kRows([['f_k('+pN(x0)+') = '+pN(y0),`Setze «${P}» ein: «${pN(x0)}» für «x» und «${pN(y0)}» für «f_k(x)».`],[sT(A,B,C,x0)+' = '+pN(y0),'zusammenfassen'],
+      ...linRows(p[0],p[1],y0,0,`Für «k = ${pN(k)}» liegt «P» auf dem Graphen.`)])),
+    t2:MK('f_k('+pN(x0)+') = '+pN(y0))+', also '+MK(sT(A,B,C,x0)+' = '+pN(y0)),chk:()=>Math.abs(f(k,x0)-y0)<1e-9};};
+
+/* ---------- 7.1 Basis 4: gemeinsamer Punkt aller Graphen (k nur in B und C, linear) ---------- */
+const gGe=(A,B,C)=>{const g1=B[1]||0,g0=C[1]||0,xs=-g0/g1,b0=[A[0]||0,B[0]||0,C[0]||0],ys=b0[0]*xs*xs+b0[1]*xs+b0[2],f=kF(A,B,C);
+  const bT=sT([b0[0]],[b0[1]],[b0[2]]),gT=sT([0],[g1],[g0]),P='P('+pN(xs)+' | '+pN(ys)+')';
+  return {t:'pts',pl:'Gemeinsame Punkte:',hint:HGP,q:`${SCH(sT(A,B,C))} Zeige, dass alle Graphen der Schar einen gemeinsamen Punkt haben, und gib ihn an.`,A:[[xs,ys]],f1:x=>f(0,x),f2:x=>f(1,x),
+    w:'Ordne den Term nach '+MK('k')+' und klammere '+MK('k')+' aus.',
+    e:sol(kRows([['f_k(x) = '+sT(A,B,C),'Ordne nach «k»: Alle Glieder mit «k» zusammenfassen und «k» ausklammern.'],['f_k(x) = '+bT+' + k·('+gT+')','Der Funktionswert hängt nicht von «k» ab, wenn die Klammer null ist.'],
+      [gT+' = 0 ⇒ x = '+pN(xs),'in «f_k(x)» einsetzen'],['f_k('+pN(xs)+') = '+sT([b0[0]],[b0[1]],[b0[2]],xs)+' + k·0 = '+pN(ys),'«k» fällt weg.'],
+      [P,'«P» liegt auf allen Graphen der Schar. Weg 1 (zwei Graphen mit «k_1 ≠ k_2» gleichsetzen) liefert denselben Punkt.']])),
+    t2:MK('f_k(x) = '+bT+' + k·('+gT+')'),chk:()=>[-3,0,1,2.5].every(k=>Math.abs(f(k,xs)-ys)<1e-9)};};
+
+/* ---------- 7.1 Vertiefung 5: Punkt liegt auf G_k, k kommt quadratisch vor ---------- */
+const gPq=(A,B,C,x0,y0,dec)=>{const p=kAt(A,B,C,x0),f=kF(A,B,C),Pt='P('+pN(x0,dec)+' | '+pN(y0,dec)+')',Pc='P('+pC(x0,dec)+' | '+pC(y0,dec)+')';
+  const a=p[2],b=p[1],c=p[0]-y0,D=b*b-4*a*c,ks=D<-1e-12?[]:Math.abs(D)<1e-12?[-b/(2*a)]:[(-b+Math.sqrt(D))/(2*a),(-b-Math.sqrt(D))/(2*a)].sort((u,v)=>v-u);
+  const R=[['f_k('+pN(x0,dec)+') = '+pN(y0,dec),`Setze «${Pt}» ein: «${pN(x0,dec)}» für «x» und «${pN(y0,dec)}» für «f_k(x)».`],[sT(A,B,C,x0,dec)+' = '+pN(y0,dec),'zusammenfassen']];
+  if(Math.abs(b)<1e-12){/* kein Glied mit k: umformen und Wurzel ziehen */
+    R.push([kPT(p,dec)+' = '+pN(y0,dec),opAdd(p[0],dec)]);if(Math.abs(a-1)>1e-12)R.push([kPT([0,0,a],dec)+' = '+pN(y0-p[0],dec),opDiv(a,dec)]);
+    R.push(['k² = '+pN(-c/a,dec),'kein Glied mit «k»: Wurzel ziehen, zwei Lösungen']);}
+  else{if(Math.abs(y0)>1e-12)R.push([kPT(p,dec)+' = '+pN(y0,dec),opAdd(y0,dec)]);
+    let B2=b,C2=c;const Q0=kPT([c,b,a],dec)+' = 0';
+    if(Math.abs(a-1)>1e-12){R.push([Q0,opDiv(a,dec)]);B2=b/a;C2=c/a;R.push([kPT([C2,B2,1],dec)+' = 0','Lösungsformel']);}else R.push([Q0,'Lösungsformel']);
+    const D2=B2*B2-4*C2,sq=Math.sqrt(Math.max(0,D2));
+    R.push(['k_1,2 = '+fr('−'+Kb(pB(B2,dec))+' ± '+rt(Kb(pB(B2,dec))+'² − 4·'+Ka('1')+'·'+Kc(pB(C2,dec))),'2·'+Ka('1'))+' = '+fr(pN(-B2,dec)+' ± '+rt(pN(D2,dec)),'2'),Math.abs(D2)<1e-12?'D = 0: nur eine Lösung':'einmal mit +, einmal mit −']);
+    if(Math.abs(D2)>1e-12&&pInt(sq))R.push(['k_1,2 = '+fr(pN(-B2,dec)+' ± '+pN(sq,dec),'2'),'']);}
+  R.push([ks.length===2?'k_1 = '+pN(ks[0],dec)+' &nbsp; und &nbsp; k_2 = '+pN(ks[1],dec):'k = '+pN(ks[0],dec),ks.length===2?'Für beide Werte liegt «P» auf einem Graphen der Schar.':'Nur für diesen Wert liegt «P» auf einem Graphen der Schar.']);
+  return {t:'sol',l:kc('k ='),hint:HKS,q:`${SCH(sT(A,B,C,undefined,dec))} Für welche Werte von ${MK('k')} liegt der Punkt ${M(Pt)} auf ${M('G_k')}?`,A:ks,p:[a,b,c],
+    h:ks.length===2?[[[ks[0]],'Es gibt noch einen zweiten Wert für k.'],[[ks[1]],'Es gibt noch einen zweiten Wert für k.']]:[],w:'Es entsteht eine quadratische Gleichung für '+MK('k')+'.',
+    e:sol(kRows(R)),t2:MK('f_k('+pN(x0,dec)+') = '+pN(y0,dec))+', also '+MK(sT(A,B,C,x0,dec)+' = '+pN(y0,dec)),chk:()=>ks.every(k=>Math.abs(f(k,x0)-y0)<1e-9)};};
+
+/* ---------- 7.1 Vertiefung 6: Für welches k liegt der Scheitel auf der x-Achse? (f_k(x) = ax² + bx + k) ---------- */
+const gSx=(a,b,dec)=>{const xs=-b/(2*a),c0=a*xs*xs+b*xs,k=-c0,f=kF([a],[b],[0,1]);
+  return {t:'num',q:`${SCH(sT([a],[b],[0,1],undefined,dec))} Für welchen Wert von ${MK('k')} liegt der Scheitel von ${M('G_k')} auf der <span class="mw">x-Achse</span>?`,f:[{l:MK('k ='),a:k,h:Math.abs(c0)>1e-12?[[c0,1e-6,'Prüfe das Vorzeichen beim letzten Umformen.']]:[]}],
+    w:'Berechne zuerst den Scheitel in Abhängigkeit von '+MK('k')+'.',
+    e:sol(kRows([['x_S = −'+fr(Kb(pB(b,dec)),'2·'+Ka(pB(a,dec)))+' = '+pN(xs,dec),`«${Ka('a')} = ${pN(a,dec)}», «${Kb('b')} = ${pN(b,dec)}», «${Kc('c')} = k». Dann «x_S» in «f_k(x)» einsetzen.`],
+      ['y_S = f_k('+pN(xs,dec)+') = '+sT([a],[b],[0,1],xs,dec)+' = '+subNum(a,b,[0,1],xs,dec)+' = '+kPT([c0,1],dec),'Auf der x-Achse ist «y_S = 0».'],
+      ...linRows(c0,1,0,dec,`Für «k = ${pN(k,dec)}» berührt «G_k» die x-Achse im Scheitel.`)])),
+    t2:MK('x_S = −'+fr(pB(b,dec),'2·'+pB(a,dec)))+', dann '+MK('y_S = f_k(x_S)')+' berechnen.',chk:()=>Math.abs(f(k,xs))<1e-9&&Math.abs(2*a*xs+b)<1e-9};};
+
+/* ---------- 7.1 Vertiefung 8 (★★★): f_k(x) = k·x² + c·k·x + d, k ≠ 0 ---------- */
+const g8ctx=(c,d)=>`Gegeben ist die Schar ${MK('f_k(x) = '+sT([0,1],[0,c],[d]))} mit ${MK('k ∈ ℝ ∖ \\{0\\}')}.`;
+const g8a=(c,d)=>{const f=kF([0,1],[0,c],[d]),x2=-c,inn=sT([1],[c],[0]),P=[[0,d],[x2,d]].sort((u,v)=>u[0]-v[0]);
+  return {t:'pts',grp:'g8',pl:'Gemeinsame Punkte:',hint:HGP,ctx:g8ctx(c,d),q:'Zeige, dass alle Graphen der Schar zwei gemeinsame Punkte haben, und gib sie an.',A:P,f1:x=>f(1,x),f2:x=>f(2,x),
+    w:'Ordne nach '+MK('k')+' und klammere '+MK('k')+' aus. Die Klammer ist eine quadratische Gleichung ohne Zahlglied.',
+    e:sol(kRows([['f_k(x) = k·('+inn+') '+(d<0?'− ':'+ ')+pN(Math.abs(d)),'nach «k» ordnen: «k» ausklammern'],[inn+' = 0','Die Klammer muss null sein. Kein Zahlglied: «x» ausklammern.'],
+      ['x·('+sT([0],[1],[c])+') = 0','Ein Produkt ist 0, wenn ein Faktor 0 ist.'],[X1('x_1 = '+pN(Math.min(0,x2)))+' &nbsp; und &nbsp; '+X2('x_2 = '+pN(Math.max(0,x2))),'in «f_k(x)» einsetzen: Die Klammer ist dann «0».'],
+      ['f_k('+pN(Math.min(0,x2))+') = f_k('+pN(Math.max(0,x2))+') = k·0 '+(d<0?'− ':'+ ')+pN(Math.abs(d))+' = '+pN(d),'«k» fällt weg.'],
+      ['P_1('+pN(P[0][0])+' | '+pN(d)+') &nbsp; und &nbsp; P_2('+pN(P[1][0])+' | '+pN(d)+')','Beide Punkte liegen auf allen Graphen der Schar.']])),
+    t2:MK('f_k(x) = k·('+inn+') '+(d<0?'− ':'+ ')+pN(Math.abs(d))),chk:()=>[-2,1,3].every(k=>P.every(([x,y])=>Math.abs(f(k,x)-y)<1e-9))};};
+const g8b=(c,d)=>{const xs=-c/2,m=xs*xs+c*xs,k=-d/m,f=kF([0,1],[0,c],[d]),bk=(c<0?'(−'+pN(-c)+'k)':pN(c)+'k');
+  return {t:'num',grp:'g8',q:`Für welchen Wert von ${MK('k')} liegt der Scheitel von ${M('G_k')} auf der <span class="mw">x-Achse</span>?`,f:[{l:MK('k ='),a:k,h:[[-k,1e-6,'Prüfe das Vorzeichen beim Auflösen nach k.']]}],
+    w:'Hier ist '+MK('a = k')+' und '+MK('b = '+pN(c)+'k')+'. Berechne x_S, dann y_S in Abhängigkeit von '+MK('k')+'.',
+    e:sol(kRows([['x_S = −'+fr(Kb(bk),'2·'+Ka('k'))+' = '+pN(xs),`«${Ka('a')} = k» und «${Kb('b')} = ${pN(c)}k»: «k» kürzt sich weg, weil «k ≠ 0» ist. Dann «x_S» in «f_k(x)» einsetzen.`],
+      ['y_S = f_k('+pN(xs)+') = '+sT([0,1],[0,c],[d],xs)+' = '+kPT([d,m]),'Auf der x-Achse ist «y_S = 0».'],...linRows(d,m,0,0,`Für «k = ${pN(k)}» liegt der Scheitel auf der x-Achse.`)])),
+    t2:MK('x_S = −'+fr(bk,'2k')+' = '+pN(xs))+', dann '+MK('y_S = f_k('+pN(xs)+')'),chk:()=>Math.abs(f(k,xs))<1e-9&&Math.abs(2*k*xs+c*k)<1e-9};};
+
+/* ---------- Kurztest 7.1: Vorlagen (Versionen in versionen7.js) ---------- */
+const kY=(t,ok,wr)=>pMC(`In welchem Punkt schneidet ${M('G_k')} von ${MK('f_k(x) = '+t)} die <span class="mw">y-Achse</span>?`,MK(ok),wr.map(([o,m])=>[MK(o),m]),'Auf der y-Achse ist '+M('x = 0')+': '+MK('f_k(0)')+' ergibt den Punkt '+MK(ok)+'.');
+const kGL=(fs,X,Y)=>({x:X,y:Y,fns:fs.map(([f,lab,lx,lpos])=>({f,lab,lx,lpos,col:'--ink'}))});
+const kG=(fs,X,Y,ok,wr,e)=>pMC(`Die Abbildung zeigt die Graphen einer Schar für ${MK('k = −1')}, ${MK('k = 0')} und ${MK('k = 1')}. Zu welcher Schar gehören sie?`,MK('f_k(x) = '+ok),wr.map(([o,m])=>[MK('f_k(x) = '+o),m]),e,{g:kGL(fs,X,Y)});
+const kA=(x0,y0,dec)=>pMC(`Mit welchem Ansatz bestimmst du ${MK('k')} so, dass ${M('P('+pN(x0,dec)+' | '+pN(y0,dec)+')')} auf ${M('G_k')} liegt?`,MK('f_k('+pN(x0,dec)+') = '+pN(y0,dec)),
+  [[MK('f_k('+pN(y0,dec)+') = '+pN(x0,dec)),'x- und y-Wert sind vertauscht.'],[MK('f_k('+pN(x0,dec)+') = 0'),'Das wäre eine Nullstelle bei x = '+pC(x0,dec)+'.'],[MK('f_{'+pN(x0,dec)+'}(x) = '+pN(y0,dec)),'Der Index von f ist der Parameter k, nicht der x-Wert.']],
+  'Den x-Wert für '+M('x')+' einsetzen, den y-Wert für '+MK('f_k(x)')+'. Es entsteht eine Gleichung für '+MK('k')+'.');
+const kGP=(t,ok,wr,e)=>pMC(`Welcher Punkt liegt auf allen Graphen der Schar ${MK('f_k(x) = '+t)}?`,M(ok),wr.map(([o,m])=>[M(o),m]),e);
+const kSX=(S,ok,wr,e)=>pMC(`Für eine Schar gilt ${MK(S)}. Für welchen Wert von ${MK('k')} liegt der Scheitel auf der <span class="mw">x-Achse</span>?`,ok==='kein'?'für kein k':MK('k = '+ok),wr.map(([o,m])=>[o==='kein'?'für kein '+MK('k'):MK('k = '+o),m]),e);
+
+Object.assign(QZ,{
+/* ---------- Fit-Check 7.1 ---------- */
+fp1:{title:'Fit-Check · Funktionenscharen',qs:[
+ {t:'mc',q:`Welchen Scheitelpunkt hat der Graph von ${M('f(x) = 2·(x − 3)² + 1')}?`,a:2,o:[[M('S(−3 | 1)'),'In der Klammer steht x − x_S. Aus x − 3 folgt x_S = 3.'],[M('S(3 | 2)'),'2 ist der Faktor a, nicht y_S.'],[M('S(3 | 1)'),''],[M('S(1 | 3)'),'Erst die x-Koordinate, dann die y-Koordinate.']],
+  e:`<b>Kurz erklärt:</b> In der Scheitelpunktform ${M('f(x) = '+Ka('a')+'·(x − x_S)² + y_S')} liest du ${M('x_S = 3')} und ${M('y_S = 1')} ab.`},
+ {t:'mc',q:`Liegt der Punkt ${M('P(2 | 3)')} auf dem Graphen von ${M('f(x) = x² − 1')}?`,a:0,wide:1,o:[['Ja, weil '+M('f(2) = 3')+' ist.',''],['Nein, weil '+M('f(3) = 8 ≠ 2')+' ist.','x- und y-Wert vertauscht: Für x setzt du 2 ein.'],['Nein, weil '+M('2² − 1 ≠ 2')+' ist.','Vergleiche f(2) mit dem y-Wert 3, nicht mit dem x-Wert.'],['Das lässt sich ohne Zeichnung nicht entscheiden.','Einsetzen genügt: Punktprobe.']],
+  e:`<b>Kurz erklärt:</b> Punktprobe: den x-Wert einsetzen und mit dem y-Wert vergleichen. ${M('f(2) = 2² − 1 = 3')}: P liegt auf dem Graphen.`},
+ {t:'mc',q:`Löse ${MK('3k + 4 = −2')} nach ${MK('k')} auf.`,a:3,o:[[MK('k = 2'),'3k = −6, das Vorzeichen bleibt.'],[MK('k = −6'),'Teile noch durch 3.'],[MK('k = −'+fr(2,3)),'Erst | − 4, dann | : 3.'],[MK('k = −2'),'']],
+  e:`<b>Kurz erklärt:</b> ${MK('3k + 4 = −2')} ${M('| − 4')} ${MK('⇒ 3k = −6')} ${M('| : 3')} ${MK('⇒ k = −2')}. Mit einem Parameter rechnest du wie mit einer Unbekannten.`}]},
+
+/* ---------- 7.1 Übungen ---------- */
+up1:{title:'Übungen · Funktionenscharen',lvl:'Basis',qs:[gSk(6),gMa(MA[0]),gPu([1],[0,1],[3],1,7),gGe([1],[0,1],[0,1])]},
+up1w:{title:'Weitere Übungen · Funktionenscharen',lvl:'Vertiefung',qs:[
+ gPq([1],[0,1],[0,0,1],1,3),gSx(2,-8),
+ kPos(pMC(`Finde den Fehler. Lena prüft, für welches ${MK('k')} der Punkt ${M('P(3 | 2)')} auf dem Graphen von ${MK('f_k(x) = x² + k·x − 1')} liegt.${calc([kc('f_k(2) = 3'),kc('2² + 2k − 1 = 3'),kc('2k = 0 ⇒ k = 0')])}Was ist falsch?`,
+  'Zeile 1: x- und y-Wert sind vertauscht. Richtig ist «f_k(3) = 2».',[['Zeile 2: «2²» ist «2», nicht «4».','2² = 4 stimmt.'],['Zeile 3: Aus «2k = 0» folgt «k = 2».','Aus 2k = 0 folgt k = 0. Der Fehler passiert früher.'],['Die Rechnung stimmt.','Probe: f_0(3) = 9 − 1 = 8, nicht 2.']],
+  `${MK('f_k(3) = 9 + 3k − 1 = 2')}, also ${MK('3k = −6')} und ${MK('k = −2')}.`,{wide:1}),0),
+ Object.assign(g8a(-2,3),{lab:'Schar mit zwei gemeinsamen Punkten'}),g8b(-2,3)]},
+
+/* ---------- Kurztest 7.1 ---------- */
+kp1:{title:'Kurztest 7.1 · Funktionenscharen',qs:[
+ kPos(kY('x² − 3x + 2k','(0 | 2k)',[['(0 | 2)','Setze x = 0 ein: Es bleibt 2k, nicht 2.'],['(2k | 0)','Auf der y-Achse ist x = 0, nicht y = 0.'],['(0 | −3)','−3 gehört zu x und fällt für x = 0 weg.']]),1),
+ kPos(kG([[x=>x*x-1,'k = −1',1.9,'e'],[x=>x*x,'k = 0',-1.75,'w'],[x=>x*x+1,'k = 1',-1.25,'w']],[-3,3],[-2,5],'x² + k',[['(x − k)²','Dann würden die Graphen nach links und rechts wandern.'],['k·x²','Dann würde sich die Öffnung ändern, alle gingen durch (0 | 0).'],['x² + k·x','Dann gingen alle Graphen durch den Ursprung.']],'Die Graphen sind gleich geformt und nach oben bzw. unten verschoben: '+MK('k')+' ist das Zahlglied.'),3),
+ kPos(kA(2,5),0),
+ kPos(kGP('x² + k·(x − 3)','(3 | 9)',[['(−3 | 9)','x − 3 = 0 ergibt x = 3.'],['(3 | 0)','Setze x = 3 ein: 9 + k·0 = 9.'],['(0 | 0)','f_k(0) = −3k hängt von k ab.']],'Die Klammer ist für '+M('x = 3')+' null. Dann ist '+MK('f_k(3) = 9')+' für jedes '+MK('k')+'.'),2),
+ kPos(kSX('S(1 | k − 1)','1',[['−1','Aus k − 1 = 0 folgt k = 1.'],['0','Dann ist y_S = −1.'],['kein','y_S = 0 ist für k = 1 erfüllt.']],'Auf der x-Achse ist '+M('y_S = 0')+': '+MK('k − 1 = 0 ⇒ k = 1')+'.'),1)]}
+});
+/* ===== content7b.js ===== */
+/* ================= Inhalte: 7.2 Gleichungen mit Parameter (20.12.2026) =================
+   Mit der Diskriminante wird k so bestimmt, dass es zwei, genau eine oder keine Lösung bzw. Schnittstelle gibt.
+   Die Fallunterscheidung (Anzahl der Nullstellen in Abhängigkeit von k) kommt nur einmal vor: Vertiefung, Aufgabe 8 (★★★, Stefan 20.12.2026).
+   Bereiche für k abwechselnd als Intervall (iv) und als Ungleichung (iv mit ug:'k') eingeben. */
+const HKI='Schreibweise: <strong>]-∞; -2[</strong> oder <strong>]1; 4[</strong>. Die Tasten helfen beim Eintippen.';
+const HUG='Schreibweise: <strong>k &gt; 4</strong>, <strong>k &lt;= 2</strong> oder <strong>-2 &lt; k &lt; 2</strong>';
+const FLIP={'<':'>','>':'<'};
+const ivS=(rel,b,dec)=>rel==='<'?']-∞;'+pA(b,dec)+'[':']'+pA(b,dec)+';∞[';
+const ivT=(rel,b,dec)=>rel==='<'?']−∞; '+pN(b,dec)+'[':']'+pN(b,dec)+'; ∞[';
+const ugF=(I,ug,dec)=>ug?{ug:'k',ul:'Bedingung:',uans:'k'+I.rel+pA(I.b,dec),hint:HUG}:{l:kc('k ∈'),hint:HKI};
+/* Gleichung p0 + p1·k = 0 lösen (Zahl zuerst) */
+const eqRows=(p0,p1,dec,first,fin)=>{const r=[[kPT([p0,p1],dec,1)+' = 0',first+' '+opAdd(p0,dec)]];const y=-p0;
+  if(Math.abs(p1-1)>1e-12)r.push([kPT([0,p1],dec)+' = '+pN(y,dec),opDiv(p1,dec)]);r.push(['k = '+pN(y/p1,dec),fin||'']);return r;};
+/* Ungleichung p0 + p1·k rel 0 lösen; beim Teilen durch eine negative Zahl dreht sich das Zeichen um */
+const ineqRows=(p0,p1,rel,dec,first)=>{const r=[[kPT([p0,p1],dec,1)+' '+rel+' 0',first+' '+opAdd(p0,dec)]];const y=-p0;let R=rel;
+  if(Math.abs(p1-1)>1e-12){r.push([kPT([0,p1],dec)+' '+R+' '+pN(y,dec),opDiv(p1,dec)+(p1<0?'. Teilen durch eine negative Zahl: Das Zeichen dreht sich um.':'')]);if(p1<0)R=FLIP[R];}
+  const b=y/p1;r.push(['k '+R+' '+pN(b,dec),'']);return {r,rel:R,b};};
+/* quadratische Gleichung a·k² + b·k + c = 0 Zeile für Zeile lösen */
+const qkRows=(a,b,c,dec,first,fin)=>{const R=[],D=b*b-4*a*c,ks=D<-1e-12?[]:Math.abs(D)<1e-12?[-b/(2*a)]:[(-b-Math.sqrt(D))/(2*a),(-b+Math.sqrt(D))/(2*a)].sort((u,v)=>u-v);
+  if(Math.abs(b)<1e-12){R.push([kPT([c,0,a],dec)+' = 0',first+' '+opAdd(c,dec)]);if(Math.abs(a-1)>1e-12)R.push([kPT([0,0,a],dec)+' = '+pN(-c,dec),opDiv(a,dec)]);R.push(['k² = '+pN(-c/a,dec),'kein Glied mit «k»: Wurzel ziehen']);}
+  else{let B2=b,C2=c;if(Math.abs(a-1)>1e-12){R.push([kPT([c,b,a],dec)+' = 0',first+' '+opDiv(a,dec)]);B2=b/a;C2=c/a;R.push([kPT([C2,B2,1],dec)+' = 0','Lösungsformel']);}else R.push([kPT([c,b,a],dec)+' = 0',first+' Lösungsformel']);
+    const D2=B2*B2-4*C2,sq=Math.sqrt(Math.max(0,D2));
+    R.push(['k_1,2 = '+fr('−'+Kb(pB(B2,dec))+' ± '+rt(Kb(pB(B2,dec))+'² − 4·'+Ka('1')+'·'+Kc(pB(C2,dec))),'2·'+Ka('1'))+' = '+fr(pN(-B2,dec)+' ± '+rt(pN(D2,dec)),'2'),Math.abs(D2)<1e-12?'nur eine Lösung':'einmal mit +, einmal mit −']);
+    if(Math.abs(D2)>1e-12&&pInt(sq))R.push(['k_1,2 = '+fr(pN(-B2,dec)+' ± '+pN(sq,dec),'2'),'']);}
+  R.push([ks.length===2?X1('k_1 = '+pN(ks[0],dec))+' &nbsp; und &nbsp; '+X2('k_2 = '+pN(ks[1],dec)):'k = '+pN(ks[0],dec),fin||'']);return {rows:R,ks};};
+const kABC=(a,b,c,dec)=>`«${Ka('a')} = ${typeof a==='string'?a:pN(a,dec)}», «${Kb('b')} = ${typeof b==='string'?b:pN(b,dec)}», «${Kc('c')} = ${typeof c==='string'?c:pN(c,dec)}»`;
+
+/* ---------- 7.2 Basis 1: genau eine Nullstelle, k im Absolutglied (f_k(x) = ax² + bx + k) ---------- */
+const gD0=(a,b,dec)=>{const t=sT([a],[b],[0,1],undefined,dec),D0=b*b,D1=-4*a,k=-D0/D1;
+  return {t:'num',q:`${SCH(t)} Für welchen Wert von ${MK('k')} hat ${M('f_k')} genau eine Nullstelle?`,f:[{l:MK('k ='),a:k,h:[[-k,1e-6,'Prüfe die Vorzeichen in D = b² − 4·a·c.']]}],
+    w:'Genau eine Nullstelle heißt '+M('D = 0')+'.',
+    e:sol(kRows([[t+' = 0','Nullstellen: «f_k(x) = 0». '+kABC(a,b,'k',dec)],['D = '+pB(b,dec)+'² − 4·'+pB(a,dec)+'·k = '+kPT([D0,D1],dec,1),'«D = b² − 4·a·c», mit «k» rechnest du wie mit einer Zahl.'],
+      ...eqRows(D0,D1,dec,'genau eine Nullstelle: «D = 0».',`Für «k = ${pN(k,dec)}» berührt «G_k» die x-Achse.`)])),
+    t2:MK('D = '+pB(b,dec)+'² − 4·'+pB(a,dec)+'·k'),chk:()=>Math.abs(b*b-4*a*k)<1e-9};};
+
+/* ---------- 7.2 Basis 2 und Vertiefung 7: keine bzw. zwei Schnittstellen, k im Absolutglied von g_k ---------- */
+const gDk=(F,G,rel,ug,dec)=>{const [fa,fb,fc]=F,[ga,gb]=G,A=fa-ga,B=fb-gb,fT=sT([fa],[fb],[fc],undefined,dec),gT=sT([ga],[gb],[0,1],undefined,dec),
+    eqT=sT([A],[B],[fc,-1],undefined,dec),cT=kPT([fc,-1],dec,1),p0=B*B-4*A*fc,p1=4*A,mv=sT([-ga],[-gb],[0,-1],undefined,dec),op='«| '+(mv[0]==='−'?'− '+mv.slice(1):'+ '+mv)+'»';
+  const zwei=ga?'die beiden Parabeln':'Parabel und Gerade',was=rel==='<'?'keinen gemeinsamen Punkt':'zwei gemeinsame Punkte';
+  let ds=pN(B*B,dec);const q2=-4*A*fc;if(Math.abs(q2)>1e-12)ds+=(q2<0?' − ':' + ')+pN(Math.abs(q2),dec);ds+=(p1<0?' − ':' + ')+(k1(p1)?'':pN(Math.abs(p1),dec))+'k';
+  const I=ineqRows(p0,p1,rel,dec,rel==='<'?'keine Schnittstelle: «D < 0».':'zwei Schnittstellen: «D > 0».');
+  I.r[I.r.length-1][1]=`Für «k ${I.rel} ${pN(I.b,dec)}» haben ${zwei} ${was}.`;
+  const R=[[fT+' = '+gT,'gleichsetzen, dann '+op],[eqT+' = 0',kABC(A,B,cT,dec)],['D = '+pB(B,dec)+'² − 4·'+pB(A,dec)+'·('+cT+') = '+(Math.abs(q2)>1e-12?ds+' = ':'')+kPT([p0,p1],dec,1),'«D = b² − 4·a·c»']].concat(I.r);
+  if(!ug)R.push(['k ∈ '+ivT(I.rel,I.b,dec),'']);
+  const roots=k=>B*B-4*A*(fc-k);
+  return Object.assign({t:'iv',L:ivS(I.rel,I.b,dec),q:`Gegeben sind ${M('f(x) = '+fT)} und ${MK('g_k(x) = '+gT)} mit ${MK('k ∈ ℝ')}. Für welche Werte von ${MK('k')} haben die Graphen von ${M('f')} und ${MK('g_k')} ${was}? `+(ug?'Gib die Bedingung als Ungleichung an.':'Gib die Werte von '+MK('k')+' als Intervall an.'),
+    w:'Gleichsetzen, alles auf eine Seite bringen, dann die Diskriminante. '+(rel==='<'?'Kein gemeinsamer Punkt: '+M('D < 0'):'Zwei gemeinsame Punkte: '+M('D > 0'))+'.',e:sol(kRows(R)),
+    t2:'Gleichsetzen ergibt '+MK(eqT+' = 0')+', also '+MK('D = '+pB(B,dec)+'² − 4·'+pB(A,dec)+'·('+cT+')'),
+    chk:()=>{const kin=I.b+(I.rel==='>'?1:-1),kout=I.b+(I.rel==='>'?-1:1),s=rel==='<'?-1:1;return Math.sign(roots(kin))===s&&Math.sign(roots(kout))===-s&&Math.abs(roots(I.b))<1e-9;}},ugF(I,ug,dec));};
+
+/* ---------- 7.2 Basis 3: Tangente, k in der Steigung (g_k(x) = k·x) ---------- */
+const gTg=(F,dec)=>{const [fa,fb,fc]=F,fT=sT([fa],[fb],[fc],undefined,dec),eqT=sT([fa],[fb,-1],[fc],undefined,dec),bT=kPT([fb,-1],dec,1),c0=fb*fb-4*fa*fc;
+  const Q=qkRows(1,-2*fb,c0,dec,'genau eine Schnittstelle: «D = 0».','Für diese Werte ist «g_k» eine Tangente: Sie berührt die Parabel.');
+  const R=[[fT+' = k·x','gleichsetzen, dann «| − k·x»'],[eqT+' = 0',kABC(fa,bT,fc,dec)]];
+  if(Math.abs(fb)<1e-12)R.push(['D = (−k)² − 4·'+pB(fa,dec)+'·'+pB(fc,dec)+' = '+kPT([c0,0,1],dec),'«D = b² − 4·a·c», «(−k)² = k²»']);
+  else{R.push(['D = ('+bT+')² − 4·'+pB(fa,dec)+'·'+pB(fc,dec),'binomische Formel']);R.push(['D = '+kPT([fb*fb,-2*fb,1],dec,1)+(4*fa*fc<0?' + ':' − ')+pN(Math.abs(4*fa*fc),dec)+' = '+kPT([c0,-2*fb,1],dec),'']);}
+  const ks=Q.ks;
+  return {t:'sol',l:kc('k ='),hint:HKS,A:ks,p:[1,-2*fb,c0],q:`Gegeben sind die Parabel ${M('f(x) = '+fT)} und die Geraden ${MK('g_k(x) = k·x')} mit ${MK('k ∈ ℝ')}. Für welche Werte von ${MK('k')} berührt ${MK('g_k')} die Parabel in genau einem Punkt?`,
+    h:ks.length===2?[[[ks[0]],'Es gibt noch einen zweiten Wert für k.'],[[ks[1]],'Es gibt noch einen zweiten Wert für k.']]:[],w:'Genau ein gemeinsamer Punkt heißt '+M('D = 0')+'. Hier entsteht eine quadratische Gleichung für '+MK('k')+'.',
+    e:sol(kRows(R.concat(Q.rows))),t2:'Gleichsetzen ergibt '+MK(eqT+' = 0')+' mit '+MK('b = '+bT),chk:()=>ks.every(k=>Math.abs((fb-k)**2-4*fa*fc)<1e-9)};};
+
+/* ---------- 7.2 Basis 4: zwei Nullstellen, k im Absolutglied ---------- */
+const gD2=(a,b,ug,dec)=>{const t=sT([a],[b],[0,1],undefined,dec),p0=b*b,p1=-4*a,I=ineqRows(p0,p1,'>',dec,'zwei Nullstellen: «D > 0».');
+  I.r[I.r.length-1][1]=`Für «k ${I.rel} ${pN(I.b,dec)}» schneidet «G_k» die x-Achse zweimal.`;
+  const R=[[t+' = 0','Nullstellen: «f_k(x) = 0». '+kABC(a,b,'k',dec)],['D = '+pB(b,dec)+'² − 4·'+pB(a,dec)+'·k = '+kPT([p0,p1],dec,1),'«D = b² − 4·a·c»']].concat(I.r);
+  if(!ug)R.push(['k ∈ '+ivT(I.rel,I.b,dec),'']);
+  return Object.assign({t:'iv',L:ivS(I.rel,I.b,dec),q:`${SCH(t)} Für welche Werte von ${MK('k')} hat ${M('f_k')} zwei Nullstellen? `+(ug?'Gib die Bedingung als Ungleichung an.':'Gib die Werte von '+MK('k')+' als Intervall an.'),
+    w:'Zwei Nullstellen heißt '+M('D > 0')+'.',e:sol(kRows(R)),t2:MK('D = '+pB(b,dec)+'² − 4·'+pB(a,dec)+'·k'),
+    chk:()=>{const kin=I.b+(I.rel==='>'?1:-1),kout=I.b+(I.rel==='>'?-1:1);return b*b-4*a*kin>0&&b*b-4*a*kout<0;}},ugF(I,ug,dec));};
+
+/* ---------- 7.2 Vertiefung 5: keine Nullstelle, D quadratisch in k (f_k(x) = ax² + m·k·x + c), fünf Schritte wie in 6.2 ---------- */
+const gNq=(a,m,c,dec)=>{const t=sT([a],[0,m],[c],undefined,dec),A=m*m,C0=-4*a*c,r=Math.sqrt(-C0/A),bT=k1(m)?'k':pN(m,dec)+'k',DT=kPT([C0,0,A],dec);
+  const R=[['D = '+(k1(m)?'k':'('+bT+')')+'² − 4·'+pB(a,dec)+'·'+pB(c,dec)+' = '+DT,kABC(a,bT,c,dec)+', «D = b² − 4·a·c»'],
+    [DT+' < 0','keine Nullstelle: «D < 0». Das ist eine quadratische Ungleichung in «k» wie in Abschnitt 6.'],
+    [DT+' = 0',S1('lt',Math.abs(A-1)>1e-12?'umformen und Wurzel ziehen':'Wurzel ziehen, denn es gibt kein Glied mit '+MK('k'))]];
+  if(Math.abs(A-1)>1e-12)R.push([kPT([0,0,A],dec)+' = '+pN(-C0,dec),opDiv(A,dec)+', dann Wurzel ziehen']);
+  R.push([X1('k_1 = −'+pN(r,dec))+' &nbsp; und &nbsp; '+X2('k_2 = '+pN(r,dec)),'2. Nullstellen: Wurzel ziehen']);
+  R.push(['','3. Vor «k²» steht «'+pN(A,dec)+' > 0»: Die Parabel ist nach oben geöffnet.']);
+  R.push([SKZ({p:[A,0,C0],z:[-r,r],k:'lt',lab:'D',xn:'k'}),'']);
+  R.push([DT+' < 0',S4('lt','zwischen den Nullstellen','der <span class="mw">k-Achse</span>')]);
+  R.push(['k ∈ ]−'+pN(r,dec)+'; '+pN(r,dec)+'[',S5('lt','Für diese Werte hat «f_k» keine Nullstelle.')]);
+  return {t:'iv',l:kc('k ∈'),hint:HKI,L:']'+pA(-r,dec)+';'+pA(r,dec)+'[',q:`${SCH(t)} Für welche Werte von ${MK('k')} hat ${M('f_k')} keine Nullstelle? Gib die Werte von ${MK('k')} als Intervall an.`,
+    w:'Keine Nullstelle heißt '+M('D < 0')+'. Hier entsteht eine quadratische Ungleichung für '+MK('k')+'.',e:sol(kRows(R)),t2:MK('D = '+(k1(m)?'k':'('+bT+')')+'² − 4·'+pB(a,dec)+'·'+pB(c,dec)+' = '+DT),
+    chk:()=>[-r*.5,0,r*.5].every(k=>m*m*k*k-4*a*c<0)&&[-r*1.5,r*1.5].every(k=>m*m*k*k-4*a*c>0)};};
+
+/* ---------- 7.2 Vertiefung 8 (★★★): Anzahl der Nullstellen von f_k(x) = k·x² + bx + c (die einzige Fallunterscheidung) ---------- */
+const g9ctx=(b,c)=>`Gegeben ist die Schar ${MK('f_k(x) = '+sT([0,1],[b],[c]))} mit ${MK('k ∈ ℝ')}.`;
+const g9a=(b,c)=>({t:'par',v:'k',grp:'g9',ctx:g9ctx(b,c),hint:HK,q:`Berechne die Diskriminante ${M('D')} in Abhängigkeit von ${MK('k')}.`,
+  f:[{l:'D =',fn:k=>b*b-4*c*k,a:kPT([b*b,-4*c],0,1).replace(/\s/g,'').replace(/−/g,'-'),h:[[k=>b*b+4*c*k,'Prüfe das Vorzeichen: Es wird 4·a·c abgezogen.'],[k=>b-4*c*k,'b wird quadriert.']]}],
+  w:'Hier steht '+MK('k')+' vor '+M('x²')+': '+MK('a = k')+'.',
+  e:sol(kRows([['D = '+pN(b)+'² − 4·k·'+pB(c)+' = '+kPT([b*b,-4*c],0,1),kABC('k',b,c)+', «D = b² − 4·a·c»']])),
+  t2:MK('D = b² − 4·a·c')+' mit '+MK('a = k')+', '+M('b = '+pN(b))+', '+M('c = '+pN(c)),chk:()=>true});
+const g9b=(b,c)=>{const k0=b*b/(4*c);
+  return {t:'sol',grp:'g9',l:kc('k ='),hint:HKS,q:`Für welche Werte von ${MK('k')} hat ${M('f_k')} genau eine Nullstelle?`,A:[0,k0].sort((u,v)=>u-v),p:[1,-k0,0],
+    h:[[[k0],'Es gibt noch einen Wert für k: Was für eine Funktion ist f_k für k = 0?']],w:'Genau eine Nullstelle heißt bei einer Parabel '+M('D = 0')+'. Denke auch an '+MK('k = 0')+'.',
+    e:sol(kRows([['D = '+kPT([b*b,-4*c],0,1),'aus a). Genau eine Nullstelle heißt für eine Parabel «D = 0».'],...eqRows(b*b,-4*c,0,'',`Für «k = ${pN(k0)}» berührt die Parabel die x-Achse.`),
+      ['f_0(x) = '+sT([0],[b],[c]),'Für «k = 0» fällt «x²» weg: «f_0» ist eine Gerade mit genau einer Nullstelle. Die Lösungsformel gilt nur für «k ≠ 0».'],
+      ['k = 0 &nbsp; und &nbsp; k = '+pN(k0),'']])),
+    t2:MK(kPT([b*b,-4*c],0,1)+' = 0')+'; dazu '+MK('f_0(x) = '+sT([0],[b],[c])),chk:()=>Math.abs(b*b-4*c*k0)<1e-9};};
+const g9c=(b,c)=>{const k0=b*b/(4*c),I=ineqRows(b*b,-4*c,'<',0,'');I.r.unshift(['D = '+kPT([b*b,-4*c],0,1),'aus a). Keine Nullstelle: «D < 0».']);
+  I.r[I.r.length-1][1]=`Zusammengefasst: Für «k < ${pN(k0)}» mit «k ≠ 0» hat «f_k» zwei Nullstellen, für «k = ${pN(k0)}» und für «k = 0» genau eine, für «k > ${pN(k0)}» keine.`;
+  return {t:'iv',grp:'g9',ug:'k',ul:'Bedingung:',uans:'k>'+pA(k0),L:']'+pA(k0)+';∞[',hint:HUG,q:`Für welche Werte von ${MK('k')} hat ${M('f_k')} keine Nullstelle? Gib die Bedingung als Ungleichung an.`,
+    w:'Keine Nullstelle heißt '+M('D < 0')+'.',e:sol(kRows(I.r)),t2:MK(kPT([b*b,-4*c],0,1)+' < 0'),chk:()=>b*b-4*c*(k0+1)<0&&b*b-4*c*(k0-1)>0};};
+
+/* ---------- Kurztest 7.2: Vorlagen ---------- */
+const kq1=(t,DT,wD,why)=>pMC(`${SCH(t)} ${M('f_k')} soll genau eine Nullstelle haben. Welcher Ansatz ist richtig?`,MK(DT+' = 0'),[[MK(DT+' > 0'),'Das gilt für zwei Nullstellen.'],[MK(DT+' < 0'),'Das gilt für keine Nullstelle.'],[MK(wD+' = 0'),why]],
+  'Genau eine Nullstelle heißt '+M('D = 0')+': '+MK('D = '+DT)+'.');
+const kq2=(F,G,wD,why)=>{const [fa,fb,fc]=F,[ga,gb]=G,A=fa-ga,B=fb-gb,DT=kPT([B*B-4*A*fc,4*A],0,1);
+  return pMC(`Die Parabel ${M('f(x) = '+sT([fa],[fb],[fc]))} und die Gerade ${MK('g_k(x) = '+sT([ga],[gb],[0,1]))} sollen keinen gemeinsamen Punkt haben. Welche Bedingung ist richtig?`,MK(DT+' < 0'),
+    [[MK(DT+' > 0'),'Dann gäbe es zwei Schnittpunkte.'],[MK(DT+' = 0'),'Dann wäre die Gerade eine Tangente.'],[MK(wD+' < 0'),why]],
+    'Gleichsetzen: '+MK(sT([A],[B],[fc,-1])+' = 0')+', '+MK('D = '+DT)+'. Kein gemeinsamer Punkt: '+M('D < 0')+'.');};
+const kq3=(eq,ok,wr)=>pMC(`Welche Diskriminante hat die Gleichung ${MK(eq+' = 0')}?`,MK('D = '+ok),wr.map(([o,m])=>[MK('D = '+o),m]),MK('D = b² − 4·a·c = '+ok)+'.');
+const kq4=(ineq,ok,wr,e)=>pMC(`Aus der Bedingung für die Diskriminante folgt ${MK(ineq)}. Für welche Werte von ${MK('k')} gilt das?`,MK(ok),wr.map(([o,m])=>[MK(o),m]),e);
+const kq5=(F,m,ks,X,Y)=>{const [fa,fb,fc]=F,kt=fc-(fb-m)**2/(4*fa),fT=sT([fa],[fb],[fc]),gT=sT([0],[m],[0,1]),f=x=>fa*x*x+fb*x+fc;
+  const D=k=>(fb-m)**2-4*fa*(fc-k),wr=ks.filter(k=>Math.abs(k-kt)>1e-9).map(k=>[MK('k = '+pN(k)),D(k)>0?'Diese Gerade schneidet die Parabel zweimal.':'Diese Gerade verfehlt die Parabel.']);
+  wr.push(['für kein '+MK('k'),'Für '+MK('k = '+pN(kt))+' berührt die Gerade die Parabel.']);
+  /* Beschriftungen gestaffelt: oberste Gerade oben, jede weitere 1,3 Einheiten tiefer, höchstens bis zum rechten Rand */
+  const so=ks.slice().sort((u,v)=>v-u),lxA=k=>{const i=so.indexOf(k);return Math.min(X[1]-.3,(Y[1]-.7-1.3*i-k)/m);};
+  const g={x:X,y:Y,fns:[{f,lab:'G_f',lx:(()=>{for(let x=X[0]+.55;x<X[1];x+=.25)if(f(x)>Y[0]+.8&&f(x)<Y[1]-.8)return x;return X[0]+.55;})(),lpos:'e',col:'--ink',w:2.8}].concat(ks.map(k=>({f:x=>m*x+k,col:'#2a6fdb',w:1.8,lab:'k = '+pC(k),lx:lxA(k),lpos:'nw'})))};
+  return pMC(`Die Abbildung zeigt die Parabel ${M('f(x) = '+fT)} und drei Geraden ${MK('g_k(x) = '+gT)}. Für welchen Wert von ${MK('k')} ist ${MK('g_k')} eine Tangente?`,MK('k = '+pN(kt)),wr,
+    'Gleichsetzen: '+MK(sT([fa],[fb-m],[fc,-1])+' = 0')+', '+MK('D = '+kPT([(fb-m)**2-4*fa*fc,4*fa],0,1)+' = 0')+', also '+MK('k = '+pN(kt))+'.',{g});};
+
+Object.assign(QZ,{
+/* ---------- Fit-Check 7.2 ---------- */
+fp2:{title:'Fit-Check · Gleichungen mit Parameter',qs:[
+ {t:'mc',q:`Für ${M('f(x) = x² − 6x + 9')} ist ${M('D = 0')}. Was bedeutet das für den Graphen?`,a:1,wide:1,o:[['Er schneidet die x-Achse zweimal.','Dafür müsste D > 0 sein.'],['Er berührt die x-Achse in genau einem Punkt.',''],['Er hat keinen gemeinsamen Punkt mit der x-Achse.','Dafür müsste D < 0 sein.'],['Sein Scheitel liegt auf der y-Achse.','D sagt etwas über die Nullstellen, nicht über die Lage zur y-Achse.']],
+  e:`<b>Kurz erklärt:</b> ${M('D > 0')}: zwei Nullstellen, ${M('D = 0')}: genau eine (der Graph berührt die <span class="mw">x-Achse</span>), ${M('D < 0')}: keine.`},
+ {t:'mc',q:`Berechne die Diskriminante von ${M('2x² − 3x − 2 = 0')}.`,a:2,o:[[M('D = −7'),'−4·2·(−2) = +16, minus mal minus ergibt plus.'],[M('D = 1'),'4·a·c = 4·2·(−2) = −16.'],[M('D = 25'),''],[M('D = 5'),'5 ist die Wurzel aus D.']],
+  e:`<b>Kurz erklärt:</b> ${M('D = b² − 4·a·c')} mit ${M('a = 2')}, ${M('b = −3')}, ${M('c = −2')}: ${M('D = (−3)² − 4·2·(−2)')} ${M('= 9 + 16 = 25')}.`},
+ {t:'mc',q:`Löse die Ungleichung ${MK('−4k > 12')}.`,a:3,o:[[MK('k > −3'),'Beim Teilen durch −4 dreht sich das Zeichen um.'],[MK('k < 3'),'12 : (−4) = −3.'],[MK('k > 3'),'Vorzeichen und Zeichen prüfen.'],[MK('k < −3'),'']],
+  e:`<b>Kurz erklärt:</b> ${MK('−4k > 12')} ${M('| : (−4)')}: Teilen durch eine negative Zahl dreht das Ungleichheitszeichen um, also ${MK('k < −3')}.`}]},
+
+/* ---------- 7.2 Übungen ---------- */
+up2:{title:'Übungen · Gleichungen mit Parameter',lvl:'Basis',qs:[gD0(1,-6),gDk([1,-2,0],[0,2],'<',0),gTg([1,0,1]),gD2(1,2,1)]},
+up2w:{title:'Weitere Übungen · Gleichungen mit Parameter',lvl:'Vertiefung',qs:[
+ gNq(1,1,16),
+ kPos(pMC(`Finde den Fehler. Lisa bestimmt, für welche ${MK('k')} die Funktion ${MK('f_k(x) = x² + 3x + k')} keine Nullstelle hat.${calc([kc('D = 9 − 4k'),kc('9 − 4k < 0'),kc('−4k < −9'),kc('k < '+fr(9,4))])}Was ist falsch?`,
+  `Zeile 4: Beim Teilen durch «−4» dreht sich das Zeichen um. Richtig ist «k > ${fr(9,4)}».`,[['Zeile 1: Es muss «D = 9 + 4k» heißen.','D = b² − 4·a·c = 9 − 4·1·k.'],['Zeile 2: Keine Nullstelle heißt «D = 0».','D = 0 heißt genau eine Nullstelle.'],['Die Rechnung stimmt.','Probe: Für k = 0 hat f_0(x) = x² + 3x die Nullstellen 0 und −3.']],
+  `${MK('−4k < −9')} ${M('| : (−4)')}: Das Zeichen dreht sich um, ${MK('k > '+fr(9,4))}.`,{wide:1}),3),
+ gDk([1,2,0],[-1,0],'>',1),
+ Object.assign(g9a(4,2),{lab:'Anzahl der Nullstellen'}),g9b(4,2),g9c(4,2)]},
+
+/* ---------- Kurztest 7.2 ---------- */
+kp2:{title:'Kurztest 7.2 · Gleichungen mit Parameter',qs:[
+ kPos(kq1('x² + k·x + 25','k² − 100','k² + 100','Es wird 4·a·c = 100 abgezogen.'),2),
+ kPos(kq2([1,0,0],[0,1],'1 − 4k','Hier ist c = −k: −4·1·(−k) = +4k.'),0),
+ kPos(kq3('2x² − 3x + k','9 − 8k',[['9 + 8k','Es wird 4·a·c = 8k abgezogen.'],['−9 − 8k','(−3)² = +9.'],['9 − 2k','4·a·c = 4·2·k = 8k.']]),1),
+ kPos(kq4('12 − 4k < 0','k > 3',[['k < 3','Beim Teilen durch −4 dreht sich das Zeichen um.'],['k > −3','−4k < −12, dann durch −4 teilen: 12 : 4 = 3.'],['k < −3','Vorzeichen und Zeichen prüfen.']],MK('−4k < −12')+' '+M('| : (−4)')+' '+MK('⇒ k > 3')+'.'),3),
+ kPos(kq5([1,0,0],2,[-3,-1,1],[-3,4],[-3,7]),2)]}
+});
 /* ===== pages.js ===== */
 /* ================= Seiten ================= */
 /* Gliederung des ganzen Kurses: [Nummer, Titel, Minuten, Seite im Kurs oder null = folgt] */
@@ -3174,8 +3616,8 @@ const SECS2=[
  ${kt('k52')}`},
 
 /* ---------- 6.1 ---------- */
-{t:'Ohne Gauß-Verfahren',n:'7.1',min:45,q:'k61',grp:'7 · Gleichungssysteme 3 × 3',h:()=>`
- ${secHead('7.1','Abschnitt 7 · Lineare Gleichungssysteme 3×3','Ohne Gauß')}
+{t:'Ohne Gauß-Verfahren',n:'8.1',min:45,q:'k61',grp:'8 · Gleichungssysteme 3 × 3',h:()=>`
+ ${secHead('8.1','Abschnitt 8 · Lineare Gleichungssysteme 3×3','Ohne Gauß')}
  <p>Du löst Systeme mit drei Gleichungen und drei Unbekannten durch Einsetzen und Addieren. Dauer etwa 45 Minuten.</p>
  ${fit(6,'f6')}
  ${typ('A','Einsetzen von unten nach oben',`
@@ -3197,8 +3639,8 @@ const SECS2=[
  ${kt('k61')}`},
 
 /* ---------- 6.2 ---------- */
-{t:'Gauß-Verfahren',n:'7.2',min:60,q:'k62',h:()=>`
- ${secHead('7.2','Abschnitt 7 · Lineare Gleichungssysteme 3×3','Gauß-Verfahren')}
+{t:'Gauß-Verfahren',n:'8.2',min:60,q:'k62',h:()=>`
+ ${secHead('8.2','Abschnitt 8 · Lineare Gleichungssysteme 3×3','Gauß-Verfahren')}
  <p>Du stellst das Gauß-Schema auf und bringst es systematisch auf Stufenform. Dauer etwa 60 Minuten.</p>
  ${typ('B','Das Schema aufstellen',`
  <p>Sortiere jede Gleichung nach ${M('x, y, z')}. In das Schema kommen nur die Koeffizienten, rechts vom Strich die rechte Seite. Fehlt eine Variable, steht dort ${M('0')}.</p>
@@ -3228,8 +3670,8 @@ const SECS2=[
  ${kt('k62')}`},
 
 /* ---------- 6.3 ---------- */
-{t:'Sonderfälle beim Gauß',n:'7.3',min:40,q:'k63',h:()=>`
- ${secHead('7.3','Abschnitt 7 · Lineare Gleichungssysteme 3×3','Sonderfälle')}
+{t:'Sonderfälle beim Gauß',n:'8.3',min:40,q:'k63',h:()=>`
+ ${secHead('8.3','Abschnitt 8 · Lineare Gleichungssysteme 3×3','Sonderfälle')}
  <p>Nicht jedes System hat genau eine Lösung. Du erkennst die Sonderfälle an der letzten Zeile der Stufenform. Dauer etwa 40 Minuten.</p>
  ${typ('D','Keine oder unendlich viele Lösungen',`
  <table class="tbl"><tr><th>letzte Zeile</th><th>Bedeutung</th><th>Lösungen</th></tr>
@@ -3247,15 +3689,15 @@ const SECS2=[
  ${kt('k63')}`},
 
 /* ---------- 7.1 ---------- */
-{t:'mit Scheitel oder Nullstellen',n:'8.1',min:50,q:'k71',grp:'8 · Funktionsgleichungen',h:()=>`
- ${secHead('8.1','Abschnitt 8 · Funktionsgleichungen aufstellen','Scheitelpunkt oder Nullstellen gegeben')}
+{t:'mit Scheitel oder Nullstellen',n:'9.1',min:50,q:'k71',grp:'9 · Funktionsgleichungen',h:()=>`
+ ${secHead('9.1','Abschnitt 9 · Funktionsgleichungen aufstellen','Scheitelpunkt oder Nullstellen gegeben')}
  <p>Hier lernst du, wie man die Funktionsgleichung einer quadratischen Funktion aufstellt, wenn entweder der Scheitelpunkt oder die Nullstellen gegeben sind. In beiden Fällen wird ein weiterer Punkt auf der Parabel benötigt, um ${M(Ka('a'))} zu bestimmen. Dauer etwa 50 Minuten.</p>
  ${fit(7,'f7')}
  ${typ('A','Welcher Ansatz?',`
  <table class="tbl"><tr><th>gegeben</th><th>Ansatz</th><th>es fehlt</th></tr>
   <tr><td>Scheitelpunkt ${M('S(x_S | y_S)')} und ein Punkt</td><td>${M('f(x) = '+Ka('a')+'·(x − x_S)² + y_S')}</td><td>${M(Ka('a'))}</td></tr>
   <tr><td>Nullstellen ${M(X1('x_1'))}, ${M(X2('x_2'))} und ein Punkt</td><td>${M('f(x) = '+Ka('a')+'·'+X1('(x − x_1)')+'·'+X2('(x − x_2)'))}</td><td>${M(Ka('a'))}</td></tr>
-  <tr><td>drei beliebige Punkte</td><td>${M('f(x) = '+Ka('a')+'x² + '+Kb('b')+'x + '+Kc('c'))}</td><td>${M(Ka('a'))}, ${M(Kb('b'))}, ${M(Kc('c'))} (Teil 8.2)</td></tr></table>
+  <tr><td>drei beliebige Punkte</td><td>${M('f(x) = '+Ka('a')+'x² + '+Kb('b')+'x + '+Kc('c'))}</td><td>${M(Ka('a'))}, ${M(Kb('b'))}, ${M(Kc('c'))} (Teil 9.2)</td></tr></table>
  <p class="small muted">Am Graphen: Liegen Scheitel oder Nullstellen auf Gitterpunkten, nimm diese. Sonst nimmst du drei Gitterpunkte.</p>
  ${ex('Scheitelpunkt und ein Punkt',`<p>Eine Parabel hat den Scheitelpunkt ${M('S(2 | −3)')} und verläuft durch ${M('P(4 | 5)')}.</p>${gfig({x:[-1,6],y:[-4,7],fns:[{f:x=>2*(x-2)**2-3,lab:'G_f',lx:0.5,lpos:'w',st:6}],pts:[{x:2,y:-3,t:'S(2 | −3)',pos:'e',an:1},{x:4,y:5,col:'#7b3fe4',t:'P(4 | 5)',pos:'e',an:1,dl:.4}],segs:[{a:[4,0],b:[4,5],dash:[4,4],col:'#7b3fe4',w:1.4,st:2,arr:1}]})}`,[
   ['f(x) = '+Ka('a')+'·(x − x_S)² + y_S','Ansatz Scheitelpunktform: Die Koordinaten des Scheitelpunkts werden für x_S und y_S eingesetzt.'],
@@ -3278,8 +3720,8 @@ const SECS2=[
  ${kt('k71')}`},
 
 /* ---------- 7.2 ---------- */
-{t:'mit 3 Punkten',n:'8.2',min:55,q:'k72',h:()=>`
- ${secHead('8.2','Abschnitt 8 · Funktionsgleichungen aufstellen','Drei Punkte gegeben')}
+{t:'mit 3 Punkten',n:'9.2',min:55,q:'k72',h:()=>`
+ ${secHead('9.2','Abschnitt 9 · Funktionsgleichungen aufstellen','Drei Punkte gegeben')}
  ${merke('Drei Punkte gegeben',`<p>Sind weder Scheitelpunkt noch Nullstellen bekannt, stellst du mit drei Punkten ein Gleichungssystem für ${M(Ka('a'))}, ${M(Kb('b'))} und ${M(Kc('c'))} auf und löst es mit dem Gauß-Verfahren.</p>`)}
  <p>Dauer etwa 55 Minuten.</p>
  ${typ('B','Funktionsgleichung durch drei Punkte',`
@@ -3305,6 +3747,131 @@ const SECS2=[
 ];
 /* in den Kurs einfügen: vor „Ergebnisse“ */
 SECS.splice(SECS.length-1,0,...SECS2);
+/* ===== pages7.js ===== */
+/* ================= Seiten: Abschnitt 7 · Funktionenscharen und Parameter (20.12.2026), eingefügt vor 8.1 ================= */
+/* Schar-Labor (Kerngrafik 7.1): drei Scharen, Regler für k, blasse Graphen für k = −3 … 3, darunter der Term für den gewählten Wert.
+   Die Beobachtungen liegen übereinander im selben Rasterfeld, damit nichts springt (Leitfaden 9.2 E2). */
+const SL=[
+ {t:'x² − 2x + k',f:(k,x)=>x*x-2*x+k,ft:k=>sT([1],[-2],[k],undefined,1),p:k=>[{x:1,y:k-1,t:'S',pos:'ne'}],
+  o:'Für jeden Wert von «k» ist der Graph eine verschobene Normalparabel. «k» verschiebt ihn nach oben oder unten, der Scheitel bleibt bei «x = 1».'},
+ {t:'k·x² + 1',f:(k,x)=>k*x*x+1,ft:k=>sT([k],[0],[1],undefined,1),p:()=>[{x:0,y:1,t:'(0 | 1)',pos:'ne',col:'#c2255c'}],
+  o:'«k» bestimmt Öffnung und Breite: «k > 0» nach oben, «k < 0» nach unten. Für «k = 0» ist der Graph eine Gerade. Alle Graphen gehen durch «(0 | 1)».'},
+ {t:'x² + k·x',f:(k,x)=>x*x+k*x,ft:k=>sT([1],[k],[0],undefined,1),p:k=>[{x:-k/2,y:-k*k/4,t:'S',pos:'s'},{x:0,y:0,t:'(0 | 0)',pos:'ne',col:'#c2255c'}],
+  o:'Der Scheitel wandert nach links oder rechts und nach unten. Alle Graphen gehen durch den Ursprung «(0 | 0)».'}];
+const slSpec=(s,k)=>{const S=SL[s],fns=[];for(let j=-3;j<=3;j++)if(Math.abs(j-k)>1e-9)fns.push({f:x=>S.f(j,x),col:'#c3c9d4',w:1.4});
+  fns.push({f:x=>S.f(k,x),col:'--ink',w:3});return {x:[-4,4],y:[-5,5],fns,pts:S.p(k)};};
+const SLAB=()=>`<div class="widget slab" data-slab data-s="0"><div class="wt"><span>Schar-Labor: Was bewirkt ${MK('k')}?</span></div>
+ <div class="seg slseg">${SL.map((s,i)=>`<button type="button" data-sl="${i}"${i?'':' class="on"'}>${MK('f_k(x) = '+s.t)}</button>`).join('')}</div>
+ ${gfig(slSpec(0,1))}
+ <div class="slrow"><span class="slk"><span class="slkv">${MK('k = 1')}</span><span class="slkw" aria-hidden="true">${MK('k = −2,5')}</span></span><input type="range" min="-3" max="3" step="0.5" value="1" aria-label="Parameter k"></div>
+ <div class="slf">${MK('f_{1}(x) = '+SL[0].ft(1))}</div>
+ <div class="slo">${SL.map((s,i)=>`<div class="postit"${i?' style="visibility:hidden"':''}>${cm(s.o)}</div>`).join('')}</div></div>`;
+function slabUpd(w){const s=+w.dataset.s||0,k=+$('input[type=range]',w).value,cv=$('canvas[data-gs]',w),sp=GS[+cv.dataset.gs];
+  if(sp){Object.assign(sp,slSpec(s,k));kplot(cv,sp);}
+  $('.slkv',w).innerHTML=MK('k = '+pN(k,1));$('.slf',w).innerHTML=MK('f_{'+pN(k,1)+'}(x) = '+SL[s].ft(k));
+  $$('[data-sl]',w).forEach(b=>b.classList.toggle('on',+b.dataset.sl===s));$$('.slo>*',w).forEach((p,i)=>p.style.visibility=i===s?'':'hidden');}
+document.addEventListener('input',e=>{const w=e.target.closest&&e.target.closest('[data-slab]');if(w&&e.target.type==='range')slabUpd(w);});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-slab] [data-sl]');if(!b)return;const w=b.closest('[data-slab]');w.dataset.s=b.dataset.sl;slabUpd(w);});
+
+/* Beispiel A: x² − 4x + k für k = −2, 0, 2, 4; Teilaufgaben a) und b) (Stefan, 20.12.2026) */
+const ex7A=()=>{const ks=[-2,0,2,4],g=k=>x=>x*x-4*x+k;
+  return ex('Scheitel und y-Achse der Schar '+MK('f_k(x) = x² − 4x + k'),`<p>${SCH('x² − 4x + k')}</p><p class="exa"><b>a)</b> Bestimme den Scheitelpunkt und den Schnittpunkt mit der <span class="mw">y-Achse</span> in Abhängigkeit von ${MK('k')}.<br><b>b)</b> Für welchen Wert des Parameters ${MK('k')} liegt der Scheitel auf der <span class="mw">x-Achse</span>?</p>`+gfig({x:[-2,6],y:[-7,5],
+    fns:ks.map(k=>({f:g(k),col:'#9aa3b2',w:1.8,an:1})).concat([{f:g(4),lab:'G_4',lx:3.9,lpos:'e',w:3,st:8}]),
+    segs:[{a:[2,-7],b:[2,5],dash:[5,4],st:4}],txt:[{x:2.15,y:4.35,t:'x = 2',pos:'e',col:'--muted',st:4}],
+    pts:ks.map((k,i)=>({x:2,y:k-4,col:k===4?'#2a6fdb':'--ink',st:4,dl:i*.15})).concat(ks.map((k,i)=>({x:0,y:k,col:'#c2255c',st:5,dl:i*.15})))}),kRows([
+  ['','<b>a)</b> Scheitelpunkt und Schnittpunkt mit der y-Achse in Abhängigkeit von «k»'],
+  ['f_k(x) = x² − 4x + k',`«${Ka('a')} = 1», «${Kb('b')} = −4», «${Kc('c')} = k». Mit «k» rechnest du wie mit einer Zahl. Die Zeichnung zeigt die Graphen für «k = −2», «0», «2» und «4».`],
+  ['x_S = −'+fr(Kb('(−4)'),'2·'+Ka('1'))+' = 2','In «x_S» kommt «k» nicht vor. Dann «x_S» in «f_k(x)» einsetzen.'],
+  ['y_S = f_k(2) = 2² − 4·2 + k = 4 − 8 + k = k − 4',''],
+  ['S(2 | k − 4)','Ergebnis a), Scheitel. Alle Scheitel liegen auf der senkrechten Geraden «x = 2»: «k» verschiebt den Graphen nach oben oder unten.'],
+  ['f_k(0) = k ⇒ (0 | k)','Ergebnis a), Schnittpunkt mit der y-Achse: «x = 0» einsetzen.'],
+  ['','<b>b)</b> Für welchen Wert von «k» liegt der Scheitel auf der x-Achse?'],
+  ['y_S = k − 4 = 0','Aus a) ist «y_S = k − 4». Auf der x-Achse ist «y_S = 0». «| + 4»'],
+  ['k = 4','Ergebnis b): Für «k = 4» liegt der Scheitel «S(2 | 0)» auf der x-Achse, «G_4» berührt sie.']]));};
+/* Beispiel B: Punktprobe mit k */
+const ex7B=()=>ex('Für welches '+MK('k')+' liegt '+M('P(2 | 5)')+' auf '+M('G_k')+'?',`<p>${SCH('k·x² − 2x + 1')}</p>${gfig({x:[-2,4],y:[-2,7],
+  fns:[{f:x=>x*x-2*x+1,col:'#9aa3b2',w:1.8,an:1},{f:x=>3*x*x-2*x+1,col:'#9aa3b2',w:1.8,an:1},{f:x=>2*x*x-2*x+1,lab:'G_2',lx:-.9,lpos:'w',w:3,st:4}],
+  pts:[{x:2,y:5,t:'P(2 | 5)',pos:'e',col:'#c2255c'}]})}`,kRows([
+  ['f_k(2) = 5','Setze «P(2 | 5)» ein: «2» für «x» und «5» für «f_k(x)».'],
+  ['k·2² − 2·2 + 1 = 5','zusammenfassen'],
+  ['4k − 3 = 5','| + 3'],
+  ['4k = 8','| : 4 bzw. | · 1/4'],
+  ['k = 2','Probe: «f_2(2) = 2·4 − 4 + 1 = 5». «P» liegt auf «G_2», die blassen Graphen gehören zu «k = 1» und «k = 3».']]));
+/* Beispiel C: gemeinsamer Punkt, beide Wege in einem Beispiel (Stefan, 20.12.2026) */
+const ex7C=()=>ex('Gemeinsamer Punkt der Schar '+MK('f_k(x) = x² + k·x − 2k'),gfig({x:[-4,5],y:[-6,8],
+  fns:[-2,-1,0,1,2].map(k=>({f:x=>x*x+k*x-2*k,col:'#9aa3b2',w:1.8,an:1})),pts:[{x:2,y:4,t:'P(2 | 4)',pos:'e',col:'#c2255c',st:6}]}),kRows([
+  ['','<b>Weg 1: zwei Graphen gleichsetzen.</b> Ein gemeinsamer Punkt liegt auf zwei verschiedenen Graphen der Schar, also für zwei Werte «k_1 ≠ k_2».'],
+  ['f_{k_1}(x) = f_{k_2}(x)','Terme einsetzen'],
+  ['x² + k_1·x − 2k_1 = x² + k_2·x − 2k_2','«x²» fällt weg. Bringe alles auf die linke Seite.'],
+  ['k_1·x − k_2·x − 2k_1 + 2k_2 = 0','ausklammern: «k_1 − k_2» steckt in beiden Teilen.'],
+  ['(k_1 − k_2)·(x − 2) = 0','Wegen «k_1 ≠ k_2» ist «k_1 − k_2 ≠ 0». Ein Produkt ist «0», wenn ein Faktor «0» ist: «x − 2 = 0».'],
+  ['x = 2','in «f_k(x)» einsetzen'],
+  ['f_k(2) = 2² + 2k − 2k = 4','«k» fällt weg: «P(2 | 4)» liegt auf jedem Graphen der Schar.'],
+  ['','<b>Weg 2: nach «k» ordnen.</b>'],
+  ['f_k(x) = x² + k·(x − 2)','Alle Glieder mit «k» zusammenfassen und «k» ausklammern.'],
+  ['x − 2 = 0 ⇒ x = 2','Der Funktionswert hängt nicht von «k» ab, wenn die Klammer null ist.'],
+  ['f_k(2) = 4 ⇒ P(2 | 4)','Beide Wege liefern «P(2 | 4)». Auf dem Zettel ist Weg 2 meist schneller.']]));
+
+const SECS7=[
+/* ---------- 7.1 ---------- */
+{t:'Funktionenscharen',n:'7.1',min:50,q:'kp1',grp:'7 · Scharen und Parameter',h:()=>`
+ ${secHead('7.1','Abschnitt 7 · Funktionenscharen und Parameter','Funktionenscharen')}
+ <p>Steht im Funktionsterm außer ${M('x')} noch ein Buchstabe, zum Beispiel ${MK('k')}, gehört zu jedem Wert von ${MK('k')} eine eigene Parabel. Du untersuchst, wie ${MK('k')} Lage und Form beeinflusst, prüfst, ob ein Punkt auf einem der Graphen liegt, und bestimmst Punkte, die auf allen Graphen liegen. Dauer etwa 50 Minuten.</p>
+ ${fit(7,'fp1')}
+ ${typ('A','Was bewirkt der Parameter?',`
+ <p>Wähle eine Schar und verschiebe den Regler. Beobachte, was sich am Graphen ändert und was gleich bleibt.</p>
+ ${SLAB()}
+ ${merke('Funktionenschar',`<p>Steht im Funktionsterm außer ${M('x')} ein <b>Parameter</b> ${MK('k')}, gehört zu jedem Wert von ${MK('k')} eine eigene Funktion ${M('f_k')} mit dem Graphen ${M('G_k')}. Alle zusammen bilden eine <b>Funktionenschar</b>.</p><p>Mit ${MK('k')} rechnest du wie mit einer Zahl. Ein Ergebnis, in dem ${MK('k')} vorkommt, zum Beispiel ${MK('S(2 | k − 4)')}, gilt für jeden Graphen der Schar: Für einen bestimmten Graphen setzt du den Wert von ${MK('k')} ein.</p>`)}
+ ${ex7A()}`)}
+ ${typ('B','Liegt ein Punkt auf einem Graphen der Schar?',`
+ <p>Setze die Koordinaten des Punktes ein: den x-Wert für ${M('x')} und den y-Wert für ${MK('f_k(x)')}. Es entsteht eine Gleichung für ${MK('k')}. Kommt ${MK('k')} quadratisch vor, kann es zwei Werte geben.</p>
+ ${ex7B()}`)}
+ ${typ('C','Gemeinsame Punkte aller Graphen',`
+ <p>Ein Punkt, der auf <b>allen</b> Graphen der Schar liegt, hängt nicht von ${MK('k')} ab. Es gibt zwei Wege, ihn zu finden. Beide liefern dasselbe Ergebnis, auf dem Zettel ist Weg 2 meist schneller.</p>
+ ${ex7C()}
+ ${ZETTEL}
+ ${quiz('up1')}${more('up1w')}`)}
+ ${kt('kp1')}`}];
+/* Beispiel 7.2 A: genau eine Nullstelle */
+const ex72A=()=>ex('Genau eine Nullstelle: '+MK('f_k(x) = x² + k·x + 4'),gfig({x:[-5,5],y:[-3,7],
+  fns:[-5,0,5].map(k=>({f:x=>x*x+k*x+4,col:'#9aa3b2',w:1.8,an:1})).concat([{f:x=>(x-2)**2,w:3,st:4,col:'#2a6fdb',lab:'k = −4',lx:.6,lpos:'e'},{f:x=>(x+2)**2,w:3,st:4,col:'#f07a1a',lab:'k = 4',lx:-.6,lpos:'w'}]),
+  pts:[{x:2,y:0,st:4,col:'#2a6fdb'},{x:-2,y:0,st:4,dl:.2,col:'#f07a1a'}]}),kRows([
+  ['x² + k·x + 4 = 0','Nullstellen: «f_k(x) = 0». '+kABC(1,'k',4)],
+  ['D = k² − 4·1·4 = k² − 16','«D = b² − 4·a·c», mit «k» rechnest du wie mit einer Zahl.'],
+  ['k² − 16 = 0','genau eine Nullstelle: «D = 0». «| + 16»'],
+  ['k² = 16','kein Glied mit «k»: Wurzel ziehen'],
+  [X1('k_1 = −4')+' &nbsp; und &nbsp; '+X2('k_2 = 4'),`Für ${M(X1('k_1 = −4'))} berührt der blaue Graph die x-Achse bei «x = 2», für ${M(X2('k_2 = 4'))} der orange Graph bei «x = −2». Die blassen Graphen gehören zu «k = −5», «0» und «5».`]]));
+/* Beispiel 7.2 B: Parabel und Gerade ohne gemeinsamen Punkt */
+const ex72B=()=>ex('Kein gemeinsamer Punkt: '+M('f(x) = x²')+' und '+MK('g_k(x) = 2x + k'),gfig({x:[-3,4],y:[-3,7],
+  fns:[{f:x=>x*x,lab:'G_f',lx:-2.45,lpos:'e',an:1}].concat([[-3,2.6],[-1,2.4],[1,2.2]].map(([k,lx])=>({f:x=>2*x+k,col:'#2a6fdb',w:1.8,lab:'k = '+pC(k),lx,lpos:'e',an:1})))}),kRows([
+  ['x² = 2x + k','gleichsetzen, dann «| − 2x − k»'],
+  ['x² − 2x − k = 0',kABC(1,-2,'−k')],
+  ['D = (−2)² − 4·1·(−k) = 4 + 4k','«D = b² − 4·a·c». Minus mal minus ergibt plus.'],
+  ['4 + 4k < 0','kein gemeinsamer Punkt: «D < 0». «| − 4»'],
+  ['4k < −4',opDiv(4)+'. Teilen durch eine positive Zahl: Das Zeichen bleibt.'],
+  ['k < −1','Für «k < −1» verfehlt die Gerade die Parabel. In der Zeichnung ist das die Gerade zu «k = −3».'],
+  ['k ∈ ]−∞; −1[','als Intervall']]));
+SECS7.push(
+/* ---------- 7.2 ---------- */
+{t:'Gleichungen mit Parameter',n:'7.2',min:50,q:'kp2',h:()=>`
+ ${secHead('7.2','Abschnitt 7 · Funktionenscharen und Parameter','Gleichungen mit Parameter')}
+ <p>Du bestimmst den Parameter ${MK('k')} mit der Diskriminante so, dass es zwei, genau eine oder keine Nullstelle gibt bzw. dass sich zwei Graphen zweimal, einmal oder gar nicht treffen. Dauer etwa 50 Minuten.</p>
+ ${fit(7,'fp2')}
+ ${typ('A','Die Diskriminante entscheidet',`
+ ${merke('Anzahl der Lösungen',`<table class="tbl"><tr><th>Diskriminante</th><th>Lösungen</th><th>Graph</th></tr>
+  <tr><td>${M('D > 0')}</td><td>zwei</td><td>zwei Nullstellen bzw. zwei Schnittpunkte</td></tr>
+  <tr><td>${M('D = 0')}</td><td>genau eine</td><td>berührt die <span class="mw">x-Achse</span> bzw. den anderen Graphen (Tangente)</td></tr>
+  <tr><td>${M('D < 0')}</td><td>keine</td><td>kein gemeinsamer Punkt</td></tr></table>
+  <p>Steht in der Gleichung ein Parameter ${MK('k')}, steht auch in ${M('D')} ein ${MK('k')}. Aus ${M('D = 0')}, ${M('D < 0')} oder ${M('D > 0')} entsteht eine Gleichung bzw. eine Ungleichung für ${MK('k')}.</p>
+  <p>Teilst du eine Ungleichung durch eine negative Zahl, dreht sich das Ungleichheitszeichen um.</p>`)}
+ ${ex72A()}`)}
+ ${typ('B','Zwei Graphen: gleichsetzen, dann die Diskriminante',`
+ <p>Bei zwei Graphen setzt du gleich und bringst alles auf eine Seite. Die Diskriminante dieser Gleichung entscheidet, wie viele gemeinsame Punkte es gibt.</p>
+ ${ex72B()}
+ ${ZETTEL}
+ ${quiz('up2')}${more('up2w')}`)}
+ ${kt('kp2')}`});
+{const i=SECS.findIndex(s=>s.n==='8.1');SECS.splice(i,0,...SECS7);}
 /* ===== pages3.js ===== */
 /* ================= Seiten: Abschnitte 5 und 9 (Anwendungen) ================= */
 const SECS5=[
@@ -3330,9 +3897,9 @@ const SECS5=[
  ${quiz('ua5')}${more('ua5w')}
  <h3>Kurztest</h3>${quiz('k5')}`}];
 const SECS9=[
-{t:'Weitere Anwendungen',n:'9',min:95,q:'k9',grp:'9 · Weitere Anwendungen',h:()=>`
- ${secHead('9','Abschnitt 9 · Weitere Anwendungen','Ungleichungen, Gleichungssysteme und Funktionsgleichungen im Sachzusammenhang')}
- <p>Hier brauchst du die Abschnitte 6 bis 8: Ungleichungen lösen, Gleichungssysteme aus einem Text aufstellen und Funktionsgleichungen aufstellen. Jede Aufgabe beschreibt eine Situation, manche haben mehrere Teilaufgaben. Dauer etwa 95 Minuten.</p>
+{t:'Weitere Anwendungen',n:'10',min:95,q:'k9',grp:'10 · Weitere Anwendungen',h:()=>`
+ ${secHead('10','Abschnitt 10 · Weitere Anwendungen','Ungleichungen, Gleichungssysteme und Funktionsgleichungen im Sachzusammenhang')}
+ <p>Hier brauchst du die Abschnitte 6, 8 und 9: Ungleichungen lösen, Gleichungssysteme aus einem Text aufstellen und Funktionsgleichungen aufstellen. Jede Aufgabe beschreibt eine Situation, manche haben mehrere Teilaufgaben. Dauer etwa 95 Minuten.</p>
  <h3>Fit-Check: Was weißt du aus dem Unterricht?</h3>${quiz('f9')}
  ${typ('A','Bereiche mit Ungleichungen',`
  ${ex('Wo ist der Wasserstrahl höher als 2,25 m?',`${pic('brunnen',{H:3,B:4,ht:'3 m',bt:'4 m',al:'Wasserstrahl eines Springbrunnens'},'cv21')}<p>Der Wasserstrahl ist ${M('f(x) = −'+fr(3,4)+'·(x − 2)² + 3')} (in m). In welchem Bereich ist er höher als ${M('2,25')} m?</p>${gfig({x:[-1,5],y:[-1,4],fns:[{f:x=>-.75*(x-2)**2+3,lab:'f',lx:3.6,lpos:'e',an:1},{f:x=>2.25,lab:'y = 2,25',lx:4.2,lpos:'n',col:'#14946a',an:1,dl:.5}],pts:[{x:1,y:2.25,col:'#2a6fdb',st:7},{x:3,y:2.25,col:'#f07a1a',st:7,dl:.3}],reg:[{a:1,b:3,col:'#14946a',al:.12,st:9}],xband:[{a:1,b:3,col:'#14946a',st:9,dl:.3}]})}`,[
@@ -3348,7 +3915,7 @@ const SECS9=[
   ['−'+fr(3,4)+'·(x − 2)² + 3 > 2,25',S4('gt','zwischen den Schnittstellen','der Geraden '+M('y = 2,25'))],
   ['L = ]1; 3[',S5('gt','Zwischen '+M('1')+'&nbsp;m und '+M('3')+'&nbsp;m ist der Strahl höher als '+M('2,25')+'&nbsp;m.')]])}`)}
  ${typ('B','Gleichungssystem aus einem Text',`
- <p>Wähle für jede Unbekannte einen Buchstaben, stelle zu jeder Angabe eine Gleichung auf und löse das Gleichungssystem mit dem Gauß-Verfahren (Abschnitt 7).</p>
+ <p>Wähle für jede Unbekannte einen Buchstaben, stelle zu jeder Angabe eine Gleichung auf und löse das Gleichungssystem mit dem Gauß-Verfahren (Abschnitt 8).</p>
  ${exG('Preise am Kiosk',`${pic('kiosk',{al:'Schulkiosk'},'cv52')}<p>Ein Kakao (${M('K')}), eine Flasche Wasser (${M('W')}) und eine Laugenstange (${M('L')}) kosten zusammen <span class="mw">${M('3,60')} €</span>. Zwei Kakao und eine Laugenstange kosten <span class="mw">${M('4,20')} €</span>. Ein Wasser und zwei Laugenstangen kosten <span class="mw">${M('3,30')} €</span>. Bestimme die drei Preise mit dem Gauß-Verfahren.</p>
   <div class="steps flat">${stRowG(['K + W + L = 3,6','I: Kakao, Wasser und Laugenstange zusammen'],0)}${stRowG(['2K + L = 4,2','II: zwei Kakao und eine Laugenstange. Wasser kommt nicht vor.'],1)}${stRowG(['W + 2L = 3,3','III: ein Wasser und zwei Laugenstangen. Kakao kommt nicht vor.'],2)}</div>
   ${GST([[1,1,1,3.6],[2,0,1,4.2],[0,1,2,3.3]],['','II − 2·I',''],{show:3,os:[0,7,0],tri:4,box:[[1,0,5]]})}
@@ -3369,7 +3936,7 @@ const SECS9=[
   ['K + 0,9 + 1,2 = 3,6 ⇒ K = 1,5','Probe mit Gleichung II: 2 · 1,5 + 1,2 = 4,2'],
   ['','Ein Kakao kostet <span class="mw">1,50 €</span>, ein Wasser <span class="mw">0,90 €</span> und eine Laugenstange <span class="mw">1,20 €</span>.']],13)}`)}
  ${typ('C','Koordinatensystem wählen, Punkte ablesen, Ansatz',`
- <p>Du legst ein Koordinatensystem in eine Situation und stellst die Funktionsgleichung auf (Abschnitt 8).</p>
+ <p>Du legst ein Koordinatensystem in eine Situation und stellst die Funktionsgleichung auf (Abschnitt 9).</p>
  ${ex('Radtunnel',`${pic('tunnel',{B:6,H:4.5,bt:'6 m',ht:'4,5 m',al:'Radtunnel in Parabelform'},'cv21')}<p>Die Einfahrt eines Radtunnels hat die Form einer Parabel. Sie ist am Boden ${M('6')} m breit und ${M('4,5')} m hoch. Der Ursprung liegt in der Mitte am Boden.</p>${gfig({x:[-4,4],y:[-1,5],fns:[{f:x=>-.5*x*x+4.5,lab:'f',lx:2.4,lpos:'e',st:8}],pts:[{x:0,y:4.5,t:'S(0 | 4,5)',pos:'ne',an:1},{x:-3,y:0,col:'#2a6fdb',st:1},{x:3,y:0,col:'#f07a1a',st:1,dl:.3}]})}`,[
   ['S(0 | 4,5)','Der Scheitel liegt über dem Ursprung, 4,5 m hoch.'],
   ['N_1(−3 | 0) &nbsp; und &nbsp; N_2(3 | 0)','halbe Breite 3 m nach links und rechts'],
@@ -3393,17 +3960,18 @@ OV.length=0;OV.push(
  ['4','Schnittpunkte',[['4.1','Gerade und Parabel',45],['4.2','Zwei Parabeln',40]]],
  ['5','Anwendungen',[['5','Scheitelpunkt, Nullstellen und Schnittpunkte im Sachzusammenhang',90]]],
  ['6','Quadratische Ungleichungen',[['6.1','Intervalle wiederholen',25],['6.2','Ungleichungen mit einer Funktion',40],['6.3','Zwei Funktionen, Text und Graph',45]]],
- ['7','Lineare Gleichungssysteme 3 × 3',[['7.1','Ohne Gauß-Verfahren',40],['7.2','Gauß-Verfahren',60],['7.3','Sonderfälle',40]]],
- ['8','Funktionsgleichungen aufstellen',[['8.1','Scheitelpunkt oder Nullstellen gegeben',45],['8.2','Drei Punkte gegeben',45]]],
- ['9','Weitere Anwendungen',[['9','Ungleichungen, Gleichungssysteme und Funktionsgleichungen im Sachzusammenhang',95]]]);
-OV.forEach(s=>s[2].forEach(r=>{r[3]=SECS.findIndex(x=>x.n===r[0]);}));
+ ['7','Funktionenscharen und Parameter',[['7.1','Funktionenscharen: Lage, Form, gemeinsame Punkte',50],['7.2','Gleichungen mit Parameter',50]]],
+ ['8','Lineare Gleichungssysteme 3 × 3',[['8.1','Ohne Gauß-Verfahren',40],['8.2','Gauß-Verfahren',60],['8.3','Sonderfälle',40]]],
+ ['9','Funktionsgleichungen aufstellen',[['9.1','Scheitelpunkt oder Nullstellen gegeben',45],['9.2','Drei Punkte gegeben',45]]],
+ ['10','Weitere Anwendungen',[['10','Ungleichungen, Gleichungssysteme und Funktionsgleichungen im Sachzusammenhang',95]]]);
+OV.forEach(s=>s[2].forEach(r=>{const i=SECS.findIndex(x=>x.n===r[0]);r[3]=i<0?null:i;}));
 SECS.forEach(s=>{const o=OV.flatMap(x=>x[2]).find(r=>r[0]===s.n);if(o)s.min=o[2];});
 const KT=SECS.filter(s=>s.q).map(s=>['Kurztest '+s.n+' · '+OV.flatMap(x=>x[2]).find(r=>r[0]===s.n)[1],s.q]);
-PRG.length=0;PRG.push({t:'Kurztests',n:'Bestanden ab 75 %.',r:KT},{t:'Fit-Checks',r:[['1','f1'],['2','f2'],['3','f3'],['4','f4'],['5','fA'],['6.1','f5'],['6.2','f5b'],['7','f6'],['8','f7'],['9','f9']].map(([n,id])=>['Fit-Check Abschnitt '+n,id])},
+PRG.length=0;PRG.push({t:'Kurztests',n:'Bestanden ab 75 %.',r:KT},{t:'Fit-Checks',r:[['1','f1'],['2','f2'],['3','f3'],['4','f4'],['5','fA'],['6.1','f5'],['6.2','f5b'],['7.1','fp1'],['7.2','fp2'],['8','f6'],['9','f7'],['10','f9']].filter(([n,id])=>QZ[id]).map(([n,id])=>['Fit-Check Abschnitt '+n,id])},
  {t:'Übungen',r:[['1.1','u11a'],['1.1','u11aw'],['1.1','u11b'],['1.1','u11bw'],['1.2','u12a'],['1.2','u12aw'],['2.1','u21a'],['2.1','u21aw'],['2.1','u21b'],['2.1','u21bw'],['2.2','u22a'],['2.2','u22aw'],['2.2','u22b'],['2.2','u22bw'],
   ['3.1','u31a'],['3.1','u31aw'],['3.1','u31b'],['3.1','u31c'],['3.1','u31cw'],['3.2','u32a'],['3.2','u32aw'],['3.2','u32b'],['3.2','u32bw'],['4.1','u41a'],['4.1','u41aw'],['4.1','u41b'],['4.2','u42a'],['4.2','u42aw'],
-  ['5','ua5'],['5','ua5w'],['6.1','u51a'],['6.1','u51aw'],['6.2','u51b'],['6.2','u51bw'],['6.3','u52a'],['6.3','u52aw'],['7.1','u61'],['7.1','u61w'],['7.2','u62a'],['7.2','u62b'],['7.2','u62bw'],['7.3','u63'],['7.3','u63w'],
-  ['8.1','u71b'],['8.1','u71a'],['8.1','u71aw'],['8.2','u72a'],['8.2','u72aw'],['9','ua9'],['9','ua9w']].filter(([n,id])=>QZ[id]&&QZ[id].qs.length).map(([n,id])=>[n+' '+QZ[id].title.replace(/^(Weitere )?Übung(en)? · /,'')+(QZ[id].lvl==='Vertiefung'?' (Vertiefung)':''),id])});
+  ['5','ua5'],['5','ua5w'],['6.1','u51a'],['6.1','u51aw'],['6.2','u51b'],['6.2','u51bw'],['6.3','u52a'],['6.3','u52aw'],['7.1','up1'],['7.1','up1w'],['7.2','up2'],['7.2','up2w'],['8.1','u61'],['8.1','u61w'],['8.2','u62a'],['8.2','u62b'],['8.2','u62bw'],['8.3','u63'],['8.3','u63w'],
+  ['9.1','u71b'],['9.1','u71a'],['9.1','u71aw'],['9.2','u72a'],['9.2','u72aw'],['10','ua9'],['10','ua9w']].filter(([n,id])=>QZ[id]&&QZ[id].qs.length).map(([n,id])=>[n+' '+QZ[id].title.replace(/^(Weitere )?Übung(en)? · /,'')+(QZ[id].lvl==='Vertiefung'?' (Vertiefung)':''),id])});
 CHK.length=0;CHK.push(`den Scheitelpunkt mit ${M('x_S = −'+fr(Kb('b'),'2'+Ka('a')))} und ${M('y_S = f(x_S)')} berechnen.`,
  'die Scheitelpunktform aus einem Text oder aus einem Graphen aufstellen und dabei '+M(Ka('a'))+' mit einem weiteren Punkt bestimmen.',
  'die Scheitelpunktform in die allgemeine Form (Normalform) umwandeln und umgekehrt.',
@@ -3414,6 +3982,7 @@ CHK.length=0;CHK.push(`den Scheitelpunkt mit ${M('x_S = −'+fr(Kb('b'),'2'+Ka('
  'Schnittpunkte von Gerade und Parabel und von zwei Parabeln berechnen.',
  'Sachaufgaben lösen: größte und kleinste Werte, Nullstellen und Schnittpunkte im Sachzusammenhang deuten.',
  'quadratische Ungleichungen halbgrafisch lösen und die Lösungsmenge als Intervall angeben.',
+ 'Funktionenscharen untersuchen und mit der Diskriminante den Parameter bestimmen, für den es zwei, eine oder keine Lösung gibt.',
  'lineare Gleichungssysteme mit drei Unbekannten lösen, auch mit dem Gauß-Verfahren und in Sonderfällen.',
  'Funktionsgleichungen aus Scheitelpunkt, Nullstellen oder drei Punkten aufstellen.',
  'Ungleichungen, Gleichungssysteme und Funktionsgleichungen in Sachaufgaben aufstellen und das Ergebnis am Sachzusammenhang prüfen.');
@@ -3444,7 +4013,8 @@ function rerender(id){const qz=$(`[data-quiz="${id}"]`);if(!qz)return;const y=sc
 /* Abschnitt zu jeder Übung und jedem Kurztest */
 let QSEC=null;const qsec=()=>QSEC||(QSEC=qSec());
 const TITEL=(id,j)=>{const Z=QZ[id],mt=qMeta(Z,j),n=mt.u+qOff(id);return (qsec()[id]||'')+' '+Z.title.replace(/^(Weitere )?Übung(en)? · /,'')+', Aufgabe '+n+(mt.part>=0?' '+String.fromCharCode(97+mt.part)+')':'');};
-const GRUPPE=(id,sec)=>QZ[id].lvl==='Basis'?({'2.1':'nullst','2.2':'nullst','6.2':'ungl','6.3':'ungl','7.2':'gauss','7.3':'gauss'}[sec]||''):'';
+/* Gruppen über die Aufgaben-IDs, nicht über die Abschnittsnummern (seit 20.12.2026: Abschnitt 7 neu, Gauß jetzt 8.2/8.3; Gruppen unverändert 15/6/12 Teile) */
+const GRUPPE=id=>({u21a:'nullst',u21b:'nullst',u22a:'nullst',u22b:'nullst',u51b:'ungl',u52a:'ungl',u62a:'gauss',u62b:'gauss',u63:'gauss'}[id]||'');
 /* Kursbezogene Abzeichen (freigegeben 13.12.2026) und Kursverzierung „Parabeln mit Scheitelpunkt“ */
 /* Kursabzeichen (Leitfaden 11.4, Stand 17.12.2026): „gelöst“ (auch mit Tipp), nur Ungleichungeheuer verlangt „auf Anhieb“ */
 const kGrp=(L,g,w)=>{const U=L.uebungen.filter(x=>x.gruppe===g);return U.length>0&&U.every(x=>x[w]);};
@@ -3452,7 +4022,7 @@ const KABZ=[
  {name:'Nullstellen­fänger',bedingung:'Alle Basis-Übungen aus Abschnitt 2 (quadratische Gleichungen) gelöst, Tipps erlaubt.',gruppe:'nullst',pruefe:L=>kGrp(L,'nullst','geloest'),
   motiv:'<path d="M25 50 H75" stroke="#fff" stroke-width="3"/><path d="M29 34 Q50 98 71 34" stroke="#fff"/><circle cx="35.2" cy="50" r="4.3" fill="#fff" stroke="none"/><circle cx="64.8" cy="50" r="4.3" fill="#fff" stroke="none"/>'},
  {name:'Ungleich­ungeheuer',bedingung:'Alle Basis-Übungen zu quadratischen Ungleichungen (6.2 und 6.3) auf Anhieb gelöst.',gruppe:'ungl',pruefe:L=>kGrp(L,'ungl','anhieb'),motiv:'<path d="M64 31 L33 50 L64 69" stroke="#fff" stroke-width="8"/><path d="M49.9 43.7 L54.3 46.5 L53.8 41.3 Z" fill="#fff" stroke="#fff" stroke-width="1.2"/><path d="M55.5 40.3 L59.9 43.0 L59.4 37.9 Z" fill="#fff" stroke="#fff" stroke-width="1.2"/><path d="M61.1 36.9 L65.4 39.6 L65.0 34.5 Z" fill="#fff" stroke="#fff" stroke-width="1.2"/><path d="M49.9 56.3 L54.3 53.5 L53.8 58.7 Z" fill="#fff" stroke="#fff" stroke-width="1.2"/><path d="M55.5 59.7 L59.9 57.0 L59.4 62.1 Z" fill="#fff" stroke="#fff" stroke-width="1.2"/><path d="M61.1 63.1 L65.4 60.4 L65.0 65.5 Z" fill="#fff" stroke="#fff" stroke-width="1.2"/><circle cx="38.8" cy="37.3" r="5" fill="#fff" stroke="none"/><circle cx="40.0" cy="37.8" r="1.9" fill="#7a3a06" stroke="none"/><circle cx="61.8" cy="28.0" r="2.5" fill="#fff" stroke="none"/>'},
- {name:'Gauß-Meister',bedingung:'Alle Basis-Übungen zum Gauß-Verfahren (7.2 und 7.3) gelöst, Tipps erlaubt.',gruppe:'gauss',pruefe:L=>kGrp(L,'gauss','geloest'),
+ {name:'Gauß-Meister',bedingung:'Alle Basis-Übungen zum Gauß-Verfahren (8.2 und 8.3) gelöst, Tipps erlaubt.',gruppe:'gauss',pruefe:L=>kGrp(L,'gauss','geloest'),
   motiv:'<path d="M33.5 34.2 V43.2 H44 V53.8 H54.5 V64.2 H66.5 V34.2 Z" stroke="#fff"/>'}];
 const VERZ={jeSeite:3,kachel:'<path d="M-4.4 -2.3 Q0 4.9 4.4 -2.3"/><circle cx="0" cy="1.3" r=".6"/>'};
 function lpInit(){verZufall();if(!window.LP)return;const QS=qsec();
@@ -3460,7 +4030,7 @@ function lpInit(){verZufall();if(!window.LP)return;const QS=qsec();
   LP.kurs({schluessel:KEY,kursAbzeichen:KABZ,verzierung:VERZ,springe,neueVersion:k=>{newVer(k,1);springe(k);}});
   for(const [id,sec] of Object.entries(QS)){if(isKT(id))LP.kurztest({id,abschnitt:sec});
     else if(isU(id))QZ[id].qs.forEach((q,j)=>{const k=id+'.'+j,m=metaOf(k),g=META[gKey(k)]||{};
-      LP.uebung({id:k,abschnitt:sec,sterne:g.st||0,stufe:QZ[id].lvl==='Vertiefung'?'vertiefung':'basis',versionen:hasVer(k)&&!g.nov,fehlersuche:!!(m.fs||g.fs),gruppe:GRUPPE(id,sec),titel:TITEL(id,j)});});}}
+      LP.uebung({id:k,abschnitt:sec,sterne:g.st||0,stufe:QZ[id].lvl==='Vertiefung'?'vertiefung':'basis',versionen:hasVer(k)&&!g.nov,fehlersuche:!!(m.fs||g.fs),gruppe:GRUPPE(id),titel:TITEL(id,j)});});}}
 const lpProto=()=>{if(!window.LP)return '';const P=LP.protokoll(),u=P.uebungen.filter(x=>x.ergebnis);return `<h3>Übungen: mit oder ohne Hilfe</h3>${u.length?`<table class="res"><tr><th>Übung</th><th>beendet</th><th>Version</th></tr>${u.map(x=>`<tr><td>${x.titel}</td><td>${x.ergebnis}</td><td>${x.version}</td></tr>`).join('')}</table>`:'<p>Noch keine Übung abgeschlossen.</p>'}<h3>Abzeichen</h3><p>${P.abzeichen.length?P.abzeichen.map(a=>a.replace(/\u00ad/g,'')).join(', '):'noch keine'}</p>`;};
 /* Tipps und Sterne Abschnitte 1 und 2 (Freigabe 13.12.2026) */
 Object.assign(META,{
@@ -5462,9 +6032,115 @@ Object.assign(META,{
  'u63.5':{t1:'Setze $z=t$ in Zeile II ein und löse nach $y$ auf. Dann $y$ und $z=t$ in Zeile I einsetzen und nach $x$ auflösen.',t2:'$y+t=3$'},
  'u63w.4':{st:3,t1:'Gauß-Schema aufstellen. Vor $x$ steht in I eine 2: Rechne zum Beispiel $2\\cdot\\text{II}-3\\cdot\\text{I}$. Ist die letzte Zeile $0=0$, wähle $z=t$.',t2:'Stufenform: '+vStuf(gElim([[2,1,-1,2],[3,1,-3,4],[5,2,-4,6]]).C)},
  'u63w.5':{st:3,t1:'Gauß-Schema aufstellen und bis zur Stufenform rechnen. Vor $x$ steht in I eine 2: Rechne zum Beispiel $2\\cdot\\text{II}-3\\cdot\\text{I}$. Lies dann die letzte Zeile als Gleichung.',t2:'Stufenform: '+vStuf(gElim([[2,3,-2,8],[3,4,-2,12],[5,7,-4,22]]).C)}});
+/* ===== versionen7.js ===== */
+/* Abschnitt 7 (20.12.2026): Tipps und Sterne (META) sowie Versionen 2 bis 5 (VER) aus den Vorlagen in content7.js */
+const KT1=`$${KL}$`;
+Object.assign(META,{
+"up1.0":{st:1,t1:`Mit ${KT1} rechnest du wie mit einer Zahl: $x_S=-\\frac{b}{2a}$, dann $x_S$ in $f_k(x)$ einsetzen und zusammenfassen.`},
+"up1.1":{st:1,t1:`Setze jeden Wert von ${KT1} ein und bestimme einen besonderen Punkt, zum Beispiel den Scheitel. Suche ihn in den Graphen.`},
+"up1.2":{st:1,t1:`Setze die Koordinaten von $P$ ein: den x-Wert für $x$, den y-Wert für $f_k(x)$. Es entsteht eine Gleichung für ${KT1}.`},
+"up1.3":{st:2,t1:`Ordne den Term nach ${KT1}: Fasse alle Glieder mit ${KT1} zusammen und klammere ${KT1} aus. Ist die Klammer null, hängt der Funktionswert nicht von ${KT1} ab.`},
+"up1w.0":{st:2,t1:`Setze $P$ ein. Diesmal kommt ${KT1} quadratisch vor: Es entsteht eine quadratische Gleichung für ${KT1}.`},
+"up1w.1":{st:2,t1:`Berechne den Scheitel in Abhängigkeit von ${KT1}. Auf der x-Achse ist $y_S=0$.`},
+"up1w.2":{st:2,fs:1,t1:'Prüfe Zeile für Zeile: Was wurde für $x$ eingesetzt, was für $f_k(x)$? Stimmt jedes Vorzeichen?',t2:'Lenas erste Zeile: Welcher Wert steht in der Klammer, welcher rechts? Vergleiche mit $P(3\\mid 2)$.'},
+"up1w.3":{st:3,t1:`Ordne den Term nach ${KT1} und klammere ${KT1} aus. Die Klammer muss null sein.`},
+"up1w.4":{t1:`Bestimme $a$ und $b$ (beide enthalten ${KT1}), berechne $x_S$ und dann $y_S$ in Abhängigkeit von ${KT1}. Auf der x-Achse ist $y_S=0$.`}});
+
+VER['up1.0']=[gSk(-8),gSk(4),gSk(-10),gSk(2)];
+VER['up1.1']=MA.slice(1).map(gMa);
+VER['up1.2']=[gPu([2],[0,1],[-1],2,1),gPu([0,1],[-3],[2],-1,10),gPu([-1],[0,1],[4],3,-2),gPu([0,1],[1],[-5],2,5)];
+VER['up1.3']=[gGe([1],[0,1],[0,-3]),gGe([-1],[0,1],[1,-2]),gGe([2],[0,-1],[0,2]),gGe([1],[0,2],[-1,4])];
+VER['up1w.0']=[gPq([0,0,1],[-2],[1],1,8),gPq([1],[0,-1],[0,0,2],2,16),gPq([1],[0,1],[0,0,1],-1,.75,1),gPq([.5],[0,1],[0,0,1],2,5,1)];
+VER['up1w.1']=[gSx(-1,6),gSx(.5,3,1),gSx(3,2),gSx(-2,-4)];
+/* Fehlersuche 7.1 (Pool), Version 1 steht im Aufgabenkatalog */
+VER['up1w.2']=[
+ kPos(pMC(`Finde den Fehler. Tim sucht den gemeinsamen Punkt aller Graphen von ${MK('f_k(x) = x² + k·x + 3k')}.${calc([kc('f_k(x) = x² + k·(x + 3)'),'x + 3 = 0 ⇒ x = 3',kc('f_k(3) = 9 ⇒ P(3 | 9)')])}Was ist falsch?`,
+  'Zeile 2: Aus «x + 3 = 0» folgt «x = −3». Richtig ist «P(−3 | 9)».',[['Zeile 1: «k» darf man nicht ausklammern.','Ausklammern ist erlaubt: k·x + 3k = k·(x + 3).'],['Zeile 3: Es muss «f_k(3) = 0» heißen.','Gesucht ist der Funktionswert, keine Nullstelle.'],['Die Rechnung stimmt.','Probe: f_1(3) = 9 + 3 + 3 = 15, nicht 9.']],
+  `${M('x + 3 = 0')}, also ${M('x = −3')}. ${MK('f_k(−3) = 9 − 3k + 3k = 9')}: ${M('P(−3 | 9)')}.`,{wide:1,t2:'Setze $x=3$ in die Klammer $(x+3)$ ein. Ist sie null?'}),2),
+ kPos(pMC(`Finde den Fehler. Mia berechnet den Scheitel der Schar ${MK('f_k(x) = x² + 4x + k')}.${calc(['x_S = −'+fr(4,2)+' = −2',kc('y_S = (−2)² + 4·(−2) + k'),kc('y_S = 4 + 8 + k'),kc('S(−2 | k + 12)')])}Was ist falsch?`,
+  'Zeile 3: «4·(−2) = −8», nicht «+8». Richtig ist «S(−2 | k − 4)».',[['Zeile 1: Es ist «x_S = 2».','x_S = −b/(2a) = −4/2 = −2 stimmt.'],['Zeile 4: Der Scheitel darf kein «k» enthalten.','Bei einer Schar hängt der Scheitel meist von k ab.'],['Die Rechnung stimmt.','Für k = 0 ist f_0(−2) = 4 − 8 = −4, nicht 12.']],
+  `${MK('y_S = 4 − 8 + k = k − 4')}: ${MK('S(−2 | k − 4)')}.`,{wide:1,t2:'Rechne in Mias zweiter Zeile jedes Glied einzeln aus und vergleiche mit der dritten.'}),1),
+ kPos(pMC(`Finde den Fehler. Jan prüft, für welches ${MK('k')} der Punkt ${M('P(−1 | 5)')} auf dem Graphen von ${MK('f_k(x) = k·x² − 3x')} liegt.${calc([kc('f_k(−1) = 5'),kc('k·(−1)² − 3·(−1) = 5'),kc('−k + 3 = 5 ⇒ k = −2')])}Was ist falsch?`,
+  'Zeile 3: «(−1)² = 1», also «k + 3 = 5» und «k = 2».',[['Zeile 1: Es muss «f_k(5) = −1» heißen.','Für x setzt man −1 ein, der y-Wert ist 5.'],['Zeile 2: «−3·(−1)» ergibt «−3».','Minus mal minus ergibt plus: +3 stimmt.'],['Die Rechnung stimmt.','Probe: f_{−2}(−1) = −2 + 3 = 1, nicht 5.']],
+  `${MK('k·(−1)² = k')}: ${MK('k + 3 = 5 ⇒ k = 2')}.`,{wide:1,t2:'Was ergibt $(-1)^2$?'}),3),
+ kPos(pMC(`Finde den Fehler. Ben setzt zwei Graphen der Schar ${MK('f_k(x) = x² + k·x')} gleich (mit ${MK('k_1 ≠ k_2')}) und folgert: Es gibt keinen gemeinsamen Punkt.${calc([kc('f_{k_1}(x) = f_{k_2}(x)'),kc('x² + k_1·x = x² + k_2·x'),kc('k_1·x = k_2·x &nbsp; | : x'),kc('k_1 = k_2')])}Was ist falsch?`,
+  'Zeile 3: Durch «x» darf man nicht teilen, «x» könnte «0» sein. Aus «(k_1 − k_2)·x = 0» folgt «x = 0», also «P(0 | 0)».',[['Zeile 2: «x²» darf nicht wegfallen.','x² steht auf beiden Seiten und fällt weg.'],['Zeile 1: Man muss «f_k(x) = 0» setzen.','Gesucht sind gemeinsame Punkte, keine Nullstellen.'],['Die Rechnung stimmt.','f_k(0) = 0 für jedes k: Der Ursprung liegt auf allen Graphen.']],
+  `${MK('(k_1 − k_2)·x = 0')}. Wegen ${MK('k_1 ≠ k_2')} ist ${M('x = 0')}: ${M('P(0 | 0)')}.`,{wide:1,t2:'Bringe in Bens dritter Zeile alles auf eine Seite und klammere aus.'}),0)];
+VER['up1w.3']=[g8a(4,-2),g8a(-6,1),g8a(2,4),g8a(-4,-3)];
+VER['up1w.4']=[g8b(4,-2),g8b(-6,1),g8b(2,4),g8b(-4,-3)];
+
+/* Kurztest 7.1: Versionen (Antworten werden je Version gemischt) */
+VER['kp1.0']=[
+ kY('−x² + 4x − k','(0 | −k)',[['(0 | k)','Das Vorzeichen gehört dazu.'],['(−k | 0)','Auf der y-Achse ist x = 0, nicht y = 0.'],['(0 | 4)','4 gehört zu x und fällt für x = 0 weg.']]),
+ kY('2x² + k·x + 5','(0 | 5)',[['(0 | k)','k steht vor x und fällt für x = 0 weg.'],['(0 | 5 + k)','k·0 = 0.'],['(5 | 0)','Auf der y-Achse ist x = 0, nicht y = 0.']]),
+ kY('k·x² − x + 3','(0 | 3)',[['(0 | k)','k steht vor x² und fällt für x = 0 weg.'],['(0 | 3k)','k·0² = 0, es bleibt 3.'],['(3 | 0)','Auf der y-Achse ist x = 0, nicht y = 0.']]),
+ kY('x² + k·x − 3k','(0 | −3k)',[['(0 | −3)','Setze x = 0 ein: Es bleibt −3k.'],['(0 | 3k)','Das Vorzeichen gehört dazu.'],['(−3k | 0)','Auf der y-Achse ist x = 0, nicht y = 0.']])];
+VER['kp1.1']=[
+ kG([[x=>(x+1)**2,'k = −1',-2.9,'w'],[x=>x*x,'k = 0',0,'s'],[x=>(x-1)**2,'k = 1',2.9,'e']],[-4,4],[-1,5],'(x − k)²',[['(x + k)²','Für k = 1 liegt der Scheitel bei x = 1. Bei (x + k)² läge er bei x = −1.'],['x² + k','Dann würden die Graphen nach oben und unten wandern.'],['k·x²','Dann würde sich die Öffnung ändern.']],'Die Scheitel liegen bei '+MK('S(k | 0)')+': '+MK('f_k(x) = (x − k)²')+'.'),
+ kG([[x=>-x*x+1,'k = −1',1.6,'e'],[x=>1,'k = 0',-2.2,'n'],[x=>x*x+1,'k = 1',1.6,'e']],[-3,3],[-3,5],'k·x² + 1',[['x² + k','Dann wären alle Graphen gleich geformt.'],['(x − k)² + 1','Dann wären alle nach oben geöffnet und nur verschoben.'],['k·x²','Dann gingen alle Graphen durch (0 | 0).']],'Alle Graphen gehen durch '+M('(0 | 1)')+', '+MK('k')+' bestimmt die Öffnung. Für '+MK('k = 0')+' ist der Graph die Gerade '+M('y = 1')+'.'),
+ kG([[x=>x*x-x,'k = −1',2.68,'e'],[x=>x*x,'k = 0',2.12,'nw'],[x=>x*x+x,'k = 1',-2.68,'w']],[-3,3],[-1,5],'x² + k·x',[['x² + k','Dann lägen alle Scheitel auf der y-Achse.'],['(x − k)²','Dann lägen alle Scheitel auf der x-Achse.'],['k·x²','Dann wäre der Scheitel immer im Ursprung.']],'Alle Graphen gehen durch den Ursprung, der Scheitel wandert: '+MK('f_k(x) = x² + k·x')+'.'),
+ kG([[x=>(x-1)**2,'k = −1',2.9,'e'],[x=>x*x,'k = 0',0,'s'],[x=>(x+1)**2,'k = 1',-2.9,'w']],[-4,4],[-1,5],'(x + k)²',[['(x − k)²','Für k = 1 liegt der Scheitel bei x = −1. Bei (x − k)² läge er bei x = 1.'],['x² + k','Dann würden die Graphen nach oben und unten wandern.'],['k·x²','Dann gingen alle Graphen durch (0 | 0).']],'Für '+MK('k = 1')+' liegt der Scheitel bei '+M('x = −1')+': '+MK('f_k(x) = (x + k)²')+'.')];
+VER['kp1.2']=[kA(-1,4),kA(3,-2),kA(.5,1,1),kA(-2,-6)];
+VER['kp1.3']=[
+ kGP('x² + 1 + k·(x + 1)','(−1 | 2)',[['(1 | 2)','x + 1 = 0 ergibt x = −1.'],['(−1 | 0)','Setze x = −1 ein: 1 + 1 + k·0 = 2.'],['(0 | 1)','f_k(0) = 1 + k hängt von k ab.']],'Die Klammer ist für '+M('x = −1')+' null: '+MK('f_k(−1) = 2')+' für jedes '+MK('k')+'.'),
+ kGP('−x² + k·(x − 2)','(2 | −4)',[['(−2 | −4)','x − 2 = 0 ergibt x = 2.'],['(2 | 4)','−2² = −4: Das Minus gehört dazu.'],['(2 | 0)','Setze x = 2 ein: −4 + k·0 = −4.']],'Die Klammer ist für '+M('x = 2')+' null: '+MK('f_k(2) = −4')+' für jedes '+MK('k')+'.'),
+ kGP('2x² + k·x','(0 | 0)',[['(2 | 8)','f_k(2) = 8 + 2k hängt von k ab.'],['(0 | 2)','f_k(0) = 0.'],['(−2 | 8)','f_k(−2) = 8 − 2k hängt von k ab.']],MK('k·x')+' ist nur für '+M('x = 0')+' null: '+MK('f_k(0) = 0')+' für jedes '+MK('k')+'.'),
+ kGP('x² − 4 + k·(x + 2)','(−2 | 0)',[['(2 | 0)','x + 2 = 0 ergibt x = −2.'],['(−2 | −8)','(−2)² − 4 = 0.'],['(0 | −4)','f_k(0) = −4 + 2k hängt von k ab.']],'Die Klammer ist für '+M('x = −2')+' null: '+MK('f_k(−2) = 0')+' für jedes '+MK('k')+'.')];
+VER['kp1.4']=[
+ kSX('S(−2 | k + 4)','−4',[['4','Aus k + 4 = 0 folgt k = −4.'],['−2','Das ist x_S.'],['kein','y_S = 0 ist für k = −4 erfüllt.']],MK('k + 4 = 0 ⇒ k = −4')+'.'),
+ kSX('S(3 | 2k + 6)','−3',[['3','Aus 2k + 6 = 0 folgt 2k = −6.'],['−6','Teile noch durch 2.'],['kein','y_S = 0 ist für k = −3 erfüllt.']],MK('2k + 6 = 0 ⇒ k = −3')+'.'),
+ kSX('S(0 | 4 − k)','4',[['−4','Aus 4 − k = 0 folgt k = 4.'],['0','x_S = 0 heißt: Scheitel auf der y-Achse.'],['kein','y_S = 0 ist für k = 4 erfüllt.']],MK('4 − k = 0 ⇒ k = 4')+'.'),
+ kSX('S(2 | 1 − 2k)',fr(1,2),[['−'+fr(1,2),'Aus 1 − 2k = 0 folgt 2k = 1.'],['2','Das ist x_S.'],['1','Teile noch durch 2.']],MK('1 − 2k = 0 ⇒ k = '+fr(1,2))+'.')];
+/* ---------- 7.2: Tipps, Sterne, Versionen ---------- */
+Object.assign(META,{
+"up2.0":{st:1,t1:`Genau eine Nullstelle heißt $D=0$. Lies $a$, $b$ und $c$ ab (hier ist $c=${KL}$) und stelle $D=b^2-4ac$ auf.`},
+"up2.1":{st:2,t1:'Gleichsetzen und alles auf eine Seite bringen. Kein gemeinsamer Punkt heißt $D<0$.'},
+"up2.2":{st:2,t1:`Gleichsetzen und alles auf eine Seite bringen. Genau ein gemeinsamer Punkt heißt $D=0$. Diesmal steckt ${KT1} in $b$.`},
+"up2.3":{st:2,t1:`Zwei Nullstellen heißt $D>0$. Stelle $D$ auf und löse die Ungleichung nach ${KT1} auf.`},
+"up2w.0":{st:2,t1:`Keine Nullstelle heißt $D<0$. Hier kommt ${KT1} in $D$ quadratisch vor: Löse die Ungleichung wie in Abschnitt 6.`},
+"up2w.1":{st:2,fs:1,t1:'Prüfe Zeile für Zeile: die Diskriminante, die Bedingung ($D>0$, $D=0$ oder $D<0$) und das Umformen.',t2:'Was passiert mit dem Ungleichheitszeichen, wenn man durch $-4$ teilt?'},
+"up2w.2":{st:2,t1:'Gleichsetzen und alles auf eine Seite bringen. Zwei gemeinsame Punkte heißt $D>0$.'},
+"up2w.3":{st:3,t1:`Hier steht ${KT1} vor $x^2$: $a=${KL}$. Stelle $D=b^2-4ac$ auf.`},
+"up2w.4":{t1:`Für eine Parabel heißt genau eine Nullstelle $D=0$. Denke auch an den Fall, dass $f_k$ keine Parabel ist.`},
+"up2w.5":{t1:'Keine Nullstelle heißt $D<0$. Beim Teilen durch eine negative Zahl dreht sich das Zeichen um.'}});
+VER['up2.0']=[gD0(1,4),gD0(2,4),gD0(-1,6),gD0(1,3)];
+VER['up2.1']=[gDk([-1,0,4],[0,-2],'<',0),gDk([1,0,1],[0,1],'<',0),gDk([.5,0,0],[0,1],'<',0,1),gDk([-1,2,0],[0,4],'<',0)];
+VER['up2.2']=[gTg([1,0,4]),gTg([1,2,4]),gTg([2,0,8]),gTg([-1,0,-9])];
+VER['up2.3']=[gD2(-1,4,1),gD2(1,-5,1),gD2(2,6,1),gD2(-2,4,1)];
+VER['up2w.0']=[gNq(1,1,9),gNq(2,1,2),gNq(1,2,1),gNq(.5,1,2,1)];
+/* Fehlersuche 7.2 (Pool), Version 1 steht im Aufgabenkatalog */
+VER['up2w.1']=[
+ kPos(pMC(`Finde den Fehler. Max sucht den Wert von ${MK('k')}, für den der Graph von ${MK('f_k(x) = x² − 4x + k')} die x-Achse berührt.${calc([kc('D = 16 − 4k'),kc('16 − 4k > 0'),kc('k < 4')])}Was ist falsch?`,
+  'Zeile 2: Berühren heißt genau eine Nullstelle, also «D = 0». Richtig ist «k = 4».',[['Zeile 1: Es muss «D = 16 + 4k» heißen.','−4·1·k = −4k stimmt.'],['Zeile 3: Es muss «k > 4» heißen.','Aus 16 − 4k > 0 folgt tatsächlich k < 4. Der Fehler passiert früher.'],['Die Rechnung stimmt.','Für k = 0 schneidet x² − 4x die x-Achse zweimal, berührt sie also nicht.']],
+  `Berühren heißt ${MK('16 − 4k = 0')}, also ${MK('k = 4')}.`,{wide:1,t2:'Wie viele gemeinsame Punkte hat ein Graph, der die x-Achse berührt?'}),0),
+ kPos(pMC(`Finde den Fehler. Sara sucht ${MK('k')} so, dass ${MK('f_k(x) = 2x² + k·x + 2')} genau eine Nullstelle hat.${calc([kc('D = k² − 4·2·2'),kc('D = k² − 8'),kc('k² − 8 = 0 ⇒ k² = 8')])}Was ist falsch?`,
+  'Zeile 2: «4·2·2 = 16». Richtig ist «k² = 16», also «k = −4» und «k = 4».',[['Zeile 1: Es muss «D = k − 4·2·2» heißen.','b = k, also b² = k².'],['Zeile 3: Aus «k² − 8 = 0» folgt «k² = −8».','| + 8 ergibt k² = 8. Der Fehler passiert früher.'],['Die Rechnung stimmt.','4·2·2 = 16, nicht 8.']],
+  `${MK('D = k² − 16 = 0')}, also ${MK('k² = 16')}: ${MK('k = −4')} und ${MK('k = 4')}.`,{wide:1,t2:'Rechne $4\\cdot 2\\cdot 2$ nach.'}),2),
+ kPos(pMC(`Finde den Fehler. Tom sucht ${MK('k')} so, dass die Gerade ${MK('g_k(x) = 2x + k')} die Parabel ${M('f(x) = x²')} berührt.${calc([kc('x² = 2x + k'),kc('x² − 2x + k = 0'),kc('D = 4 − 4k = 0 ⇒ k = 1')])}Was ist falsch?`,
+  'Zeile 2: Beim Herüberbringen wird aus «+ k» ein «− k»: «x² − 2x − k = 0», also «k = −1».',[['Zeile 1: Man muss «f(x) = 0» setzen.','Gesucht sind gemeinsame Punkte: f(x) = g(x).'],['Zeile 3: Berühren heißt «D > 0».','Berühren heißt genau ein gemeinsamer Punkt: D = 0.'],['Die Rechnung stimmt.','Probe mit k = 1: x² − 2x − 1 = 0 hat D = 8 > 0, also zwei Schnittpunkte.']],
+  `${MK('x² − 2x − k = 0')}, ${MK('D = 4 + 4k = 0')}, also ${MK('k = −1')}.`,{wide:1,t2:'Prüfe in Toms zweiter Zeile das Vorzeichen vor $k$.'}),1),
+ kPos(pMC(`Finde den Fehler. Lea sucht ${MK('k')} so, dass ${MK('f_k(x) = x² − k·x + 1')} genau eine Nullstelle hat.${calc([kc('D = (−k)² − 4·1·1'),kc('D = −k² − 4'),kc('−k² − 4 = 0')])}Lea folgert: Es gibt kein solches ${MK('k')}. Was ist falsch?`,
+  'Zeile 2: «(−k)² = k²». Richtig ist «k² − 4 = 0», also «k = −2» und «k = 2».',[['Zeile 1: Es muss «D = k² + 4» heißen.','−4·1·1 = −4 stimmt.'],['Zeile 3: Aus «−k² − 4 = 0» folgt «k = 2».','−k² − 4 ist immer negativ: Diese Gleichung hat keine Lösung. Der Fehler passiert früher.'],['Die Rechnung stimmt.','Für k = 2 ist f_2(x) = (x − 1)² mit genau einer Nullstelle.']],
+  `${MK('D = k² − 4 = 0')}, also ${MK('k = −2')} und ${MK('k = 2')}.`,{wide:1,t2:'Was ergibt $(-k)^2$?'}),3)];
+VER['up2w.2']=[gDk([1,-4,0],[-1,0],'>',1),gDk([2,4,0],[-2,0],'>',1),gDk([1,6,0],[-1,0],'>',1),gDk([-1,2,0],[1,0],'>',1)];
+VER['up2w.3']=[g9a(6,3),g9a(2,1),g9a(4,1),g9a(3,2)];
+VER['up2w.4']=[g9b(6,3),g9b(2,1),g9b(4,1),g9b(3,2)];
+VER['up2w.5']=[g9c(6,3),g9c(2,1),g9c(4,1),g9c(3,2)];
+/* Kurztest 7.2: Versionen */
+VER['kp2.0']=[kq1('x² − 6x + k','36 − 4k','36 + 4k','Es wird 4·a·c = 4k abgezogen.'),kq1('2x² + 4x + k','16 − 8k','16 − 4k','4·a·c = 4·2·k = 8k.'),kq1('k·x² + 6x + 1','36 − 4k','6 − 4k','b² = 6² = 36.'),kq1('x² + 2k·x + 9','4k² − 36','2k² − 36','(2k)² = 4k².')];
+VER['kp2.1']=[kq2([1,0,2],[0,2],'4 − 4k','Hier ist c = 2 − k: −4·1·(2 − k) = −8 + 4k.'),kq2([-1,0,0],[0,1],'1 + 4k','Hier ist a = −1 und c = −k: −4·(−1)·(−k) = −4k.'),kq2([1,0,0],[0,3],'9 − 4k','Hier ist c = −k: −4·1·(−k) = +4k.'),kq2([2,0,0],[0,1],'1 + 4k','Hier ist a = 2: −4·2·(−k) = +8k.')];
+VER['kp2.2']=[kq3('x² + 5x + k','25 − 4k',[['25 + 4k','Es wird 4·a·c = 4k abgezogen.'],['5 − 4k','b² = 5² = 25.'],['25 − k','4·a·c = 4·1·k = 4k.']]),kq3('3x² − 2x + k','4 − 12k',[['4 + 12k','Es wird 4·a·c = 12k abgezogen.'],['−4 − 12k','(−2)² = +4.'],['4 − 3k','4·a·c = 4·3·k = 12k.']]),
+ kq3('−x² + 4x + k','16 + 4k',[['16 − 4k','4·a·c = 4·(−1)·k = −4k. Davon minus ergibt +4k.'],['−16 + 4k','4² = +16.'],['16 + k','4·a·c = −4k.']]),kq3('x² + k·x + 3','k² − 12',[['k² + 12','Es wird 4·a·c = 12 abgezogen.'],['2k − 12','b = k, also b² = k².'],['k − 12','b² = k².']])];
+VER['kp2.3']=[kq4('8 + 2k > 0','k > −4',[['k < −4','Durch die positive Zahl 2 teilen: Das Zeichen bleibt.'],['k > 4','2k > −8 ⇒ k > −4.'],['k < 4','Vorzeichen und Zeichen prüfen.']],MK('2k > −8')+' '+M('| : 2')+' '+MK('⇒ k > −4')+'.'),
+ kq4('9 − 3k < 0','k > 3',[['k < 3','Beim Teilen durch −3 dreht sich das Zeichen um.'],['k > −3','−3k < −9 ⇒ k > 3.'],['k < −3','Vorzeichen und Zeichen prüfen.']],MK('−3k < −9')+' '+M('| : (−3)')+' '+MK('⇒ k > 3')+'.'),
+ kq4('20 − 5k > 0','k < 4',[['k > 4','Beim Teilen durch −5 dreht sich das Zeichen um.'],['k < −4','−5k > −20 ⇒ k < 4.'],['k > −4','Vorzeichen und Zeichen prüfen.']],MK('−5k > −20')+' '+M('| : (−5)')+' '+MK('⇒ k < 4')+'.'),
+ kq4('−6 + 2k < 0','k < 3',[['k > 3','Durch die positive Zahl 2 teilen: Das Zeichen bleibt.'],['k < −3','2k < 6 ⇒ k < 3.'],['k > −3','Vorzeichen und Zeichen prüfen.']],MK('2k < 6')+' '+M('| : 2')+' '+MK('⇒ k < 3')+'.')];
+VER['kp2.4']=[kq5([1,0,1],2,[-2,0,2],[-3,4],[-2,8]),kq5([-1,0,0],2,[-1,1,3],[-3,3],[-6,5]),kq5([.5,0,0],1,[-2,-.5,1],[-3,4],[-3,6]),kq5([1,0,-2],2,[-5,-3,-1],[-3,4],[-4,8])];
 /* ===== ui3.js ===== */
 /* ================= Navigation ================= */
 const secHead=(n,kick,t)=>`<div class="sec-head"><div class="sec-badge">${n}</div><div class="sec-tt"><div class="sec-kick">${kick}</div><h2>${t}</h2></div></div>`;
+/* bisherige Seite 8.1 (vor dem 20.12.2026: 7.1) hatte Index 13; davor stehen jetzt die Seiten von Abschnitt 7 */
+const fixCur=()=>{if(!S.migCur)return;if(+S.cur>=13)S.cur=+S.cur+SECS7.length;delete S.migCur;save();};
 const passed=id=>S.best[id]!=null&&S.best[id]/QZ[id].qs.length>=.75;
 function nav(){const T=SECS.filter(s=>s.q),n=T.filter(s=>passed(s.q)).length;
   $('#nav').innerHTML=SECS.map((s,i)=>(s.grp?`<div class="navgrp">${s.grp}</div>`:'')+`<button data-go="${i}" class="${i===S.cur?'on':''}${s.q&&passed(s.q)?' done':''}"><span class="num">${s.q&&passed(s.q)?'✓':s.n}</span><span class="nt">${s.t}</span>${s.min?`<span class="mins">${s.min} min</span>`:''}</button>`).join('');
@@ -5483,7 +6159,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
     if(gn){st.dataset.gc=gc;const ex=st.closest('.exb');$$('[data-gst],[data-gsd]',ex).forEach(e=>e.classList.toggle('on',+(e.dataset.gst||e.dataset.gsd)<=gc));$$('[data-gbox]',ex).forEach(e=>e.classList.toggle('bx',+e.dataset.gbox<=gc));}
     if(gc>=gn&&$$('.st[hidden]',st).length===0)t.closest('.stb').hidden=true;stageFig(st);fbLater();return;}
   if(t.classList.contains('kk')){kbPress(t);return;}
-  if(t.hasAttribute('data-kbt')){const el=t.closest('.q');el._kb=!(el._kb===true);const ae=document.activeElement;if(TOUCH&&ae&&ae.blur&&el.contains(ae))ae.blur();applyKB(el.parentNode);const i=(el._li&&!el._li.disabled)?el._li:$('input:not(:disabled)',el);if(i){i.focus();el._li=i;}return;}
+  if(t.hasAttribute('data-kbt')){const el=t.closest('.q');el._kb=!(el._kb===true);const ae=document.activeElement;if(TOUCH&&ae&&ae.blur&&el.contains(ae))ae.blur();applyKB(el.parentNode);if(el._fs){const bx=el._fs.box.get(el._fs.tgt);if(bx&&!TOUCH)bx.focus({preventScroll:true});return;}const i=(el._li&&!el._li.disabled)?el._li:$('input:not(:disabled)',el);if(i){i.focus();el._li=i;}return;}
   if(t.classList.contains('key')){const inp=document.getElementById(t.parentNode.dataset.for);if(!inp||inp.disabled)return;const k=t.dataset.key,s=inp.selectionStart??inp.value.length,e=inp.selectionEnd??s;let ins=k,back=0;
     if(k==='⌫'){if(s===e&&s>0){inp.value=inp.value.slice(0,s-1)+inp.value.slice(e);inp.setSelectionRange(s-1,s-1);}else{inp.value=inp.value.slice(0,s)+inp.value.slice(e);inp.setSelectionRange(s,s);}inp.focus();return;}
     if(k==='\\{ }'){ins='ℝ\\{}';back=1;}else if(k==='{ }'){ins='{}';back=1;}else if(k===';')ins='; ';else if(k==='∪')ins=' ∪ ';
@@ -5532,7 +6208,7 @@ function fin(){$('#chk').innerHTML=CHK.map((c,i)=>`<label class="chk"><input typ
 const modal=h=>{$('#mbody').innerHTML=h;$('#modal').hidden=false;},mclose=()=>{$('#modal').hidden=true;};
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal'||(e.target.dataset&&'close' in e.target.dataset))mclose();});
 const mkCode=()=>btoa(unescape(encodeURIComponent(JSON.stringify(Object.assign({},S,window.LP?{lp:LP.stand()}:{})))));
-function loadCode(c){try{const s=JSON.parse(decodeURIComponent(escape(atob(String(c).trim()))));if(!s||typeof s.q!=='object')throw 0;S=Object.assign(fresh(),s);if(S.lp&&window.LP)LP.stand(S.lp);delete S.lp;verZufall();save();mclose();show(Math.min(S.cur||0,SECS.length-1));return true;}catch(e){return false;}}
+function loadCode(c){try{const s=JSON.parse(decodeURIComponent(escape(atob(String(c).trim()))));if(!s||typeof s.q!=='object')throw 0;S=Object.assign(fresh(),migLay(s));if(S.lp&&window.LP)LP.stand(S.lp);delete S.lp;verZufall();fixCur();save();mclose();show(Math.min(S.cur||0,SECS.length-1));return true;}catch(e){return false;}}
 $('#sb-save').onclick=()=>{$('#app').classList.remove('open');modal(`<h3>Fortschritt speichern</h3><p>Dein Fortschritt liegt automatisch in diesem Browser. Für ein anderes Gerät speicherst du ihn als Datei oder kopierst den Code.</p><textarea id="sv-code" readonly></textarea><div class="row"><button class="btn sm" id="sv-file">Als Datei speichern</button><button class="btn sec sm" id="sv-copy">Code kopieren</button><button class="btn sec sm" data-close>Schließen</button></div><p class="small muted" id="sv-msg">Startet kein Download, läuft der Selbstlernkurs über einen Link, der Downloads sperrt. Kopiere dann den Code und bewahre ihn auf.</p>`);
   const ta=$('#sv-code'),ms=$('#sv-msg');ta.value=mkCode();
   $('#sv-file').onclick=()=>{saveFile('Mathematik_Ergaenzung_Fortschritt.txt',()=>new Blob([ta.value],{type:'text/plain'}));};
@@ -5545,7 +6221,7 @@ $('#sb-load').onclick=()=>{$('#app').classList.remove('open');modal(`<h3>Fortsch
 $('#sb-proto').onclick=()=>{show(SECS.length-1,'proto');$('#pshow').click();};
 setDesign(document.documentElement.dataset.design||'classic',true);
 lpInit();
-show(Math.min(S.cur||0,SECS.length-1));
+fixCur();show(Math.min(S.cur||0,SECS.length-1));
 </script>
 <script>/* Seitenleiste platzsparend umbauen (nur Anordnung, alle Funktionen bleiben).
    Titelzeile ohne „Selbstlernkurs“, Fortschritt als „0/8 Tests“ neben dem Balken, Speichern/Laden als Symbol,
