@@ -371,16 +371,15 @@ table.tbl td .cv-nl{display:block;width:100%;min-width:150px}
 /* Bildschirmtastatur */
 .kbt{display:inline-grid;place-items:center;padding:6px 9px}.kbt svg{display:block}
 .kbt.on{border-color:var(--accent,#0e7490);color:var(--accent,#0e7490)}
-.kbd{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;max-width:420px;margin:10px 0 4px;padding:8px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+.kbd{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:100%;max-width:400px;margin:10px 0 4px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .kbd[hidden]{display:none}
-.kk{font:17px KaTeX_Main,serif;height:40px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;padding:0}
-.kk.kd{font-weight:600}
-.kk:active{transform:translateY(1px);background:var(--soft)}
-.kk sup{font-size:.7em}
-.kk i{font-family:KaTeX_Math,serif}
-.kbd{grid-template-columns:repeat(3,minmax(0,1fr)) 6px repeat(3,minmax(0,1fr))}
-.kbd>:nth-child(6n+4){grid-column:5}
-.kk.kw{font-family:inherit;font-size:13px;white-space:nowrap;padding-left:2px;padding-right:2px}
+/* Tasten wie im Gonio-Kurs (Stefan, 20.12.2026): Knöpfe des Designs, sechs gleich breite Spalten, Formelschrift */
+.kbd .kk{padding:0;height:42px;min-width:0;font:1.12em KaTeX_Main,"Times New Roman",serif;font-weight:400;display:grid;place-items:center;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.kbd .kvk,.kbd .kk i{font-family:KaTeX_Math,"Times New Roman",serif;font-style:italic}
+.kbd .kop{color:var(--ink2)}
+.kbd .kk sup{font-size:.7em}
+.kbd .kk.kw{font-family:system-ui,sans-serif;font-size:13px;white-space:nowrap}
+@media (max-width:640px){.kbd{max-width:none}.kbd .kk{height:46px}}
 .kgap{display:block}
 /* Formelfeld bei eingeblendeter Tastatur (20.12.2026, wie im Gonio-Kurs): sieht aus wie das Eingabefeld, Brüche gestapelt */
 .mbx{display:inline-flex;align-items:center;flex-wrap:nowrap;white-space:nowrap;overflow-x:auto;overflow-y:hidden;min-height:2.7em;width:6.5em;max-width:100%;padding:2px 10px;box-sizing:border-box;
@@ -396,7 +395,7 @@ table.tbl td .cv-nl{display:block;width:100%;min-width:150px}
 .mbx .kslot{min-height:1.1em;min-width:.9em;border:1px dashed #9aa3b8;border-radius:2px}
 .mbx .kcur{display:inline-block;width:0;height:1.15em;border-left:1.6px solid var(--blue);margin:0 -.8px;vertical-align:-.2em;animation:kblink 1.05s steps(1) infinite}
 @keyframes kblink{50%{opacity:0}}
-.kfr{display:inline-flex;flex-direction:column;align-items:center;gap:2px}.kfr i{display:block;width:10px;height:8px;border:1.4px solid currentColor;border-radius:1px}.kfr b{display:block;width:16px;border-top:1.6px solid currentColor}
+.kfr{display:inline-flex;flex-direction:column;align-items:center;gap:2px}.kfr i{display:block;width:11px;height:9px;border:1.4px solid currentColor;border-radius:1px}.kfr b{display:block;width:17px;border-top:1.6px solid currentColor}
 :root[data-design=heft] .mbx{border:0;border-bottom:2px solid rgba(36,87,181,.55);border-radius:0;background:transparent;padding:2px 4px}
 :root[data-design=heft] .mbx.act{border-bottom-color:var(--pen);background:rgba(255,255,255,.6);box-shadow:none}
 :root[data-design=heft] .mbx .kcur{border-left-color:var(--pen)}
@@ -774,7 +773,7 @@ function kbd(q,n){const t=q.ug?'ug':q.t,L=['7','8','9','4','5','6','1','2','3','
   const R={term:['+','−','⌫','(',')','←','x','^2','→'],sol:['+','−','⌫','(',')','←','^2',';','→','keine'],pts:['+','−','⌫','(',')','←','|',';','→','keine'],
     iv:['[',']','⌫',';','−','←','∞','∪','→','ℝ','ℝ\\{ }','{ }'],mat:['−','','⌫','','','←','','','→'],par:['+','−','⌫','(',')','←',q.v||'t','','→'],ug:['<','>','⌫','≤','≥','←',q.ug||'k','−','→','oder','','']}[t]||['+','−','⌫','(',')','←','','','→'];
   const r=R.slice();if(n>1){while(r.length<9)r.push('');r.push('⇥');}
-  const cell=x=>x?`<button type="button" class="kk${/^\d$/.test(x)?' kd':''}${x==='keine'||x.length>3?' kw':''}" data-kk="${x}" aria-label="${x==='⇥'?'nächstes Feld':x==='/'?'Bruch':x==='⌫'?'löschen':x==='←'?'Cursor nach links':x==='→'?'Cursor nach rechts':x==='^2'?'hoch 2':x}">${x==='^2'?'□<sup>2</sup>':x==='x'?'<i>x</i>':x==='t'||x==='k'?'<i>'+x+'</i>':x==='⇥'?'⇥':x==='/'?'<span class="kfr" aria-hidden="true"><i></i><b></b><i></i></span>':x==='ℝ\\{ }'?'ℝ\\{&nbsp;}':x}</button>`:'<span class="kgap"></span>';
+  const cell=x=>x?`<button type="button" class="btn sec kk${/^[0-9,;]$/.test(x)?'':' kop'}${/^[xkt]$/.test(x)?' kvk':''}${x==='keine'||x.length>3?' kw':''}" data-kk="${x}" aria-label="${x==='⇥'?'nächstes Feld':x==='/'?'Bruch':x==='⌫'?'löschen':x==='←'?'Cursor nach links':x==='→'?'Cursor nach rechts':x==='^2'?'hoch 2':x}"><span>${x==='^2'?'□<sup>2</sup>':x==='x'?'<i>x</i>':x==='t'||x==='k'?'<i>'+x+'</i>':x==='⇥'?'⇥':x==='⌫'?'<span aria-hidden="true">⌫&#xFE0E;</span>':x==='/'?'<span class="kfr" aria-hidden="true"><i></i><b></b><i></i></span>':x==='ℝ\\{ }'?'ℝ\\{&nbsp;}':x}</span></button>`:'<span class="kgap"></span>';
   let h='';for(let k=0;k<4;k++){h+=L.slice(3*k,3*k+3).map(cell).join('')+(r.slice(3*k,3*k+3).concat(['','','']).slice(0,3)).map(cell).join('');}
   return `<div class="kbd" data-kbd hidden>${h}</div>`;}
 function applyKB(root){$$('.q',root||document).forEach(el=>{const kb=$('.kbd',el);if(!kb)return;const st=S.q[el.dataset.k]||{},done=!!st.ok||st.t>=2,vis=el._kb===true&&!done;kb.hidden=!vis;
