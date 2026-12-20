@@ -382,6 +382,27 @@ table.tbl td .cv-nl{display:block;width:100%;min-width:150px}
 .kbd>:nth-child(6n+4){grid-column:5}
 .kk.kw{font-family:inherit;font-size:13px;white-space:nowrap;padding-left:2px;padding-right:2px}
 .kgap{display:block}
+/* Formelfeld bei eingeblendeter Tastatur (20.12.2026, wie im Gonio-Kurs): sieht aus wie das Eingabefeld, Brüche gestapelt */
+.mbx{display:inline-flex;align-items:center;flex-wrap:nowrap;white-space:nowrap;overflow-x:auto;overflow-y:hidden;min-height:2.7em;width:6.5em;max-width:100%;padding:2px 10px;box-sizing:border-box;
+  font:1.05em/1.2 KaTeX_Main,"Times New Roman",serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:8px;cursor:text;outline:none;vertical-align:middle}
+.mbx.wide{width:min(19em,70vw)}.mbx.mid{width:10em}.fld.grow .mbx{flex:1;min-width:0;width:auto}
+.mbx.mi{width:3.4em;padding:2px 4px;justify-content:center}
+.mbx.act{border-color:var(--blue);box-shadow:0 0 0 3px rgba(42,111,219,.15)}.mbx.dis{opacity:.6;cursor:default}
+.mbx .mkv{font-family:KaTeX_Math,"Times New Roman",serif;font-style:italic}
+.mbx .mko{margin:0 .18em}.mbx .ksc{margin:0 .45em 0 0}.mbx .mkw{font-family:inherit;font-family:system-ui,sans-serif;font-size:.86em;margin:0 .25em}
+.mbx sup{font-size:.7em;vertical-align:.55em;line-height:0}
+.mbx .kf{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;margin:0 .1em;font-size:.88em;line-height:1.15}
+.mbx .kfn,.mbx .kfd{display:block;text-align:center;padding:0 .2em;min-width:.8em}.mbx .kfb{display:block;border-top:1.3px solid currentColor;margin:1px 0}
+.mbx .kslot{min-height:1.1em;min-width:.9em;border:1px dashed #9aa3b8;border-radius:2px}
+.mbx .kcur{display:inline-block;width:0;height:1.15em;border-left:1.6px solid var(--blue);margin:0 -.8px;vertical-align:-.2em;animation:kblink 1.05s steps(1) infinite}
+@keyframes kblink{50%{opacity:0}}
+.kfr{display:inline-flex;flex-direction:column;align-items:center;gap:2px}.kfr i{display:block;width:10px;height:8px;border:1.4px solid currentColor;border-radius:1px}.kfr b{display:block;width:16px;border-top:1.6px solid currentColor}
+:root[data-design=heft] .mbx{border:0;border-bottom:2px solid rgba(36,87,181,.55);border-radius:0;background:transparent;padding:2px 4px}
+:root[data-design=heft] .mbx.act{border-bottom-color:var(--pen);background:rgba(255,255,255,.6);box-shadow:none}
+:root[data-design=heft] .mbx .kcur{border-left-color:var(--pen)}
+:root[data-design=clean] .mbx{border:1.5px solid #d2e3e6;border-radius:12px}
+:root[data-design=clean] .mbx.act{border-color:#0e7490;box-shadow:0 0 0 3px rgba(14,116,144,.14)}
+:root[data-design=clean] .mbx .kcur{border-left-color:#0e7490}
 /* Schrittnummern in Aufgaben (Skizze, Scheitelpunkt) im Stil der Abschnittsnummern */
 .skn{position:relative;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--orange),#ffb15c);color:#fff;font-size:14px;font-weight:800}
 :root[data-design=clean] .skn{border-radius:9px;background:linear-gradient(135deg,var(--vio),var(--coral));box-shadow:0 4px 10px rgba(14,116,144,.22);font-weight:600}
@@ -753,14 +774,15 @@ function kbd(q,n){const t=q.ug?'ug':q.t,L=['7','8','9','4','5','6','1','2','3','
   const R={term:['+','−','⌫','(',')','←','x','^2','→'],sol:['+','−','⌫','(',')','←','^2',';','→','keine'],pts:['+','−','⌫','(',')','←','|',';','→','keine'],
     iv:['[',']','⌫',';','−','←','∞','∪','→','ℝ','ℝ\\{ }','{ }'],mat:['−','','⌫','','','←','','','→'],par:['+','−','⌫','(',')','←',q.v||'t','','→'],ug:['<','>','⌫','≤','≥','←',q.ug||'k','−','→','oder','','']}[t]||['+','−','⌫','(',')','←','','','→'];
   const r=R.slice();if(n>1){while(r.length<9)r.push('');r.push('⇥');}
-  const cell=x=>x?`<button type="button" class="kk${/^\d$/.test(x)?' kd':''}${x==='keine'||x.length>3?' kw':''}" data-kk="${x}" aria-label="${x==='⇥'?'nächstes Feld':x==='⌫'?'löschen':x==='←'?'Cursor nach links':x==='→'?'Cursor nach rechts':x==='^2'?'hoch 2':x}">${x==='^2'?'□<sup>2</sup>':x==='x'?'<i>x</i>':x==='t'||x==='k'?'<i>'+x+'</i>':x==='⇥'?'⇥':x==='ℝ\\{ }'?'ℝ\\{&nbsp;}':x}</button>`:'<span class="kgap"></span>';
+  const cell=x=>x?`<button type="button" class="kk${/^\d$/.test(x)?' kd':''}${x==='keine'||x.length>3?' kw':''}" data-kk="${x}" aria-label="${x==='⇥'?'nächstes Feld':x==='/'?'Bruch':x==='⌫'?'löschen':x==='←'?'Cursor nach links':x==='→'?'Cursor nach rechts':x==='^2'?'hoch 2':x}">${x==='^2'?'□<sup>2</sup>':x==='x'?'<i>x</i>':x==='t'||x==='k'?'<i>'+x+'</i>':x==='⇥'?'⇥':x==='/'?'<span class="kfr" aria-hidden="true"><i></i><b></b><i></i></span>':x==='ℝ\\{ }'?'ℝ\\{&nbsp;}':x}</button>`:'<span class="kgap"></span>';
   let h='';for(let k=0;k<4;k++){h+=L.slice(3*k,3*k+3).map(cell).join('')+(r.slice(3*k,3*k+3).concat(['','','']).slice(0,3)).map(cell).join('');}
   return `<div class="kbd" data-kbd hidden>${h}</div>`;}
 function applyKB(root){$$('.q',root||document).forEach(el=>{const kb=$('.kbd',el);if(!kb)return;const st=S.q[el.dataset.k]||{},done=!!st.ok||st.t>=2,vis=el._kb===true&&!done;kb.hidden=!vis;
   const none=el._kb===true||(TOUCH&&el._kb!==false);$$('input',el).forEach(i=>{if(none)i.setAttribute('inputmode','none');else i.removeAttribute('inputmode');if(!i.disabled)i.readOnly=TOUCH&&none;});
   const ks=$('.keys',el);if(ks)ks.hidden=vis||done;
+  if(vis)fOn(el);else fOff(el);
   const b=$('[data-kbt]',el);if(b){b.setAttribute('aria-pressed',vis?'true':'false');b.classList.toggle('on',vis);b.hidden=done;}});}
-function kbPress(btn){const el=btn.closest('.q');const ins=$$('input',el).filter(i=>!i.disabled);if(!ins.length)return;let inp=el._li&&ins.includes(el._li)?el._li:(ins.find(i=>!i.value)||ins[0]);
+function kbPress(btn){const el=btn.closest('.q');if(el._fs){fKey(el,btn.dataset.kk);return;}const ins=$$('input',el).filter(i=>!i.disabled);if(!ins.length)return;let inp=el._li&&ins.includes(el._li)?el._li:(ins.find(i=>!i.value)||ins[0]);
   const k=btn.dataset.kk,v=inp.value,s=inp.selectionStart??v.length,e=inp.selectionEnd??s;const set=(val,p)=>{inp.value=val;inp.focus();try{inp.setSelectionRange(p,p);}catch(_){}el._li=inp;};
   if(k==='⌫'){if(s===e&&s>0)set(v.slice(0,s-1)+v.slice(e),s-1);else set(v.slice(0,s)+v.slice(e),s);return;}
   if(k==='←'){set(v,Math.max(0,s-1));return;}if(k==='→'){set(v,Math.min(v.length,e+1));return;}
@@ -769,6 +791,78 @@ function kbPress(btn){const el=btn.closest('.q');const ins=$$('input',el).filter
   if(k==='ℝ\\{ }'){set(v.slice(0,s)+'ℝ\\{}'+v.slice(e),s+3);return;}if(k==='{ }'){set(v.slice(0,s)+'{}'+v.slice(e),s+1);return;}if(k==='∪'){set(v.slice(0,s)+' ∪ '+v.slice(e),s+3);return;}
   const t=k==='−'?'-':k===';'?'; ':k==='^2'?'²':k==='oder'?' oder ':k;set(v.slice(0,s)+t+v.slice(e),s+t.length);}
 document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('.q input')){const el=e.target.closest('.q');el._li=e.target;if(TOUCH&&el._kb===undefined&&$('.kbd',el)){el._kb=true;applyKB(el.parentNode);}}});
+/* ---------- Formelfeld bei eingeblendeter Bildschirmtastatur (Brüche gestapelt; Stefan, 20.12.2026, nach dem Vorbild des Gonio-Kurses) ----------
+   Solange die Tastatur einer Aufgabe offen ist, zeigt jedes Eingabefeld der Aufgabe seine Eingabe im Formelsatz, Brüche stehen gestapelt.
+   Die Taste „Bruch“ macht aus der Zahl (oder dem Term in Klammern) vor dem Cursor den Zähler; ← und → wandern durch Zähler und Nenner.
+   Ins verborgene Textfeld wird die Kurzschreibweise geschrieben (z. B. -3/4, (x+1)/2), die die Prüfung versteht. */
+const fList=(p,r)=>({it:[],p:p||null,r:r||null});
+const fAtom=c=>/^[0-9,xkt²³]$/.test(c);
+/* Kurzschreibweise -> Baum aus Zeichen und Brüchen */
+function fParse(s){s=String(s||'').replace(/\^2/g,'²').replace(/\^3/g,'³').replace(/[-–]/g,'−').replace(/\./g,',');const tk=[];
+  for(let i=0;i<s.length;i++){if(/\s/.test(s[i]))continue;const w=s.slice(i).match(/^(keine|oder)/i);if(w){tk.push(w[1].toLowerCase());i+=w[1].length-1;continue;}tk.push(s[i]);}
+  const grp=(a,i0)=>{const out=[];let i=i0;for(;i<a.length;i++){const c=a[i];if(c==='('){const r=grp(a,i+1);out.push({t:'g',it:r.out});i=r.i;}else if(c===')')return {out,i};else out.push({t:'c',v:c});}return {out,i};};
+  const fr=a=>{a=a.map(n=>n.t==='g'?{t:'g',it:fr(n.it)}:n);const o=[];for(let i=0;i<a.length;i++){const n=a[i];
+      if(n.t==='c'&&n.v==='/'){let num=[];const pv=o[o.length-1];if(pv&&pv.t==='g'){o.pop();num=pv.it;}else{while(o.length&&o[o.length-1].t==='c'&&fAtom(o[o.length-1].v))num.unshift(o.pop());}
+        let den=[];const nx=a[i+1];if(nx&&nx.t==='g'){den=nx.it;i++;}else{while(a[i+1]&&a[i+1].t==='c'&&/^[0-9,]$/.test(a[i+1].v))den.push(a[++i]);if(!den.length&&a[i+1]&&a[i+1].t==='c'&&fAtom(a[i+1].v))den.push(a[++i]);}
+        o.push({t:'f',n:num,d:den});}else o.push(n);}return o;};
+  const flat=a=>a.flatMap(n=>n.t==='g'?[{t:'c',v:'('},...flat(n.it),{t:'c',v:')'}]:n.t==='f'?[{t:'f',n:flat(n.n),d:flat(n.d)}]:[n]);
+  const mk=(a,p,r)=>{const L=fList(p,r);a.forEach(n=>{if(n.t==='f'){const f={t:'f',p:L};f.n=mk(n.n,f,'n');f.d=mk(n.d,f,'d');L.it.push(f);}else L.it.push({t:'c',v:n.v});});return L;};
+  return mk(flat(fr(grp(tk,0).out)));}
+/* Baum -> Kurzschreibweise; Zähler und Nenner nur in Klammern, wenn nötig */
+function fSer(L){return L.it.map(n=>{if(n.t==='c')return n.v==='−'?'-':n.v==='oder'?' oder ':n.v;const a=fSer(n.n),b=fSer(n.d);
+  return (/^[0-9,]+$|^[0-9,]*[xkt]$/.test(a)?a:'('+a+')')+'/'+(/^[0-9,]+$/.test(b)?b:'('+b+')');}).join('');}
+function fRender(st,inp){const box=st.box.get(inp),m=st.m.get(inp),act=inp===st.tgt;box.textContent='';
+  const lst=(L,el)=>{const c=st.cur;for(let i=0;i<=L.it.length;i++){if(act&&c.L===L&&c.i===i){const k=document.createElement('span');k.className='kcur';el.appendChild(k);}
+      if(i===L.it.length)break;const n=L.it[i];
+      if(n.t==='c'){const s=document.createElement('span'),v=n.v;s.className='kch '+(/^[0-9,]$/.test(v)?'mkd':/^[xkt]$/.test(v)?'mkv':/^(keine|oder)$/.test(v)?'mkw':/^[+−·<>≤≥=∪|]$/.test(v)?'mko':v===';'?'ksc':'mkb');
+        if(v==='²'||v==='³')s.innerHTML='<sup>'+(v==='²'?2:3)+'</sup>';else s.textContent=v;s._L=L;s._i=i;el.appendChild(s);}
+      else{const f=document.createElement('span');f.className='kf';const a=document.createElement('span');a.className='kfn';const b=document.createElement('span');b.className='kfb';const d=document.createElement('span');d.className='kfd';
+        a._L=n.n;d._L=n.d;lst(n.n,a);lst(n.d,d);f.append(a,b,d);el.appendChild(f);}}
+    if(!L.it.length&&L.p)el.classList.add('kslot');else el.classList.remove('kslot');};
+  lst(m,box);box.classList.toggle('act',act);box.classList.toggle('dis',inp.disabled);}
+const fSync=(st,inp)=>{inp.value=fSer(st.m.get(inp));};
+function fKey(el,key){const st=el._fs;if(!st)return;const ins=[...st.m.keys()].filter(i=>!i.disabled);if(!ins.length)return;if(!ins.includes(st.tgt)){st.tgt=ins[0];const M0=st.m.get(st.tgt);st.cur={L:M0,i:M0.it.length};}
+  const inp=st.tgt;let c=st.cur,L=c.L;const ins1=v=>{L.it.splice(c.i,0,{t:'c',v});c.i++;};
+  if(key==='/'||key==='frac'){let num=[];const pr=L.it[c.i-1];
+    if(pr&&pr.t==='c'&&pr.v===')'){/* (…) vor dem Cursor wird zum Zähler, ohne Klammern */let d=0,j=c.i-1;for(;j>=0;j--){const n=L.it[j];if(n.t==='c'&&n.v===')')d++;else if(n.t==='c'&&n.v==='('&&!--d)break;}
+      if(j>=0){num=L.it.slice(j+1,c.i-1);L.it.splice(j,c.i-j);c.i=j;}}
+    else while(c.i>0&&L.it[c.i-1].t==='c'&&fAtom(L.it[c.i-1].v)){num.unshift(L.it[c.i-1]);L.it.splice(c.i-1,1);c.i--;}
+    const f={t:'f',p:L};f.n=fList(f,'n');f.d=fList(f,'d');f.n.it=num;L.it.splice(c.i,0,f);st.cur=num.length?{L:f.d,i:0}:{L:f.n,i:0};}
+  else if(key==='←'){if(c.i>0){const n=L.it[c.i-1];if(n.t==='f')st.cur={L:n.d,i:n.d.it.length};else c.i--;}
+    else if(L.p){const f=L.p,P=f.p,k=P.it.indexOf(f);st.cur=L.r==='d'?{L:f.n,i:f.n.it.length}:{L:P,i:k};}}
+  else if(key==='→'){if(c.i<L.it.length){const n=L.it[c.i];if(n.t==='f')st.cur={L:n.n,i:0};else c.i++;}
+    else if(L.p){const f=L.p,P=f.p,k=P.it.indexOf(f);st.cur=L.r==='n'?{L:f.d,i:0}:{L:P,i:k+1};}}
+  else if(key==='↑'||key==='↓'){if(L.p&&L.r===(key==='↑'?'d':'n')){const f=L.p,T=key==='↑'?f.n:f.d;st.cur={L:T,i:Math.min(c.i,T.it.length)};}}
+  else if(key==='⌫'){if(c.i>0){const n=L.it[c.i-1];if(n.t==='f'){if(!n.n.it.length&&!n.d.it.length){L.it.splice(c.i-1,1);c.i--;}else st.cur={L:n.d,i:n.d.it.length};}else{L.it.splice(c.i-1,1);c.i--;}}
+    else if(L.p){const f=L.p,P=f.p,k=P.it.indexOf(f);if(L.r==='d')st.cur={L:f.n,i:f.n.it.length};
+      else{/* am Anfang des Zählers: Bruch auflösen, Zähler und Nenner bleiben als Zeichen stehen */const rest=[...f.n.it,...f.d.it];P.it.splice(k,1,...rest);st.cur={L:P,i:k};}}}
+  else if(key==='⇥'){fSync(st,inp);const i=ins.indexOf(inp),nx=ins[(i+1)%ins.length];st.tgt=nx;el._li=nx;const M0=st.m.get(nx);st.cur={L:M0,i:M0.it.length};fRender(st,inp);fRender(st,nx);return;}
+  else if(key==='keine'){const M0=st.m.get(inp);M0.it=[{t:'c',v:'keine'}];st.cur={L:M0,i:1};}
+  else if(key==='ℝ\\{ }'){['ℝ','\\','{','}'].forEach(ins1);c.i--;}
+  else if(key==='{ }'){['{','}'].forEach(ins1);c.i--;}
+  else ins1(key==='^2'?'²':key==='-'?'−':key);
+  fSync(st,inp);fRender(st,inp);}
+/* Formelfelder ein- bzw. ausblenden (aufgerufen von applyKB) */
+function fOn(el){const ins=$$('input',el).filter(i=>i.type==='text');if(!ins.length)return;let st=el._fs;
+  if(!st){st=el._fs={m:new Map(),box:new Map(),tgt:null,cur:null};
+    ins.forEach(i=>{const b=document.createElement('span');b.className='mbx '+[...i.classList].join(' ');b.tabIndex=0;b.setAttribute('role','textbox');
+      b.setAttribute('aria-label',(i.closest('label')||{}).textContent||i.placeholder||'Eingabe');b._inp=i;i.after(b);i.hidden=true;st.box.set(i,b);st.m.set(i,fParse(i.value));});
+    const free=ins.filter(i=>!i.disabled);st.tgt=el._li&&free.includes(el._li)?el._li:(free.find(i=>!i.value)||free[0]||ins[0]);const M0=st.m.get(st.tgt);st.cur={L:M0,i:M0.it.length};
+    const bx=st.box.get(st.tgt);if(bx&&!TOUCH)bx.focus({preventScroll:true});}
+  st.box.forEach((b,i)=>{b.tabIndex=i.disabled?-1:0;fRender(st,i);});}
+function fOff(el){const st=el._fs;if(!st)return;st.box.forEach((b,i)=>{fSync(st,i);b.remove();i.hidden=false;});delete el._fs;}
+/* Klick in ein Formelfeld: Feld wählen, Cursor an die angeklickte Stelle */
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.mbx');if(!t)return;const el=t.closest('.q'),st=el&&el._fs,inp=t._inp;if(!st||!inp||inp.disabled)return;
+  const old=st.tgt;st.tgt=inp;el._li=inp;const M0=st.m.get(inp);let cur={L:M0,i:M0.it.length};const ch=e.target.closest('.kch'),sl=e.target.closest('.kfn,.kfd');
+  if(ch){const r=ch.getBoundingClientRect();cur={L:ch._L,i:ch._i+(e.clientX>r.left+r.width/2?1:0)};}else if(sl&&sl._L)cur={L:sl._L,i:sl._L.it.length};
+  st.cur=cur;if(old&&old!==inp)fRender(st,old);fRender(st,inp);if(!TOUCH)t.focus({preventScroll:true});});
+/* Rechner-Tastatur im Formelfeld (Desktop) */
+document.addEventListener('keydown',e=>{const bx=document.activeElement;if(!bx||!bx.classList||!bx.classList.contains('mbx'))return;const el=bx.closest('.q'),st=el&&el._fs;if(!st)return;
+  if(st.tgt!==bx._inp){st.tgt=bx._inp;const M0=st.m.get(bx._inp);st.cur={L:M0,i:M0.it.length};}
+  const k=e.key,map={ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓',Backspace:'⌫',Tab:null,'/':'/','*':'·','-':'−','+':'+',',':',','.':',',';':';','(':'(',')':')','[':'[',']':']','|':'|','<':'<','>':'>','^':'^2','²':'^2'};
+  if(k==='Enter'){e.preventDefault();fSync(st,bx._inp);grade(el);return;}
+  let key=k in map?map[k]:(/^[0-9]$/.test(k)?k:null);if(!key&&/^[xkt]$/i.test(k)&&$(`.kbd [data-kk="${k.toLowerCase()}"]`,el))key=k.toLowerCase();
+  if(!key||e.ctrlKey||e.metaKey||e.altKey)return;e.preventDefault();fKey(el,key);});
 /* x^2 und x^3 gleich als hochgestellte Zahl anzeigen */
 document.addEventListener('input',e=>{const t=e.target;if(!t.matches||!t.matches('.q input')||!/\^[23]/.test(t.value))return;const p=t.selectionStart??t.value.length,before=t.value.slice(0,p),n=(before.match(/\^[23]/g)||[]).length;t.value=t.value.replace(/\^2/g,'²').replace(/\^3/g,'³');try{t.setSelectionRange(p-n,p-n);}catch(_){}});
 document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.kk'))e.preventDefault();});
@@ -2865,18 +2959,21 @@ function slabUpd(w){const s=+w.dataset.s||0,k=+$('input[type=range]',w).value,cv
 document.addEventListener('input',e=>{const w=e.target.closest&&e.target.closest('[data-slab]');if(w&&e.target.type==='range')slabUpd(w);});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-slab] [data-sl]');if(!b)return;const w=b.closest('[data-slab]');w.dataset.s=b.dataset.sl;slabUpd(w);});
 
-/* Beispiel A: x² − 4x + k für k = −2, 0, 2, 4 */
+/* Beispiel A: x² − 4x + k für k = −2, 0, 2, 4; Teilaufgaben a) und b) (Stefan, 20.12.2026) */
 const ex7A=()=>{const ks=[-2,0,2,4],g=k=>x=>x*x-4*x+k;
-  return ex('Scheitel und y-Achse der Schar '+MK('f_k(x) = x² − 4x + k'),gfig({x:[-2,6],y:[-7,5],
-    fns:ks.map(k=>({f:g(k),col:'#9aa3b2',w:1.8,an:1})).concat([{f:g(4),lab:'G_4',lx:3.9,lpos:'e',w:3,st:5}]),
-    segs:[{a:[2,-7],b:[2,5],dash:[5,4],st:3}],txt:[{x:2.15,y:4.35,t:'x = 2',pos:'e',col:'--muted',st:3}],
-    pts:ks.map((k,i)=>({x:2,y:k-4,col:k===4?'#2a6fdb':'--ink',st:3,dl:i*.15})).concat(ks.map((k,i)=>({x:0,y:k,col:'#c2255c',st:4,dl:i*.15})))}),kRows([
+  return ex('Scheitel und y-Achse der Schar '+MK('f_k(x) = x² − 4x + k'),`<p>${SCH('x² − 4x + k')}</p><p class="exa"><b>a)</b> Bestimme den Scheitelpunkt und den Schnittpunkt mit der <span class="mw">y-Achse</span> in Abhängigkeit von ${MK('k')}.<br><b>b)</b> Für welchen Wert des Parameters ${MK('k')} liegt der Scheitel auf der <span class="mw">x-Achse</span>?</p>`+gfig({x:[-2,6],y:[-7,5],
+    fns:ks.map(k=>({f:g(k),col:'#9aa3b2',w:1.8,an:1})).concat([{f:g(4),lab:'G_4',lx:3.9,lpos:'e',w:3,st:8}]),
+    segs:[{a:[2,-7],b:[2,5],dash:[5,4],st:4}],txt:[{x:2.15,y:4.35,t:'x = 2',pos:'e',col:'--muted',st:4}],
+    pts:ks.map((k,i)=>({x:2,y:k-4,col:k===4?'#2a6fdb':'--ink',st:4,dl:i*.15})).concat(ks.map((k,i)=>({x:0,y:k,col:'#c2255c',st:5,dl:i*.15})))}),kRows([
+  ['','<b>a)</b> Scheitelpunkt und Schnittpunkt mit der y-Achse in Abhängigkeit von «k»'],
   ['f_k(x) = x² − 4x + k',`«${Ka('a')} = 1», «${Kb('b')} = −4», «${Kc('c')} = k». Mit «k» rechnest du wie mit einer Zahl. Die Zeichnung zeigt die Graphen für «k = −2», «0», «2» und «4».`],
   ['x_S = −'+fr(Kb('(−4)'),'2·'+Ka('1'))+' = 2','In «x_S» kommt «k» nicht vor. Dann «x_S» in «f_k(x)» einsetzen.'],
   ['y_S = f_k(2) = 2² − 4·2 + k = 4 − 8 + k = k − 4',''],
-  ['S(2 | k − 4)','Alle Scheitel liegen auf der senkrechten Geraden «x = 2»: «k» verschiebt den Graphen nach oben oder unten.'],
-  ['f_k(0) = k','Schnittpunkt mit der y-Achse: «(0 | k)»'],
-  ['k − 4 = 0 ⇒ k = 4','Für welches «k» liegt der Scheitel auf der x-Achse? Dort ist «y_S = 0». Für «k = 4» berührt «G_4» die x-Achse.']]));};
+  ['S(2 | k − 4)','Ergebnis a), Scheitel. Alle Scheitel liegen auf der senkrechten Geraden «x = 2»: «k» verschiebt den Graphen nach oben oder unten.'],
+  ['f_k(0) = k ⇒ (0 | k)','Ergebnis a), Schnittpunkt mit der y-Achse: «x = 0» einsetzen.'],
+  ['','<b>b)</b> Für welchen Wert von «k» liegt der Scheitel auf der x-Achse?'],
+  ['y_S = k − 4 = 0','Aus a) ist «y_S = k − 4». Auf der x-Achse ist «y_S = 0». «| + 4»'],
+  ['k = 4','Ergebnis b): Für «k = 4» liegt der Scheitel «S(2 | 0)» auf der x-Achse, «G_4» berührt sie.']]));};
 /* Beispiel B: Punktprobe mit k */
 const ex7B=()=>ex('Für welches '+MK('k')+' liegt '+M('P(2 | 5)')+' auf '+M('G_k')+'?',`<p>${SCH('k·x² − 2x + 1')}</p>${gfig({x:[-2,4],y:[-2,7],
   fns:[{f:x=>x*x-2*x+1,col:'#9aa3b2',w:1.8,an:1},{f:x=>3*x*x-2*x+1,col:'#9aa3b2',w:1.8,an:1},{f:x=>2*x*x-2*x+1,lab:'G_2',lx:-.9,lpos:'w',w:3,st:4}],
@@ -2923,13 +3020,13 @@ const SECS7=[
  ${kt('kp1')}`}];
 /* Beispiel 7.2 A: genau eine Nullstelle */
 const ex72A=()=>ex('Genau eine Nullstelle: '+MK('f_k(x) = x² + k·x + 4'),gfig({x:[-5,5],y:[-3,7],
-  fns:[-5,0,5].map(k=>({f:x=>x*x+k*x+4,col:'#9aa3b2',w:1.8,an:1})).concat([{f:x=>(x+2)**2,w:3,st:4,lab:'k = 4',lx:-.6,lpos:'w'},{f:x=>(x-2)**2,w:3,st:4,lab:'k = −4',lx:.6,lpos:'e'}]),
-  pts:[{x:-2,y:0,st:4},{x:2,y:0,st:4,dl:.2}]}),kRows([
+  fns:[-5,0,5].map(k=>({f:x=>x*x+k*x+4,col:'#9aa3b2',w:1.8,an:1})).concat([{f:x=>(x-2)**2,w:3,st:4,col:'#2a6fdb',lab:'k = −4',lx:.6,lpos:'e'},{f:x=>(x+2)**2,w:3,st:4,col:'#f07a1a',lab:'k = 4',lx:-.6,lpos:'w'}]),
+  pts:[{x:2,y:0,st:4,col:'#2a6fdb'},{x:-2,y:0,st:4,dl:.2,col:'#f07a1a'}]}),kRows([
   ['x² + k·x + 4 = 0','Nullstellen: «f_k(x) = 0». '+kABC(1,'k',4)],
   ['D = k² − 4·1·4 = k² − 16','«D = b² − 4·a·c», mit «k» rechnest du wie mit einer Zahl.'],
   ['k² − 16 = 0','genau eine Nullstelle: «D = 0». «| + 16»'],
   ['k² = 16','kein Glied mit «k»: Wurzel ziehen'],
-  [X1('k_1 = −4')+' &nbsp; und &nbsp; '+X2('k_2 = 4'),'Für «k = −4» berührt der Graph die x-Achse bei «x = 2», für «k = 4» bei «x = −2». Die blassen Graphen gehören zu «k = −5», «0» und «5».']]));
+  [X1('k_1 = −4')+' &nbsp; und &nbsp; '+X2('k_2 = 4'),`Für ${M(X1('k_1 = −4'))} berührt der blaue Graph die x-Achse bei «x = 2», für ${M(X2('k_2 = 4'))} der orange Graph bei «x = −2». Die blassen Graphen gehören zu «k = −5», «0» und «5».`]]));
 /* Beispiel 7.2 B: Parabel und Gerade ohne gemeinsamen Punkt */
 const ex72B=()=>ex('Kein gemeinsamer Punkt: '+M('f(x) = x²')+' und '+MK('g_k(x) = 2x + k'),gfig({x:[-3,4],y:[-3,7],
   fns:[{f:x=>x*x,lab:'G_f',lx:-2.45,lpos:'e',an:1}].concat([[-3,2.6],[-1,2.4],[1,2.2]].map(([k,lx])=>({f:x=>2*x+k,col:'#2a6fdb',w:1.8,lab:'k = '+pC(k),lx,lpos:'e',an:1})))}),kRows([
@@ -5248,7 +5345,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
     if(gn){st.dataset.gc=gc;const ex=st.closest('.exb');$$('[data-gst],[data-gsd]',ex).forEach(e=>e.classList.toggle('on',+(e.dataset.gst||e.dataset.gsd)<=gc));$$('[data-gbox]',ex).forEach(e=>e.classList.toggle('bx',+e.dataset.gbox<=gc));}
     if(gc>=gn&&$$('.st[hidden]',st).length===0)t.closest('.stb').hidden=true;stageFig(st);fbLater();return;}
   if(t.classList.contains('kk')){kbPress(t);return;}
-  if(t.hasAttribute('data-kbt')){const el=t.closest('.q');el._kb=!(el._kb===true);const ae=document.activeElement;if(TOUCH&&ae&&ae.blur&&el.contains(ae))ae.blur();applyKB(el.parentNode);const i=(el._li&&!el._li.disabled)?el._li:$('input:not(:disabled)',el);if(i){i.focus();el._li=i;}return;}
+  if(t.hasAttribute('data-kbt')){const el=t.closest('.q');el._kb=!(el._kb===true);const ae=document.activeElement;if(TOUCH&&ae&&ae.blur&&el.contains(ae))ae.blur();applyKB(el.parentNode);if(el._fs){const bx=el._fs.box.get(el._fs.tgt);if(bx&&!TOUCH)bx.focus({preventScroll:true});return;}const i=(el._li&&!el._li.disabled)?el._li:$('input:not(:disabled)',el);if(i){i.focus();el._li=i;}return;}
   if(t.classList.contains('key')){const inp=document.getElementById(t.parentNode.dataset.for);if(!inp||inp.disabled)return;const k=t.dataset.key,s=inp.selectionStart??inp.value.length,e=inp.selectionEnd??s;let ins=k,back=0;
     if(k==='⌫'){if(s===e&&s>0){inp.value=inp.value.slice(0,s-1)+inp.value.slice(e);inp.setSelectionRange(s-1,s-1);}else{inp.value=inp.value.slice(0,s)+inp.value.slice(e);inp.setSelectionRange(s,s);}inp.focus();return;}
     if(k==='\\{ }'){ins='ℝ\\{}';back=1;}else if(k==='{ }'){ins='{}';back=1;}else if(k===';')ins='; ';else if(k==='∪')ins=' ∪ ';
