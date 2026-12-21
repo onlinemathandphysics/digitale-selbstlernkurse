@@ -327,6 +327,8 @@ ol[type="a"]{list-style:none;counter-reset:abc;padding-left:1.9em}ol[type="a"]>l
 .hero{grid-template-columns:minmax(0,1fr) minmax(0,.9fr)}
 .hero .herocv{width:100%;aspect-ratio:2/1.05;border-radius:14px;overflow:hidden}
 @media (max-width:900px){.hero{grid-template-columns:1fr}.hero .herocv{width:100%;max-width:460px;justify-self:center}}
+.cvwann{aspect-ratio:16/6.4}@media (max-width:640px){.cvwann{aspect-ratio:16/9}}
+.wn-tab td:first-child{width:52%}.wn-tab td{text-align:left}
 </style>
 <style id="designs">DESIGN_CSS</style>
 <style id="sbfix"></style>
@@ -960,33 +962,53 @@ function kraftmesserL(c,x0,y0,x1,y1,val,max,o={}){const L=Math.hypot(x1-x0,y1-y0
 function kpfeil(c,x1,y1,x2,y2,col,main,sub,o={}){arrow(c,x1,y1,x2,y2,col,o.lw||3.4);if(!main)return;const mx=(x1+x2)/2+(o.lo?o.lo[0]:14),my=(y1+y2)/2+(o.lo?o.lo[1]:0);
   if(o.val)vstack(c,mx,my,main,sub,col,o.val);else vlab(c,mx,my,main,sub,col);}
 
-/* Kastenwagen (Seitenansicht, Fahrerhaus rechts, ohne Markenzeichen). (x,gy) = Heck auf Bodenhöhe; k = px pro m; Ladeboden in H m Höhe; Länge 4,9 m */
-function kasten3(c,x,gy,k,H=.8,o={}){const L=4.9,U=u=>x+u*k,V=v=>gy-v*k,col=o.col||'#f6f7f9',ol='#7e8798',rW=.34,ax=[1.0,4.02];c.save();c.lineJoin='round';
-  shad(c,U(L/2),gy+2,L*k*.56,.09*k,.3);
-  const body=()=>{c.beginPath();c.moveTo(U(0),V(.4));c.lineTo(U(0),V(2.12));c.quadraticCurveTo(U(0),V(2.27),U(.14),V(2.27));c.lineTo(U(3.38),V(2.29));c.quadraticCurveTo(U(3.56),V(2.29),U(3.63),V(2.17));
-    c.lineTo(U(4.27),V(1.38));c.quadraticCurveTo(U(4.38),V(1.27),U(4.72),V(1.2));c.quadraticCurveTo(U(4.93),V(1.15),U(4.94),V(.95));c.lineTo(U(4.95),V(.42));c.quadraticCurveTo(U(4.95),V(.34),U(4.86),V(.34));
-    c.lineTo(U(ax[1]+.46),V(.34));c.arc(U(ax[1]),V(rW),.46*k,0,P,true);c.lineTo(U(ax[0]+.46),V(.34));c.arc(U(ax[0]),V(rW),.46*k,0,P,true);c.lineTo(U(.1),V(.34));c.quadraticCurveTo(U(0),V(.34),U(0),V(.4));c.closePath();};
-  /* Karosserie */body();c.fillStyle=vg(c,V(2.3),V(.34),col,.15,.12);c.fill();
+/* Kastenwagen (Seitenansicht, Fahrerhaus rechts, ohne Markenzeichen). (x,gy) = Heck auf Bodenhöhe; k = px pro m; Ladeboden in H m Höhe; Länge 5,2 m.
+   Hecktüren um 270° aufgeklappt und an die Seite gelegt. */
+const KW_L=5.2;
+function rad3(c,x,y,R){c.save();/* Reifen */let g=c.createRadialGradient(x,y,R*.55,x,y,R);g.addColorStop(0,'#4a4f58');g.addColorStop(.75,'#262a30');g.addColorStop(1,'#15181c');c.fillStyle=g;c.beginPath();c.arc(x,y,R,0,7);c.fill();
+  /* Felge */g=c.createLinearGradient(x-R,y-R,x+R,y+R);g.addColorStop(0,'#eef1f5');g.addColorStop(.55,'#aab1bd');g.addColorStop(1,'#7b8391');c.fillStyle=g;c.beginPath();c.arc(x,y,R*.62,0,7);c.fill();c.strokeStyle='#5f6672';c.lineWidth=Math.max(.8,R*.03);c.stroke();
+  c.strokeStyle='rgba(60,66,78,.45)';c.beginPath();c.arc(x,y,R*.5,0,7);c.stroke();
+  c.fillStyle='#59606c';for(let i=0;i<8;i++){const a=i*P/4+.2;c.beginPath();c.ellipse(x+C_(a)*R*.38,y+S_(a)*R*.38,R*.07,R*.05,a,0,7);c.fill();}
+  sph(c,x,y,R*.2,'#c9ced8',{hi:.6,lo:.35});c.fillStyle='#6b7280';for(let i=0;i<5;i++){const a=i*2*P/5;c.beginPath();c.arc(x+C_(a)*R*.11,y+S_(a)*R*.11,Math.max(.6,R*.025),0,7);c.fill();}c.restore();}
+function kasten3(c,x,gy,k,H=.8,o={}){const L=KW_L,U=u=>x+u*k,V=v=>gy-v*k,col=o.col||'#f7f8fa',ol='#7a8394',rW=.33,ax=[1.1,4.0],lw=Math.max(.8,.008*k);c.save();c.lineJoin='round';c.lineCap='round';
+  shad(c,U(L/2),gy+1,L*k*.56,.1*k,.32);
+  /* Radkästen (dunkel, nur oberhalb der Achse sichtbar) */c.save();c.beginPath();c.rect(U(-1),V(3),(L+2)*k,(3-.4)*k);c.clip();ax.forEach(a=>{c.fillStyle='#2b3038';c.beginPath();c.arc(U(a),V(rW),.43*k,0,7);c.fill();});c.restore();
+  const body=()=>{c.beginPath();c.moveTo(U(0),V(.42));c.lineTo(U(0),V(2.06));c.quadraticCurveTo(U(0),V(2.2),U(.14),V(2.2));c.lineTo(U(3.42),V(2.2));c.quadraticCurveTo(U(3.68),V(2.2),U(3.82),V(2.03));
+    c.lineTo(U(4.36),V(1.58));c.quadraticCurveTo(U(4.5),V(1.47),U(4.72),V(1.36));c.quadraticCurveTo(U(5.02),V(1.2),U(5.1),V(1.09));c.quadraticCurveTo(U(5.2),V(.98),U(5.2),V(.82));c.lineTo(U(5.2),V(.48));c.quadraticCurveTo(U(5.2),V(.38),U(5.1),V(.38));
+    c.lineTo(U(ax[1]+.46),V(.38));c.arc(U(ax[1]),V(rW),.46*k,-.11,P+.11,true);c.lineTo(U(ax[0]+.46),V(.38));c.arc(U(ax[0]),V(rW),.46*k,-.11,P+.11,true);c.lineTo(U(.08),V(.38));c.quadraticCurveTo(U(0),V(.38),U(0),V(.46));c.closePath();};
+  /* Karosserie: weiß, oben heller, mit weichem Glanzstreifen */body();c.fillStyle=vg(c,V(2.2),V(.38),col,.12,.1);c.fill();
   c.save();body();c.clip();
-   c.fillStyle=vg(c,V(.62),V(.34),'#9299a6',.2,.25);c.fillRect(U(-.1),V(.62),(L+.2)*k,.3*k);
-   c.fillStyle=vg(c,V(.95),V(.34),'#6f7684',.2,.25);c.fillRect(U(4.6),V(.95),.4*k,.65*k);c.fillRect(U(-.1),V(.6),.32*k,.3*k);
-   /* Innenraum am offenen Heck: schmaler dunkler Streifen über dem Ladeboden */c.fillStyle='#3b414d';c.fillRect(U(0),V(2.1),.07*k,(2.1-H)*k);c.fillStyle='#9aa1ad';c.fillRect(U(0),V(H),.09*k,.04*k);
+   {const g=c.createLinearGradient(0,V(2.2),0,V(1.2));g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.25,'rgba(255,255,255,.75)');g.addColorStop(.5,'rgba(220,226,236,.35)');g.addColorStop(1,'rgba(200,208,220,0)');c.fillStyle=g;c.fillRect(U(0),V(2.2),L*k,1*k);}
+   {const g=c.createLinearGradient(0,V(1.1),0,V(.6));g.addColorStop(0,'rgba(160,170,186,0)');g.addColorStop(1,'rgba(160,170,186,.28)');c.fillStyle=g;c.fillRect(U(0),V(1.1),L*k,.5*k);}
+   /* Kunststoff-Schutzleiste unten, Stoßfänger vorn und hinten */const gr=vg(c,V(.64),V(.38),'#8c939f',.25,.3);c.fillStyle=gr;c.fillRect(U(-.1),V(.62),(L+.2)*k,.3*k);
+   c.fillStyle=vg(c,V(1.0),V(.38),'#7b828e',.25,.3);c.beginPath();c.moveTo(U(4.88),V(.38));c.lineTo(U(4.88),V(.86));c.quadraticCurveTo(U(4.95),V(.94),U(5.3),V(.94));c.lineTo(U(5.3),V(.3));c.closePath();c.fill();
+   c.fillStyle='#2d323a';c.beginPath();c.roundRect(U(5.12),V(.9),.12*k,.32*k,.03*k);c.fill();c.strokeStyle='#59606b';c.lineWidth=lw;for(let i=1;i<4;i++){c.beginPath();c.moveTo(U(5.12),V(.9-.08*i));c.lineTo(U(5.24),V(.9-.08*i));c.stroke();}
+   c.fillStyle=vg(c,V(.66),V(.38),'#6f7682',.25,.3);c.fillRect(U(-.1),V(.64),.36*k,.3*k);
+   c.strokeStyle='rgba(40,46,56,.35)';c.lineWidth=lw;c.beginPath();c.moveTo(U(0),V(.62));c.lineTo(U(4.88),V(.62));c.stroke();
+   /* Innenraum am offenen Heck: dunkler Streifen über dem Ladeboden, Ladekante */c.fillStyle='#3b414d';c.fillRect(U(0),V(2.08),.06*k,(2.08-H)*k);c.fillStyle='#a2a9b5';c.fillRect(U(0),V(H),.08*k,.035*k);
   c.restore();
-  body();c.strokeStyle=ol;c.lineWidth=1.3;c.stroke();
-  c.strokeStyle=DK(col,.22);c.lineWidth=1;c.beginPath();c.moveTo(U(.1),V(1.02));c.lineTo(U(4.55),V(1.0));c.stroke();
-  /* Fugen: Hecktür (nach vorn an die Seite geklappt), Schiebetür, Fahrertür */
-  c.strokeStyle=ol;c.lineWidth=1;c.beginPath();c.roundRect(U(.08),V(2.12),.72*k,1.5*k,.04*k);c.stroke();
-  c.beginPath();c.moveTo(U(1.96),V(.62));c.lineTo(U(1.96),V(2.14));c.lineTo(U(3.3),V(2.14));c.lineTo(U(3.3),V(.62));c.stroke();
-  c.beginPath();c.moveTo(U(1.5),V(1.98));c.lineTo(U(3.3),V(1.98));c.stroke();
-  c.beginPath();c.moveTo(U(3.36),V(.62));c.lineTo(U(3.36),V(2.16));c.stroke();c.beginPath();c.moveTo(U(4.3),V(1.34));c.quadraticCurveTo(U(4.36),V(.95),U(4.34),V(.62));c.stroke();
-  /* Griffe */[[.66,1.3],[2.1,1.3],[3.48,1.3]].forEach(p=>box3(c,U(p[0]),V(p[1]),.13*k,.045*k,'#c7ccd5',1,{line:0}));
-  /* Seitenfenster Fahrerhaus */c.fillStyle=(()=>{const g=c.createLinearGradient(U(3.4),V(2.05),U(4.1),V(1.45));g.addColorStop(0,'#e6eef8');g.addColorStop(1,'#93a9c4');return g;})();
-  c.beginPath();c.moveTo(U(3.44),V(1.46));c.lineTo(U(3.44),V(1.98));c.quadraticCurveTo(U(3.44),V(2.07),U(3.54),V(2.07));c.lineTo(U(3.64),V(2.07));c.lineTo(U(4.12),V(1.5));c.quadraticCurveTo(U(4.14),V(1.46),U(4.08),V(1.46));c.closePath();c.fill();c.strokeStyle=DK('#93a9c4',.35);c.stroke();
-  c.strokeStyle='rgba(255,255,255,.6)';c.lineWidth=Math.max(1.2,.025*k);c.beginPath();c.moveTo(U(3.56),V(1.98));c.lineTo(U(3.7),V(1.62));c.stroke();
-  /* Außenspiegel */c.fillStyle='#4a505c';c.beginPath();c.roundRect(U(3.72),V(1.72),.1*k,.2*k,.03*k);c.fill();c.fillRect(U(3.8),V(1.6),.1*k,.04*k);
-  /* Scheinwerfer, Rücklicht */c.fillStyle=(()=>{const g=c.createLinearGradient(U(4.6),0,U(4.9),0);g.addColorStop(0,'#cfd6e0');g.addColorStop(1,'#fff8d8');return g;})();c.beginPath();c.moveTo(U(4.58),V(1.14));c.lineTo(U(4.86),V(1.12));c.quadraticCurveTo(U(4.92),V(1.06),U(4.9),V(1.0));c.lineTo(U(4.62),V(1.02));c.closePath();c.fill();c.strokeStyle=ol;c.stroke();
-  box3(c,U(-.03),V(1.72),.07*k,.62*k,CR,1,{line:0});
-  /* Räder */ax.forEach(a=>wheel3(c,U(a),V(rW),rW*k,'#c3cad6',{tire:'#2b2f36',sp:6}));
+  /* Kotflügelverbreiterungen */ax.forEach(a=>{c.strokeStyle='#6f7682';c.lineWidth=Math.max(2,.06*k);c.beginPath();c.arc(U(a),V(rW),.48*k,-P+.13,-.13);c.stroke();c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=Math.max(.8,.012*k);c.beginPath();c.arc(U(a),V(rW),.505*k,-P+.25,-.25);c.stroke();});
+  body();c.strokeStyle=ol;c.lineWidth=Math.max(1,.009*k);c.stroke();
+  /* Dachkante als Glanzlinie */c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=Math.max(1,.012*k);c.beginPath();c.moveTo(U(.16),V(2.17));c.lineTo(U(3.4),V(2.17));c.stroke();
+  /* Sicke */c.strokeStyle='rgba(120,130,146,.45)';c.lineWidth=lw;c.beginPath();c.moveTo(U(.1),V(1.04));c.lineTo(U(4.6),V(1.02));c.quadraticCurveTo(U(4.85),V(1.02),U(5.05),V(1.08));c.stroke();
+  /* Fugen: Schiebetür mit Laufschiene, Fahrertür */c.strokeStyle=ol;c.lineWidth=lw;
+  c.beginPath();c.moveTo(U(1.88),V(.64));c.lineTo(U(1.88),V(2.1));c.quadraticCurveTo(U(1.88),V(2.13),U(1.92),V(2.13));c.lineTo(U(3.12),V(2.13));c.lineTo(U(3.12),V(.64));c.stroke();
+  c.strokeStyle='#8a93a3';c.lineWidth=Math.max(1.2,.02*k);c.beginPath();c.moveTo(U(.84),V(1.94));c.lineTo(U(1.88),V(1.94));c.stroke();c.strokeStyle=ol;c.lineWidth=lw;
+  c.beginPath();c.moveTo(U(3.18),V(.64));c.lineTo(U(3.18),V(2.13));c.stroke();c.beginPath();c.moveTo(U(4.3),V(1.6));c.quadraticCurveTo(U(4.4),V(1.2),U(4.36),V(.64));c.stroke();
+  /* aufgeklappte Hecktür an der Seite, mit Scharnieren und Schatten */c.save();c.shadowColor='rgba(30,36,48,.22)';c.shadowBlur=.05*k;c.shadowOffsetX=.02*k;c.fillStyle=vg(c,V(2.1),V(.66),'#f3f5f8',.1,.1);c.beginPath();c.roundRect(U(.07),V(2.1),.74*k,1.44*k,.04*k);c.fill();c.restore();
+  c.strokeStyle=ol;c.lineWidth=lw;c.beginPath();c.roundRect(U(.07),V(2.1),.74*k,1.44*k,.04*k);c.stroke();[1.85,.95].forEach(v=>box3(c,U(.02),V(v),.08*k,.07*k,'#59606b',1,{line:0}));
+  /* Griffe */[[.58,1.3],[2.0,1.32],[3.3,1.32]].forEach(p=>box3(c,U(p[0]),V(p[1]),.15*k,.045*k,'#5d6470',1,{line:0}));
+  /* Tankklappe */c.strokeStyle='rgba(122,131,148,.7)';c.lineWidth=lw;c.beginPath();c.roundRect(U(3.5),V(.98),.13*k,.13*k,.02*k);c.stroke();
+  /* Seitenfenster Fahrerhaus mit schwarzem Rahmen */const win=()=>{c.beginPath();c.moveTo(U(3.27),V(1.38));c.lineTo(U(3.27),V(1.96));c.quadraticCurveTo(U(3.27),V(2.06),U(3.37),V(2.06));c.lineTo(U(3.7),V(2.06));c.lineTo(U(4.2),V(1.6));c.quadraticCurveTo(U(4.27),V(1.52),U(4.22),V(1.46));c.lineTo(U(4.12),V(1.38));c.closePath();};
+  win();c.fillStyle='#2b3038';c.fill();
+  {c.save();win();c.clip();const g=c.createLinearGradient(U(3.3),V(2.05),U(4.1),V(1.4));g.addColorStop(0,'#dfe9f5');g.addColorStop(.6,'#9db3cc');g.addColorStop(1,'#6f88a6');c.fillStyle=g;c.beginPath();c.roundRect(U(3.31),V(2.02),.9*k,.62*k,.03*k);c.fill();
+   c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=Math.max(1.5,.035*k);c.beginPath();c.moveTo(U(3.45),V(2.0));c.lineTo(U(3.62),V(1.45));c.moveTo(U(3.58),V(2.0));c.lineTo(U(3.68),V(1.68));c.stroke();c.restore();}
+  /* A-Säule */c.strokeStyle='#2b3038';c.lineWidth=Math.max(1.5,.03*k);c.beginPath();c.moveTo(U(3.8),V(2.04));c.lineTo(U(4.35),V(1.59));c.stroke();
+  /* Außenspiegel */c.fillStyle='#2f343c';c.beginPath();c.roundRect(U(4.17),V(1.47),.14*k,.04*k,.01*k);c.fill();c.fillStyle=vg(c,V(1.74),V(1.44),'#3a4049',.3,.2);c.beginPath();c.roundRect(U(4.27),V(1.74),.08*k,.3*k,.03*k);c.fill();
+  /* Scheinwerfer */c.save();c.beginPath();c.moveTo(U(4.82),V(1.3));c.quadraticCurveTo(U(5.0),V(1.22),U(5.1),V(1.09));c.lineTo(U(5.12),V(1.0));c.lineTo(U(4.86),V(1.08));c.closePath();{const g=c.createLinearGradient(U(4.8),0,U(5.12),0);g.addColorStop(0,'#c9d1dc');g.addColorStop(1,'#fffbe6');c.fillStyle=g;}c.fill();c.strokeStyle='#59606b';c.lineWidth=lw;c.stroke();
+   sph(c,U(4.98),V(1.12),.035*k,'#ffffff',{hi:.7,lo:.2});c.restore();
+  /* Blinker seitlich, Rücklicht hinten */box3(c,U(4.62),V(1.13),.08*k,.04*k,'#f0a030',1,{line:0});box3(c,U(-.025),V(1.62),.06*k,.66*k,CR,1,{line:0});
+  /* Räder */ax.forEach(a=>rad3(c,U(a),V(rW),rW*k));
   c.restore();}
 
 /* Boden mit Kante */
@@ -999,7 +1021,7 @@ function brett3(c,x0,y0,x1,y1,d=8){const a=Math.atan2(y1-y0,x1-x0),L=Math.hypot(
    x: Hüfte, gy: Boden, s: Körperhöhe, ph: Schrittphase, hand: Griffpunkt der Hände */
 function personSchiebt(c,x,gy,s,ph,hand,o={}){const dir=o.dir||1,a=o.lean??.42,hip=[x,gy-s*.47],sh=[hip[0]+dir*S_(a)*s*.29,hip[1]-C_(a)*s*.29],hd=[sh[0]+dir*(S_(a)*s*.11+s*.025),sh[1]-C_(a)*s*.11];
   const st=o.step??.13,sw=S_(ph),lift=k=>Math.max(0,k)*s*.035;
-  const fF=[hip[0]+dir*s*(.1+st*sw),gy-s*.02-lift(C_(ph))],fB=[hip[0]-dir*s*(.16+st*sw*-1)*(a<0?.6:1),gy-s*.02-lift(-C_(ph))];
+  const fF=o.stand?[hip[0]+dir*s*.05,gy-s*.02]:[hip[0]+dir*s*(.1+st*sw),gy-s*.02-lift(C_(ph))],fB=o.stand?[hip[0]-dir*s*.06,gy-s*.02]:[hip[0]-dir*s*(.16+st*sw*-1)*(a<0?.6:1),gy-s*.02-lift(-C_(ph))];
   const knee=(f,b)=>[(hip[0]+f[0])/2+dir*s*(a<0?-.02:.06)*b,(hip[1]+f[1])/2-s*.01];
   const hB=[hand[0]-dir*s*.015,hand[1]+s*.012],e=(h,k)=>[(sh[0]+h[0])/2-dir*s*.01*k,(sh[1]+h[1])/2+s*.05];
   shad(c,x+dir*s*.04,gy+1,s*.22,s*.03,.28);
@@ -1049,10 +1071,10 @@ function fzugN(c,o){const n=o.n,rr=o.rr,r=rr/.86,x0=o.x0,yT=o.yT,yL=o.yL,sg=o.mi
    Flaschenzug: 4 tragende Seilstücke, das freie Seil läuft unten am Pfosten über eine Umlenkrolle und waagrecht zu Bens Hand. */
 const DL={H:.8,m:40,ramp:2,n:4,KW:.62,KH:.5,gt:2.9,yU:1.05,rw:.1};
 function dealGeo(w,h,alle){const HH=alle?4.0:3.15,gy=h-Math.max(10,h*.06);
-  if(alle){const WW=8.9,x0=-.2,xb=3.75,k=Math.min(w/WW,h/HH),ox=(w-WW*k)/2-x0*k,X=x=>ox+x*k,rr=.1*k;return{k,xb,X,Y:y=>gy-y*k,gy,rr,PX:X(xb)-.54*k-6*rr};}
-  /* Breite: Kastenwagen 4,95 m, Heck bis Pfosten 0,54 m + 6 Seilradien, Zugweg 3,2 m + 0,3 m, dazu Kraftmesser und Hand in px (der Ärmel darf aus dem Bild laufen) */
+  if(alle){const WW=9.4,x0=-.2,xb=3.7,k=Math.min(w/WW,h/HH),ox=(w-WW*k)/2-x0*k,X=x=>ox+x*k,rr=.1*k;return{k,xb,X,Y:y=>gy-y*k,gy,rr,PX:X(xb)-.54*k-6*rr};}
+  /* Breite: Kastenwagen 5,25 m, Heck bis Pfosten 0,54 m + 6 Seilradien, Zugweg 3,2 m + 0,3 m, dazu Kraftmesser und Hand in px (der Ärmel darf aus dem Bild laufen) */
   const xb=5.3,m=6,hkf=k=>Math.max(.19,.0045*k),Ef=k=>Math.max(.46*k,32)+2+100*hkf(k);let k=(w-2*m)/10.5;
-  for(let i=0;i<6;i++)k=(w-2*m-Ef(k)-6*Math.max(.1*k,4.5))/8.99;k=Math.min(k,h/HH);const rr=Math.max(.1*k,4.5),E=Ef(k),cont=8.99*k+6*rr+E,XB=(w-cont)/2+E+3.5*k+6*rr+.54*k;
+  for(let i=0;i<6;i++)k=(w-2*m-Ef(k)-6*Math.max(.1*k,4.5))/9.29;k=Math.min(k,h/HH);const rr=Math.max(.1*k,4.5),E=Ef(k),cont=9.29*k+6*rr+E,XB=(w-cont)/2+E+3.5*k+6*rr+.54*k;
   return{k,xb,X:x=>XB+(x-xb)*k,Y:y=>gy-y*k,gy,rr,PX:XB-.54*k-6*rr};}
 /* Rampe: Fußpunkt und Punkt im Abstand d entlang der Rampe */
 const RA=xb=>{const a=Math.asin(DL.H/DL.ramp),bx=xb-DL.ramp*Math.cos(a);return{a,bx,P:d=>[bx+d*Math.cos(a),d*Math.sin(a)]};};
@@ -1069,7 +1091,7 @@ function dealScene(c,w,h,o){const{k,xb,X,Y,gy,rr,PX}=dealGeo(w,h,o.alle),H=DL.H,
     const sw=Math.min(2.6,Math.max(1.4,rr*.6)),Z=fzugN(c,{n,rr,x0:PX+rr*(2*n+1),mir:1,yT,yL,yE:yU,sw});seil(c,[[Z.top[0],Y(gt)+bw],Z.top],2);
     /* Umlenkrolle am Pfosten, Seil läuft rechts herab und unten waagrecht nach links */rolle3(c,PX,yU,r);c.save();c.lineCap='round';c.strokeStyle=DK(SEIL,.45);c.lineWidth=sw+1.6;c.beginPath();c.arc(PX,yU,rr,0,P/2);c.stroke();c.strokeStyle=SEIL;c.lineWidth=sw;c.stroke();c.restore();sph(c,PX,yU,r*.26,'#c3cad6',{hi:.6,lo:.35});
     return{Z,PX,yR:yU+rr};};
-  if(o.alle){const g_=galgen(0,0);seil(c,[[g_.PX,g_.yR],[g_.PX-.3*k,g_.yR],[g_.PX-.36*k,g_.yR+.08*k],[g_.PX-.38*k,g_.yR+.35*k]],2.4);
+  if(o.alle){const g_=galgen(0,0);seil(c,[[g_.PX,g_.yR],[g_.PX-.1*k,g_.yR+.06*k],[g_.PX-.16*k,gy-.05*k]],2.4);for(let i=0;i<4;i++){c.strokeStyle=i%2?DK(SEIL,.18):SEIL;c.lineWidth=2.4;c.beginPath();c.ellipse(g_.PX-.3*k,gy-.03*k-i*.03*k,.17*k,.045*k,0,0,7);c.stroke();}
     brett3(c,X(R.bx),gy,X(xb),Y(H),Math.max(5,.1*k));kiste3(c,X(1.05)-KW/2*k,gy-KH*k,KW*k,KH*k,{kg:k>40?'40 kg':''});}
   else if(mode==='heben'){F=DL.m*G;const kx=xb-.6,ky=H*e;kiste3(c,X(kx)-KW/2*k,Y(ky)-KH*k,KW*k,KH*k,{kg:k>36?'40 kg':'',shad:ky>.02?0:1});if(ky>.02)shad(c,X(kx),gy+1,KW*k*.5,.05*k,.25*(1-ky/2));
     const p2=KM([X(kx),Y(ky+KH)],[0,-1],.62);hand3(c,p2[0],p2[1]-1,hk,{rot:0,sleeve:'#2f8f83'});}
@@ -1196,6 +1218,40 @@ FIG.e3b2=cv=>{const g=setup(cv);if(!g)return;const{c,w,h}=g,nar=w<520,sH=h*(nar?
   txt(c,'Pflaster',Xs(.8),gy-9,CM,{al:'left',font:'600 12px system-ui,sans-serif'});txt(c,'Rasen',Xs(40.8),gy-9,'#3f7a33',{al:'left',font:'600 12px system-ui,sans-serif'});
   fsDia(c,sp);};
 
+/* ---------- Abschnitt 2: Ben und die Kiste – wann verrichtet seine Kraft Arbeit? ---------- */
+/* Regal mit zwei Brettern (Seitenansicht) */
+function regal3(c,X,Y,x0,x1,bs){c.save();[x0,x1].forEach(x=>box3(c,X(x)-.025*(X(1)-X(0)),Y(1.75),.05*(X(1)-X(0)),Y(0)-Y(1.75),'#8a6a4a',1,{hz:1}));bs.forEach(b=>wood(c,X(x0-.04),Y(b),X(x1+.04)-X(x0-.04),.035*(X(1)-X(0)),'#b07a43',{line:1}));c.restore();}
+/* rechter Winkel zwischen zwei Richtungen u, v am Punkt p (px) */
+function rWinkel(c,p,u,v,r,col){c.save();c.strokeStyle=col;c.lineWidth=1.4;c.beginPath();c.moveTo(p[0]+u[0]*r,p[1]+u[1]*r);c.lineTo(p[0]+(u[0]+v[0])*r,p[1]+(u[1]+v[1])*r);c.lineTo(p[0]+v[0]*r,p[1]+v[1]*r);c.stroke();c.fillStyle=col;c.beginPath();c.arc(p[0]+(u[0]+v[0])*r*.5,p[1]+(u[1]+v[1])*r*.5,1.6,0,7);c.fill();c.restore();}
+const WANN={
+ halten:{b:'Halten',d:3.2,F:'nach oben',s:'keiner: '+M('s = 0 m'),ok:0,w:'Die Kiste bewegt sich nicht. Ohne Weg keine Arbeit, auch wenn Ben die Arme schwer werden.'},
+ heben:{b:'Heben',d:2.6,F:'nach oben',s:'nach oben',ok:1,w:'Kraft und Weg zeigen in dieselbe Richtung: Bens Kraft verrichtet Arbeit an der Kiste.'},
+ tragen:{b:'Tragen',d:3.6,F:'nach oben',s:'waagrecht nach rechts',ok:0,w:'Bens Kraft steht senkrecht zum Weg. Beim gleichmäßigen Tragen über ebenen Boden verrichtet sie an der Kiste keine Arbeit.'},
+ schieben:{b:'Schieben',d:3.6,F:'nach rechts',s:'nach rechts',ok:1,w:'Kraft und Weg zeigen in dieselbe Richtung: Bens Kraft verrichtet Arbeit an der Kiste.'}};
+W.wann=el=>{const MO=Object.keys(WANN);
+  el.insertAdjacentHTML('beforeend',`<div class="row"><div class="seg" data-m>${MO.map((m,i)=>`<button data-v="${m}"${i?'':' class="on"'}>${WANN[m].b}</button>`).join('')}</div><button class="btn orange sm" data-run>▶&#xFE0E; abspielen</button></div>
+   <canvas class="cvwann"></canvas><table class="res wn-tab"><tr><td>Kraft von Ben auf die Kiste</td><td data-f></td></tr><tr><td>Weg der Kiste ${M('s')}</td><td data-s></td></tr><tr><td>Arbeit an der Kiste?</td><td data-a></td></tr></table><p class="small" data-w></p>`);
+  const cv=$('canvas',el);let mode='halten',t0=null,run=false,done={};
+  function draw(){const g=setup(cv,run);if(!g)return;const{c,w,h}=g;const D=WANN[mode];let e=done[mode]?1:0;
+    if(run){e=Math.min(1,(now()-t0)/D.d);if(e>=1){run=false;done[mode]=1;}else requestAnimationFrame(draw);}
+    const ee=mode==='halten'?e:.5-.5*C_(P*e),k=Math.min(w/6.2,h/2.25),ox=(w-6.2*k)/2,gy=h-Math.max(8,h*.07),X=x=>ox+x*k,Y=y=>gy-y*k,s=1.72*k,KW=.5,KH=.34,ar=Math.max(.6*k,46);
+    {const gr=c.createLinearGradient(0,0,0,gy);gr.addColorStop(0,'#eef4fc');gr.addColorStop(1,'#f8f6f0');c.fillStyle=gr;c.fillRect(0,0,w,gy);}boden(c,w,gy,{col:'#c8ced8'});
+    const P0={shirt:'#2f8f83',pants:'#2f3d5c',hair:'#5a3a24',tail:0};let kx,ky,K0,hand,FA,SA;
+    if(mode==='halten'){kx=2.75;ky=.84;personSchiebt(c,X(2.42),gy,s,0,[X(kx)+2,Y(ky+.1)],{lean:.04,stand:1,p:P0});
+      const t=Math.round(30*e);txt(c,'⏱ '+t+' s',X(4.6),Y(1.85),CI,{font:`700 ${Math.max(14,.2*k)}px system-ui,sans-serif`});}
+    else if(mode==='heben'){regal3(c,X,Y,2.72,3.52,[.7,1.32]);kx=2.8;ky=.735+.62*ee;personSchiebt(c,X(2.44),gy,s,0,[X(kx)+2,Y(ky+.1)],{lean:.22-.18*ee,stand:1,p:P0});K0=[X(3.72),Y(.735+KH/2)];}
+    else if(mode==='tragen'){const xb=1.0+3.0*ee;kx=xb+.33;ky=.84;personSchiebt(c,X(xb),gy,s,ee*9.4,[X(kx)+2,Y(ky+.1)],{lean:.06,step:.13,p:P0});K0=[X(1.33+KW/2),Y(ky+KH)];}
+    else{kx=1.7+2.8*ee;ky=0;const KW2=.62,KH2=.5;kiste3(c,X(kx),Y(KH2),KW2*k,KH2*k,{});personSchiebt(c,X(kx)-s*.32,gy,s,ee*10,[X(kx)-2,Y(.31)],{lean:.5,p:P0});
+      const cy=Y(KH2/2);arrow(c,X(kx+KW2/2),cy,X(kx+KW2/2)+ar,cy,CY,3.4);vlab(c,X(kx+KW2/2)+ar*.45,cy-16,'F','',CY,{});
+      if(ee>.02){const yS=Y(2.0);arrow(c,X(1.7+KW2/2),yS,X(kx+KW2/2),yS,CI,1.8,[6,4]);vlab(c,(X(1.7)+X(kx))/2+KW2*k/2,yS-12,'s','',CI,{noVec:1});c.save();c.strokeStyle='rgba(61,74,102,.35)';c.lineWidth=1;c.setLineDash([2,3]);c.beginPath();c.moveTo(X(kx+KW2/2),yS);c.lineTo(X(kx+KW2/2),Y(KH2));c.stroke();c.restore();}}
+    if(mode!=='schieben'){kiste3(c,X(kx),Y(ky+KH),KW*k,KH*k,{col:'#3f7fbf',shad:ky>.1?0:1});const tc=[X(kx+KW/2),Y(ky+KH)];arrow(c,tc[0],tc[1],tc[0],tc[1]-ar,CY,3.4);vlab(c,tc[0]+9,tc[1]-ar*.45,'F','',CY,{});
+      if(mode==='heben'&&ee>.02){arrow(c,K0[0],K0[1],K0[0],Y(ky+KH/2),CI,1.8,[6,4]);vlab(c,K0[0]+8,(K0[1]+Y(ky+KH/2))/2,'s','',CI,{noVec:1});}
+      if(mode==='tragen'&&ee>.02){const yS=Y(2.0);arrow(c,K0[0],yS,tc[0],yS,CI,1.8,[6,4]);vlab(c,(K0[0]+tc[0])/2,yS-12,'s','',CI,{noVec:1});c.save();c.strokeStyle='rgba(61,74,102,.35)';c.lineWidth=1;c.setLineDash([2,3]);c.beginPath();c.moveTo(tc[0],yS);c.lineTo(tc[0],tc[1]-ar-4);c.stroke();c.restore();}
+      if(mode==='halten')vlab(c,X(kx+KW)+22,Y(ky+KH*.5)+5,'s','',CI,{noVec:1,post:'= 0 m'});}
+    const fin=e>=1;$('[data-f]',el).innerHTML=D.F;$('[data-s]',el).innerHTML=fin||mode==='halten'?D.s:'…';$('[data-a]',el).innerHTML=fin?(D.ok?'<strong style="color:var(--ok,#14946a)">ja</strong>':'<strong style="color:#d64545">nein</strong>'):'…';$('[data-w]',el).innerHTML=fin?D.w:'Spiele die Szene ab.';}
+  $('[data-m]',el).onclick=ev=>{const b=ev.target.closest('button');if(!b||run)return;mode=b.dataset.v;$$('button',ev.currentTarget).forEach(x=>x.classList.toggle('on',x===b));draw();};
+  $('[data-run]',el).onclick=()=>{if(run)return;run=true;t0=now();draw();};draws.push(draw);};
+
 /* ===== content.js ===== */
 /* ================= Aufgaben ================= */
 const ZETTEL='<p class="muted">Rechne auf einem Zettel. Eingegeben und geprüft wird nur das Ergebnis. Runde erst am Ende.</p>';
@@ -1230,7 +1286,11 @@ e1:{title:'Was fällt dir auf?',ns:1,qs:[
 
 /* Abschnitt 3: Vorhersage */
 v3:{title:'Deine Vorhersage',ns:1,qs:[
- {t:'pred',q:'Lena schiebt einen Schrank gleichmäßig 4 m weit. Tim schiebt denselben Schrank genauso, aber 8 m weit. Wer verrichtet mehr Arbeit?',a:1,o:[['beide gleich viel, es ist ja derselbe Schrank','Die Kraft ist gleich, aber der Weg nicht. Schau dir die Grafik an.'],['Tim, und zwar doppelt so viel','Gut überlegt. Die Grafik zeigt, warum.'],['Tim, und zwar viermal so viel','Doppelter Weg bei gleicher Kraft: Schau dir in der Grafik an, wie die Fläche wächst.'],['Lena, weil sie schneller fertig ist','Die Zeit spielt für die Arbeit keine Rolle.']]}]}
+ {t:'pred',q:'Lena schiebt einen Schrank gleichmäßig 4 m weit. Tim schiebt denselben Schrank genauso, aber 8 m weit. Wer verrichtet mehr Arbeit?',a:1,o:[['beide gleich viel, es ist ja derselbe Schrank','Die Kraft ist gleich, aber der Weg nicht. Schau dir die Grafik an.'],['Tim, und zwar doppelt so viel','Gut überlegt. Die Grafik zeigt, warum.'],['Tim, und zwar viermal so viel','Doppelter Weg bei gleicher Kraft: Schau dir in der Grafik an, wie die Fläche wächst.'],['Lena, weil sie schneller fertig ist','Die Zeit spielt für die Arbeit keine Rolle.']]}]},
+
+/* Abschnitt 2: Vorhersage */
+v2:{title:'Deine Vorhersage',ns:1,qs:[
+ {t:'pred',q:'Ben hilft weiter beim Umzug. In welcher Situation verrichtet Ben im Sinne der Physik <strong>Arbeit an der Kiste</strong>? Raten ist ausdrücklich erlaubt.',a:2,o:[['Er hält die Kiste eine halbe Minute lang ruhig fest.','Probiere es gleich in der Grafik aus.'],['Er trägt die Kiste gleichmäßig über den ebenen Flur.','Probiere es gleich in der Grafik aus. Achte auf die Richtungen von Kraft und Weg.'],['Er schiebt die Kiste über den Boden.','Probiere es gleich in der Grafik aus.'],['in allen drei Situationen, anstrengend ist ja jede','Anstrengend ist jede. Ob es Arbeit im Sinne der Physik ist, zeigt dir die Grafik.']]}]},
 };
 
 /* ===== stufen.js ===== */
@@ -1248,6 +1308,136 @@ const qfig=(name,cls)=>`<canvas class="${cls||'cvq'} figc" data-fig="${name}"></
 /* kleine Diagramme als SVG für Auswahlaufgaben */
 const MINI={konst:'M18 30 H108',auf:'M18 44 H62 V22 H108',ab:'M18 20 H62 V44 H108',steigt:'M18 58 L108 14',faellt:'M18 16 L108 52'};
 const mini=k=>`<svg class="mini" viewBox="0 0 120 70" width="120" height="70" aria-label="Diagramm"><path d="M14 62 H114 M14 62 V6" stroke="#3d4a66" stroke-width="1.4" fill="none"/><path d="M114 62 l-6 -3 v6 Z M14 6 l-3 6 h6 Z" fill="#3d4a66"/><path d="${MINI[k]}" stroke="${CY}" stroke-width="3" fill="none" stroke-linejoin="round"/><text x="20" y="13" font-family="KaTeX_Math,Georgia,serif" font-style="italic" font-size="13" fill="#3d4a66">F</text><text x="104" y="57" font-family="KaTeX_Math,Georgia,serif" font-style="italic" font-size="13" fill="#3d4a66">s</text></svg>`;
+
+/* ================= Abschnitt 2: Arbeit in der Physik ================= */
+/* Aufgabe 1: Zuordnen „Arbeit“ – „keine Arbeit“ (fünf Sätze von Situationen) */
+{const A={
+  a1:['Lea hebt ihren Rucksack auf den Gepäckträger.','Der Rucksack bewegt sich nach oben, Leas Kraft zeigt nach oben.'],
+  a2:['Tom schiebt einen Einkaufswagen durch den Laden.','Toms Kraft zeigt in Fahrtrichtung, und der Wagen bewegt sich.'],
+  a3:['Ein Kran zieht einen Betonträger nach oben.','Die Seilkraft zeigt nach oben, der Träger bewegt sich nach oben.'],
+  a4:['Mia zieht einen Expander auseinander.','Die Griffe bewegen sich in Richtung von Mias Kraft.'],
+  a5:['Ein Pferd zieht eine Kutsche.','Die Zugkraft zeigt in Fahrtrichtung, und die Kutsche bewegt sich.'],
+  a6:['Ein Gewichtheber stemmt die Hantel nach oben.','Die Hantel bewegt sich in Richtung seiner Kraft.'],
+  a7:['Du drückst eine Feder zusammen.','Das Ende der Feder bewegt sich in Richtung deiner Kraft.'],
+  a8:['Ein Gabelstapler hebt eine Palette an.','Die Palette bewegt sich in Richtung der Kraft nach oben.'],
+  a9:['Jan zieht einen Eimer am Seil aus dem Brunnen.','Der Eimer bewegt sich in Richtung der Seilkraft.'],
+  a10:['Ein Hund zieht einen Schlitten über den Schnee.','Der Schlitten bewegt sich in Richtung der Zugkraft.']},
+ N={
+  n1:['Lea hält ihren Rucksack eine Minute lang hoch.','Der Rucksack bewegt sich nicht: kein Weg, keine Arbeit.'],
+  n2:['Tom löst schwierige Matheaufgaben.','Hier bewegt keine Kraft einen Körper. Anstrengend ist es trotzdem.'],
+  n3:['Ein Kellner trägt ein Tablett gleichmäßig quer durch den Raum.','Die Kraft des Kellners zeigt nach oben, das Tablett bewegt sich waagrecht: Kraft senkrecht zum Weg.'],
+  n4:['Ein Gewichtheber hält die Hantel über dem Kopf.','Die Hantel bewegt sich nicht.'],
+  n5:['Ein Brückenpfeiler trägt eine Brücke.','Die Brücke bewegt sich nicht.'],
+  n6:['Mia drückt mit aller Kraft gegen eine Hauswand.','Die Wand bewegt sich nicht.'],
+  n7:['Jonas lernt für die Abschlussprüfung.','Hier bewegt keine Kraft einen Körper. Anstrengend ist es trotzdem.'],
+  n8:['Eine Lehrerin trägt einen Stapel Hefte gleichmäßig über den ebenen Flur.','Ihre Kraft zeigt nach oben, die Hefte bewegen sich waagrecht: Kraft senkrecht zum Weg.'],
+  n9:['Ein Magnet hält einen Zettel an der Kühlschranktür.','Der Zettel bewegt sich nicht.'],
+  n10:['Ein Büroangestellter liest seine E-Mails.','Hier bewegt keine Kraft einen Körper.']};
+ const S=[['a1','a2','a3','n1','n2','n3'],['a4','a5','a6','n4','n5','n8'],['a7','a8','a9','n6','n7','n3'],['a10','a2','a6','n9','n10','n8'],['a3','a7','a5','n1','n4','n2']];
+ const T=p=>{const it=p.map((k,i)=>{const z=A[k]?[A[k][0],0,{1:A[k][1]}]:[N[k][0],1,{0:N[k][1]}];return z;}),o=[0,3,1,4,2,5].map(i=>it[i]);
+  return {t:'sort',check:1,q:'Verrichtet hier eine Kraft Arbeit im Sinne der Physik? Ziehe jede Situation in die passende Spalte.',cats:['Arbeit','keine Arbeit'],items:o,
+   w:'Frage bei jeder Situation: Bewegt sich der Körper? Zeigt die Kraft in Wegrichtung?',t2:'Keine Arbeit gibt es in drei Fällen: Der Körper bewegt sich nicht, die Kraft steht senkrecht zum Weg, oder es bewegt gar keine Kraft einen Körper.',
+   e:'Arbeit im Sinne der Physik: Eine Kraft bewegt einen Körper, und Kraft und Weg zeigen in dieselbe Richtung.'};};
+ QZ.u2={title:'Übungen · Arbeit in der Physik',app:1,qs:[V5('u2.0',T,S)]};
+ MT('u2.0',1,'Stelle dir jede Situation vor: Bewegt sich etwas, und zeigt die Kraft in diese Richtung?','',{pool:1});}
+
+/* Aufgabe 2: Warum wird keine Arbeit verrichtet? */
+{const O=['Der Körper bewegt sich nicht.','Die Kraft steht senkrecht zum Weg.','Es bewegt keine Kraft einen Körper.','Doch, hier wird Arbeit verrichtet.'];
+ const FB=['Bewegt sich der Körper wirklich nicht?','Zeigt die Kraft hier wirklich quer zum Weg?','Hier wirkt eine Kraft auf einen Körper. Schau, ob er sich bewegt und in welche Richtung.','Prüfe beide Bedingungen: Bewegt sich der Körper? Zeigt die Kraft in Wegrichtung?'];
+ const T=p=>({t:'mc',q:p.q+' Warum verrichtet '+p.k+' keine Arbeit?',a:p.a,o:O.map((x,i)=>[x,i===p.a?'':FB[i]]),t2:p.t2,e:p.e});
+ const P=[
+  {q:'Ein Kellner trägt ein Tablett gleichmäßig quer durch den ebenen Speisesaal.',k:'die Kraft des Kellners am Tablett',a:1,t2:'Der Kellner hält das Tablett von unten. In welche Richtung bewegt sich das Tablett?',e:'Die Kraft des Kellners zeigt nach oben, das Tablett bewegt sich waagrecht. Kraft und Weg stehen senkrecht zueinander.'},
+  {q:'Ein Gewichtheber hält die Hantel fünf Sekunden lang ruhig über dem Kopf.',k:'seine Kraft an der Hantel',a:0,t2:'Welchen Weg legt die Hantel in diesen fünf Sekunden zurück?',e:'Die Hantel bewegt sich nicht. Ohne Weg keine Arbeit, auch wenn es sehr anstrengend ist.'},
+  {q:'Anna löst eine Stunde lang knifflige Rätsel.',k:'Anna dabei im Sinne der Physik',a:2,t2:'Welcher Körper wird hier von einer Kraft bewegt?',e:'Beim Nachdenken bewegt keine Kraft einen Körper. Das ist Arbeit im Alltag, aber keine Arbeit im Sinne der Physik.'},
+  {q:'Ein Koffer fährt auf dem ebenen Gepäckband im Flughafen gleichmäßig mit.',k:'die Kraft, mit der das Band den Koffer von unten trägt,',a:1,t2:'Das Band trägt den Koffer nach oben. In welche Richtung fährt er?',e:'Die tragende Kraft zeigt nach oben, der Koffer bewegt sich waagrecht. Kraft und Weg stehen senkrecht zueinander.'},
+  {q:'Lukas drückt kräftig gegen ein festgefahrenes Auto. Es bewegt sich keinen Zentimeter.',k:'seine Kraft am Auto',a:0,t2:'Wie weit bewegt sich das Auto?',e:'Das Auto bewegt sich nicht. Ohne Weg keine Arbeit, egal wie groß die Kraft ist.'}];
+ QZ.u2.qs.push(V5('u2.1',T,P));
+ MT('u2.1',1,'Es gibt drei Gründe für „keine Arbeit“: kein Weg, Kraft senkrecht zum Weg, keine Kraft, die etwas bewegt.','',{pool:1});}
+
+/* Aufgabe 3: Mehrere Phasen – wann verrichtet die Kraft Arbeit? */
+{const T=(p,i)=>{const L=[['nur beim '+p.h,''],['beim '+p.h+' und beim '+p.w,'Beim '+p.w+' zeigt die Kraft nach oben, der Weg ist waagrecht.'],['in allen drei Abschnitten','Beim '+p.r+' bewegt sich '+p.o+' nicht, und beim '+p.w+' steht die Kraft senkrecht zum Weg.'],['nur beim '+p.w+', weil der Weg dort am längsten ist','Die Länge des Weges allein entscheidet nicht. Die Kraft muss in Wegrichtung zeigen.']],r=i%4,O=L.slice(r).concat(L.slice(0,r));
+  return {t:'mc',q:p.q+' In welchem Abschnitt verrichtet '+p.k+' Arbeit an '+p.o+'?',a:(4-r)%4,o:O,t2:'Gehe die drei Abschnitte einzeln durch: In welche Richtung zeigt die Kraft, in welche Richtung bewegt sich '+p.o+'?',e:p.e};};
+ const P=[
+  {q:'Ein Kran hebt eine Palette 12 m hoch, hält sie kurz still und fährt sie dann gleichmäßig 20 m waagrecht zur Seite.',k:'die Seilkraft',o:'die Palette',h:'Hochheben',w:'waagrechten Fahren',r:'Stillhalten',e:'Nur beim Hochheben zeigen Seilkraft und Weg in dieselbe Richtung. Beim Stillhalten fehlt der Weg, beim waagrechten Fahren steht die Seilkraft senkrecht zum Weg.'},
+  {q:'Ein Hubschrauber hebt eine Last am Seil senkrecht an, schwebt eine Minute still und fliegt dann gleichmäßig waagrecht weiter.',k:'die Seilkraft',o:'die Last',h:'Anheben',w:'waagrechten Fliegen',r:'Schweben',e:'Nur beim Anheben zeigen Seilkraft und Weg in dieselbe Richtung.'},
+  {q:'Mia hebt einen Wasserkasten vom Boden auf Hüfthöhe, trägt ihn gleichmäßig über den ebenen Hof und hält ihn dann vor der Haustür still, während sie klingelt.',k:'Mias Kraft',o:'den Wasserkasten',h:'Anheben',w:'Tragen über den Hof',r:'Stillhalten',e:'Nur beim Anheben zeigen Mias Kraft und der Weg in dieselbe Richtung.'},
+  {q:'Ein Gabelstapler fährt eine Palette gleichmäßig durch die ebene Halle, hebt sie dann ins oberste Regalfach und wartet kurz mit gehobener Gabel.',k:'die Kraft der Gabel',o:'die Palette',h:'Anheben',w:'Fahren durch die Halle',r:'Warten',e:'Nur beim Anheben zeigen die Kraft der Gabel (nach oben) und der Weg in dieselbe Richtung.'},
+  {q:'Eine Paketbotin hebt ein Paket aus dem Transporter, trägt es gleichmäßig den ebenen Weg entlang und hält es dann an der Tür, bis geöffnet wird.',k:'ihre Kraft',o:'das Paket',h:'Herausheben',w:'Tragen auf dem Weg',r:'Halten an der Tür',e:'Nur beim Herausheben (nach oben) zeigen ihre Kraft und der Weg in dieselbe Richtung.'}];
+ QZ.u2.qs.push(V5('u2.2',T,P));
+ MT('u2.2',2,'Prüfe jeden Abschnitt einzeln: Bewegt sich der Körper, und zeigt die Kraft in Wegrichtung?','',{});}
+
+/* Vertiefung 4: Fehlersuche in einer Begründung (Pool) */
+{const ZT=l=>'<ol class="calc">'+l.map(x=>'<li>'+x+'</li>').join('')+'</ol>';
+ const FS=(q,l,a,e,t2)=>({t:'mc',q:q+ZT(l)+'In welcher Zeile steckt der Denkfehler?',a,o:ZEILEN(l.length).map((z,i)=>[z,i===a?'':(i<a?'Diese Aussage stimmt.':'Diese Zeile baut auf einer früheren auf. Der Fehler steckt davor.')]),e,t2});
+ const L=[
+  FS('Ole begründet:',['Der Kellner trägt das Tablett gleichmäßig durch den Raum.','Er hält es mit einer Kraft nach oben.','Das Tablett legt einen Weg zurück.','Also verrichtet die Kraft des Kellners Arbeit am Tablett.'],3,'Kraft (nach oben) und Weg (waagrecht) stehen senkrecht zueinander. Dann verrichtet die Kraft keine Arbeit, obwohl sich das Tablett bewegt.','Zeigen Kraft und Weg in dieselbe Richtung?'),
+  FS('Lina begründet:',['Paul hält eine schwere Tasche zehn Minuten lang ruhig fest.','Seine Arme werden dabei sehr müde.','Wer müde wird, verrichtet Arbeit im Sinne der Physik.','Also verrichtet Paul Arbeit an der Tasche.'],2,'Müdigkeit ist kein Maß für Arbeit im Sinne der Physik. Die Tasche bewegt sich nicht: Pauls Kraft verrichtet keine Arbeit an ihr.','Bewegt sich die Tasche?'),
+  FS('Tim begründet:',['Emma drückt mit großer Kraft gegen eine Hauswand.','Die Wand bewegt sich nicht.','Je größer die Kraft, desto mehr Arbeit wird verrichtet.','Also verrichtet Emma viel Arbeit an der Wand.'],2,'Ohne Weg gibt es keine Arbeit, auch bei großer Kraft. Die Wand bewegt sich nicht.','Was braucht man außer einer Kraft noch für Arbeit?'),
+  FS('Sara begründet:',['Ben hebt eine Kiste vom Boden auf den Tisch.','Seine Kraft zeigt nach oben.','Die Kiste bewegt sich nach oben.','Kraft und Weg zeigen in verschiedene Richtungen, also keine Arbeit.'],3,'Kraft und Weg zeigen beide nach oben, also in dieselbe Richtung. Bens Kraft verrichtet Arbeit an der Kiste.','Vergleiche die Richtungen aus Zeile 2 und Zeile 3.'),
+  FS('Jan begründet:',['Lisa schreibt drei Stunden an ihrer Facharbeit.','Danach ist sie völlig erschöpft.','Sie hat im Sinne der Physik viel Arbeit verrichtet.','Deshalb braucht sie jetzt eine Pause.'],2,'Beim Nachdenken und Schreiben bewegt keine Kraft einen Körper nennenswert. Das ist Arbeit im Alltag, aber keine Arbeit im Sinne der Physik.','Welcher Körper wird beim Schreiben durch eine Kraft bewegt?')];
+ QZ.u2w={title:'Übungen · Arbeit in der Physik',app:1,qs:[L[0]]};KV('u2w.0',L.slice(1));
+ MT('u2w.0',2,'Prüfe jede Zeile: Ist sie richtig? Folgt sie aus den Zeilen davor?','',{fs:1,pool:1});}
+
+/* Vertiefung 5: Rolltreppe, Laufband und Co. (Pool) */
+{const T=p=>({t:'mc',q:p.q+' Verrichtet '+p.k+' Arbeit an '+p.o+'?',a:p.a,o:[['Ja, weil '+p.o+' sich bewegt und die Kraft teilweise in Wegrichtung zeigt.',p.a?'':'Zeigt die Kraft wirklich teilweise in Wegrichtung? Schau auf die Richtung des Weges.'],['Nein, weil die Kraft senkrecht zum Weg steht.',p.a?'':'Der Weg führt hier nicht waagrecht, sondern schräg nach oben.'],['Nein, weil sich '+p.o+' gar nicht bewegt.','Gegenüber dem Boden bewegt sich '+p.o+' sehr wohl.']],t2:p.t2,e:p.e});
+ const P=[
+  {q:'Jana steht auf einer Rolltreppe, die schräg nach oben fährt. Die Stufe trägt sie mit einer Kraft senkrecht nach oben.',k:'diese Kraft',o:'Jana',a:0,t2:'Die Kraft zeigt nach oben. Führt Janas Weg auch ein Stück nach oben?',e:'Janas Weg führt schräg nach oben. Die Kraft der Stufe zeigt nach oben, also teilweise in Wegrichtung: Sie verrichtet Arbeit.'},
+  {q:'Jana steht auf einem waagrechten Laufband am Flughafen und fährt gleichmäßig mit. Das Band trägt sie mit einer Kraft senkrecht nach oben.',k:'diese Kraft',o:'Jana',a:1,t2:'Die Kraft zeigt nach oben. In welche Richtung fährt Jana?',e:'Der Weg ist waagrecht, die tragende Kraft zeigt nach oben. Kraft und Weg stehen senkrecht zueinander: keine Arbeit.'},
+  {q:'Ein Skifahrer sitzt im Sessellift, der schräg den Berg hinauffährt. Der Sitz trägt ihn mit einer Kraft senkrecht nach oben.',k:'diese Kraft',o:'den Skifahrer',a:0,t2:'Führt der Weg des Skifahrers auch nach oben?',e:'Der Weg führt schräg nach oben, die tragende Kraft zeigt nach oben, also teilweise in Wegrichtung: Sie verrichtet Arbeit.'},
+  {q:'Ein Paket liegt auf einem waagrechten Förderband und fährt gleichmäßig mit. Das Band trägt es mit einer Kraft senkrecht nach oben.',k:'diese Kraft',o:'das Paket',a:1,t2:'In welche Richtung bewegt sich das Paket?',e:'Der Weg ist waagrecht, die tragende Kraft zeigt nach oben: keine Arbeit.'},
+  {q:'Ben trägt eine Kiste gleichmäßig eine Treppe hinauf. Er hält sie dabei mit einer Kraft senkrecht nach oben.',k:'Bens Kraft',o:'die Kiste',a:0,t2:'Auf der Treppe kommt die Kiste nicht nur nach vorn. Wohin noch?',e:'Auf der Treppe kommt die Kiste nach vorn und nach oben. Bens Kraft zeigt nach oben, also teilweise in Wegrichtung: Sie verrichtet Arbeit.'}];
+ QZ.u2w.qs.push(V5('u2w.1',T,P));
+ MT('u2w.1',2,'Zeichne in Gedanken zwei Pfeile: die Kraft und den Weg. Zeigt die Kraft wenigstens teilweise in Wegrichtung?','',{pool:1});}
+
+/* Vertiefung 6: Kreisbahnen (Pool, ★★★) */
+{const T=p=>({t:'mc',q:p.q+' Verrichtet '+p.k+' Arbeit an '+p.o+'?',a:2,o:[['Ja, weil '+p.o+' sich die ganze Zeit bewegt.','Bewegung allein reicht nicht. Die Kraft muss in Wegrichtung zeigen.'],['Nein, weil '+p.o+' nach einer Runde wieder an derselben Stelle ist.','Daran liegt es nicht. Schau dir die Richtung der Kraft in jedem einzelnen Moment an.'],['Nein, weil die Kraft in jedem Moment senkrecht zur Bewegungsrichtung steht.',''],['Ja, weil die Kraft die ganze Zeit wirkt.','Eine Kraft, die wirkt, verrichtet nicht automatisch Arbeit. Entscheidend ist ihre Richtung zum Weg.']],t2:p.t2,e:p.e});
+ const P=[
+  {q:'Ein Kind schleudert einen Ball an einer Schnur gleichmäßig schnell im Kreis. Die Schnur zieht den Ball immer zur Kreismitte.',k:'die Kraft der Schnur',o:'den Ball',t2:'Zeichne an einer Stelle der Kreisbahn die Bewegungsrichtung und die Kraft der Schnur ein. Welchen Winkel bilden sie?',e:'Die Bewegungsrichtung zeigt entlang des Kreises, die Kraft zur Mitte. In jedem Moment stehen sie senkrecht zueinander: Die Schnur verrichtet keine Arbeit, der Ball wird nicht schneller.'},
+  {q:'Der Mond umkreist die Erde auf einer nahezu kreisförmigen Bahn. Die Gewichtskraft zieht ihn immer zur Erde hin.',k:'die Gewichtskraft',o:'den Mond',t2:'In welche Richtung zeigt die Gewichtskraft, in welche die Bewegung des Mondes?',e:'Die Kraft zeigt zur Erde (zur Kreismitte), die Bewegung entlang der Bahn. Sie stehen in jedem Moment senkrecht zueinander: keine Arbeit.'},
+  {q:'Die Raumstation ISS umkreist die Erde gleichmäßig schnell auf einer Kreisbahn. Die Gewichtskraft zieht sie immer zum Erdmittelpunkt.',k:'die Gewichtskraft',o:'die ISS',t2:'Welchen Winkel bilden die Bewegungsrichtung und die Kraft zum Erdmittelpunkt?',e:'Bewegungsrichtung und Kraft stehen in jedem Moment senkrecht zueinander: keine Arbeit. Deshalb bleibt die ISS gleich schnell.'},
+  {q:'Ein Kettenkarussell dreht sich gleichmäßig. Ein Sitz fliegt auf einer waagrechten Kreisbahn, die Kette zieht schräg nach oben zur Mitte hin.',k:'die Kraft der Kette',o:'den Sitz',t2:'Die Kette zieht nach oben und zur Mitte. Hat diese Kraft einen Anteil entlang der waagrechten Kreisbahn?',e:'Die Kette zieht nach oben und zur Mitte, der Sitz bewegt sich entlang der Kreisbahn. Beides steht in jedem Moment senkrecht zueinander: keine Arbeit.'},
+  {q:'Ein Auto fährt gleichmäßig schnell durch einen kreisrunden Kreisverkehr. Die Straße drückt seitlich auf die Reifen, immer zur Kreismitte hin.',k:'diese seitliche Kraft',o:'das Auto',t2:'Vergleiche die Richtung der seitlichen Kraft mit der Fahrtrichtung.',e:'Die seitliche Kraft zeigt zur Mitte, die Fahrtrichtung entlang des Kreises. Sie stehen senkrecht zueinander: Diese Kraft verrichtet keine Arbeit, sie lenkt das Auto nur um.'}];
+ QZ.u2w.qs.push(V5('u2w.2',T,P));
+ MT('u2w.2',3,'Betrachte einen einzelnen Moment: In welche Richtung bewegt sich der Körper gerade, in welche Richtung zeigt die Kraft?','',{pool:1});}
+
+/* Kurztest 2 */
+QZ.k2={title:'Kurztest 2 · Arbeit in der Physik',qs:[]};
+{const L=[
+ MCa('Wann verrichtet eine Kraft im Sinne der Physik Arbeit an einem Körper?',1,[['immer, wenn sie auf den Körper wirkt','Eine Kraft auf einen ruhenden Körper verrichtet keine Arbeit.'],['wenn sich der Körper bewegt und die Kraft in Wegrichtung zeigt',''],['wenn man sich dabei anstrengt','Anstrengung ist kein Maß für Arbeit im Sinne der Physik.'],['wenn sich der Körper bewegt, egal in welche Richtung die Kraft zeigt','Steht die Kraft senkrecht zum Weg, verrichtet sie keine Arbeit.']],'Für Arbeit braucht man eine Kraft und einen Weg in Richtung der Kraft.'),
+ MCa('Ein Körper bewegt sich nicht von der Stelle. Was gilt für die Arbeit der Kräfte, die auf ihn wirken?',0,[['Sie verrichten keine Arbeit, egal wie groß sie sind.',''],['Große Kräfte verrichten Arbeit, kleine nicht.','Ohne Weg gibt es keine Arbeit, auch nicht bei großer Kraft.'],['Sie verrichten Arbeit, wenn sie lange genug wirken.','Die Zeit spielt für die Arbeit keine Rolle. Es fehlt der Weg.'],['Das hängt von der Masse des Körpers ab.','Ohne Weg gibt es keine Arbeit, egal wie schwer der Körper ist.']],'Ohne Weg keine Arbeit.'),
+ MCa('Eine Kraft steht senkrecht zur Bewegungsrichtung eines Körpers. Was gilt?',2,[['Sie verrichtet besonders viel Arbeit.','Für die Arbeit zählt nur die Kraft in Wegrichtung.'],['Sie verrichtet nur Arbeit, wenn der Weg lang ist.','Auch auf einem langen Weg zählt nur die Kraft in Wegrichtung.'],['Sie verrichtet keine Arbeit.',''],['Sie verrichtet die halbe Arbeit.','Eine Kraft senkrecht zum Weg hat keinen Anteil in Wegrichtung.']],'Eine Kraft senkrecht zum Weg verrichtet keine Arbeit.'),
+ MCa('Welche zwei Dinge braucht man, damit eine Kraft Arbeit verrichtet?',3,[['eine Kraft und eine lange Zeit','Die Zeit spielt für die Arbeit keine Rolle.'],['eine große Masse und eine Kraft','Die Masse allein entscheidet nicht.'],['Anstrengung und Ausdauer','Das sind Begriffe aus dem Alltag, nicht aus der Physik.'],['eine Kraft und einen Weg in Richtung dieser Kraft','']],'Kraft und Weg in Richtung der Kraft.'),
+ MCa('Was stimmt über Anstrengung und Arbeit im Sinne der Physik?',2,[['Wer sich anstrengt, verrichtet immer Arbeit.','Halten oder Nachdenken kann anstrengend sein, ohne dass Arbeit im Sinne der Physik verrichtet wird.'],['Wer Arbeit verrichtet, muss sich immer anstrengen.','Ein Kran verrichtet Arbeit, ohne sich anzustrengen.'],['Man kann sich anstrengen, ohne Arbeit im Sinne der Physik zu verrichten.',''],['Anstrengung und Arbeit bedeuten in der Physik dasselbe.','Arbeit hat in der Physik eine genaue Bedeutung: Kraft und Weg in Kraftrichtung.']],'Halten oder Nachdenken ist anstrengend, aber keine Arbeit im Sinne der Physik.')];
+ QZ.k2.qs.push(L[0]);KV('k2.0',L.slice(1));}
+{const T=p=>MCa(p.q+' Verrichtet '+p.k+' Arbeit?',p.a?0:1,[['ja',p.a?'':p.f],['nein',p.a?p.f:'']],p.e);
+ QZ.k2.qs.push(V5('k2.1',T,[
+  {q:'Eine Gewichtheberin hält die Hantel drei Sekunden über dem Kopf.',k:'ihre Kraft an der Hantel',a:0,f:'Die Hantel bewegt sich nicht.',e:'Kein Weg, keine Arbeit.'},
+  {q:'Ein Traktor zieht einen Anhänger über den Feldweg.',k:'die Zugkraft am Anhänger',a:1,f:'Der Anhänger bewegt sich in Richtung der Zugkraft.',e:'Kraft und Weg zeigen in dieselbe Richtung: Arbeit.'},
+  {q:'Ein Briefträger trägt eine Tasche gleichmäßig über den ebenen Gehweg.',k:'seine Kraft nach oben an der Tasche',a:0,f:'Die Kraft zeigt nach oben, der Weg ist waagrecht.',e:'Kraft senkrecht zum Weg: keine Arbeit.'},
+  {q:'Ein Kran hebt einen Container vom Schiff.',k:'die Seilkraft am Container',a:1,f:'Der Container bewegt sich in Richtung der Seilkraft nach oben.',e:'Kraft und Weg zeigen nach oben: Arbeit.'},
+  {q:'Ein Schüler sitzt eine Stunde lang an einer schwierigen Hausaufgabe.',k:'er dabei im Sinne der Physik',a:0,f:'Hier bewegt keine Kraft einen Körper.',e:'Denkarbeit ist keine Arbeit im Sinne der Physik.'}]));}
+{const O=['Der Körper bewegt sich nicht.','Die Kraft steht senkrecht zum Weg.','Es bewegt keine Kraft einen Körper.'];
+ const T=p=>MCa(p.q+' Warum ist das keine Arbeit im Sinne der Physik?',p.a,O.map((x,i)=>[x,i===p.a?'':'Schau noch einmal genau hin: Bewegt sich etwas, und wohin zeigt die Kraft?']),p.e);
+ QZ.k2.qs.push(V5('k2.2',T,[
+  {q:'Ein Regal trägt seit Jahren schwere Bücher.',a:0,e:'Die Bücher bewegen sich nicht.'},
+  {q:'Eine Kellnerin trägt Teller gleichmäßig durch das ebene Restaurant.',a:1,e:'Ihre Kraft zeigt nach oben, der Weg ist waagrecht.'},
+  {q:'Max plant im Kopf seine Urlaubsreise.',a:2,e:'Beim Nachdenken bewegt keine Kraft einen Körper.'},
+  {q:'Ein Seil hält eine Hängebrücke.',a:0,e:'Die Brücke bewegt sich nicht.'},
+  {q:'Ein Koffer liegt im Gepäcknetz eines Zuges, der gleichmäßig geradeaus fährt.',a:1,e:'Das Netz trägt den Koffer nach oben, der Koffer bewegt sich waagrecht mit dem Zug.'}]));}
+{const T=(p,i)=>{const r=i%4,L=p.o.map((x,j)=>[x,j?p.f[j-1]:'']),O=L.slice(r).concat(L.slice(0,r));return MCa(p.q,(4-r)%4,O,p.e);};
+ QZ.k2.qs.push(V5('k2.3',T,[
+  {q:'In welcher Situation verrichtet eine Kraft Arbeit im Sinne der Physik?',o:['Ein Hund zieht einen Schlitten über den Schnee.','Eine Brücke trägt ein parkendes Auto.','Eine Schülerin lernt Vokabeln.','Ein Bote trägt ein Paket gleichmäßig über den ebenen Hof.'],f:['Das Auto bewegt sich nicht.','Hier bewegt keine Kraft einen Körper.','Die Kraft des Boten zeigt nach oben, der Weg ist waagrecht.'],e:'Die Zugkraft des Hundes zeigt in Wegrichtung des Schlittens.'},
+  {q:'In welcher Situation verrichtet eine Kraft Arbeit im Sinne der Physik?',o:['Eine Mutter hebt ihr Kind hoch.','Ein Turner hält sich ruhig an den Ringen.','Ein Haken hält ein Bild an der Wand.','Ein Kellner trägt ein Tablett gleichmäßig durch den ebenen Saal.'],f:['Der Turner bewegt sich nicht.','Das Bild bewegt sich nicht.','Kraft nach oben, Weg waagrecht: keine Arbeit.'],e:'Die Kraft der Mutter und der Weg des Kindes zeigen nach oben.'},
+  {q:'In welcher Situation verrichtet eine Kraft Arbeit im Sinne der Physik?',o:['Ein Bogenschütze spannt seinen Bogen.','Ein Bergsteiger hängt ruhig am Seil.','Ein Architekt entwirft ein Haus.','Ein Teller fährt auf einem waagrechten Förderband mit.'],f:['Der Bergsteiger bewegt sich nicht.','Hier bewegt keine Kraft einen Körper.','Das Band trägt den Teller nach oben, der Weg ist waagrecht.'],e:'Die Sehne bewegt sich in Richtung der Kraft des Schützen.'},
+  {q:'In welcher Situation verrichtet eine Kraft Arbeit im Sinne der Physik?',o:['Ein Radfahrer tritt in die Pedale und fährt los.','Ein Balken trägt das Dach.','Eine Lehrerin korrigiert Klausuren.','Ein Schüler trägt seine Schultasche gleichmäßig über den ebenen Pausenhof.'],f:['Das Dach bewegt sich nicht.','Hier bewegt keine Kraft einen Körper nennenswert.','Seine Kraft zeigt nach oben, der Weg ist waagrecht.'],e:'Die Pedale bewegen sich in Richtung der Kraft des Radfahrers.'},
+  {q:'In welcher Situation verrichtet eine Kraft Arbeit im Sinne der Physik?',o:['Ein Kind zieht einen Bollerwagen.','Ein Gewichtheber hält die Hantel über dem Kopf.','Ein Schachspieler denkt über seinen nächsten Zug nach.','Eine Kellnerin trägt Gläser gleichmäßig durch den ebenen Saal.'],f:['Die Hantel bewegt sich nicht.','Hier bewegt keine Kraft einen Körper.','Ihre Kraft zeigt nach oben, der Weg ist waagrecht.'],e:'Die Zugkraft des Kindes zeigt in Wegrichtung des Bollerwagens.'}]));}
+{const T=(p,i)=>{const r=(i+1)%4,L=p.o.map((x,j)=>[x,j?p.f[j-1]:'']),O=L.slice(r).concat(L.slice(0,r));return MCa('In welcher Situation verrichtet die genannte Kraft <strong>keine</strong> Arbeit?',(4-r)%4,O,p.e);};
+ QZ.k2.qs.push(V5('k2.4',T,[
+  {o:['Ein Lehrer hält einen Stapel Hefte ruhig vor der Klasse (seine Kraft an den Heften).','Ein Kran zieht ein Klavier in den dritten Stock (Seilkraft am Klavier).','Ein Pferd zieht einen Pflug über den Acker (Zugkraft am Pflug).','Du schiebst ein Fahrrad bergauf (deine Kraft am Fahrrad).'],f:['Das Klavier bewegt sich in Richtung der Seilkraft.','Der Pflug bewegt sich in Richtung der Zugkraft.','Das Fahrrad bewegt sich in Richtung deiner Kraft.'],e:'Die Hefte bewegen sich nicht: keine Arbeit.'},
+  {o:['Ein Mond umkreist einen Planeten (Gewichtskraft am Mond).','Eine Gewichtheberin stemmt die Hantel (ihre Kraft an der Hantel).','Ein Kind spannt eine Steinschleuder (seine Kraft am Gummi).','Ein Abschleppwagen zieht ein Auto (Seilkraft am Auto).'],f:['Die Hantel bewegt sich in Richtung ihrer Kraft.','Das Gummi bewegt sich in Richtung der Kraft.','Das Auto bewegt sich in Richtung der Seilkraft.'],e:'Die Gewichtskraft zeigt zum Planeten, der Mond bewegt sich entlang der Kreisbahn: Kraft senkrecht zum Weg.'},
+  {o:['Ein Kellner trägt ein Tablett gleichmäßig durch den ebenen Raum (seine Kraft am Tablett).','Ein Lastenaufzug hebt Paletten an (Seilkraft an den Paletten).','Ein Hund zieht an der Leine sein Herrchen (Zugkraft am Herrchen).','Du drückst einen Tacker zusammen (deine Kraft am Tacker).'],f:['Die Paletten bewegen sich in Richtung der Seilkraft.','Das Herrchen bewegt sich in Richtung der Zugkraft.','Der Tacker bewegt sich in Richtung deiner Kraft.'],e:'Kraft nach oben, Weg waagrecht: keine Arbeit.'},
+  {o:['Ein Bücherregal trägt Bücher (Kraft des Regals an den Büchern).','Ein Gärtner zieht eine Schubkarre (seine Kraft an der Karre).','Eine Seilwinde zieht ein Boot an Land (Seilkraft am Boot).','Ein Kind hebt seine Schultasche auf (seine Kraft an der Tasche).'],f:['Die Karre bewegt sich in Richtung seiner Kraft.','Das Boot bewegt sich in Richtung der Seilkraft.','Die Tasche bewegt sich in Richtung der Kraft nach oben.'],e:'Die Bücher bewegen sich nicht: keine Arbeit.'},
+  {o:['Ein Koffer fährt auf einem waagrechten Gepäckband mit (tragende Kraft des Bandes).','Ein Bagger hebt Erde an (Kraft der Schaufel an der Erde).','Eine Lok zieht einen Zug an (Zugkraft am Zug).','Du ziehst ein Gummiband auseinander (deine Kraft am Band).'],f:['Die Erde bewegt sich in Richtung der Kraft nach oben.','Der Zug bewegt sich in Richtung der Zugkraft.','Das Band bewegt sich in Richtung deiner Kraft.'],e:'Die tragende Kraft zeigt nach oben, der Koffer bewegt sich waagrecht: keine Arbeit.'}]));}
 
 /* ================= Abschnitt 3: Arbeit als Fläche ================= */
 /* Aufgabe 1: Arbeit im Diagramm markieren (Pool aus fünf Diagrammen) */
@@ -1366,13 +1556,13 @@ const KABZ=[
 const VERZ={jeSeite:3,kachel:'<circle cx="0" cy=".7" r="1.9"/><circle cx="0" cy=".7" r=".4"/><path d="M-6.8 -1.2 H6.8" stroke-width="1.6"/>'};
 
 /* Abschnitt jeder Übung und jedes Kurztests */
-const QSEC={u3:'3',u3w:'3',k3:'3'};
+const QSEC={u2:'2',u2w:'2',k2:'2',u3:'3',u3w:'3',k3:'3'};
 const TITEL=(id,j)=>{const Z=QZ[id],t=Z.title.replace(/^Übungen? · /,'');return 'Abschnitt '+QSEC[id]+' · '+t+(Z.qs.length>1||qOff(id)?', Aufgabe '+(j+1+qOff(id)):'');};
 const PRG=[
- {t:'Fit-Check und Kurztests',n:'Für die PDF-Zusammenfassung muss jeder Kurztest bestanden sein (ab 75 %).',r:[['Fit-Check','fit'],['Kurztest 3 · Arbeit als Fläche','k3']]},
- {t:'Übungen (Basis)',r:[['Abschnitt 3 · Arbeit als Fläche','u3']]},
- {t:'Weitere Übungen · Vertiefung',f:1,r:[['Abschnitt 3 · Arbeit als Fläche','u3w']]}];
-const CHK=['im Alltag und in der Physik zwischen „arbeiten“ und Arbeit im physikalischen Sinn unterscheiden.','die Arbeit als Fläche unter dem Graphen im Kraft-Weg-Diagramm erkennen und bestimmen.','die Arbeit bei konstanter Kraft mit '+M('W = F·s')+' berechnen und in J und kJ angeben.'];
+ {t:'Fit-Check und Kurztests',n:'Für die PDF-Zusammenfassung muss jeder Kurztest bestanden sein (ab 75 %).',r:[['Fit-Check','fit'],['Kurztest 2 · Arbeit in der Physik','k2'],['Kurztest 3 · Arbeit als Fläche','k3']]},
+ {t:'Übungen (Basis)',r:[['Abschnitt 2 · Arbeit in der Physik','u2'],['Abschnitt 3 · Arbeit als Fläche','u3']]},
+ {t:'Weitere Übungen · Vertiefung',f:1,r:[['Abschnitt 2 · Arbeit in der Physik','u2w'],['Abschnitt 3 · Arbeit als Fläche','u3w']]}];
+const CHK=['im Alltag und in der Physik zwischen „arbeiten“ und Arbeit im physikalischen Sinn unterscheiden.','begründen, warum eine Kraft keine Arbeit verrichtet: kein Weg oder Kraft senkrecht zum Weg.','die Arbeit als Fläche unter dem Graphen im Kraft-Weg-Diagramm erkennen und bestimmen.','die Arbeit bei konstanter Kraft mit '+M('W = F·s')+' berechnen und in J und kJ angeben.'];
 Object.keys(QZ).forEach(id=>{if(/^u/.test(id))QZ[id].lvl=/w$/.test(id)?'Vertiefung':'Basis';});
 const more=id=>`<details class="more"><summary><span class="plus"></span>Weitere Übungen · Vertiefung</summary>${quiz(id)}</details>`;
 
@@ -1389,7 +1579,7 @@ const BAU=n=>`<div class="box plain"><div class="bt"><span class="ico">🛠️</
 
 const SECS=[
 {t:'Start &amp; Überblick',h:()=>`
- <div class="hero"><div><span class="kicker">Selbstlernkurs · Naturwissenschaften 12</span><h2>Mechanische Arbeit und Kraftwandler</h2><p class="hq">Rampe, Flaschenzug oder einfach heben: Womit spart Ben Arbeit?</p><p>Ben hilft beim Umzug. Eine schwere Kiste muss in den Kastenwagen. Er kann sie hochheben, über eine Rampe ziehen oder mit einem Flaschenzug nach oben ziehen. In diesem Selbstlernkurs findest du heraus, was die Physik unter Arbeit versteht und welchen Deal Rampe und Flaschenzug anbieten.</p></div>${HERO}</div>
+ <div class="hero"><div><span class="kicker">Selbstlernkurs · Naturwissenschaften 12</span><h2>Mechanische Arbeit und Kraftwandler</h2><p class="hq">Rampe, Flaschenzug oder einfach heben: Womit spart Ben Arbeit?</p><p>Ben hilft beim Umzug. Eine schwere Kiste muss in den Kastenwagen. Er kann sie hochheben, über eine Rampe ziehen oder mit einem Flaschenzug nach oben ziehen. In diesem Selbstlernkurs findest du heraus, was die Physik unter Arbeit versteht und welchen Deal man bei Rampe und Flaschenzug eingehen muss.</p></div>${HERO}</div>
  <h3>Das lernst du in diesem Kurs</h3>
  <div class="goals">
   <div><strong>1 · Einstieg</strong><br>Du probierst mit Ben drei Wege aus, eine Kiste in einen Kastenwagen zu laden.</div>
@@ -1440,7 +1630,20 @@ const SECS=[
  ${quiz('e1')}
  ${box('plain','Der Deal',`<p>Rampe und Flaschenzug sind <strong>Kraftwandler</strong>: Ben braucht weniger Kraft, muss dafür aber einen längeren Weg zurücklegen. Weniger Kraft gibt es nur gegen mehr Weg. Das ist der Deal.</p><p>Muss Ben dadurch, dass er an Kraft spart, auch weniger arbeiten? Um das zu beantworten, klärst du zuerst, was Arbeit in der Physik überhaupt ist. In den Abschnitten 6 bis 10 kommst du auf Ben zurück.</p>`)}`},
 
-{t:'2 Arbeit in der Physik',min:30,h:()=>`<h2>2 · Wann verrichtest du Arbeit im Sinne der Physik?</h2>${BAU(2)}`},
+{t:'2 Arbeit in der Physik',q:'k2',min:30,h:()=>`
+ <h2>2 · Wann verrichtest du Arbeit im Sinne der Physik?</h2>
+ <p>Im Alltag sagt man zu vielem „arbeiten“: Hausaufgaben machen, im Büro sitzen, eine schwere Tasche halten. In der Physik hat das Wort <strong>Arbeit</strong> eine genaue Bedeutung. Sie hängt mit Kraft und Weg zusammen.</p>
+ ${quiz('v2')}
+ ${wid('wann','Ben und die Kiste')}
+ <p>Spiele alle vier Szenen ab. Achte jeweils auf die Richtung der Kraft ${M(cc(6,'F'))} und auf die Richtung des Weges ${M('s')} (gestrichelt).</p>
+ ${merke('Arbeit im Sinne der Physik',`<p>Eine Kraft verrichtet an einem Körper <strong>Arbeit</strong>, wenn sich der Körper bewegt und die Kraft dabei in Wegrichtung zeigt, zumindest teilweise.</p><p>Eine Kraft verrichtet <strong>keine Arbeit</strong>, wenn</p><ul><li>sich der Körper nicht bewegt (kein Weg), zum Beispiel beim Halten,</li><li>die Kraft senkrecht zum Weg steht, zum Beispiel beim gleichmäßigen Tragen über ebenen Boden.</li></ul>`)}
+ ${box('plain','Arbeit im Alltag und Arbeit in der Physik',`<p>Büroarbeit, Hausaufgaben, Nachdenken: Das ist anstrengend und nützlich, aber keine Arbeit im Sinne der Physik. Dabei bewegt keine Kraft einen Körper ein Stück weit. Beim Tippen bewegst du die Tasten zwar ein paar Millimeter, diese Arbeit ist aber winzig.</p><p>Umgekehrt verrichtet ein Kran viel Arbeit, ohne sich anzustrengen. Anstrengung und Arbeit im Sinne der Physik sind zwei verschiedene Dinge.</p>`)}
+ ${versuch('Halten oder heben?',`<p>Du brauchst eine volle Wasserflasche (${M('1,5 L')}, also etwa ${M('m = 1,5 kg')}).</p><div class="vgrid"><div><h4>A · Halten</h4><p>Halte die Flasche mit ausgestrecktem Arm waagrecht vor dir, bis der Arm zu zittern beginnt, höchstens eine Minute lang.</p></div><div><h4>B · Heben</h4><p>Hebe die Flasche zehnmal langsam von der Tischplatte auf Schulterhöhe und stelle sie jeweils wieder ab.</p></div></div><p>Vergleicht: Was war anstrengender? Bei welchem Versuch hat deine Kraft Arbeit an der Flasche verrichtet?</p>`)}
+ <details><summary>Auflösung zum Versuch</summary><p>Das Halten ist auf Dauer meist anstrengender. Arbeit an der Flasche verrichtet deine Kraft aber nur beim Heben: Nur dort bewegt sich die Flasche in Richtung deiner Kraft.</p><p>Warum ermüdet das Halten trotzdem? In deinem Muskel ziehen sich ständig einzelne Muskelfasern zusammen und entspannen sich wieder. Dein Körper wandelt dabei Energie um, vor allem in Wärme. Die Flasche bewegt sich dabei nicht, an ihr wird keine Arbeit verrichtet.</p></details>
+ <details><summary>Ausblick: Was ist, wenn die Kraft schräg zum Weg zeigt?</summary><p>Zieht man einen Schlitten an einer schrägen Schnur, zeigt die Kraft nur teilweise in Wegrichtung. Dann zählt für die Arbeit nur der Teil der Kraft, der in Wegrichtung zeigt. Wie man ihn berechnet, siehst du in der Ergänzung zu Abschnitt 4.</p></details>
+ <h3>Übungen</h3>
+ ${quiz('u2')}${more('u2w')}
+ ${quiz('k2')}`},
 
 {t:'3 Arbeit als Fläche',q:'k3',min:45,h:()=>`
  <h2>3 · Wie misst man Arbeit? Die Fläche im Kraft-Weg-Diagramm</h2>
@@ -1466,6 +1669,7 @@ const SECS=[
 {t:'Zusammenfassung',fin:()=>fin(),h:()=>`
  <h2>Zusammenfassung und Ergebnisprotokoll</h2>
  ${box('merke','Das Wichtigste auf einen Blick',`<ul>
+  <li><strong>Arbeit im Sinne der Physik:</strong> Eine Kraft verrichtet Arbeit, wenn sich der Körper bewegt und die Kraft (zumindest teilweise) in Wegrichtung zeigt. Keine Arbeit: kein Weg oder Kraft senkrecht zum Weg.</li>
   <li><strong>Arbeit als Fläche:</strong> Die Arbeit ist die Fläche zwischen Graph und ${M('s')}-Achse im Kraft-Weg-Diagramm. Bei konstanter Kraft in Wegrichtung: ${M('W = F·s')}, Einheit ${M('1 J = 1 N·m')}.</li></ul>`)}
  <h3>Checkliste: Das kann ich …</h3>
  <div id="chk"></div>

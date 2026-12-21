@@ -15,6 +15,7 @@ const R=await p.evaluate(async()=>{const bad=[],sleep=t=>new Promise(r=>setTimeo
         const fill=vals=>{vals.forEach((x,i)=>{const ip=document.getElementById('in-'+id+'-'+j+'-'+i);ip.value=String(x).replace('.',',');});};
         const answer=ok=>{if(q.t==='num'){fill(q.f.map(f=>ok?Math.round(f.a*1e6)/1e6:(f.h&&f.h[0]?f.h[0][0]:f.a*7.3)));el.querySelector('[data-check]').click();}
           else if(q.t==='mc'){const i=ok?q.a:(q.a+1)%q.o.length;el.querySelector(`.opt[data-i="${i}"]`).click();el.querySelector('[data-check]').click();}
+          else if(q.t==='sort'){q.items.forEach((it,i)=>{const col=ok?it[1]:(i===0?1-it[1]:it[1]);const cd=el.querySelector('.mcard[data-c="'+i+'"]');if(cd)el.querySelector('.mcol[data-col="'+col+'"] .mz').appendChild(cd);});el.querySelector('[data-check]').click();}
           else if(q.t==='mark'){const cv=el.querySelector('canvas.cvmk');if(ok){cv._v[0]=q.A[0];cv._v[1]=q.A[1];}else{cv._v[0]=q.A[0]+2*q.sn;cv._v[1]=q.A[1];}cv._moved=true;el.querySelector('[data-check]').click();}};
         if(/^u/.test(id)){const m=META[k];if(!m||!m.t1)bad.push(k+' v'+v+': Tipp 1 fehlt');if(!(q.t2||(m&&m.t2)))bad.push(k+' v'+v+': Tipp 2 fehlt');if(!m||!m.st)bad.push(k+': Sterne fehlen');
           if(!el.querySelector('[data-sol]').hidden)bad.push(k+' v'+v+': Lösung sofort sichtbar');}
