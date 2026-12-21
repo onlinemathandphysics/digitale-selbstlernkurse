@@ -313,12 +313,12 @@ ol[type="a"]{list-style:none;counter-reset:abc;padding-left:1.9em}ol[type="a"]>l
 .chip.vs{background:#e6f5f7;color:#0b6b7a;border:1px solid #0f8a9d}
 
 /* ===== arbeit.css ===== */
-.cvdeal{aspect-ratio:16/8.6}.cvfl{aspect-ratio:16/10.4}.cvmk{aspect-ratio:16/9;touch-action:manipulation}.cvq{aspect-ratio:16/8.4;max-width:620px;margin:8px auto 0}.cv31{aspect-ratio:3/1}.cvmk3{aspect-ratio:4/3;max-width:260px}
-@media (max-width:640px){.cvdeal{aspect-ratio:4/3}.cvfl{aspect-ratio:4/3.9}.cvmk{aspect-ratio:4/3.2}.cvq{aspect-ratio:4/3}.cv31{aspect-ratio:2/1}}
+.cvdeal{aspect-ratio:16/4.9}.cvfl{aspect-ratio:16/10.4}.cvmk{aspect-ratio:16/9;touch-action:manipulation}.cvq{aspect-ratio:16/8.4;max-width:620px;margin:8px auto 0}.cv31{aspect-ratio:3/1}.cvmk3{aspect-ratio:4/3;max-width:260px}
+@media (max-width:640px){.cvdeal{aspect-ratio:16/5.6}.cvfl{aspect-ratio:4/3.9}.cvmk{aspect-ratio:4/3.2}.cvq{aspect-ratio:4/3}.cv31{aspect-ratio:2/1}}
 .lay{display:grid}.lay>*{grid-area:1/1;visibility:hidden;margin:0}.lay>.on{visibility:visible}
 .fl-f{justify-items:center;text-align:center;min-height:2.2em;align-items:center}
 .dl-ro{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:17px}
-.dl-tab td,.dl-tab th{text-align:left}
+.dl-tab td,.dl-tab th{text-align:left}table.res.dl-tab th:first-child{width:34%}table.res.dl-tab th:nth-child(2){width:30%}.dl-tab td{white-space:nowrap}
 .mk-g{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:14px;align-items:center}
 @media (max-width:640px){.mk-g{grid-template-columns:1fr}.mk-g canvas{margin:0 auto}}
 .opt .mini{display:block;width:120px;height:70px}
@@ -960,21 +960,34 @@ function kraftmesserL(c,x0,y0,x1,y1,val,max,o={}){const L=Math.hypot(x1-x0,y1-y0
 function kpfeil(c,x1,y1,x2,y2,col,main,sub,o={}){arrow(c,x1,y1,x2,y2,col,o.lw||3.4);if(!main)return;const mx=(x1+x2)/2+(o.lo?o.lo[0]:14),my=(y1+y2)/2+(o.lo?o.lo[1]:0);
   if(o.val)vstack(c,mx,my,main,sub,col,o.val);else vlab(c,mx,my,main,sub,col);}
 
-/* Pritschenwagen (Seitenansicht, Fahrerhaus rechts). (x,gy) = hinteres Ende der Ladefläche auf Bodenhöhe; k = px pro m; Ladefläche in H m Höhe, L m lang */
-function pritsche3(c,x,gy,k,H,L,o={}){const col=o.col||'#2f6fb8',Y=y=>gy-y*k,rW=.34*k;c.save();
-  shad(c,x+(L+1.4)*k/2,gy+2,(L+1.6)*k*.55,.08*k,.3);
-  /* Rahmen */box3(c,x+.15*k,Y(.78),(L+1.2)*k,.2*k,'#3a404c',2,{a:.2,b:.25});
-  /* Kotflügel und Räder */[x+.62*k,x+(L+.75)*k].forEach(wx=>{c.fillStyle='#2b2f36';c.beginPath();c.arc(wx,Y(rW/k),rW*1.18,P,2*P);c.closePath();c.fill();wheel3(c,wx,Y(rW/k),rW,'#c3cad6',{tire:'#2b2f36',sp:6});});
-  /* Ladefläche: Holzboden mit schmaler Kante */wood(c,x,Y(H),L*k,.1*k,'#b07a43',{line:1});box3(c,x,Y(H)+.1*k,L*k,.1*k,'#6f7684',1,{a:.2,b:.2});
-  c.strokeStyle='#5d6675';c.lineWidth=Math.max(1.5,.035*k);c.beginPath();c.moveTo(x+.05*k,Y(H));c.lineTo(x+.05*k,Y(H+.2));c.lineTo(x+L*k,Y(H+.2));c.stroke();
-  for(let i=1;i<6;i++){c.beginPath();c.moveTo(x+L*k*i/6,Y(H));c.lineTo(x+L*k*i/6,Y(H+.2));c.stroke();}
-  /* Rücklicht */box3(c,x-.05*k,Y(.9),.08*k,.14*k,CR,2);
-  /* Fahrerhaus */const cx=x+(L+.05)*k,cw=1.45*k,yb=Y(.62),yt=Y(2.3);c.save();c.fillStyle=vg(c,yt,yb,col,.35,.25);c.beginPath();c.moveTo(cx,yb);c.lineTo(cx,yt+.12*k);c.quadraticCurveTo(cx,yt,cx+.12*k,yt);c.lineTo(cx+cw*.6,yt);c.quadraticCurveTo(cx+cw*.72,yt,cx+cw*.8,yt+.25*k);c.lineTo(cx+cw*.97,Y(1.3));c.quadraticCurveTo(cx+cw*1.02,Y(1.2),cx+cw,Y(1.05));c.lineTo(cx+cw,yb);c.closePath();c.fill();c.strokeStyle=DK(col,.45);c.lineWidth=1.2;c.stroke();
-   c.fillStyle=(()=>{const g=c.createLinearGradient(cx,yt,cx+cw,Y(1.4));g.addColorStop(0,'#e4f0fc');g.addColorStop(1,'#8fb4d8');return g;})();c.beginPath();c.moveTo(cx+cw*.14,yt+.12*k);c.lineTo(cx+cw*.58,yt+.12*k);c.quadraticCurveTo(cx+cw*.68,yt+.13*k,cx+cw*.75,yt+.32*k);c.lineTo(cx+cw*.86,Y(1.45));c.lineTo(cx+cw*.14,Y(1.45));c.closePath();c.fill();c.strokeStyle=DK(col,.4);c.lineWidth=1;c.stroke();
-   c.strokeStyle='rgba(255,255,255,.5)';c.lineWidth=Math.max(1.5,.03*k);c.beginPath();c.moveTo(cx+cw*.22,yt+.2*k);c.lineTo(cx+cw*.34,Y(1.6));c.stroke();
-   c.strokeStyle=DK(col,.35);c.lineWidth=1;c.beginPath();c.moveTo(cx+cw*.52,Y(1.4));c.lineTo(cx+cw*.52,yb-.05*k);c.stroke();box3(c,cx+cw*.4,Y(1.3),cw*.09,.05*k,'#d9dde5',1,{line:0});
-   box3(c,cx+cw*.9,Y(1.0),cw*.1,.12*k,'#ffd84a',2);box3(c,cx+cw*.82,Y(.7),cw*.22,.1*k,'#9aa3b2',2);c.restore();
-  c.restore();return{xe:cx+cw};}
+/* Kastenwagen (Seitenansicht, Fahrerhaus rechts, ohne Markenzeichen). (x,gy) = Heck auf Bodenhöhe; k = px pro m; Ladeboden in H m Höhe; Länge 4,9 m */
+function kasten3(c,x,gy,k,H=.8,o={}){const L=4.9,U=u=>x+u*k,V=v=>gy-v*k,col=o.col||'#f6f7f9',ol='#7e8798',rW=.34,ax=[1.0,4.02];c.save();c.lineJoin='round';
+  shad(c,U(L/2),gy+2,L*k*.56,.09*k,.3);
+  const body=()=>{c.beginPath();c.moveTo(U(0),V(.4));c.lineTo(U(0),V(2.12));c.quadraticCurveTo(U(0),V(2.27),U(.14),V(2.27));c.lineTo(U(3.38),V(2.29));c.quadraticCurveTo(U(3.56),V(2.29),U(3.63),V(2.17));
+    c.lineTo(U(4.27),V(1.38));c.quadraticCurveTo(U(4.38),V(1.27),U(4.72),V(1.2));c.quadraticCurveTo(U(4.93),V(1.15),U(4.94),V(.95));c.lineTo(U(4.95),V(.42));c.quadraticCurveTo(U(4.95),V(.34),U(4.86),V(.34));
+    c.lineTo(U(ax[1]+.46),V(.34));c.arc(U(ax[1]),V(rW),.46*k,0,P,true);c.lineTo(U(ax[0]+.46),V(.34));c.arc(U(ax[0]),V(rW),.46*k,0,P,true);c.lineTo(U(.1),V(.34));c.quadraticCurveTo(U(0),V(.34),U(0),V(.4));c.closePath();};
+  /* Karosserie */body();c.fillStyle=vg(c,V(2.3),V(.34),col,.15,.12);c.fill();
+  c.save();body();c.clip();
+   c.fillStyle=vg(c,V(.62),V(.34),'#9299a6',.2,.25);c.fillRect(U(-.1),V(.62),(L+.2)*k,.3*k);
+   c.fillStyle=vg(c,V(.95),V(.34),'#6f7684',.2,.25);c.fillRect(U(4.6),V(.95),.4*k,.65*k);c.fillRect(U(-.1),V(.6),.32*k,.3*k);
+   /* Innenraum am offenen Heck: schmaler dunkler Streifen über dem Ladeboden */c.fillStyle='#3b414d';c.fillRect(U(0),V(2.1),.07*k,(2.1-H)*k);c.fillStyle='#9aa1ad';c.fillRect(U(0),V(H),.09*k,.04*k);
+  c.restore();
+  body();c.strokeStyle=ol;c.lineWidth=1.3;c.stroke();
+  c.strokeStyle=DK(col,.22);c.lineWidth=1;c.beginPath();c.moveTo(U(.1),V(1.02));c.lineTo(U(4.55),V(1.0));c.stroke();
+  /* Fugen: Hecktür (nach vorn an die Seite geklappt), Schiebetür, Fahrertür */
+  c.strokeStyle=ol;c.lineWidth=1;c.beginPath();c.roundRect(U(.08),V(2.12),.72*k,1.5*k,.04*k);c.stroke();
+  c.beginPath();c.moveTo(U(1.96),V(.62));c.lineTo(U(1.96),V(2.14));c.lineTo(U(3.3),V(2.14));c.lineTo(U(3.3),V(.62));c.stroke();
+  c.beginPath();c.moveTo(U(1.5),V(1.98));c.lineTo(U(3.3),V(1.98));c.stroke();
+  c.beginPath();c.moveTo(U(3.36),V(.62));c.lineTo(U(3.36),V(2.16));c.stroke();c.beginPath();c.moveTo(U(4.3),V(1.34));c.quadraticCurveTo(U(4.36),V(.95),U(4.34),V(.62));c.stroke();
+  /* Griffe */[[.66,1.3],[2.1,1.3],[3.48,1.3]].forEach(p=>box3(c,U(p[0]),V(p[1]),.13*k,.045*k,'#c7ccd5',1,{line:0}));
+  /* Seitenfenster Fahrerhaus */c.fillStyle=(()=>{const g=c.createLinearGradient(U(3.4),V(2.05),U(4.1),V(1.45));g.addColorStop(0,'#e6eef8');g.addColorStop(1,'#93a9c4');return g;})();
+  c.beginPath();c.moveTo(U(3.44),V(1.46));c.lineTo(U(3.44),V(1.98));c.quadraticCurveTo(U(3.44),V(2.07),U(3.54),V(2.07));c.lineTo(U(3.64),V(2.07));c.lineTo(U(4.12),V(1.5));c.quadraticCurveTo(U(4.14),V(1.46),U(4.08),V(1.46));c.closePath();c.fill();c.strokeStyle=DK('#93a9c4',.35);c.stroke();
+  c.strokeStyle='rgba(255,255,255,.6)';c.lineWidth=Math.max(1.2,.025*k);c.beginPath();c.moveTo(U(3.56),V(1.98));c.lineTo(U(3.7),V(1.62));c.stroke();
+  /* Außenspiegel */c.fillStyle='#4a505c';c.beginPath();c.roundRect(U(3.72),V(1.72),.1*k,.2*k,.03*k);c.fill();c.fillRect(U(3.8),V(1.6),.1*k,.04*k);
+  /* Scheinwerfer, Rücklicht */c.fillStyle=(()=>{const g=c.createLinearGradient(U(4.6),0,U(4.9),0);g.addColorStop(0,'#cfd6e0');g.addColorStop(1,'#fff8d8');return g;})();c.beginPath();c.moveTo(U(4.58),V(1.14));c.lineTo(U(4.86),V(1.12));c.quadraticCurveTo(U(4.92),V(1.06),U(4.9),V(1.0));c.lineTo(U(4.62),V(1.02));c.closePath();c.fill();c.strokeStyle=ol;c.stroke();
+  box3(c,U(-.03),V(1.72),.07*k,.62*k,CR,1,{line:0});
+  /* Räder */ax.forEach(a=>wheel3(c,U(a),V(rW),rW*k,'#c3cad6',{tire:'#2b2f36',sp:6}));
+  c.restore();}
 
 /* Boden mit Kante */
 function boden(c,w,gy,o={}){c.save();const g=c.createLinearGradient(0,gy,0,gy+30);g.addColorStop(0,o.col||'#cfd5df');g.addColorStop(1,LT(o.col||'#cfd5df',.4));c.fillStyle=g;c.fillRect(0,gy,w,40);c.strokeStyle=DK(o.col||'#cfd5df',.3);c.lineWidth=1.5;c.beginPath();c.moveTo(0,gy+.5);c.lineTo(w,gy+.5);c.stroke();c.restore();}
@@ -1017,69 +1030,76 @@ function fsDia(c,sp){const b=sp.box,ml=sp.ml??50,mb=sp.mb??34,mr=sp.mr??16,mt=sp
 /* ================= Interaktive Grafiken und Bilder ================= */
 
 /* ---------- Flaschenzug mit n tragenden Seilstücken (Faktorenflaschenzug, Rollen nebeneinander) ----------
-   x0: linkes tragendes Seilstück, yT: Achse der festen Rollen, yL: Achse der losen Rollen, rr: Seilradius (Rolle etwas größer), yE: unteres Ende des freien Seils */
-function fzugN(c,o){const n=o.n,rr=o.rr,r=rr/.86,x0=o.x0,yT=o.yT,yL=o.yL,X=k=>x0+2*rr*k,cx=j=>x0+rr+2*rr*j,fest=j=>(n-j)%2===1;
+   x0: äußeres tragendes Seilstück, yT: Achse der festen Rollen, yL: Achse der losen Rollen, rr: Seilradius (Rolle etwas größer), yE: unteres Ende des freien Seils;
+   mir: gespiegelt (freies Seil links). Rückgabe: hook (Lasthaken), top (Mitte der Oberkante der oberen Flasche) */
+function fzugN(c,o){const n=o.n,rr=o.rr,r=rr/.86,x0=o.x0,yT=o.yT,yL=o.yL,sg=o.mir?-1:1,X=k=>x0+sg*2*rr*k,cx=j=>x0+sg*(rr+2*rr*j),fest=j=>(n-j)%2===1,mn=a=>Math.min(...a),mx=a=>Math.max(...a);
   /* Seilstücke */const top=k=>k===0&&n%2===0?yT-r*1.1:yT,bot=k=>k===0&&n%2===1?yL+r*.2:yL;
   for(let k=0;k<n;k++)seil(c,[[X(k),top(k)],[X(k),bot(k)]],o.sw||2.6,{col:o.hl&&o.hl.includes(k)?CG:undefined});
   seil(c,[[X(n),yT],[X(n),o.yE]],o.sw||2.6);
-  /* obere Flasche: Platte und Bügel */const xa=x0-rr*.6,xb=X(n)-rr*.4;box3(c,Math.min(xa,cx(0)-r*.5),yT-r*1.55,Math.max(xb,cx(n-1)+r*.5)-Math.min(xa,cx(0)-r*.5),r*.42,'#7d8696',2);
+  /* obere Flasche: Platte und Bügel */const ux=[x0-sg*rr*.6,X(n)-sg*rr*.4,cx(0)-r*.5,cx(0)+r*.5,cx(n-1)-r*.5,cx(n-1)+r*.5],ul=mn(ux),ur=mx(ux);box3(c,ul,yT-r*1.55,ur-ul,r*.42,'#7d8696',2);o.top=[(ul+ur)/2,yT-r*1.55];
   for(let j=0;j<n;j++)if(fest(j))buegel(c,cx(j),yT,yT-r*1.3,r);
-  /* untere Flasche */const lo=[...Array(n).keys()].filter(j=>!fest(j));if(lo.length){const xl=Math.min(cx(lo[0])-r*.5,n%2?X(0)-rr*.3:1e9),xr=cx(lo[lo.length-1])+r*.5,yp=yL+r*1.05;
-    lo.forEach(j=>buegel(c,cx(j),yL,yp,r));box3(c,Math.min(xl,cx(lo[0])-r*.5),yp,xr-Math.min(xl,cx(lo[0])-r*.5),r*.42,'#7d8696',2);o.hook=[(Math.min(xl,cx(lo[0])-r*.5)+xr)/2,yp+r*.42];}
+  /* untere Flasche */const lo=[...Array(n).keys()].filter(j=>!fest(j));if(lo.length){const lx=[cx(lo[0])-r*.5,cx(lo[0])+r*.5,cx(lo[lo.length-1])-r*.5,cx(lo[lo.length-1])+r*.5].concat(n%2?[X(0)-sg*rr*.3]:[]),xl=mn(lx),xr=mx(lx),yp=yL+r*1.05;
+    lo.forEach(j=>buegel(c,cx(j),yL,yp,r));box3(c,xl,yp,xr-xl,r*.42,'#7d8696',2);o.hook=[(xl+xr)/2,yp+r*.42];}
   /* Rollen und Seil in der Rille */for(let j=0;j<n;j++){const f=fest(j),y=f?yT:yL;rolle3(c,cx(j),y,r);c.save();c.lineCap='round';c.strokeStyle=DK(SEIL,.45);c.lineWidth=(o.sw||2.6)+1.6;c.beginPath();c.arc(cx(j),y,rr,f?P:0,f?2*P:P);c.stroke();c.strokeStyle=SEIL;c.lineWidth=o.sw||2.6;c.stroke();c.restore();
     sph(c,cx(j),y,r*.26,'#c3cad6',{hi:.6,lo:.35});}
   return o;}
 
-/* ---------- Szene „Drei Wege auf die Ladefläche“ (Einstieg und Startbild) ----------
-   Weltkoordinaten in m: Boden y = 0, Ladefläche in 1,2 m Höhe ab x = 4,6 m */
-const DL={H:1.2,m:40,xb:4.4,ramp:3,n:4,KW:.62,KH:.5};
-function dealGeo(w,h,alle){const WW=alle?8.9:7.35,x0=alle?-.2:1.2,k=Math.min(w/WW,h/4.0),ox=(w-WW*k)/2-x0*k,gy=h-Math.max(14,h*.07);return{k,X:x=>ox+x*k,Y:y=>gy-y*k,gy};}
+/* ---------- Szene „Drei Wege in den Kastenwagen“ (Einstieg und Startbild) ----------
+   Weltkoordinaten in m: Boden y = 0, Ladeboden des Kastenwagens in 0,8 m Höhe, Heck bei x = xb.
+   Flaschenzug: 4 tragende Seilstücke, das freie Seil läuft unten am Pfosten über eine Umlenkrolle und waagrecht zu Bens Hand. */
+const DL={H:.8,m:40,ramp:2,n:4,KW:.62,KH:.5,gt:2.9,yU:1.05,rw:.1};
+function dealGeo(w,h,alle){const HH=alle?4.0:3.15,gy=h-Math.max(10,h*.06);
+  if(alle){const WW=8.9,x0=-.2,xb=3.75,k=Math.min(w/WW,h/HH),ox=(w-WW*k)/2-x0*k,X=x=>ox+x*k,rr=.1*k;return{k,xb,X,Y:y=>gy-y*k,gy,rr,PX:X(xb)-.54*k-6*rr};}
+  /* Breite: Kastenwagen 4,95 m, Heck bis Pfosten 0,54 m + 6 Seilradien, Zugweg 3,2 m + 0,3 m, dazu Kraftmesser und Hand in px (der Ärmel darf aus dem Bild laufen) */
+  const xb=5.3,m=6,hkf=k=>Math.max(.19,.0045*k),Ef=k=>Math.max(.46*k,32)+2+100*hkf(k);let k=(w-2*m)/10.5;
+  for(let i=0;i<6;i++)k=(w-2*m-Ef(k)-6*Math.max(.1*k,4.5))/8.99;k=Math.min(k,h/HH);const rr=Math.max(.1*k,4.5),E=Ef(k),cont=8.99*k+6*rr+E,XB=(w-cont)/2+E+3.5*k+6*rr+.54*k;
+  return{k,xb,X:x=>XB+(x-xb)*k,Y:y=>gy-y*k,gy,rr,PX:XB-.54*k-6*rr};}
 /* Rampe: Fußpunkt und Punkt im Abstand d entlang der Rampe */
-const RA=()=>{const a=Math.asin(DL.H/DL.ramp),bx=DL.xb-DL.ramp*Math.cos(a);return{a,bx,P:d=>[bx+d*Math.cos(a),d*Math.sin(a)]};};
-function dealScene(c,w,h,o){const{k,X,Y,gy}=dealGeo(w,h,o.alle),H=DL.H,mode=o.mode,e=o.e||0,KW=DL.KW,KH=DL.KH,hk=Math.max(.2,.0045*k);
+const RA=xb=>{const a=Math.asin(DL.H/DL.ramp),bx=xb-DL.ramp*Math.cos(a);return{a,bx,P:d=>[bx+d*Math.cos(a),d*Math.sin(a)]};};
+function dealScene(c,w,h,o){const{k,xb,X,Y,gy,rr,PX}=dealGeo(w,h,o.alle),H=DL.H,mode=o.mode,e=o.e||0,KW=DL.KW,KH=DL.KH,hk=Math.max(.19,.0045*k);
   {const g=c.createLinearGradient(0,0,0,gy);g.addColorStop(0,'#eef4fc');g.addColorStop(1,'#f8f6f0');c.fillStyle=g;c.fillRect(0,0,w,gy);}
   boden(c,w,gy,{col:'#c8ced8'});
-  pritsche3(c,X(DL.xb),gy,k,H,2.5);
-  const R=RA();
-  /* Galgen für den Flaschenzug */const gxp=o.alle?2.8:2.05,gx=o.alle?3.9:3.55,gt=3.7;
-  if(mode==='fz'||o.alle){box3(c,X(gxp)-.07*k,Y(gt),.14*k,gt*k,'#8a6a4a',2,{hz:1});box3(c,X(gxp)-.1*k,Y(gt),(gx-gxp+.6)*k,.16*k,'#8a6a4a',2);c.strokeStyle=DK('#8a6a4a',.25);c.lineWidth=.08*k;c.lineCap='round';c.beginPath();c.moveTo(X(gxp),Y(gt-.85));c.lineTo(X(gxp+.85),Y(gt-.05));c.stroke();box3(c,X(gxp)-.28*k,gy-.06*k,.56*k,.08*k,'#6b7280',2);}
-  if(mode==='rampe'||o.alle)brett3(c,X(R.bx),gy,X(DL.xb),Y(H),Math.max(5,.1*k));
-  const Fmax=500;let F=0,kx,ky,ang=0;
-  const KM=(p0,dir,len)=>{const p1=[p0[0]+dir[0]*.2*k,p0[1]+dir[1]*.2*k],p2=[p1[0]+dir[0]*len*k,p1[1]+dir[1]*len*k];seil(c,[p0,p1],2.2);kraftmesserL(c,p1[0],p1[1],p2[0],p2[1],F,Fmax,{len:(len-.08)*k,w:Math.max(10,.13*k)});return p2;};
-  if(o.alle){kiste3(c,X(1.05)-KW/2*k,gy-KH*k,KW*k,KH*k,{kg:k>40?'40 kg':''});}
-  else if(mode==='heben'){F=DL.m*G;kx=3.85;ky=H*e;kiste3(c,X(kx)-KW/2*k,Y(ky)-KH*k,KW*k,KH*k,{kg:k>38?'40 kg':'',shad:ky>.02?0:1});if(ky>.02)shad(c,X(kx),gy+1,KW*k*.5,.05*k,.25*(1-ky/2));
+  kasten3(c,X(xb),gy,k,H);
+  const R=RA(xb),Fmax=500,n=DL.n,gt=DL.gt;let F=0;
+  const KM=(p0,dir,len)=>{const lp=Math.max(len*k,34),p1=[p0[0]+dir[0]*.2*k,p0[1]+dir[1]*.2*k],p2=[p1[0]+dir[0]*lp,p1[1]+dir[1]*lp];seil(c,[p0,p1],2.2);kraftmesserL(c,p1[0],p1[1],p2[0],p2[1],F,Fmax,{len:lp-.08*k-4,w:Math.max(9,.13*k)});return p2;};
+  /* Galgen mit Flaschenzug und Umlenkrolle am Pfosten; e: Anteil des Hubs; last: Kiste hängt am Haken */
+  const galgen=(e,last)=>{const bw=.16*k;box3(c,PX-.07*k,Y(gt),.14*k,gt*k,'#8a6a4a',2,{hz:1});box3(c,PX-.1*k,Y(gt),.24*k+12*rr,bw,'#8a6a4a',2);
+    c.strokeStyle=DK('#8a6a4a',.25);c.lineWidth=.08*k;c.lineCap='round';c.beginPath();c.moveTo(PX,Y(gt-.6));c.lineTo(PX+.6*k,Y(gt-.1));c.stroke();box3(c,PX-.28*k,gy-.06*k,.56*k,.08*k,'#6b7280',2);
+    const r=rr/.86,yT=Y(gt)+bw+.08*k+r*1.55,yL=last?Y(H*e+KH+.15)-1.47*r:Y(1.45),yU=Y(DL.yU);
+    const sw=Math.min(2.6,Math.max(1.4,rr*.6)),Z=fzugN(c,{n,rr,x0:PX+rr*(2*n+1),mir:1,yT,yL,yE:yU,sw});seil(c,[[Z.top[0],Y(gt)+bw],Z.top],2);
+    /* Umlenkrolle am Pfosten, Seil läuft rechts herab und unten waagrecht nach links */rolle3(c,PX,yU,r);c.save();c.lineCap='round';c.strokeStyle=DK(SEIL,.45);c.lineWidth=sw+1.6;c.beginPath();c.arc(PX,yU,rr,0,P/2);c.stroke();c.strokeStyle=SEIL;c.lineWidth=sw;c.stroke();c.restore();sph(c,PX,yU,r*.26,'#c3cad6',{hi:.6,lo:.35});
+    return{Z,PX,yR:yU+rr};};
+  if(o.alle){const g_=galgen(0,0);seil(c,[[g_.PX,g_.yR],[g_.PX-.3*k,g_.yR],[g_.PX-.36*k,g_.yR+.08*k],[g_.PX-.38*k,g_.yR+.35*k]],2.4);
+    brett3(c,X(R.bx),gy,X(xb),Y(H),Math.max(5,.1*k));kiste3(c,X(1.05)-KW/2*k,gy-KH*k,KW*k,KH*k,{kg:k>40?'40 kg':''});}
+  else if(mode==='heben'){F=DL.m*G;const kx=xb-.6,ky=H*e;kiste3(c,X(kx)-KW/2*k,Y(ky)-KH*k,KW*k,KH*k,{kg:k>36?'40 kg':'',shad:ky>.02?0:1});if(ky>.02)shad(c,X(kx),gy+1,KW*k*.5,.05*k,.25*(1-ky/2));
     const p2=KM([X(kx),Y(ky+KH)],[0,-1],.62);hand3(c,p2[0],p2[1]-1,hk,{rot:0,sleeve:'#2f8f83'});}
-  else if(mode==='rampe'){F=DL.m*G*S_(R.a);/* vordere Unterkante der Kiste läuft von der Rampe unten (d = 0) bis zur Ladekante (d = 3 m) */const d=DL.ramp*e,Fp=R.P(d);let Bp;
+  else if(mode==='rampe'){F=DL.m*G*S_(R.a);brett3(c,X(R.bx),gy,X(xb),Y(H),Math.max(5,.1*k));/* vordere Unterkante der Kiste läuft von der Rampe unten (d = 0) bis zur Ladekante (d = 2 m) */const d=DL.ramp*e,Fp=R.P(d);let Bp;
     if(d>=KW)Bp=R.P(d-KW);else{Bp=[Fp[0]-Math.sqrt(KW*KW-Fp[1]*Fp[1]),0];}
-    ang=Math.atan2(Fp[1]-Bp[1],Fp[0]-Bp[0]);c.save();c.translate(X(Bp[0]),Y(Bp[1]));c.rotate(-ang);kiste3(c,0,-KH*k,KW*k,KH*k,{kg:k>38?'40 kg':'',shad:0});c.restore();
+    const ang=Math.atan2(Fp[1]-Bp[1],Fp[0]-Bp[0]);c.save();c.translate(X(Bp[0]),Y(Bp[1]));c.rotate(-ang);kiste3(c,0,-KH*k,KW*k,KH*k,{kg:k>36?'40 kg':'',shad:0});c.restore();
     const ca=C_(ang),sa=S_(ang),fc=[X(Bp[0])+(KW*ca-KH/2*sa)*k,Y(Bp[1])-(KW*sa+KH/2*ca)*k],u=[C_(R.a),-S_(R.a)];
     const p2=KM(fc,u,.62);hand3(c,p2[0]+u[0]*2,p2[1]+u[1]*2,hk,{rot:P/2-R.a,sleeve:'#2f8f83'});}
-  else if(mode==='fz'){const n=DL.n;F=DL.m*G/n;const rr=.085*k,x0=X(gx)-rr*(n-1)-rr,yT=Y(gt)+.45*k,yH=Y(H*e+KH+.15+.145);
-    seil(c,[[x0+2*rr*1.5+rr*.0,Y(gt)],[x0+2*rr*1.5,Y(gt)+.12*k]],2);
-    const xe=x0+2*rr*n,yE=Y(1.05);const Rr=fzugN(c,{n,rr,x0,yT,yL:yH,yE});kx=(Rr.hook[0]-X(0))/k;ky=(gy-Rr.hook[1])/k-.15-KH;
-    seil(c,[Rr.hook,[Rr.hook[0],Rr.hook[1]+.15*k]],2.2);kiste3(c,Rr.hook[0]-KW/2*k,Rr.hook[1]+.15*k,KW*k,KH*k,{kg:k>38?'40 kg':'',shad:ky>.02?0:1});if(ky>.02)shad(c,Rr.hook[0],gy+1,KW*k*.5,.05*k,.25*(1-ky/2));
-    kraftmesserL(c,xe,Y(1.72),xe,Y(1.12),F,Fmax,{len:.48*k,w:Math.max(10,.12*k)});hand3(c,xe,Y(1.1),hk,{rot:P*1.3,sleeve:'#2f8f83'});
-    const nr=1+Math.round(e*6);for(let i=0;i<nr;i++){c.strokeStyle=i%2?DK(SEIL,.18):SEIL;c.lineWidth=2.6;c.beginPath();c.ellipse(xe-.12*k,gy-.03*k-i*.028*k,.2*k,.05*k,0,0,7);c.stroke();}
-    seil(c,[[xe,Y(.95)],[xe+.02*k,gy-.05*k]],2.4);}
-  /* Höhe der Ladefläche */if(!o.alle){const xh=X(DL.xb-.14);c.save();c.strokeStyle=CB;c.lineWidth=1.4;c.setLineDash([4,3]);c.beginPath();c.moveTo(X(DL.xb),Y(H));c.lineTo(xh-6,Y(H));c.stroke();c.setLineDash([]);arrow(c,xh,Y(H/2),xh,Y(H),CB,1.6);arrow(c,xh,Y(H/2),xh,gy,CB,1.6);c.restore();vlab(c,xh-12,Y(H*.5),'h','',CB,{noVec:1});}
+  else if(mode==='fz'){F=DL.m*G/n;const g_=galgen(e,1),hook=g_.Z.hook,ky=H*e;
+    seil(c,[hook,[hook[0],hook[1]+.15*k]],2.2);kiste3(c,hook[0]-KW/2*k,hook[1]+.15*k,KW*k,KH*k,{kg:k>36?'40 kg':'',shad:ky>.02?0:1});if(ky>.02)shad(c,hook[0],gy+1,KW*k*.5,.05*k,.25*(1-ky/2));
+    /* waagrechtes Seil: wird um den Zugweg s = 4·h länger, Ben geht rückwärts */const x1=g_.PX-(.3+n*H*e)*k,lp=Math.max(.46*k,32);seil(c,[[g_.PX,g_.yR],[x1,g_.yR]],2.4);
+    kraftmesserL(c,x1,g_.yR,x1-lp,g_.yR,F,Fmax,{len:lp-.08*k-4,w:Math.max(9,.12*k)});hand3(c,x1-lp-2,g_.yR,hk,{rot:-P/2,sleeve:'#2f8f83'});}
+  /* Höhe des Ladebodens */if(!o.alle){const xh=X(xb-.12);c.save();c.strokeStyle=CB;c.lineWidth=1.4;c.setLineDash([4,3]);c.beginPath();c.moveTo(X(xb),Y(H));c.lineTo(xh-6,Y(H));c.stroke();c.setLineDash([]);arrow(c,xh,Y(H/2),xh,Y(H),CB,1.6);arrow(c,xh,Y(H/2),xh,gy,CB,1.6);c.fillStyle='rgba(255,255,255,.88)';c.beginPath();c.roundRect(xh+3,Y(H*.5)-10,15,19,4);c.fill();c.restore();vlab(c,xh+11,Y(H*.5),'h','',CB,{noVec:1});}
   return{X,Y,k,gy,F};}
 
-/* Startbild: Ben vor dem Pritschenwagen, mit Kiste, Rampe und Flaschenzug */
+/* Startbild: Ben vor dem Kastenwagen, mit Kiste, Rampe und Flaschenzug */
 FIG.hero=cv=>{const g=setup(cv);if(!g)return;const{c,w,h}=g;c.clearRect(0,0,w,h);const R=dealScene(c,w,h,{alle:1}),{X,Y,k,gy}=R;
-  /* Flaschenzug ohne Last am Galgen */const rr=.085*k,n=4,x0=X(3.9)-rr*(n-1)-rr;seil(c,[[x0+3*rr,Y(3.7)],[x0+3*rr,Y(3.7)+.12*k]],2);fzugN(c,{n,rr,x0,yT:Y(3.7)+.45*k,yL:Y(2.3),yE:Y(1.5)});
   /* Ben: steht neben der Kiste, eine Hand am Kinn */const s=1.78*k,x=X(.42),hip=[x,gy-s*.47],sh=[x+s*.01,gy-s*.76],hd=[x+s*.03,gy-s*.87];
   shad(c,x,gy+1,s*.2,s*.03,.3);person3(c,{hip,sh,hd,kf:[x+s*.04,gy-s*.25],ff:[x+s*.06,gy-s*.02],kb:[x-s*.03,gy-s*.25],fb:[x-s*.06,gy-s*.02]},s,{dir:1,shirt:'#2f8f83',pants:'#2f3d5c',hair:'#5a3a24',tail:0,armB:[[x-s*.05,gy-s*.6],[x-s*.02,gy-s*.5]],armF:[[x+s*.11,gy-s*.66],[x+s*.08,gy-s*.84]]});
   txt(c,'?',x+s*.2,gy-s*1.0,CO,{font:`800 ${Math.max(16,.35*k)}px system-ui,sans-serif`});};
 
-/* Einstieg: Drei Wege auf die Ladefläche */
-W.deal=el=>{const MO=[['heben','Heben'],['rampe','Rampe'],['fz','Flaschenzug']],SV={heben:DL.H,rampe:DL.ramp,fz:DL.H*DL.n};
+/* Einstieg: Drei Wege in den Kastenwagen */
+W.deal=el=>{const MO=[['heben','Heben'],['rampe','Rampe'],['fz','Flaschenzug']],SV={heben:DL.H,rampe:DL.ramp,fz:DL.H*DL.n},DUR={heben:2.4,rampe:3,fz:5};
   el.insertAdjacentHTML('beforeend',`<div class="row"><div class="seg" data-m>${MO.map((m,i)=>`<button data-v="${m[0]}"${i?'':' class="on"'}>${m[1]}</button>`).join('')}</div><button class="btn orange sm" data-run>▶&#xFE0E; Kiste hochbringen</button></div>
-   <canvas class="cvdeal"></canvas><div class="dl-ro"><span data-f></span><span data-s></span><span>${M(cc(1,'h = 1,2 m'))}</span></div>
-   <table class="res dl-tab"><tr><th>Weg</th><th>Kraft ${M(cc(6,'F_Z'))}</th><th>Weg ${M(cc(6,'s'))} der Hand</th></tr>${MO.map(m=>`<tr data-r="${m[0]}"><td>${m[1]}</td><td></td><td></td></tr>`).join('')}</table>
-   <p class="small muted">Die Kiste hat ${M('m = 40 kg')}. Ben zieht über einen Kraftmesser, immer gleichmäßig. Reibung und das Gewicht von Seil und Rollen spielen hier keine Rolle.</p>`);
+   <canvas class="cvdeal"></canvas><div class="dl-ro"><span data-f></span><span data-s></span><span>${M(cc(1,'h = 0,8 m'))}</span></div>
+   <table class="res dl-tab"><tr><th>Möglichkeit</th><th>Kraft ${M(cc(6,'F_Z'))}</th><th>Weg ${M(cc(6,'s'))} der Hand</th></tr>${MO.map(m=>`<tr data-r="${m[0]}"><td>${m[1]}</td><td></td><td></td></tr>`).join('')}</table>
+   <p class="small muted">Die Kiste hat ${M('m = 40 kg')}. Ben zieht immer gleichmäßig über einen Kraftmesser. Beim Flaschenzug läuft das Seil unten über eine Umlenkrolle, damit Ben waagrecht ziehen kann. Reibung und das Gewicht von Seil und Rollen spielen hier keine Rolle.</p>`);
   const cv=$('canvas',el);let mode='heben',t0=null,run=false;S.dl=S.dl||{};
-  const fill=()=>MO.forEach(m=>{const r=$(`[data-r="${m[0]}"]`,el),d=S.dl[m[0]];r.children[1].innerHTML=d?M(cc(6,'F_Z ≈ '+de(d[0],0)+' N')):'';r.children[2].innerHTML=d?M(cc(6,'s = '+de(d[1],1)+' m')):'';});
-  function draw(){const g=setup(cv,run);if(!g)return;const{c,w,h}=g;let e=S.dl[mode]?1:0;if(run){e=Math.min(1,(now()-t0)/2.6);e=.5-.5*C_(P*e);if(e>=1){run=false;S.dl[mode]=[mode==='heben'?DL.m*G:mode==='rampe'?DL.m*G*DL.H/DL.ramp:DL.m*G/DL.n,SV[mode]];save();fill();}else requestAnimationFrame(draw);}
+  const fill=()=>MO.forEach(m=>{const r=$(`[data-r="${m[0]}"]`,el),d=S.dl[m[0]];r.children[1].innerHTML=d?M(cc(6,'≈ '+de(d[0],0)+' N')):'';r.children[2].innerHTML=d?M(cc(6,de(d[1],1)+' m')):'';});
+  function draw(){const g=setup(cv,run);if(!g)return;const{c,w,h}=g;let e=S.dl[mode]?1:0;if(run){e=Math.min(1,(now()-t0)/DUR[mode]);e=mode==='fz'?(e<.12?e*e/.24:e>.88?.88-(1-e)*(1-e)/.24:e-.06)/.88:.5-.5*C_(P*e);if(now()-t0>=DUR[mode]){e=1;run=false;S.dl[mode]=[mode==='heben'?DL.m*G:mode==='rampe'?DL.m*G*DL.H/DL.ramp:DL.m*G/DL.n,SV[mode]];save();fill();}else requestAnimationFrame(draw);}
     const R=dealScene(c,w,h,{mode,e});const F=R.F;
     $('[data-f]',el).innerHTML=M(cc(6,'F_Z ≈ '+de(F,0)+' N'));$('[data-s]',el).innerHTML=M(cc(6,'s = '+de(SV[mode]*e,1)+' m'));}
   $('[data-m]',el).onclick=e=>{const b=e.target.closest('button');if(!b||run)return;mode=b.dataset.v;$$('button',e.currentTarget).forEach(x=>x.classList.toggle('on',x===b));draw();};
@@ -1203,7 +1223,7 @@ fit:{title:'Fit-Check',qs:[
 
 /* Einstieg: Vorhersagen */
 v1:{title:'Deine Vorhersage',ns:1,qs:[
- {t:'pred',q:'Ben will die Kiste auf die Ladefläche bringen. Womit braucht er die <strong>kleinste Kraft</strong>?',a:2,o:[['Heben','Beim Heben muss Ben die ganze Gewichtskraft der Kiste aufbringen. Probiere es gleich aus.'],['Rampe','Die Rampe hilft schon. Probiere aus, ob es noch besser geht.'],['Flaschenzug','Probiere es gleich aus.'],['überall gleich','Probiere es gleich aus. Die Kraftmesser zeigen deutliche Unterschiede.']]},
+ {t:'pred',q:'Ben will die Kiste in den Kastenwagen laden. Womit braucht er die <strong>kleinste Kraft</strong>?',a:2,o:[['Heben','Beim Heben muss Ben die ganze Gewichtskraft der Kiste aufbringen. Probiere es gleich aus.'],['Rampe','Die Rampe hilft schon. Probiere aus, ob es noch besser geht.'],['Flaschenzug','Probiere es gleich aus.'],['überall gleich','Probiere es gleich aus. Die Kraftmesser zeigen deutliche Unterschiede.']]},
  {t:'pred',q:'Und womit muss Ben am wenigsten <strong>arbeiten</strong>?',a:3,o:[['Heben','Spannende Frage. Was „arbeiten“ in der Physik heißt, klärst du ab Abschnitt 2.'],['Rampe','Spannende Frage. Was „arbeiten“ in der Physik heißt, klärst du ab Abschnitt 2.'],['Flaschenzug','Spannende Frage. Was „arbeiten“ in der Physik heißt, klärst du ab Abschnitt 2.'],['überall gleich','Spannende Frage. Was „arbeiten“ in der Physik heißt, klärst du ab Abschnitt 2.']]}]},
 e1:{title:'Was fällt dir auf?',ns:1,qs:[
  {t:'pred',q:'Vergleiche die drei Zeilen der Tabelle. Was fällt dir auf?',a:0,o:[['Je kleiner die Kraft, desto länger der Weg.','Genau das ist der Deal bei Rampe und Flaschenzug.'],['Mit dem Flaschenzug sind Kraft und Weg am kleinsten.','Schau noch einmal in die Spalte „Weg“: Beim Flaschenzug muss Ben am meisten Seil ziehen.'],['Die Kraft ist überall gleich, nur der Weg ändert sich.','Schau noch einmal in die Spalte „Kraft“: Die Werte sind sehr verschieden.'],['Bei der Rampe ist der Weg am kürzesten.','Schau noch einmal in die Spalte „Weg“: Am kürzesten ist er beim Heben.']]}]},
@@ -1358,7 +1378,7 @@ const more=id=>`<details class="more"><summary><span class="plus"></span>Weitere
 
 /* ===== sections.js ===== */
 /* ================= Abschnitte ================= */
-const HERO=`<canvas data-fig="hero" class="herocv" role="img" aria-label="Ben vor einem Pritschenwagen mit Kiste, Rampe und Flaschenzug"></canvas>`;
+const HERO=`<canvas data-fig="hero" class="herocv" role="img" aria-label="Ben vor einem Kastenwagen mit Kiste, Rampe und Flaschenzug"></canvas>`;
 const REP=`<div class="rep"><div class="bt"><span class="ico">🔁</span> Kurz wiederholen: Das brauchst du</div><div class="rep-g">
   <div><span class="lb">Gewichtskraft</span><div class="fm">${M(cc(1,'F_G')+' = m·g')} &nbsp;mit&nbsp; ${M('g = 9,81 N/kg')}</div><div class="fm">${M('m = 40 kg ⇒ '+cc(1,'F_G')+' ≈ 392 N')}</div><span class="small muted">Die Masse immer in kg einsetzen.</span></div>
   <div><span class="lb">Kräftegleichgewicht</span><div class="fm">gleichmäßige Bewegung ${M('⇒ F_r = 0 N')}</div><div class="fm">${M(cc(6,'F_Z')+' = '+cc(4,'F_R'))}</div><span class="small muted">Wer eine Kiste gleichmäßig zieht, zieht genau so stark, wie die Reibung bremst.</span></div>
@@ -1369,10 +1389,10 @@ const BAU=n=>`<div class="box plain"><div class="bt"><span class="ico">🛠️</
 
 const SECS=[
 {t:'Start &amp; Überblick',h:()=>`
- <div class="hero"><div><span class="kicker">Selbstlernkurs · Naturwissenschaften 12</span><h2>Mechanische Arbeit und Kraftwandler</h2><p class="hq">Rampe, Flaschenzug oder einfach heben: Womit spart Ben Arbeit?</p><p>Ben hilft beim Umzug. Eine schwere Kiste muss auf die Ladefläche des Pritschenwagens. Er kann sie hochheben, über eine Rampe ziehen oder mit einem Flaschenzug nach oben ziehen. In diesem Selbstlernkurs findest du heraus, was die Physik unter Arbeit versteht und welchen Deal Rampe und Flaschenzug anbieten.</p></div>${HERO}</div>
+ <div class="hero"><div><span class="kicker">Selbstlernkurs · Naturwissenschaften 12</span><h2>Mechanische Arbeit und Kraftwandler</h2><p class="hq">Rampe, Flaschenzug oder einfach heben: Womit spart Ben Arbeit?</p><p>Ben hilft beim Umzug. Eine schwere Kiste muss in den Kastenwagen. Er kann sie hochheben, über eine Rampe ziehen oder mit einem Flaschenzug nach oben ziehen. In diesem Selbstlernkurs findest du heraus, was die Physik unter Arbeit versteht und welchen Deal Rampe und Flaschenzug anbieten.</p></div>${HERO}</div>
  <h3>Das lernst du in diesem Kurs</h3>
  <div class="goals">
-  <div><strong>1 · Einstieg</strong><br>Du probierst mit Ben drei Wege auf die Ladefläche aus.</div>
+  <div><strong>1 · Einstieg</strong><br>Du probierst mit Ben drei Wege aus, eine Kiste in einen Kastenwagen zu laden.</div>
   <div><strong>2 · Arbeit in der Physik</strong><br>Wann verrichtet eine Kraft Arbeit, und wann nicht?</div>
   <div><strong>3 · Arbeit als Fläche</strong><br>Die Arbeit ist die Fläche im Kraft-Weg-Diagramm.</div>
   <div><strong>4 · Hubarbeit und Reibungsarbeit</strong><br>Heben und Schieben, mit eigenem Versuch im Treppenhaus.</div>
@@ -1412,13 +1432,13 @@ const SECS=[
  <details><summary>Winkelfunktionen</summary><p>${M('sin(α) = '+fr('Gegenkathete','Hypotenuse'))}, ${M('cos(α) = '+fr('Ankathete','Hypotenuse'))}, ${M('tan(α) = '+fr('Gegenkathete','Ankathete'))}. Einen Winkel bekommst du mit der Umkehrfunktion, zum Beispiel ${M('α = tan⁻¹(0,25) ≈ 14,0°')}.</p></details>`},
 
 {t:'1 Einstieg',min:10,h:()=>`
- <h2>1 · Drei Wege auf die Ladefläche</h2>
- <p>Ben soll eine Kiste mit ${M('m = 40 kg')} auf die Ladefläche eines Pritschenwagens bringen. Die Ladefläche liegt ${M(cc(1,'h = 1,2 m'))} hoch. Ben hat drei Möglichkeiten: Er hebt die Kiste hoch, er zieht sie über eine ${M('3 m')} lange Rampe, oder er zieht sie mit einem Flaschenzug hoch.</p>
+ <h2>1 · Drei Wege in den Kastenwagen</h2>
+ <p>Ben soll eine Kiste mit ${M('m = 40 kg')} in einen Kastenwagen laden. Der Ladeboden liegt ${M(cc(1,'h = 0,8 m'))} hoch. Ben hat drei Möglichkeiten: Er hebt die Kiste hoch, er zieht sie über eine ${M('2 m')} lange Rampe, oder er zieht sie mit einem Flaschenzug hoch.</p>
  ${quiz('v1')}
- ${wid('deal','Drei Wege auf die Ladefläche')}
+ ${wid('deal','Drei Wege in den Kastenwagen')}
  <p>Probiere alle drei Wege aus und vergleiche die Werte in der Tabelle.</p>
  ${quiz('e1')}
- ${box('plain','Der Deal',`<p>Rampe und Flaschenzug sind <strong>Kraftwandler</strong>: Ben braucht weniger Kraft, muss dafür aber einen längeren Weg zurücklegen. Weniger Kraft gibt es nur gegen mehr Weg. Das ist der Deal.</p><p>Spart Ben damit auch Arbeit? Um das zu beantworten, klärst du zuerst, was Arbeit in der Physik überhaupt ist. In den Abschnitten 6 bis 10 kommst du auf Ben zurück.</p>`)}`},
+ ${box('plain','Der Deal',`<p>Rampe und Flaschenzug sind <strong>Kraftwandler</strong>: Ben braucht weniger Kraft, muss dafür aber einen längeren Weg zurücklegen. Weniger Kraft gibt es nur gegen mehr Weg. Das ist der Deal.</p><p>Muss Ben dadurch, dass er an Kraft spart, auch weniger arbeiten? Um das zu beantworten, klärst du zuerst, was Arbeit in der Physik überhaupt ist. In den Abschnitten 6 bis 10 kommst du auf Ben zurück.</p>`)}`},
 
 {t:'2 Arbeit in der Physik',min:30,h:()=>`<h2>2 · Wann verrichtest du Arbeit im Sinne der Physik?</h2>${BAU(2)}`},
 
