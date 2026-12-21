@@ -1099,7 +1099,7 @@ function gang3(c,x,gy,s,dist,hands,o={}){const dir=o.dir||1,lean=o.lean??.05,A=M
   /* Arme: Ellbogen nach hinten unten gebeugt */const elb=h_=>{const U=s*.17,F_=s*.165,dx=h_[0]-sh[0],dy=h_[1]-sh[1];let d=Math.hypot(dx,dy);const m=U+F_-.5;const dd=Math.min(d,m),ux=dx/d,uy=dy/d,a=(U*U-F_*F_+dd*dd)/(2*dd),hh=Math.sqrt(Math.max(0,U*U-a*a));return[sh[0]+ux*a-dir*uy*hh*-1*(-1),sh[1]+uy*a+dir*ux*hh];};
   const hF=hands[0],hB=hands[1]||[hands[0][0]-dir*s*.015,hands[0][1]+s*.012];
   shad(c,x+dir*s*.02,gy+1,s*.22,s*.03,.28);
-  person3(c,{hip,sh,hd,kf:kA,ff:fA,kb:kB,fb:fB},s,Object.assign({dir,armB:[elb(hB),hB],armF:[elb(hF),hF],fa:[FB.fa,FA.fa]},o.p||{}));
+  person3(c,{hip,sh,hd,kf:kA,ff:fA,kb:kB,fb:fB},s,Object.assign({dir,armB:[elb(hB),hB],armF:[elb(hF),hF],fa:[FB.fa,FA.fa].map(v=>v==null||dir>0?v:Math.PI+v)},o.p||{}));
   return{hip,sh,bob};}
 /* Schraubenfeder waagrecht, 3D-Windungen wie im Federpendel des Gonio-Kurses: vorne hell, hinten dunkel */
 function federH(c,x0,x1,y,nw,R,o={}){const lead=o.lead??R*1.2,a0=x0+lead,a1=x1-lead,N=nw*40,P2=Math.PI*2,pr=Math.max(1,Math.min(R*.5,(a1-a0)/nw*.11)),len=a1-a0-2*pr;
