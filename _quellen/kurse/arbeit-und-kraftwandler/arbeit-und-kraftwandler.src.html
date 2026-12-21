@@ -331,6 +331,7 @@ ol[type="a"]{list-style:none;counter-reset:abc;padding-left:1.9em}ol[type="a"]>l
 .wn-tab td:first-child{width:52%}.wn-tab td{text-align:left}
 .cvhub{aspect-ratio:16/7}.cvauto{aspect-ratio:16/4.2}.cvschr{aspect-ratio:16/7;max-width:620px;margin:0 auto}
 @media (max-width:640px){.cvhub{aspect-ratio:4/5}.cvauto{aspect-ratio:16/6}.cvschr{aspect-ratio:4/2.6}}
+.cvwv{aspect-ratio:16/8.5;max-width:720px;margin:6px auto 0}@media (max-width:640px){.cvwv{aspect-ratio:4/3.4}}
 </style>
 <style id="designs">DESIGN_CSS</style>
 <style id="sbfix"></style>
@@ -1044,10 +1045,12 @@ function personSchiebt(c,x,gy,s,ph,hand,o={}){const dir=o.dir||1,a=o.lean??.42,h
 
 /* ---------- F-s-Diagramm ---------- */
 /* Achsenbeschriftung „F in N“ bzw. „s in m“ in der Formelschrift */
-function axLab(c,x,y,sym,sub,unit,al='left',col){c.save();const fs=14,cl=col||tk('--axis');c.textBaseline='alphabetic';c.textAlign='left';const fM=`italic ${fs*1.12}px KaTeX_Math`,fS=`${fs*.82}px KaTeX_Main`,fT=`${fs}px system-ui,sans-serif`,fU=`${fs*1.1}px KaTeX_Main`;
-  c.font=fM;const w1=c.measureText(sym).width;c.font=fS;const w2=sub?c.measureText(sub).width+1:0;c.font=fT;const w3=c.measureText(' in ').width;c.font=fU;const w4=c.measureText(unit).width,W_=w1+w2+w3+w4;let x0=al==='right'?x-W_:al==='center'?x-W_/2:x;
-  const out=(f,t,xx,yy)=>{c.font=f;c.lineWidth=4;c.strokeStyle=tk('--soft');c.strokeText(t,xx,yy);c.fillStyle=cl;c.fillText(t,xx,yy);};
-  out(fM,sym,x0,y);if(sub)out(fS,sub,x0+w1+1,y+fs*.22);out(fT,' in ',x0+w1+w2,y);out(fU,unit,x0+w1+w2+w3,y);c.restore();}
+function axLab(c,x,y,sym,sub,unit,al='left',col){c.save();const fs=14,cl=col||tk('--axis');c.textBaseline='alphabetic';c.textAlign='left';const fM=`italic ${fs*1.12}px KaTeX_Math`,fS=`${fs*.82}px KaTeX_Main`,fT=`${fs}px system-ui,sans-serif`,fU=`${fs*1.1}px KaTeX_Main`,fF=`${fs*.9}px KaTeX_Main`;
+  /* Einheit mit Quotient als Bruch (z. B. km/h) */const fra=unit.includes('/')?unit.split('/'):null;
+  c.font=fM;const w1=c.measureText(sym).width;c.font=fS;const w2=sub?c.measureText(sub).width+1:0;c.font=fT;const w3=c.measureText(' in ').width;let w4;if(fra){c.font=fF;w4=Math.max(c.measureText(fra[0]).width,c.measureText(fra[1]).width)+4;}else{c.font=fU;w4=c.measureText(unit).width;}const W_=w1+w2+w3+w4;let x0=al==='right'?x-W_:al==='center'?x-W_/2:x;
+  const out=(f,t,xx,yy,a)=>{c.font=f;c.textAlign=a||'left';c.lineWidth=4;c.strokeStyle=tk('--soft');c.strokeText(t,xx,yy);c.fillStyle=cl;c.fillText(t,xx,yy);c.textAlign='left';};
+  out(fM,sym,x0,y);if(sub)out(fS,sub,x0+w1+1,y+fs*.22);out(fT,' in ',x0+w1+w2,y);
+  if(fra){const xm=x0+w1+w2+w3+w4/2,ym=y-fs*.32;out(fF,fra[0],xm,ym-3,'center');out(fF,fra[1],xm,ym+fs*.9,'center');c.strokeStyle=cl;c.lineWidth=1;c.beginPath();c.moveTo(xm-w4/2+1,ym);c.lineTo(xm+w4/2-1,ym);c.stroke();}else out(fU,unit,x0+w1+w2+w3,y);c.restore();}
 /* Graph als Liste von Stücken [s0,s1,F0,F1] (linear). Rückgabe: Koordinatenfunktionen. sp: {s:[0,smax], F:[0,Fmax], ds, dF (Raster), area:[a,b], col, fill, box:{x,y,w,h}} */
 const fsF=(g,s)=>{for(const p of g)if(s>=p[0]-1e-9&&s<=p[1]+1e-9)return p[2]+(p[3]-p[2])*(s-p[0])/((p[1]-p[0])||1);return null;};
 function fsDia(c,sp){const b=sp.box,ml=sp.ml??50,mb=sp.mb??34,mr=sp.mr??16,mt=sp.mt??26,X=s=>b.x+ml+(s-sp.s[0])/(sp.s[1]-sp.s[0])*(b.w-ml-mr),Y=F=>b.y+b.h-mb-(F-sp.F[0])/(sp.F[1]-sp.F[0])*(b.h-mb-mt);
@@ -1059,7 +1062,7 @@ function fsDia(c,sp){const b=sp.box,ml=sp.ml??50,mb=sp.mb??34,mr=sp.mr??16,mt=sp
   c.beginPath();c.moveTo(X(sp.s[1])+14,Y(sp.F[0]));c.lineTo(X(sp.s[1])+5,Y(sp.F[0])-4);c.lineTo(X(sp.s[1])+5,Y(sp.F[0])+4);c.closePath();c.fill();c.beginPath();c.moveTo(X(sp.s[0]),Y(sp.F[1])-16);c.lineTo(X(sp.s[0])-4,Y(sp.F[1])-7);c.lineTo(X(sp.s[0])+4,Y(sp.F[1])-7);c.closePath();c.fill();
   /* Zahlen */c.font=`${fsz}px KaTeX_Main`;c.textAlign='center';c.textBaseline='top';const sl=sp.sl||sp.ds,Fl=sp.Fl||sp.dF,nfs=sp.sf||(v=>de(v,v%1?1:0));
   for(let v=sp.s[0];v<=(sp.smaxL??sp.s[1])+1e-9;v+=sl){if(v===0&&sp.F[0]===0)continue;c.fillText(nfs(v),X(v),Y(sp.F[0])+5);}c.textAlign='right';c.textBaseline='middle';for(let v=sp.F[0];v<=sp.F[1]+1e-9;v+=Fl)c.fillText(sp.Ff?sp.Ff(v):de(v,0),X(sp.s[0])-6,Y(v));
-  axLab(c,X(sp.s[0])+8,Y(sp.F[1])-8,'F',sp.Fsub||'',sp.Fu||'N','left',sp.Fcol);axLab(c,X(sp.s[1])+2,Y(sp.F[0])-8,'s','',sp.su||'m','right');
+  axLab(c,X(sp.s[0])+8,Y(sp.F[1])-8,sp.Fsym||'F',sp.Fsub||'',sp.Fu||'N','left',sp.Fcol);axLab(c,X(sp.s[1])+2,Y(sp.F[0])-(sp.su&&sp.su.includes('/')?16:8),sp.ssym||'s','',sp.su||'m','right');
   /* Graph */if(sp.g&&sp.draw!==false){const up=sp.upto??Infinity;c.strokeStyle=sp.col||CY;c.lineWidth=sp.glw||3;c.lineJoin='round';c.beginPath();let first=true;sp.g.forEach(p=>{if(p[0]>up)return;const s1=Math.min(p[1],up);const F1=p[2]+(p[3]-p[2])*(s1-p[0])/((p[1]-p[0])||1);if(first){c.moveTo(X(p[0]),Y(p[2]));first=false;}else c.lineTo(X(p[0]),Y(p[2]));c.lineTo(X(s1),Y(F1));});c.stroke();}
   c.restore();return{X,Y};}
 
@@ -1326,6 +1329,23 @@ W.auto=el=>{el.insertAdjacentHTML('beforeend',`<div class="row"><label class="fl
 /* Grafiken in aufgeklappten Kästen sofort zeichnen */
 addEventListener('toggle',e=>{const d=e.target;if(d&&d.open&&d.querySelector&&d.querySelector('canvas'))requestAnimationFrame(redraw);},true);
 
+/* ================= Abschnitt 5: Beschleunigungsarbeit – W über v ================= */
+W.wv=el=>{el.insertAdjacentHTML('beforeend',`<div class="sl"><label for="wv-v">${M('v')}</label><input type="range" id="wv-v" min="0" max="130" step="1" value="50"><span class="ro" data-v></span></div>
+  <div class="sl"><label for="wv-m">${M('m')}</label><input type="range" id="wv-m" min="600" max="2600" step="50" value="1200"><span class="ro" data-m></span></div>
+  <canvas class="cvwv"></canvas><div class="dl-ro"><span data-w></span></div><p class="small" data-t></p>`);
+  const cv=$('canvas',el),iv=$('#wv-v',el),im=$('#wv-m',el);
+  function draw(){const g=setup(cv);if(!g)return;const{c,w,h}=g;const v=+iv.value,m=+im.value,ms=v/3.6,W=.5*m*ms*ms/1000,Wm=.5*m*Math.pow(140/3.6,2)/1000,nar=w<480;
+    const step=Wm>1200?400:Wm>600?200:100,Ftop=Math.ceil(Wm/step)*step;
+    const R=fsDia(c,{box:{x:0,y:0,w,h},s:[0,140],F:[0,Ftop],ds:10,dF:step/2,sl:nar?40:20,Fl:step,ml:nar?50:58,mb:32,mt:26,g:[],draw:false,Fu:'kJ',su:'km/h',Fsym:'W',ssym:'v'});
+    c.strokeStyle=CI;c.lineWidth=2.6;c.beginPath();for(let x=0;x<=140;x+=1){const y=.5*m*Math.pow(x/3.6,2)/1000;if(x)c.lineTo(R.X(x),R.Y(y));else c.moveTo(R.X(x),R.Y(y));}c.stroke();
+    const dash=(x,y,col)=>{c.save();c.strokeStyle=col;c.lineWidth=1.3;c.setLineDash([5,4]);c.beginPath();c.moveTo(R.X(x),R.Y(0));c.lineTo(R.X(x),R.Y(y));c.lineTo(R.X(0),R.Y(y));c.stroke();c.restore();c.fillStyle=col;c.beginPath();c.arc(R.X(x),R.Y(y),5.5,0,7);c.fill();};
+    if(v>=8)dash(v/2,W/4,'#8a93a8');
+    dash(v,W,CO);
+    $('[data-v]',el).innerHTML=M(v+' km/h');$('[data-m]',el).innerHTML=M(m+' kg');
+    $('[data-w]',el).innerHTML=M('v ≈ '+de(ms,1)+' m/s')+' &nbsp; '+M('W_B = '+fr('1','2')+'·m·v² ≈ '+(W<100?de(W,1):de(W,0))+' kJ');
+    const st=W*1000/(60*G*3);$('[data-t]',el).innerHTML=v<8?'Stelle eine Geschwindigkeit ein.':`Grauer Punkt: Halb so schnell (${M(de(v/2,v%2?1:0)+' km/h')}) braucht nur ein Viertel der Arbeit, ${M((W/4<100?de(W/4,1):de(W/4,0))+' kJ')}. Zum Vergleich: ${M((W<100?de(W,1):de(W,0))+' kJ')} Hubarbeit verrichtest du, wenn du mit ${M('m = 60 kg')} etwa ${de(st,0)} Stockwerke mit je ${M('3 m')} hinaufsteigst.`;}
+  iv.oninput=im.oninput=draw;draws.push(draw);};
+
 /* ===== content.js ===== */
 /* ================= Aufgaben ================= */
 const ZETTEL='<p class="muted">Rechne auf einem Zettel. Eingegeben und geprüft wird nur das Ergebnis. Runde erst am Ende.</p>';
@@ -1369,6 +1389,10 @@ v2:{title:'Deine Vorhersage',ns:1,qs:[
 /* Abschnitt 4: Vorhersage */
 v4:{title:'Deine Vorhersage',ns:1,qs:[
  {t:'pred',q:`Mia trägt einen Wasserkasten gleichmäßig über die Treppe in den ersten Stock, ${M('3 m')} höher. Paul zieht denselben Kasten am Seil senkrecht vom Hof auf den Balkon im ersten Stock, ebenfalls ${M('3 m')} höher. Wer verrichtet mehr Arbeit am Kasten? Raten ist ausdrücklich erlaubt.`,a:2,o:[['Mia, weil der Weg über die Treppe länger ist','Der Weg ist länger. Aber zeigt Mias Kraft auf dem ganzen Weg in Wegrichtung?'],['Paul, weil er die ganze Gewichtskraft am Seil halten muss','Auch Mia muss den Kasten mit der ganzen Gewichtskraft nach oben halten.'],['beide gleich viel','Lies weiter, dann siehst du, warum.'],['keiner von beiden, weil der Kasten oben ruhig steht','Unterwegs bewegt sich der Kasten nach oben. Lies weiter.']]}]},
+
+/* Abschnitt 5: Vorhersage */
+v5:{title:'Deine Vorhersage',ns:1,qs:[
+ {t:'pred',q:'Zwei gleiche Autos starten aus dem Stand. Das erste beschleunigt auf 50 km/h, das zweite auf 100 km/h. Wie viel Arbeit braucht das zweite Auto im Vergleich zum ersten? Raten ist ausdrücklich erlaubt.',a:2,o:[['gleich viel, es ist ja dasselbe Auto','Probiere es gleich in der Grafik aus.'],['doppelt so viel','Das klingt naheliegend. Probiere es in der Grafik aus.'],['viermal so viel','Probiere es gleich in der Grafik aus.'],['halb so viel','Für mehr Geschwindigkeit braucht man sicher nicht weniger Arbeit. Probiere es in der Grafik aus.']]}]},
 };
 
 /* ===== stufen.js ===== */
@@ -1599,10 +1623,10 @@ QZ.k2={title:'Kurztest 2 · Arbeit in der Physik',qs:[]};
 QZ.k3={title:'Kurztest 3 · Arbeit als Fläche',qs:[]};
 KV('k3.0',[
  MCa('Was gibt die Fläche unter dem Graphen im Kraft-Weg-Diagramm an?',2,[['die Kraft','Die Kraft liest man auf der senkrechten Achse ab.'],['den Weg','Den Weg liest man auf der waagrechten Achse ab.'],['die Arbeit',''],['die Geschwindigkeit','Die Geschwindigkeit kommt im Kraft-Weg-Diagramm nicht vor.']],'Die Fläche zwischen Graph und s-Achse ist die Arbeit.'),
- MCa('Eine Feder wird gedehnt. Warum darf man hier nicht einfach die Endkraft mal den Weg rechnen?',0,[['Weil die Kraft nicht auf dem ganzen Weg gleich groß ist.',''],['Weil eine Feder keine Arbeit verrichten kann.','Wer eine Feder dehnt, verrichtet Arbeit: Kraft und Weg zeigen in dieselbe Richtung.'],['Weil man bei Federn die Kräfte addieren muss.','Addiert wird hier nichts. Die Kraft ändert sich unterwegs.'],['Doch, das darf man.','Mit der Endkraft wäre die Fläche ein Rechteck. Unter dem Graphen liegt aber nur ein Dreieck.']],'W = F · s gilt nur bei konstanter Kraft. Bei der Feder ist die Fläche ein Dreieck.'),
+ MCa('Eine Feder wird gedehnt. Warum darf man hier nicht einfach die Endkraft mal den Weg rechnen?',0,[['Weil die Kraft nicht auf dem ganzen Weg gleich groß ist.',''],['Weil eine Feder keine Arbeit verrichten kann.','Wer eine Feder dehnt, verrichtet Arbeit: Kraft und Weg zeigen in dieselbe Richtung.'],['Weil man bei Federn die Kräfte addieren muss.','Addiert wird hier nichts. Die Kraft ändert sich unterwegs.'],['Doch, das darf man.','Mit der Endkraft wäre die Fläche ein Rechteck. Unter dem Graphen liegt aber nur ein Dreieck.']],M('W = F·s')+' gilt nur bei konstanter Kraft. Bei der Feder ist die Fläche ein Dreieck.'),
  MCa('Welche Einheit hat die Arbeit?',1,[['Newton (N)','Das ist die Einheit der Kraft.'],['Joule (J), dabei ist 1 J = 1 N · m',''],['Newton pro Meter','Die Arbeit entsteht aus Kraft mal Weg, nicht Kraft durch Weg.'],['Meter (m)','Das ist die Einheit des Weges.']],'1 J = 1 N · m.'),
- MCa('Im Kraft-Weg-Diagramm ist der Graph eine waagrechte Linie. Was gilt?',3,[['Es wird keine Arbeit verrichtet.','Unter einer waagrechten Linie liegt eine Fläche, solange die Kraft nicht null ist.'],['Die Fläche ist ein Dreieck.','Ein Dreieck entsteht, wenn die Kraft gleichmäßig wächst.'],['Die Kraft wird immer größer.','Waagrecht heißt: Die Kraft bleibt gleich.'],['Die Fläche ist ein Rechteck, also W = F · s.','']],'Konstante Kraft: Die Fläche ist ein Rechteck mit W = F · s.')]);
-QZ.k3.qs.push(MCa('Wann darf man die Arbeit mit W = F · s berechnen?',1,[['immer','Bei einer Kraft, die sich unterwegs ändert, ist die Fläche kein Rechteck.'],['wenn die Kraft auf dem ganzen Weg gleich groß ist und in Wegrichtung wirkt',''],['nur, wenn der Weg kürzer als 10 m ist','Die Länge des Weges spielt keine Rolle.'],['nur bei Federn','Gerade bei Federn ändert sich die Kraft unterwegs.']],'W = F · s gilt, wenn die Kraft konstant ist und in Wegrichtung wirkt. Dann ist die Fläche ein Rechteck.'));
+ MCa('Im Kraft-Weg-Diagramm ist der Graph eine waagrechte Linie. Was gilt?',3,[['Es wird keine Arbeit verrichtet.','Unter einer waagrechten Linie liegt eine Fläche, solange die Kraft nicht null ist.'],['Die Fläche ist ein Dreieck.','Ein Dreieck entsteht, wenn die Kraft gleichmäßig wächst.'],['Die Kraft wird immer größer.','Waagrecht heißt: Die Kraft bleibt gleich.'],['Die Fläche ist ein Rechteck, also '+M('W = F·s')+'.','']],'Konstante Kraft: Die Fläche ist ein Rechteck mit '+M('W = F·s')+'.')]);
+QZ.k3.qs.push(MCa('Wann darf man die Arbeit mit '+M('W = F·s')+' berechnen?',1,[['immer','Bei einer Kraft, die sich unterwegs ändert, ist die Fläche kein Rechteck.'],['wenn die Kraft auf dem ganzen Weg gleich groß ist und in Wegrichtung wirkt',''],['nur, wenn der Weg kürzer als 10 m ist','Die Länge des Weges spielt keine Rolle.'],['nur bei Federn','Gerade bei Federn ändert sich die Kraft unterwegs.']],M('W = F·s')+' gilt, wenn die Kraft konstant ist und in Wegrichtung wirkt. Dann ist die Fläche ein Rechteck.'));
 {const T=(p,i)=>{const nm='k31_'+i;FIG[nm]=fsFig({g:[[0,p.s,p.F,p.F]],s:[0,p.s+1],F:[0,p.F*1.25],ds:1,dF:p.dF,Fl:p.dF*2,sl:1});return {t:'num',q:`Das Diagramm zeigt die Zugkraft beim Ziehen ${p.o}. Bestimme die Arbeit. ${qfig(nm)}`,f:[{l:'W =',a:p.F*p.s,u:'J',h:[[p.F+p.s,null,'Kraft und Weg werden multipliziert.'],[p.F*p.s/2,null,'Die Fläche ist ein Rechteck, kein Dreieck.']]}],hint:HN,e:`Konstante Kraft: ${M('W = '+p.F+' N · '+p.s+' m = '+tsd(p.F*p.s)+' J')}.`};};
  QZ.k3.qs.push(V5('k3.1',T,[{o:'eines Handwagens',F:150,s:6,dF:25},{o:'eines Rodelschlittens',F:80,s:5,dF:20},{o:'einer Kiste',F:250,s:4,dF:50},{o:'eines Rollkoffers',F:60,s:7,dF:10},{o:'eines Gartenwagens',F:120,s:3,dF:20}]));}
 {const T=p=>{const F=p.F*1000,s=p.s*1000,W=F*s/1000;return {t:'num',q:`${p.n} zieht ${p.o} gleichmäßig mit ${M('F_Z = '+nz(p.F)+' kN')} über ${M('s = '+nz(p.s)+' km')}. Die Kraft wirkt in Wegrichtung. Berechne die Arbeit in kJ.`,f:[{l:'W =',a:W,u:'kJ',h:[[W*1000,null,'Das ist die Arbeit in J. Gesucht ist sie in kJ.'],[p.F*p.s,null,'Rechne kN in N und km in m um.'],[F*p.s/1000,null,'Rechne auch die Strecke in Meter um.']]}],hint:HN,e:`${M('W = '+tsd(F)+' N · '+tsd(s)+' m = '+tsd(F*s)+' J = '+tsd(W)+' kJ')}.`};};
@@ -1711,10 +1735,10 @@ const R0=x=>tsd(Math.round(x)),R1=x=>tsd(Math.round(x*10)/10),R2=x=>tsd(Math.rou
 /* Kurztest 4 */
 QZ.k4={title:'Kurztest 4 · Hubarbeit und Reibungsarbeit',qs:[]};
 {const L=[
- MCa('Wovon hängt die Hubarbeit ab, wenn ein Körper gleichmäßig gehoben wird?',0,[['von der Masse des Körpers und vom Höhenunterschied',''],['nur von der Masse des Körpers','Auch die Höhe spielt eine Rolle: doppelte Höhe, doppelte Arbeit.'],['von der Länge des Weges, egal wie er verläuft','Bei der Hubarbeit zählt nur der Höhenunterschied, nicht die Länge des Weges.'],['von der Zeit, die das Heben dauert','Die Zeit spielt für die Arbeit keine Rolle.']],'W_H = m · g · h: Masse und Höhenunterschied.'),
+ MCa('Wovon hängt die Hubarbeit ab, wenn ein Körper gleichmäßig gehoben wird?',0,[['von der Masse des Körpers und vom Höhenunterschied',''],['nur von der Masse des Körpers','Auch die Höhe spielt eine Rolle: doppelte Höhe, doppelte Arbeit.'],['von der Länge des Weges, egal wie er verläuft','Bei der Hubarbeit zählt nur der Höhenunterschied, nicht die Länge des Weges.'],['von der Zeit, die das Heben dauert','Die Zeit spielt für die Arbeit keine Rolle.']],M('W_H = m·g·h')+': Masse und Höhenunterschied.'),
  MCa('Ben trägt eine Kiste über die Treppe 3 m hoch. Mia zieht dieselbe Kiste am Seil senkrecht 3 m hoch. Vergleiche die Hubarbeit.',2,[['Ben verrichtet mehr, sein Weg ist länger.','Bei der Hubarbeit zählt nur der Höhenunterschied.'],['Mia verrichtet mehr, sie zieht senkrecht.','Auch Ben hebt die Kiste um 3 m an.'],['Beide verrichten gleich viel Hubarbeit.',''],['Ben verrichtet keine Hubarbeit, er trägt ja nur.','Auf der Treppe bewegt sich die Kiste auch nach oben.']],'Gleiche Masse, gleicher Höhenunterschied: gleiche Hubarbeit.'),
- MCa('Eine Kiste wird gleichmäßig über waagrechten Boden gezogen. Wie groß ist die Zugkraft?',1,[['so groß wie die Gewichtskraft der Kiste','Die Gewichtskraft steht senkrecht zum Weg. Gezogen wird gegen die Reibung.'],['so groß wie die Reibungskraft',''],['größer als die Reibungskraft','Dann würde die Kiste immer schneller.'],['null, weil die Kiste gleichmäßig gleitet','Ohne Zugkraft würde die Reibung die Kiste abbremsen.']],'Gleichmäßige Bewegung: Kräftegleichgewicht, F_Z = F_R.'),
- MCa('Die Masse eines Körpers wird verdoppelt, die Hubhöhe halbiert. Was passiert mit der Hubarbeit?',3,[['Sie wird doppelt so groß.','Die Hubhöhe wird auch verändert.'],['Sie wird halb so groß.','Die Masse wird auch verändert.'],['Sie wird viermal so groß.','2 · 1/2 = 1.'],['Sie bleibt gleich.','']],'W_H = m · g · h: Faktor 2 und Faktor 1/2 heben sich auf.'),
+ MCa('Eine Kiste wird gleichmäßig über waagrechten Boden gezogen. Wie groß ist die Zugkraft?',1,[['so groß wie die Gewichtskraft der Kiste','Die Gewichtskraft steht senkrecht zum Weg. Gezogen wird gegen die Reibung.'],['so groß wie die Reibungskraft',''],['größer als die Reibungskraft','Dann würde die Kiste immer schneller.'],['null, weil die Kiste gleichmäßig gleitet','Ohne Zugkraft würde die Reibung die Kiste abbremsen.']],'Gleichmäßige Bewegung: Kräftegleichgewicht, '+M('F_Z = F_R')+'.'),
+ MCa('Die Masse eines Körpers wird verdoppelt, die Hubhöhe halbiert. Was passiert mit der Hubarbeit?',3,[['Sie wird doppelt so groß.','Die Hubhöhe wird auch verändert.'],['Sie wird halb so groß.','Die Masse wird auch verändert.'],['Sie wird viermal so groß.',M('2·'+fr('1','2')+' = 1')+'.'],['Sie bleibt gleich.','']],M('W_H = m·g·h')+': Die Faktoren '+M('2')+' und '+M(fr('1','2'))+' heben sich auf.'),
  MCa('Welche Masse haben 750 L Wasser ungefähr?',2,[['7,5 kg','1 L Wasser entspricht 1 kg.'],['75 kg','1 L Wasser entspricht 1 kg.'],['750 kg',''],['7500 kg','1 L Wasser entspricht 1 kg.']],'1 L Wasser entspricht 1 kg: 750 L entsprechen 750 kg.')];
  QZ.k4.qs.push(L[0]);KV('k4.0',L.slice(1));}
 {const T=p=>{const W=p.m*G*p.h;return {t:'num',q:`${p.q} Berechne die Hubarbeit.`,f:[{l:'W_H ≈',a:W,u:'J',h:[[p.m*p.h,null,'Du hast mit der Masse statt mit der Gewichtskraft gerechnet.'],[p.m*G,null,'Das ist die Gewichtskraft. Multipliziere noch mit h.']]}],hint:HN,e:`${M('W_H = '+nz(p.m)+' kg · 9,81 N/kg · '+nz(p.h)+' m ≈ '+R0(W)+' J')}.`};};
@@ -1725,6 +1749,99 @@ QZ.k4={title:'Kurztest 4 · Hubarbeit und Reibungsarbeit',qs:[]};
  QZ.k4.qs.push(V5('k4.3',T,[{L:300,h:6},{L:1200,h:4.5},{L:150,h:12},{L:900,h:2.5},{L:2000,h:9}]));}
 {const T=p=>{const h=p.W*1000/(p.m*G);return {t:'num',q:`Beim gleichmäßigen Heben eines Körpers mit ${M('m = '+p.m+' kg')} wird die Hubarbeit ${M('W_H = '+nz(p.W)+' kJ')} verrichtet. Wie groß ist die Hubhöhe?`,f:[{l:'h ≈',a:h,u:'m',h:[[p.W/(p.m*G),null,'Rechne die Arbeit in J um.'],[p.W*1000/p.m,null,'Du hast g vergessen.']]}],hint:HN,e:`${M('h = '+fr('W_H','m·g')+' = '+fr(tsd(p.W*1000)+' J',p.m+' kg · 9,81 N/kg')+' ≈ '+R1(h)+' m')}.`};};
  QZ.k4.qs.push(V5('k4.4',T,[{m:80,W:9.4},{m:250,W:12.3},{m:60,W:5.3},{m:1200,W:47.1},{m:35,W:2.1}]));}
+
+/* ================= Abschnitt 5: Beschleunigungsarbeit ================= */
+const WB=(m,v)=>.5*m*v*v;
+/* Aufgabe 1: W_B aus m und v (m/s) */
+{const T=p=>{const W=WB(p.m,p.v),kJ=p.u==='kJ',a=kJ?W/1000:W;return {t:'num',q:`${p.q} Berechne die Beschleunigungsarbeit${kJ?' in kJ':''}.`,
+  f:[{l:'W_B ≈',a,u:p.u,h:[[kJ?p.m*p.v*p.v/1000:p.m*p.v*p.v,null,'Du hast den Faktor '+M(fr('1','2'))+' vergessen.'],[kJ?.5*p.m*p.v/1000:.5*p.m*p.v,null,'Die Geschwindigkeit muss quadriert werden.'],...(kJ?[[W,null,'Das ist die Arbeit in J. Gesucht ist sie in kJ.']]:[])]}],hint:HN,
+  t2:`Setze in ${M('W_B = '+fr('1','2')+'·m·v²')} ein: ${M('m = '+tsd(p.m)+' kg')}, ${M('v = '+nz(p.v)+' m/s')}. Erst quadrieren, dann multiplizieren.`,
+  e:`${M('W_B = '+fr('1','2')+' · '+tsd(p.m)+' kg · ('+nz(p.v)+' m/s)² = '+R0(W)+' J'+(kJ?' ≈ '+R1(W/1000)+' kJ':''))}.`};};
+ const P=[{q:`Ein Radfahrer mit Fahrrad (${M('m = 85 kg')}) beschleunigt aus dem Stand auf ${M('v = 6 m/s')}.`,m:85,v:6,u:'J'},
+  {q:`Ein Kleinwagen (${M('m = 950 kg')}) beschleunigt aus dem Stand auf ${M('v = 12 m/s')}.`,m:950,v:12,u:'kJ'},
+  {q:`Ein Fußball (${M('m = 0,43 kg')}) wird aus der Ruhe auf ${M('v = 25 m/s')} geschossen.`,m:.43,v:25,u:'J'},
+  {q:`Eine Straßenbahn (${M('m = 38\u2009000 kg')}) fährt aus dem Stand an und erreicht ${M('v = 10 m/s')}.`,m:38000,v:10,u:'kJ'},
+  {q:`Ein Sprinter (${M('m = 78 kg')}) beschleunigt aus dem Startblock auf ${M('v = 11 m/s')}.`,m:78,v:11,u:'J'}];
+ QZ.u5={title:'Übungen · Beschleunigungsarbeit',app:1,qs:[V5('u5.0',T,P)]};
+ MT('u5.0',1,'Setze in '+M('W_B = '+fr('1','2')+'·m·v²')+' ein. Nur die Geschwindigkeit wird quadriert.','',{});}
+
+/* Aufgabe 2: mit Umrechnen von km/h in m/s, Ergebnis in kJ */
+{const T=p=>{const v=p.k/3.6,W=WB(p.m,v);return {t:'num',q:`${p.q} Berechne die Beschleunigungsarbeit in kJ.`,
+  f:[{l:'W_B ≈',a:W/1000,u:'kJ',h:[[WB(p.m,p.k)/1000,null,'Rechne die Geschwindigkeit zuerst in m/s um: durch 3,6 teilen.'],[W,null,'Das ist die Arbeit in J. Gesucht ist sie in kJ.'],[p.m*v*v/1000,null,'Du hast den Faktor '+M(fr('1','2'))+' vergessen.']]}],hint:HN,
+  t2:`${M('v = '+fr(p.k,'3,6')+' m/s ≈ '+de(v,2)+' m/s')}. Mit dem ungerundeten Wert weiterrechnen.`,
+  e:`${M('v = '+fr(p.k,'3,6')+' m/s ≈ '+de(v,2)+' m/s')}, ${M('W_B = '+fr('1','2')+' · '+tsd(p.m)+' kg · ('+de(v,2)+' m/s)² ≈ '+R0(W)+' J ≈ '+R1(W/1000)+' kJ')}.`};};
+ const P=[{q:`Ein Auto (${M('m = 1300 kg')}) beschleunigt aus dem Stand auf ${M('v = 50 km/h')}.`,m:1300,k:50},
+  {q:`Ein Motorrad mit Fahrer (${M('m = 280 kg')}) beschleunigt aus dem Stand auf ${M('v = 100 km/h')}.`,m:280,k:100},
+  {q:`Ein Lkw (${M('m = 12\u2009000 kg')}) beschleunigt aus dem Stand auf ${M('v = 30 km/h')}.`,m:12000,k:30},
+  {q:`Ein E-Scooter mit Fahrerin (${M('m = 75 kg')}) beschleunigt aus dem Stand auf ${M('v = 20 km/h')}.`,m:75,k:20},
+  {q:`Ein Linienbus (${M('m = 15\u2009000 kg')}) fährt an der Haltestelle los und erreicht ${M('v = 36 km/h')}.`,m:15000,k:36}];
+ QZ.u5.qs.push(V5('u5.1',T,P));
+ MT('u5.1',2,'Zuerst '+M('v')+' in m/s umrechnen (durch 3,6 teilen), dann '+M('W_B = '+fr('1','2')+'·m·v²')+'.','',{});}
+
+/* Aufgabe 3: v aus W und m */
+{const T=p=>{const v=Math.sqrt(2*p.W*1000/p.m),kmh=p.u==='km/h',a=kmh?v*3.6:v;return {t:'num',q:`${p.q} Welche Geschwindigkeit erreicht ${p.o}${kmh?' (in km/h)':''}?`,
+  f:[{l:'v ≈',a,u:p.u,h:[[kmh?Math.sqrt(2*p.W/p.m)*3.6:Math.sqrt(2*p.W/p.m),null,'Rechne die Arbeit zuerst in J um.'],[kmh?Math.sqrt(p.W*1000/p.m)*3.6:Math.sqrt(p.W*1000/p.m),null,'Beim Umstellen gehört die 2 in den Zähler: '+M('v² = '+fr('2·W_B','m'))+'.'],[kmh?2*p.W*1000/p.m*3.6:2*p.W*1000/p.m,null,'Du musst noch die Wurzel ziehen.'],...(kmh?[[v,null,'Das ist die Geschwindigkeit in m/s. Gesucht ist sie in km/h: mal 3,6.']]:[])]}],hint:HN,
+  t2:`Umstellen: ${M('v = '+rt(fr('2·W_B','m')))}. Die Arbeit in J einsetzen${kmh?', am Ende mal 3,6 für km/h':''}.`,
+  e:`${M('v = '+rt(fr('2 · '+tsd(p.W*1000)+' J',tsd(p.m)+' kg'))+' ≈ '+de(v,2)+' m/s'+(kmh?' ≈ '+de(v*3.6,1)+' km/h':''))}.`};};
+ const P=[{q:`Ein Auto (${M('m = 1200 kg')}) bekommt aus dem Stand die Beschleunigungsarbeit ${M('W_B = 60 kJ')}.`,o:'das Auto',m:1200,W:60,u:'km/h'},
+  {q:`Ein Pfeil (${M('m = 0,025 kg')}) bekommt vom Bogen die Arbeit ${M('W_B = 0,08 kJ')}.`,o:'der Pfeil',m:.025,W:.08,u:'m/s'},
+  {q:`Ein Skateboarder (${M('m = 64 kg')}) bekommt beim Anschieben die Arbeit ${M('W_B = 1,2 kJ')}.`,o:'er',m:64,W:1.2,u:'km/h'},
+  {q:`Ein Handball (${M('m = 0,45 kg')}) bekommt beim Wurf die Arbeit ${M('W_B = 0,15 kJ')}.`,o:'der Ball',m:.45,W:.15,u:'m/s'},
+  {q:`Ein Zug (${M('m = 400\u2009000 kg')}) bekommt aus dem Stand die Beschleunigungsarbeit ${M('W_B = 50\u2009000 kJ')}.`,o:'der Zug',m:400000,W:50000,u:'km/h'}];
+ QZ.u5.qs.push(V5('u5.2',T,P));
+ MT('u5.2',2,'Stelle '+M('W_B = '+fr('1','2')+'·m·v²')+' nach '+M('v')+' um: erst nach '+M('v²')+', dann die Wurzel ziehen.','',{});}
+
+/* Vertiefung 4: Masse aus W und v */
+{const T=p=>{const v=p.k?p.k/3.6:p.v,m=2*p.W*1000/(v*v);return {t:'num',q:`${p.q} Welche Masse hat ${p.o}?`,
+  f:[{l:'m ≈',a:m,u:'kg',h:[[2*p.W/(v*v),null,'Rechne die Arbeit zuerst in J um.'],...(p.k?[[2*p.W*1000/(p.k*p.k),null,'Rechne die Geschwindigkeit in m/s um.']]:[]),[p.W*1000/(v*v),null,'Beim Umstellen gehört die 2 in den Zähler: '+M('m = '+fr('2·W_B','v²'))+'.']]}],hint:HN,
+  t2:`Umstellen: ${M('m = '+fr('2·W_B','v²'))}.${p.k?' Die Geschwindigkeit vorher in m/s umrechnen.':''}`,
+  e:`${p.k?M('v = '+fr(p.k,'3,6')+' m/s ≈ '+de(v,2)+' m/s')+', ':''}${M('m = '+fr('2 · '+tsd(p.W*1000)+' J','('+de(v,2)+' m/s)²')+' ≈ '+R0(m)+' kg')}.`};};
+ const P=[{q:`Beim Anfahren aus dem Stand auf ${M('v = 72 km/h')} wird an einem Auto die Beschleunigungsarbeit ${M('W_B = 260 kJ')} verrichtet.`,o:'das Auto',k:72,W:260},
+  {q:`Ein Radfahrer mit Rad erreicht aus dem Stand ${M('v = 8 m/s')}, dafür wird ${M('W_B = 2,9 kJ')} Beschleunigungsarbeit verrichtet.`,o:'der Radfahrer mit Rad',v:8,W:2.9},
+  {q:`Ein Motorboot beschleunigt aus dem Stand auf ${M('v = 54 km/h')}. Die Beschleunigungsarbeit beträgt ${M('W_B = 135 kJ')}.`,o:'das Boot',k:54,W:135},
+  {q:`Ein Schlitten mit Kind erreicht aus dem Stand ${M('v = 5 m/s')}, dafür sind ${M('W_B = 0,55 kJ')} nötig.`,o:'der Schlitten mit Kind',v:5,W:.55},
+  {q:`Eine Lok beschleunigt aus dem Stand auf ${M('v = 90 km/h')}. Die Beschleunigungsarbeit beträgt ${M('W_B = 26\u2009000 kJ')}.`,o:'die Lok',k:90,W:26000}];
+ QZ.u5w={title:'Übungen · Beschleunigungsarbeit',app:1,qs:[V5('u5w.0',T,P)]};
+ MT('u5w.0',2,'Stelle '+M('W_B = '+fr('1','2')+'·m·v²')+' nach '+M('m')+' um. Achte auf die Einheiten J und m/s.','',{});}
+
+/* Vertiefung 5: Faktoren (Pool) */
+{const T=(p,i)=>{const f=p.a*p.b*p.b,lab=x=>x===1?'Sie bleibt gleich.':x<1?'Sie wird '+(x===.25?'ein Viertel so groß':x===.5?'halb so groß':nz(x)+'-mal so groß')+'.':'Sie wird '+nz(x)+'-mal so groß.';
+  const opt=[...new Set([f,p.a*p.b,p.a+p.b,p.b*p.b===f?2*f:p.b*p.b,f*2,f/2])].filter(x=>x>0).slice(0,4),r=(i+1)%4,oo=opt.map((x,j)=>[lab(x),j?'In '+M('W_B = '+fr('1','2')+'·m·v²')+' geht die Masse einfach ein, die Geschwindigkeit aber im Quadrat. Die Faktoren werden multipliziert.':'']),O=oo.slice(r).concat(oo.slice(0,r));
+  return Object.assign(MCa(`${p.q} Was passiert mit der Beschleunigungsarbeit (Start jeweils aus dem Stand)?`,(4-r)%4,O,`Faktor der Masse ${M(nz(p.a))}, Faktor der Geschwindigkeit ${M(nz(p.b))}, im Quadrat ${M(nz(p.b*p.b))}. Zusammen: ${M(nz(p.a)+' · '+nz(p.b*p.b)+' = '+nz(f))}. ${lab(f)}`),{t2:'Die Geschwindigkeit geht im Quadrat ein: Faktor 2 bei '+M('v')+' bedeutet Faktor 4 bei der Arbeit.'});};
+ QZ.u5w.qs.push(V5('u5w.1',T,[{q:'Ein Auto beschleunigt einmal auf 30 km/h und einmal auf 90 km/h.',a:1,b:3},{q:'Ein Lkw ist doppelt so schwer wie ein Transporter. Beide beschleunigen auf dieselbe Geschwindigkeit.',a:2,b:1},{q:'Ein Radfahrer nimmt einen Freund auf den Gepäckträger mit, die Masse verdoppelt sich. Er beschleunigt aber nur auf die halbe Geschwindigkeit.',a:2,b:.5},{q:'Ein Zug beschleunigt einmal auf 40 km/h und einmal auf 80 km/h.',a:1,b:2},{q:'Ein Auto mit halber Masse beschleunigt auf die doppelte Geschwindigkeit.',a:.5,b:2}]));
+ MT('u5w.1',2,'Masse und Geschwindigkeit getrennt betrachten. Die Geschwindigkeit geht im Quadrat ein.','',{pool:1});}
+
+/* Vertiefung 6: Hubarbeit gleich Beschleunigungsarbeit (★★★) */
+{const T=p=>{const v=p.k/3.6,h=v*v/(2*G);return {t:'num',q:`${p.q} Wie hoch müsste man ${p.o} gleichmäßig heben, damit die Hubarbeit genau so groß ist wie die Beschleunigungsarbeit von 0 auf ${M(p.k+' km/h')}?`,
+  f:[{l:'h ≈',a:h,u:'m',h:[[(p.k*p.k)/(2*G),null,'Rechne die Geschwindigkeit zuerst in m/s um.'],[v*v/G,null,'Prüfe den Faktor '+M(fr('1','2'))+'.']]}],hint:HN,
+  t2:`Setze gleich: ${M('m·g·h = '+fr('1','2')+'·m·v²')}. Die Masse kürzt sich heraus: ${M('h = '+fr('v²','2·g'))}.`,
+  e:`${M('m·g·h = '+fr('1','2')+'·m·v²')} ergibt ${M('h = '+fr('v²','2·g'))}. Mit ${M('v = '+fr(p.k,'3,6')+' m/s ≈ '+de(v,2)+' m/s')}: ${M('h = '+fr('('+de(v,2)+' m/s)²','2 · 9,81 N/kg')+' ≈ '+de(h,1)+' m')}. Die Masse spielt keine Rolle.`};};
+ const P=[{q:`Ein Auto hat die Masse ${M('m = 1200 kg')}.`,o:'das Auto',k:50},{q:`Ein Radfahrer mit Rad hat die Masse ${M('m = 90 kg')}.`,o:'ihn',k:30},{q:`Ein Lkw hat die Masse ${M('m = 18\u2009000 kg')}.`,o:'den Lkw',k:80},{q:`Ein Motorrad mit Fahrer hat die Masse ${M('m = 300 kg')}.`,o:'das Motorrad',k:100},{q:`Ein Auto hat die Masse ${M('m = 1500 kg')}.`,o:'das Auto',k:130}];
+ QZ.u5w.qs.push(V5('u5w.2',T,P));
+ MT('u5w.2',3,'Setze Hubarbeit und Beschleunigungsarbeit gleich. Was passiert dabei mit der Masse?','',{});}
+
+/* Kurztest 5 */
+QZ.k5={title:'Kurztest 5 · Beschleunigungsarbeit',qs:[]};
+{const L=[
+ MCa('Mit welcher Formel berechnet man die Beschleunigungsarbeit, wenn ein Körper aus dem Stand auf die Geschwindigkeit v gebracht wird?',2,[[M('W_B = m·g·h'),'Das ist die Hubarbeit.'],[M('W_B = m·v'),'Die Geschwindigkeit geht im Quadrat ein, und es fehlt der Faktor '+M(fr('1','2'))+'.'],[M('W_B = '+fr('1','2')+'·m·v²'),''],[M('W_B = F_R·s'),'Das ist die Reibungsarbeit.']],M('W_B = '+fr('1','2')+'·m·v²')+'.'),
+ MCa('Ein Auto beschleunigt aus dem Stand einmal auf 40 km/h und einmal auf 80 km/h. Wie verhalten sich die Beschleunigungsarbeiten?',3,[['gleich groß','Höhere Geschwindigkeit braucht mehr Arbeit.'],['doppelt so groß','Die Geschwindigkeit geht im Quadrat ein.'],['dreimal so groß','Doppelte Geschwindigkeit, im Quadrat: Faktor 4.'],['viermal so groß','']],'Doppelte Geschwindigkeit: vierfache Arbeit.'),
+ MCa('Wie rechnet man 90 km/h in m/s um?',1,[['mal 3,6: 324 m/s','In m/s wird die Zahl kleiner: durch 3,6 teilen.'],['durch 3,6: 25 m/s',''],['durch 60: 1,5 m/s','Eine Stunde hat 3600 Sekunden, ein Kilometer 1000 Meter: Faktor 3,6.'],['durch 1000: 0,09 m/s','Auch die Zeit muss umgerechnet werden.']],M('1 km/h')+' bedeutet '+M('1000 m')+' in '+M('3600 s')+', also durch '+M('3,6')+' teilen.'),
+ MCa('Zwei Autos beschleunigen aus dem Stand auf dieselbe Geschwindigkeit. Auto B hat die doppelte Masse. Was gilt?',0,[['An B wird doppelt so viel Beschleunigungsarbeit verrichtet.',''],['An B wird viermal so viel Beschleunigungsarbeit verrichtet.','Die Masse geht nicht im Quadrat ein.'],['An beiden wird gleich viel Arbeit verrichtet.','Die Masse geht in die Formel ein.'],['An B wird halb so viel Arbeit verrichtet.','Mehr Masse braucht mehr Arbeit.']],'Die Masse geht einfach ein: doppelte Masse, doppelte Arbeit.'),
+ MCa('Welche Einheit kommt heraus, wenn man in '+M('W_B = '+fr('1','2')+'·m·v²')+' die Masse in kg und die Geschwindigkeit in m/s einsetzt?',1,[['km/h','Das ist eine Einheit der Geschwindigkeit.'],['J (Joule)',''],['N (Newton)','Das ist die Einheit der Kraft.'],['kJ','Es kommt J heraus, kJ erst nach dem Umrechnen.']],M('1 kg·'+fr('m²','s²')+' = 1 N·m = 1 J')+'.')];
+ QZ.k5.qs.push(L[0]);KV('k5.0',L.slice(1));}
+{const T=p=>{const W=WB(p.m,p.v);return {t:'num',q:`${p.q} Berechne die Beschleunigungsarbeit.`,f:[{l:'W_B ≈',a:W,u:'J',h:[[2*W,null,'Du hast den Faktor '+M(fr('1','2'))+' vergessen.'],[.5*p.m*p.v,null,'Die Geschwindigkeit muss quadriert werden.']]}],hint:HN,e:`${M('W_B = '+fr('1','2')+' · '+nz(p.m)+' kg · ('+nz(p.v)+' m/s)² = '+R1(W)+' J')}.`};};
+ QZ.k5.qs.push(V5('k5.1',T,[{q:`Ein Hund (${M('m = 30 kg')}) rennt aus dem Stand los und erreicht ${M('v = 8 m/s')}.`,m:30,v:8},{q:`Ein Tennisball (${M('m = 0,058 kg')}) wird aus der Ruhe auf ${M('v = 40 m/s')} geschlagen.`,m:.058,v:40},{q:`Eine Läuferin (${M('m = 55 kg')}) beschleunigt aus dem Stand auf ${M('v = 7 m/s')}.`,m:55,v:7},{q:`Ein Schlitten (${M('m = 12 kg')}) wird aus dem Stand auf ${M('v = 3 m/s')} angeschoben.`,m:12,v:3},{q:`Ein Pferd (${M('m = 500 kg')}) galoppiert aus dem Stand los und erreicht ${M('v = 12 m/s')}.`,m:500,v:12}]));}
+{const T=p=>{const v=p.k/3.6,W=WB(p.m,v);return {t:'num',q:`Ein Fahrzeug mit ${M('m = '+tsd(p.m)+' kg')} beschleunigt aus dem Stand auf ${M('v = '+p.k+' km/h')}. Berechne die Beschleunigungsarbeit in kJ.`,f:[{l:'W_B ≈',a:W/1000,u:'kJ',h:[[WB(p.m,p.k)/1000,null,'Rechne die Geschwindigkeit in m/s um.'],[W,null,'Das ist die Arbeit in J.']]}],hint:HN,e:`${M('v ≈ '+de(v,2)+' m/s')}, ${M('W_B ≈ '+R1(W/1000)+' kJ')}.`};};
+ QZ.k5.qs.push(V5('k5.2',T,[{m:1100,k:54},{m:250,k:90},{m:1600,k:36},{m:9000,k:45},{m:700,k:72}]));}
+{const T=p=>{const v=Math.sqrt(2*p.W*1000/p.m);return {t:'num',q:`An einem Körper mit ${M('m = '+tsd(p.m)+' kg')} wird aus dem Stand die Beschleunigungsarbeit ${M('W_B = '+nz(p.W)+' kJ')} verrichtet. Welche Geschwindigkeit erreicht er (in m/s)?`,f:[{l:'v ≈',a:v,u:'m/s',h:[[Math.sqrt(2*p.W/p.m),null,'Rechne die Arbeit in J um.'],[2*p.W*1000/p.m,null,'Du musst noch die Wurzel ziehen.']]}],hint:HN,e:`${M('v = '+rt(fr('2 · '+tsd(p.W*1000)+' J',tsd(p.m)+' kg'))+' ≈ '+de(v,2)+' m/s')}.`};};
+ QZ.k5.qs.push(V5('k5.3',T,[{m:800,W:40},{m:60,W:1.5},{m:2000,W:100},{m:5,W:.4},{m:1250,W:250}]));}
+{const T=(p,i)=>{const L=[[p.r,''],...p.f.map(x=>[x[0],x[1]])],r=(i+2)%4,O=L.slice(r).concat(L.slice(0,r));return MCa(p.q,(4-r)%4,O,p.e);};
+ QZ.k5.qs.push(V5('k5.4',T,[
+  {q:'Ein Auto fährt mit 100 km/h statt mit 50 km/h. Was gilt für die Beschleunigungsarbeit aus dem Stand?',r:'Sie ist viermal so groß.',f:[['Sie ist doppelt so groß.','Die Geschwindigkeit geht im Quadrat ein.'],['Sie ist gleich groß.','Höhere Geschwindigkeit braucht mehr Arbeit.'],['Sie ist achtmal so groß.','2 im Quadrat ist 4.']],e:'Faktor '+M('2')+' bei '+M('v')+': Faktor '+M('4')+' bei '+M('W_B')+'.'},
+  {q:'Ein Ball wird mit dreifacher Geschwindigkeit geworfen. Was gilt für die Beschleunigungsarbeit?',r:'Sie ist neunmal so groß.',f:[['Sie ist dreimal so groß.','Die Geschwindigkeit geht im Quadrat ein.'],['Sie ist sechsmal so groß.','3 im Quadrat ist 9.'],['Sie bleibt gleich.','Höhere Geschwindigkeit braucht mehr Arbeit.']],e:'Faktor '+M('3')+' bei '+M('v')+': Faktor '+M('9')+' bei '+M('W_B')+'.'},
+  {q:'Ein Radfahrer erreicht nur die halbe Geschwindigkeit. Was gilt für die Beschleunigungsarbeit?',r:'Sie ist ein Viertel so groß.',f:[['Sie ist halb so groß.','Die Geschwindigkeit geht im Quadrat ein.'],['Sie ist doppelt so groß.','Weniger Geschwindigkeit braucht weniger Arbeit.'],['Sie bleibt gleich.','Die Geschwindigkeit geht in die Formel ein.']],e:'Faktor '+M(fr('1','2'))+' bei '+M('v')+': Faktor '+M(fr('1','4'))+' bei '+M('W_B')+'.'},
+  {q:'Ein Lkw hat die zehnfache Masse eines Autos. Beide erreichen dieselbe Geschwindigkeit. Was gilt?',r:'Am Lkw wird zehnmal so viel Beschleunigungsarbeit verrichtet.',f:[['An beiden wird gleich viel Arbeit verrichtet.','Die Masse geht in die Formel ein.'],['Am Lkw wird hundertmal so viel Arbeit verrichtet.','Die Masse geht nicht im Quadrat ein.'],['Am Auto wird mehr Arbeit verrichtet.','Mehr Masse braucht mehr Arbeit.']],e:'Die Masse geht einfach ein.'},
+  {q:'Ein Zug beschleunigt auf 120 km/h statt auf 40 km/h. Was gilt für die Beschleunigungsarbeit?',r:'Sie ist neunmal so groß.',f:[['Sie ist dreimal so groß.','Die Geschwindigkeit geht im Quadrat ein.'],['Sie ist achtzigmal so groß.','Es zählt das Verhältnis der Geschwindigkeiten: 3.'],['Sie ist sechsmal so groß.','3 im Quadrat ist 9.']],e:'Faktor '+M('3')+' bei '+M('v')+': Faktor '+M('9')+' bei '+M('W_B')+'.'}]));}
 
 /* ================= Kursabzeichen (Freigabe Stefan 21.12.2026) und Kursverzierung „Seil über Rollen“ ================= */
 const GR=g=>Object.keys(META).filter(k=>META[k].gr===g);
@@ -1743,13 +1860,13 @@ const KABZ=[
 const VERZ={jeSeite:3,kachel:'<circle cx="0" cy=".7" r="1.9"/><circle cx="0" cy=".7" r=".4"/><path d="M-6.8 -1.2 H6.8" stroke-width="1.6"/>'};
 
 /* Abschnitt jeder Übung und jedes Kurztests */
-const QSEC={u2:'2',u2w:'2',k2:'2',u3:'3',u3w:'3',k3:'3',u4:'4',u4w:'4',k4:'4'};
+const QSEC={u2:'2',u2w:'2',k2:'2',u3:'3',u3w:'3',k3:'3',u4:'4',u4w:'4',k4:'4',u5:'5',u5w:'5',k5:'5'};
 const TITEL=(id,j)=>{const Z=QZ[id],t=Z.title.replace(/^Übungen? · /,'');return 'Abschnitt '+QSEC[id]+' · '+t+(Z.qs.length>1||qOff(id)?', Aufgabe '+(j+1+qOff(id)):'');};
 const PRG=[
- {t:'Fit-Check und Kurztests',n:'Für die PDF-Zusammenfassung muss jeder Kurztest bestanden sein (ab 75 %).',r:[['Fit-Check','fit'],['Kurztest 2 · Arbeit in der Physik','k2'],['Kurztest 3 · Arbeit als Fläche','k3'],['Kurztest 4 · Hubarbeit und Reibungsarbeit','k4']]},
- {t:'Übungen (Basis)',r:[['Abschnitt 2 · Arbeit in der Physik','u2'],['Abschnitt 3 · Arbeit als Fläche','u3'],['Abschnitt 4 · Hubarbeit und Reibungsarbeit','u4']]},
- {t:'Weitere Übungen · Vertiefung',f:1,r:[['Abschnitt 2 · Arbeit in der Physik','u2w'],['Abschnitt 3 · Arbeit als Fläche','u3w'],['Abschnitt 4 · Hubarbeit und Reibungsarbeit','u4w']]}];
-const CHK=['im Alltag und in der Physik zwischen „arbeiten“ und Arbeit im physikalischen Sinn unterscheiden.','begründen, warum eine Kraft keine Arbeit verrichtet: kein Weg oder Kraft senkrecht zum Weg.','die Arbeit als Fläche unter dem Graphen im Kraft-Weg-Diagramm erkennen und bestimmen.','die Arbeit bei konstanter Kraft mit '+M('W = F·s')+' berechnen und in J und kJ angeben.','die Hubarbeit mit '+M('W_H = m·g·h')+' und die Reibungsarbeit mit '+M('W_R = F_R·s')+' berechnen, auch rückwärts und durch Hochrechnen.'];
+ {t:'Fit-Check und Kurztests',n:'Für die PDF-Zusammenfassung muss jeder Kurztest bestanden sein (ab 75 %).',r:[['Fit-Check','fit'],['Kurztest 2 · Arbeit in der Physik','k2'],['Kurztest 3 · Arbeit als Fläche','k3'],['Kurztest 4 · Hubarbeit und Reibungsarbeit','k4'],['Kurztest 5 · Beschleunigungsarbeit','k5']]},
+ {t:'Übungen (Basis)',r:[['Abschnitt 2 · Arbeit in der Physik','u2'],['Abschnitt 3 · Arbeit als Fläche','u3'],['Abschnitt 4 · Hubarbeit und Reibungsarbeit','u4'],['Abschnitt 5 · Beschleunigungsarbeit','u5']]},
+ {t:'Weitere Übungen · Vertiefung',f:1,r:[['Abschnitt 2 · Arbeit in der Physik','u2w'],['Abschnitt 3 · Arbeit als Fläche','u3w'],['Abschnitt 4 · Hubarbeit und Reibungsarbeit','u4w'],['Abschnitt 5 · Beschleunigungsarbeit','u5w']]}];
+const CHK=['im Alltag und in der Physik zwischen „arbeiten“ und Arbeit im physikalischen Sinn unterscheiden.','begründen, warum eine Kraft keine Arbeit verrichtet: kein Weg oder Kraft senkrecht zum Weg.','die Arbeit als Fläche unter dem Graphen im Kraft-Weg-Diagramm erkennen und bestimmen.','die Arbeit bei konstanter Kraft mit '+M('W = F·s')+' berechnen und in J und kJ angeben.','die Hubarbeit mit '+M('W_H = m·g·h')+' und die Reibungsarbeit mit '+M('W_R = F_R·s')+' berechnen, auch rückwärts und durch Hochrechnen.','die Beschleunigungsarbeit mit '+M('W_B = '+fr('1','2')+'·m·v²')+' berechnen und nach '+M('v')+' oder '+M('m')+' umstellen.'];
 Object.keys(QZ).forEach(id=>{if(/^u/.test(id))QZ[id].lvl=/w$/.test(id)?'Vertiefung':'Basis';});
 const more=id=>`<details class="more"><summary><span class="plus"></span>Weitere Übungen · Vertiefung</summary>${quiz(id)}</details>`;
 
@@ -1881,14 +1998,33 @@ const SECS=[
  ${ZETTEL}
  ${quiz('u4')}${more('u4w')}
  ${quiz('k4')}`},
- ...[[5,'Beschleunigungsarbeit',40],[6,'Schiefe Ebene als Kraftwandler',40],[7,'Rechnen an der schiefen Ebene',45],[8,'Rollen und Flaschenzug',50],[9,'Mehrere Seile',35],[10,'Goldene Regel',30],[11,'Exkurse',20]].map(([n,t,m])=>({t:n+' '+t,min:m,h:()=>`<h2>${n} · ${t}</h2>${BAU(n)}`})),
+ {t:'5 Beschleunigungsarbeit',q:'k5',min:40,h:()=>`
+ <h2>5 · Beschleunigungsarbeit</h2>
+ <p>In Abschnitt 4 hat das Widget aus deiner Hubarbeit eine Geschwindigkeit berechnet. Dahinter steckt die <strong>Beschleunigungsarbeit</strong>: Um einen Körper aus dem Stand auf die Geschwindigkeit ${M('v')} zu bringen, muss eine Kraft an ihm Arbeit verrichten. Je schwerer der Körper und je schneller er werden soll, desto mehr Arbeit ist nötig.</p>
+ ${quiz('v5')}
+ ${merke('Beschleunigungsarbeit',`<p>Wird ein Körper mit der Masse ${M('m')} aus dem Stand (ohne Reibung) auf die Geschwindigkeit ${M('v')} gebracht, ist die <strong>Beschleunigungsarbeit</strong></p>${big('W_B = '+fr('1','2')+'·m·v²')}<p>Setzt man ${M('m')} in kg und ${M('v')} in m/s ein, erhält man ${M('W_B')} in J. Die Geschwindigkeit geht im Quadrat ein: doppelte Geschwindigkeit, vierfache Arbeit.</p>`)}
+ ${box('plain','Von km/h in m/s',`<p>${M('1 km/h')} bedeutet ${M('1000 m')} in ${M('3600 s')}. Deshalb teilt man durch ${M('3,6')}: ${M('v = 72 km/h = '+fr('72','3,6')+' m/s = 20 m/s')}. Umgekehrt multipliziert man mit ${M('3,6')}.</p>`)}
+ ${wid('wv','Wie viel Arbeit steckt in der Geschwindigkeit?')}
+ <p>Stelle verschiedene Geschwindigkeiten ein und vergleiche mit dem grauen Punkt bei der halben Geschwindigkeit. Was passiert, wenn du die Masse verdoppelst?</p>
+ <h4>Beispiel 1: Arbeit berechnen</h4>
+ <p>Ein Auto mit ${M('m = 1200 kg')} beschleunigt aus dem Stand auf ${M('v = 50 km/h')}. Berechne die Beschleunigungsarbeit.</p>
+ ${steps([['v = '+fr('50','3,6')+' m/s ≈ 13,89 m/s','In m/s umrechnen. Mit dem ungerundeten Wert weiterrechnen.'],['W_B = '+fr('1','2')+' · 1200 kg · (13,89 m/s)²','Einsetzen.'],['W_B ≈ 115\u2009741 J ≈ 115,7 kJ','Ausrechnen und in kJ umrechnen.']])}
+ <h4>Beispiel 2: Geschwindigkeit berechnen</h4>
+ <p>So rechnet das Auto-Widget aus Abschnitt 4: Das Auto mit ${M('m = 1200 kg')} bekommt die Arbeit ${M('W_B = 2,1 kJ')}. Welche Geschwindigkeit erreicht es?</p>
+ ${steps([['v² = '+fr('2·W_B','m')+' &nbsp; ⇒ &nbsp; v = '+rt(fr('2·W_B','m')),'Die Formel nach v umstellen: mal 2, durch m, dann die Wurzel ziehen.'],['v = '+rt(fr('2 · 2100 J','1200 kg'))+' ≈ 1,87 m/s','Die Arbeit in J einsetzen.'],['v ≈ 1,87 · 3,6 km/h ≈ 6,7 km/h','In km/h umrechnen: mal 3,6. Das ist etwa Schrittgeschwindigkeit.']])}
+ <h3>Übungen</h3>
+ ${ZETTEL}
+ ${quiz('u5')}${more('u5w')}
+ ${quiz('k5')}`},
+ ...[[6,'Schiefe Ebene als Kraftwandler',40],[7,'Rechnen an der schiefen Ebene',45],[8,'Rollen und Flaschenzug',50],[9,'Mehrere Seile',35],[10,'Goldene Regel',30],[11,'Exkurse',20]].map(([n,t,m])=>({t:n+' '+t,min:m,h:()=>`<h2>${n} · ${t}</h2>${BAU(n)}`})),
 
 {t:'Zusammenfassung',fin:()=>fin(),h:()=>`
  <h2>Zusammenfassung und Ergebnisprotokoll</h2>
  ${box('merke','Das Wichtigste auf einen Blick',`<ul>
   <li><strong>Arbeit im Sinne der Physik:</strong> Eine Kraft verrichtet Arbeit, wenn sich der Körper bewegt und die Kraft (zumindest teilweise) in Wegrichtung zeigt. Keine Arbeit: kein Weg oder Kraft senkrecht zum Weg.</li>
   <li><strong>Arbeit als Fläche:</strong> Die Arbeit ist die Fläche zwischen Graph und ${M('s')}-Achse im Kraft-Weg-Diagramm. Bei konstanter Kraft in Wegrichtung: ${M('W = F·s')}, Einheit ${M('1 J = 1 N·m')}.</li>
-  <li><strong>Hubarbeit und Reibungsarbeit:</strong> ${M('W_H = m·g·h')} (nur der Höhenunterschied zählt, 1 L Wasser entspricht 1 kg), ${M('W_R = F_R·s')} (gleichmäßig über waagrechten Boden).</li></ul>`)}
+  <li><strong>Hubarbeit und Reibungsarbeit:</strong> ${M('W_H = m·g·h')} (nur der Höhenunterschied zählt, 1 L Wasser entspricht 1 kg), ${M('W_R = F_R·s')} (gleichmäßig über waagrechten Boden).</li>
+  <li><strong>Beschleunigungsarbeit:</strong> ${M('W_B = '+fr('1','2')+'·m·v²')} (aus dem Stand, ${M('v')} in m/s): doppelte Geschwindigkeit, vierfache Arbeit.</li></ul>`)}
  <h3>Checkliste: Das kann ich …</h3>
  <div id="chk"></div>
  <h3>Deine Ergebnisse</h3>
