@@ -335,6 +335,12 @@ ol[type="a"]{list-style:none;counter-reset:abc;padding-left:1.9em}ol[type="a"]>l
 .cve6{aspect-ratio:16/7}@media (max-width:640px){.cve6{aspect-ratio:4/5}}
 .cvst{aspect-ratio:16/6.5;max-width:700px;margin:6px auto 0}@media (max-width:640px){.cvst{aspect-ratio:4/3}}
 .cvrod{aspect-ratio:13/7.5;max-width:640px;margin:0 auto}
+.cvr8{aspect-ratio:16/9;max-width:680px;margin:6px auto 0}@media (max-width:640px){.cvr8{aspect-ratio:4/4.2}}
+.cvs8{aspect-ratio:16/10;max-width:640px;margin:6px auto 0}@media (max-width:640px){.cvs8{aspect-ratio:4/4.6}}
+.s8t{min-height:4.6em;margin:8px 0}
+.cvb8{aspect-ratio:16/10;max-width:680px;margin:6px auto 0;cursor:pointer}@media (max-width:640px){.cvb8{aspect-ratio:4/4.4}}
+.cvfz{aspect-ratio:4/3.3;max-width:340px;margin:8px auto 0}
+.fzmini{display:inline-block;vertical-align:middle}
 </style>
 <style id="designs">DESIGN_CSS</style>
 <style id="sbfix"></style>
@@ -1496,6 +1502,127 @@ W.steig=el=>{el.insertAdjacentHTML('beforeend',`<div class="sl"><label for="st-p
 FIG.rodel7=rodelF({});
 FIG.gef7=gefF({al:'',b:'100 m waagrecht',h:'12 m'});
 
+/* ================= Abschnitt 8: Rollen und Flaschenzug ================= */
+const CZ=CO;/* Zugkraft bei Rollen und Flaschenzug: orange */
+const evXY=(cv,e)=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];};
+/* Feste und lose Rolle zum Ziehen (Last m = 10 kg) */
+W.rolle8=el=>{el.insertAdjacentHTML('beforeend',`<div class="row"><div class="seg" data-m><button data-v="fest" class="on">feste Rolle</button><button data-v="lose">lose Rolle</button></div><button class="btn sec sm" data-r>↺ zurück</button></div>
+  <canvas class="cvr8" style="touch-action:none"></canvas><div class="dl-ro"><span data-f></span><span data-s></span></div><p class="small" data-t></p>`);
+  const cv=$('canvas',el),m=10,FG=m*G;let mode='fest',P=null,drag=false,L=null,geo=null;
+  const T_=(C,r,P_)=>{const dx=P_[0]-C[0],dy=P_[1]-C[1],d=Math.hypot(dx,dy),b=Math.acos(Math.min(1,r/d)),th=Math.atan2(dy,dx)-b;return{th,T:[C[0]+r*C_(th),C[1]+r*S_(th)],d};};
+  function base(w,h){const r=Math.max(14,Math.min(w,h)*.055),ceil=22,gy=h-14,KH=Math.max(26,h*.11),KW=KH*1.25;return{r,ceil,gy,KH,KW};}
+  function draw(){const g=setup(cv);if(!g)return;const{c,w,h}=g;const B=base(w,h),{r,ceil,gy,KH,KW}=B,rr=r*.86;
+    {const gr=c.createLinearGradient(0,0,0,gy);gr.addColorStop(0,'#eef4fc');gr.addColorStop(1,'#f8f6f0');c.fillStyle=gr;c.fillRect(0,0,w,gy);}boden(c,w,gy,{col:'#c8ced8'});decke3(c,w*.12,w*.88,ceil,10);
+    const sc=Math.min(h*.3,110)/FG;let F,hL,sH;
+    if(mode==='fest'){const C=[w*.36,ceil+r*2.2];buegel(c,C[0],C[1],ceil,r);
+      if(!P||!geo||geo.m!=='fest'||geo.w!==w||geo.h!==h){P=[C[0]+rr+1,C[1]+(gy-C[1])*.5];const t=T_(C,rr,P);L=(gy-KH-C[1])+rr*(t.th+Math.PI)+Math.hypot(P[0]-t.T[0],P[1]-t.T[1]);geo={m:'fest',w,h,P0:P.slice(),C};}
+      const t=T_(C,rr,P),seg=L-rr*(t.th+P_())-Math.hypot(P[0]-t.T[0],P[1]-t.T[1]);function P_(){return Math.PI;}
+      const yk=C[1]+seg;hL=(gy-KH)-yk;F=FG;const t0=T_(C,rr,geo.P0);sH=Math.hypot(P[0]-t.T[0],P[1]-t.T[1])+rr*t.th-(Math.hypot(geo.P0[0]-t0.T[0],geo.P0[1]-t0.T[1])+rr*t0.th);
+      const xl=C[0]-rr;seil(c,[[xl,C[1]],[xl,yk]],2.6);
+      rolle3(c,C[0],C[1],r);c.save();c.lineCap='round';c.strokeStyle=SEIL;c.lineWidth=2.6;c.beginPath();c.arc(C[0],C[1],rr,P_(),t.th);c.stroke();c.restore();sph(c,C[0],C[1],r*.26,'#c3cad6',{hi:.6,lo:.35});
+      kiste3(c,xl-KW/2,yk,KW,KH,{kg:'10 kg',shad:hL>2?0:1});if(hL>2)shad(c,xl,gy+1,KW*.5,4,.25*(1-Math.min(1,hL/(h*.5))));
+      const u=[(t.T[0]-P[0])/Math.hypot(t.T[0]-P[0],t.T[1]-P[1]),(t.T[1]-P[1])/Math.hypot(t.T[0]-P[0],t.T[1]-P[1])],lk=Math.max(46,r*2.6);
+      const hk=[P[0]+u[0]*lk,P[1]+u[1]*lk];seil(c,[t.T,hk],2.6);kraftmesserL(c,hk[0],hk[1],P[0],P[1],F,150,{len:lk-14,w:12});
+      hand3(c,P[0]-u[0]*3,P[1]-u[1]*3,Math.max(.17,r*.011),{rot:Math.atan2(-u[0],u[1]),sleeve:'#2f8f83'});
+      const a0=[P[0]-u[0]*22,P[1]-u[1]*22];arrow(c,a0[0],a0[1],a0[0]-u[0]*F*sc,a0[1]-u[1]*F*sc,CZ,3.4);vlab(c,a0[0]-u[0]*F*sc*.6+10,a0[1]-u[1]*F*sc*.6-8,'F','Z',CZ,{});
+      arrow(c,xl,yk+KH/2,xl,yk+KH/2+FG*sc*.5,CB,3.4);vlab(c,xl-34,yk+KH/2+FG*sc*.42,'F','G',CB,{});}
+    else{const xL=w*.42;if(!P||!geo||geo.m!=='lose'||geo.w!==w||geo.h!==h){const yL0=gy-KH-r*2.3;P=[xL+rr,ceil+(yL0-ceil)*.42];L=(yL0-ceil)+P_()*rr+(yL0-P[1]);geo={m:'lose',w,h,y0:P[1],yL0};}function P_(){return Math.PI;}
+      const yL=(L-P_()*rr+ceil+P[1])/2;hL=geo.yL0-yL;F=FG/2;sH=geo.y0-P[1];
+      seil(c,[[xL-rr,ceil],[xL-rr,yL]],2.6);seil(c,[[xL+rr,yL],[xL+rr,P[1]+Math.max(46,r*2.6)]],2.6);buegel(c,xL,yL,yL+r*1.6,r);rolle3(c,xL,yL,r);c.save();c.lineCap='round';c.strokeStyle=SEIL;c.lineWidth=2.6;c.beginPath();c.arc(xL,yL,rr,0,P_());c.stroke();c.restore();sph(c,xL,yL,r*.26,'#c3cad6',{hi:.6,lo:.35});
+      haken(c,xL,yL+r*1.6,7);const yk=yL+r*1.6+12;seil(c,[[xL,yL+r*1.6+6],[xL,yk]],2.2);kiste3(c,xL-KW/2,yk,KW,KH,{kg:'10 kg',shad:hL>2?0:1});
+      const lk=Math.max(46,r*2.6);kraftmesserL(c,xL+rr,P[1]+lk,xL+rr,P[1],F,150,{len:lk-14,w:12});hand3(c,xL+rr,P[1]-2,Math.max(.17,r*.011),{rot:P_(),sleeve:'#2f8f83'});
+      [xL-rr,xL+rr].forEach((x,i)=>{const xa=x+(i?r*.9:-r*.9);arrow(c,xa,yL,xa,yL-F*sc,CZ,3);vlab(c,xa+(i?8:-34),yL-F*sc*.45,'F','Z',CZ,{});});
+      arrow(c,xL,yk+KH/2,xL,yk+KH/2+FG*sc*.5,CB,3.4);vlab(c,xL-34,yk+KH/2+FG*sc*.42,'F','G',CB,{});}
+    cv._P=P;$('[data-f]',el).innerHTML=M(cc(2,'F_Z ≈ '+de(F,1)+' N'))+' &nbsp; '+M(cc(1,'F_G ≈ 98,1 N'));
+    const kk=KH/.3;$('[data-s]',el).innerHTML=Math.abs(sH)>3?'Weg der Hand '+M(cc(2,'s ≈ '+de(Math.abs(sH)/kk*100,0)+' cm'))+', Last gehoben um '+M(cc(1,'h ≈ '+de(Math.max(0,hL)/kk*100,0)+' cm')):'Die Kiste ist '+M('30 cm')+' hoch.';
+    $('[data-t]',el).innerHTML=mode==='fest'?'Ziehe die Hand in eine beliebige Richtung. Die feste Rolle lenkt die Kraft nur um: Der Kraftmesser zeigt immer die Gewichtskraft, und die Hand bewegt sich genau so weit wie die Last.':'Ziehe die Hand nach oben. Die Last hängt an zwei Seilstücken, die beide mit '+M(cc(2,'F_Z'))+' nach oben ziehen: '+M('2·'+cc(2,'F_Z')+' = '+cc(1,'F_G'))+'. Dafür muss die Hand doppelt so weit ziehen.';}
+  cv.addEventListener('pointerdown',e=>{if(!P)return;const q=evXY(cv,e);if(Math.hypot(q[0]-P[0],q[1]-P[1])<48){drag=true;cv.setPointerCapture(e.pointerId);e.preventDefault();}});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;const q=evXY(cv,e),w=cv.clientWidth,h=cv.clientHeight,B=base(w,h),old=P.slice();
+    if(mode==='fest'){const C=geo.C;P=[Math.max(C[0]+B.r*1.2,Math.min(w-16,q[0])),Math.max(C[1]-B.r*.4,Math.min(B.gy-10,q[1]))];const rr=B.r*.86,t=T_(C,rr,P),seg=L-rr*(t.th+Math.PI)-Math.hypot(P[0]-t.T[0],P[1]-t.T[1]);if(seg<B.r*1.6||C[1]+seg>B.gy-B.KH+.5||Math.hypot(P[0]-C[0],P[1]-C[1])<B.r*2.2)P=old;}
+    else{P=[P[0],Math.max(B.ceil+B.r*1.5,Math.min(geo.y0,q[1]))];const yL=(L-Math.PI*B.r*.86+B.ceil+P[1])/2;if(yL<B.ceil+B.r*3.2)P=old;}draw();});
+  ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>{drag=false;}));
+  $('[data-m]',el).onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.v;P=null;$$('button',e.currentTarget).forEach(x=>x.classList.toggle('on',x===b));draw();};
+  $('[data-r]',el).onclick=()=>{P=null;draw();};draws.push(draw);};
+
+/* Am Seil entlang: Schritt-für-Schritt-Beispiel (A: 4 Seilstücke, Seilende oben; B: 3 Seilstücke, Seilende an der unteren Flasche) */
+const SE8={A:{n:4,m:40,t:['① Ben zieht am Seilende mit der Kraft '+M(cc(2,'F_Z'))+'.','② Im ganzen Seil wirkt dieselbe Kraft '+M(cc(2,'F_Z'))+'. Das Seil gibt sie überall weiter.','③ An jedes <strong>senkrechte</strong> Seilstück, das die untere Flasche nach <strong>oben</strong> zieht, schreiben wir '+M(cc(2,'F_Z'))+'. Das freie Seilende zieht nach unten und zählt nicht.','④ An der unteren Flasche zählen: '+M('4·'+cc(2,'F_Z')+' = '+cc(1,'F_G'))+'. Ben braucht nur ein Viertel der Gewichtskraft: '+M(cc(2,'F_Z')+' ≈ 98 N')+'.','⑤ Und der Weg? Steigt die Last um '+M(cc(1,'h'))+', wird jedes der 4 tragenden Seilstücke um '+M(cc(1,'h'))+' kürzer. Ben muss '+M(cc(2,'s')+' = 4·'+cc(1,'h'))+' Seil herausziehen.']},
+ B:{n:3,m:30,t:['① Diesmal ist das Seilende an der unteren Flasche festgeknotet. Ben zieht wieder mit '+M(cc(2,'F_Z'))+'.','② Im ganzen Seil wirkt dieselbe Kraft '+M(cc(2,'F_Z'))+'.','③ '+M(cc(2,'F_Z'))+' an jedes senkrechte Seilstück, das die untere Flasche nach oben zieht. Auch das festgeknotete Ende zieht nach oben und zählt mit.','④ Zählen: '+M('3·'+cc(2,'F_Z')+' = '+cc(1,'F_G'))+'. Bei einer Last mit '+M('30 kg')+' sind das '+M(cc(2,'F_Z')+' ≈ 98 N')+'.','⑤ Steigt die Last um '+M(cc(1,'h'))+', muss Ben '+M(cc(2,'s')+' = 3·'+cc(1,'h'))+' Seil herausziehen.']}};
+W.seil8=el=>{el.insertAdjacentHTML('beforeend',`<div class="row"><div class="seg" data-m><button data-v="A" class="on">4 Seilstücke</button><button data-v="B">3 Seilstücke, Ende unten</button></div></div>
+  <canvas class="cvs8"></canvas><div class="s8t" data-t></div><div class="row"><button class="btn sec sm" data-p>‹ zurück</button><button class="btn orange sm" data-n>nächster Schritt ›</button><button class="btn sec sm" data-a>↻ noch einmal</button></div>`);
+  const cv=$('canvas',el);let ex='A',st=0,t0=now(),run=false;
+  function draw(){const g=setup(cv,run);if(!g)return;const{c,w,h}=g;const E=SE8[ex],n=E.n,tt=now()-t0;
+    const rr=Math.max(7,Math.min(w*.045,h*.05)),r=rr/.86,ceil=20,yT=ceil+r*2.4,KH=Math.max(30,h*.12),KW=KH*1.3,x0=w*.42-rr*n,gy=h-12,lift=Math.min(h*.065,30);
+    let e=st>=4?Math.min(1,tt/2.6):0;e=.5-.5*C_(P*e);const yL0=gy-KH-r*2.6-14,yL=yL0-lift*e,yE0=yT+r*1.6,yE=yE0+n*lift*e;
+    {const gr=c.createLinearGradient(0,0,0,gy);gr.addColorStop(0,'#eef4fc');gr.addColorStop(1,'#f8f6f0');c.fillStyle=gr;c.fillRect(0,0,w,gy);}boden(c,w,gy,{col:'#c8ced8'});decke3(c,x0-rr*3,x0+rr*(2*n+4),ceil,10);
+    const top=yT-r*1.55;seil(c,[[x0+rr*n,ceil],[x0+rr*n,top]],2);
+    const Z=fzugN(c,{n,rr,x0,yT,yL,yE,sw:2.6});const X=k=>x0+2*rr*k;
+    if(Z.hook){seil(c,[Z.hook,[Z.hook[0],Z.hook[1]+12]],2.2);kiste3(c,Z.hook[0]-KW/2,Z.hook[1]+12,KW,KH,{kg:E.m+' kg',shad:e>.02?0:1});}
+    const lk=Math.max(46,rr*5),xe=X(n);kraftmesserL(c,xe,yE+lk,xe,yE,E.m*G/n,500,{len:lk-14,w:11});hand3(c,xe,yE+lk+2,Math.max(.16,rr*.02),{rot:P,sleeve:'#2f8f83'});
+    /* ① Kraft am Seilende */const ar=Math.max(34,h*.11);arrow(c,xe+18,yE+lk*.3,xe+18,yE+lk*.3+ar,CZ,3.2);vlab(c,xe+26,yE+lk*.3+ar*.6,'F','Z',CZ,{});
+    /* ② Seil leuchtet */if(st>=1){c.save();c.strokeStyle='rgba(224,122,31,.55)';c.lineWidth=5;c.lineCap='round';c.setLineDash(st===1?[10,8]:[]);c.lineDashOffset=-tt*40;c.beginPath();for(let k=0;k<=n;k++){const t_=k===n?yT:(k===0&&n%2===0?yT-r*1.1:yT),b_=k===n?yE:(k===0&&n%2===1?yL+r*.2:yL);c.moveTo(X(k),t_);c.lineTo(X(k),b_);}c.stroke();c.restore();}
+    /* ③ F_Z an den tragenden Seilstücken */const yb=yL-r*1.15,ya=yb-ar*.55;if(st>=2){const kmax=st===2?Math.min(n,Math.floor(tt/.5)+1):n;for(let k=0;k<kmax;k++){arrow(c,X(k),yb,X(k),ya,CZ,2.6);vlab(c,X(k)-8,ya-8-(k%2)*15,'F','Z',CZ,{noVec:1,fs:13});}}
+    /* ④ Zählen an der Last */if(st>=3&&Z.hook){const yk=Z.hook[1]+12+KH;arrow(c,Z.hook[0],yk,Z.hook[0],yk+ar*.8,CB,3.2);vlab(c,Z.hook[0]+10,yk+ar*.55,'F','G',CB,{});
+      const yk_=ya-44;c.save();c.strokeStyle=CZ;c.lineWidth=1.4;c.beginPath();c.moveTo(X(0)-10,yk_+6);c.lineTo(X(0)-10,yk_);c.lineTo(X(n-1)+10,yk_);c.lineTo(X(n-1)+10,yk_+6);c.stroke();c.restore();{const xm=(X(0)+X(n-1))/2;txt(c,n+' ·',xm-14,yk_-12,CZ,{font:'700 15px KaTeX_Main'});vlab(c,xm-2,yk_-6,'F','Z',CZ,{noVec:1});}}
+    /* ⑤ Wege */if(st>=4&&e>.02){const xh=Z.hook[0]-KW/2-14;arrow(c,xh,yL0+r*1.05+r*.42+12+KH,xh,yL+r*1.05+r*.42+12+KH,CB,1.6);vlab(c,xh-18,(yL0+yL)/2+r*1.5+12+KH,'h','',CB,{noVec:1});
+      const xs=xe+42;arrow(c,xs,yE0+lk,xs,yE+lk,CZ,1.6);vlab(c,xs+6,(yE0+yE)/2+lk,'s','',CZ,{noVec:1});}
+    $('[data-t]',el).innerHTML=E.t[st];$('[data-p]',el).disabled=st===0;$('[data-n]',el).disabled=st===4;
+    if(run&&(st===1||(st===2&&tt<n*.5+.2)||(st===4&&tt<2.7)))requestAnimationFrame(draw);else run=false;}
+  const go=s=>{st=Math.max(0,Math.min(4,s));t0=now();run=true;draw();};
+  $('[data-n]',el).onclick=()=>go(st+1);$('[data-p]',el).onclick=()=>go(st-1);$('[data-a]',el).onclick=()=>go(0);
+  $('[data-m]',el).onclick=e=>{const b=e.target.closest('button');if(!b)return;ex=b.dataset.v;$$('button',e.currentTarget).forEach(x=>x.classList.toggle('on',x===b));go(0);};
+  draws.push(draw);};
+
+/* Flaschenzug-Bausatz mit einem Seil: bis zu 8 Rollen, oben fest, unten lose; Seil durch Antippen durchlegen, prüfen, ziehen */
+W.bau8=el=>{el.insertAdjacentHTML('beforeend',`<div class="row"><div class="seg" data-m><button data-v="rollen" class="on">① Rollen setzen</button><button data-v="seil">② Seil durchlegen</button></div><button class="btn sec sm" data-u>↶ zurück</button><button class="btn orange sm" data-c>③ prüfen und ziehen</button><button class="btn sec sm" data-x>neu</button></div>
+  <canvas class="cvb8" style="touch-action:manipulation"></canvas><p class="small" data-t></p>`);
+  const cv=$('canvas',el),N=8,m=20,FG=m*G;let mode='rollen',pl=Array(N).fill(null),rope=[],res=null,t0=0,run=false,msg='';
+  const geo=(w,h)=>{const rr=Math.max(6,Math.min((w*.86)/(2*N+3),h*.045)),r=rr/.86,x0=(w-2*rr*(N+1))/2,ceil=22,yT=ceil+r*2.3,yL=Math.min(h*.58,yT+r*9),KH=Math.max(28,h*.11),KW=KH*1.4,gy=h-12;return{rr,r,x0,ceil,yT,yL,KH,KW,gy,X:k=>x0+2*rr*k,cx:j=>x0+rr+2*rr*j};};
+  function txtSet(){$('[data-t]',el).innerHTML=msg||(mode==='rollen'?'Tippe auf einen Platz oben (feste Rolle an der Decke) oder unten (lose Rolle an der unteren Flasche). Erneutes Tippen entfernt die Rolle. Höchstens '+N+' Rollen.':'Tippe zuerst auf den Anfang des Seils (Haken an der Decke oder an der unteren Flasche), dann der Reihe nach von links nach rechts auf die Rollen. Das Seil läuft abwechselnd unter einer losen und über eine feste Rolle.');}
+  function draw(){const g=setup(cv,run);if(!g)return;const{c,w,h}=g;const G_=geo(w,h),{rr,r,ceil,yT,KH,KW,gy,X,cx}=G_;let e=0;
+    if(res&&res.ok){e=Math.min(1,(now()-t0)/2.6);e=.5-.5*C_(P*e);if(run&&e<1)requestAnimationFrame(draw);else run=false;}
+    const nn=res&&res.ok?res.n:1,liftM=Math.max(4,Math.min(G_.yL-yT-r*3.2,h*.1,(gy-(yT+r*2)-60)/nn)),lift=liftM*e,yL=G_.yL-lift,plate=yL+r*1.05;
+    {const gr=c.createLinearGradient(0,0,0,gy);gr.addColorStop(0,'#eef4fc');gr.addColorStop(1,'#f8f6f0');c.fillStyle=gr;c.fillRect(0,0,w,gy);}boden(c,w,gy,{col:'#c8ced8'});decke3(c,X(0)-rr*2,X(N)+rr*2,ceil,10);
+    /* Plätze */c.save();c.setLineDash([4,4]);c.strokeStyle='rgba(61,74,102,.35)';c.lineWidth=1.2;for(let j=0;j<N;j++){if(pl[j]!=='T'){c.beginPath();c.arc(cx(j),yT,r,0,7);c.stroke();}if(pl[j]!=='B'){c.beginPath();c.arc(cx(j),yL,r,0,7);c.stroke();}}c.restore();
+    /* Haken: Decke und untere Flasche */const hA=[X(0),ceil+2],hB=[X(0),plate+r*.42];
+    box3(c,X(0)-rr*1.2,plate,X(N)-X(0)+rr*2.4,r*.42,'#7d8696',2);
+    /* Rollen */for(let j=0;j<N;j++){if(pl[j]==='T'){buegel(c,cx(j),yT,ceil,r);rolle3(c,cx(j),yT,r);sph(c,cx(j),yT,r*.26,'#c3cad6',{hi:.6,lo:.35});}if(pl[j]==='B'){buegel(c,cx(j),yL,plate,r);rolle3(c,cx(j),yL,r);sph(c,cx(j),yL,r*.26,'#c3cad6',{hi:.6,lo:.35});}}
+    [hA,hB].forEach((p,i)=>{c.save();c.strokeStyle=rope[0]===(i?'B':'A')?CZ:'#5d6675';c.lineWidth=2.4;c.beginPath();c.arc(p[0],p[1]+(i?5:4),4.5,0,7);c.stroke();c.restore();});
+    /* Last unter den losen Rollen */const los=pl.map((x,j)=>x==='B'?cx(j):null).filter(x=>x!==null),lx=los.length?los.reduce((a,b)=>a+b,0)/los.length:X(0)+rr*3;seil(c,[[lx,plate+r*.42],[lx,plate+r*.42+10]],2.2);kiste3(c,lx-KW/2,plate+r*.42+10,KW,KH,{kg:m+' kg'});
+    /* Seil */const lev=it=>it==='A'?'T':it==='B'?'B':pl[it];const yOf=(it,side)=>it==='A'?ceil+6:it==='B'?plate:it===undefined?0:(pl[it]==='T'?yT:yL);
+    for(let k=1;k<rope.length;k++){const a=rope[k-1],b=rope[k],x=X(k-1);seil(c,[[x,yOf(a)],[x,yOf(b)]],2.4);}
+    for(let k=1;k<rope.length;k++){const j=rope[k],f=pl[j]==='T',y=f?yT:yL;c.save();c.lineCap='round';c.strokeStyle=SEIL;c.lineWidth=2.4;c.beginPath();c.arc(cx(j),y,rr,f?P:0,f?2*P:P);c.stroke();c.restore();}
+    if(res&&res.ok){const xe=X(rope.length-1),yE=yT+r*2+res.n*lift;seil(c,[[xe,yT],[xe,yE]],2.4);hand3(c,xe,yE+2,Math.max(.15,rr*.02),{rot:P,sleeve:'#2f8f83'});
+      const ar=Math.max(30,h*.09),yb=yL-r*1.15,ya=yb-ar*.5;for(let k=0;k<res.n;k++){arrow(c,X(k),yb,X(k),ya,CZ,2.4);vlab(c,X(k)-8,ya-7-(k%2)*14,'F','Z',CZ,{noVec:1,fs:12});}arrow(c,xe+12,yE+ar*.2,xe+12,yE+ar,CZ,2.4);vlab(c,xe+18,yE+ar*.7,'F','Z',CZ,{noVec:1});
+}
+    txtSet();}
+  const hit=q=>{const G_=geo(cv.clientWidth,cv.clientHeight),{r,yT,yL,X,cx,ceil}=G_,plate=yL+r*1.05;if(Math.hypot(q[0]-X(0),q[1]-(ceil+6))<Math.max(16,r*1.1))return'A';if(Math.hypot(q[0]-X(0),q[1]-(plate+r*.42+5))<Math.max(16,r*1.1))return'B';
+    let best=null,bd=Math.max(r*1.6,18);for(let j=0;j<N;j++){[['T',yT],['B',yL]].forEach(([L_,y])=>{const d=Math.hypot(q[0]-cx(j),q[1]-y);if(d<bd){bd=d;best=[L_,j];}});}return best;};
+  cv.addEventListener('click',e=>{const q=evXY(cv,e),hh=hit(q);msg='';if(res){res=null;}
+    if(mode==='rollen'){if(!Array.isArray(hh))return;const[L_,j]=hh;if(rope.length){msg='Das Seil ist schon durchgelegt. Mit „neu“ fängst du von vorn an.';draw();return;}pl[j]=pl[j]===L_?null:L_;draw();return;}
+    if(!hh){return;}if(!rope.length){if(hh==='A'||hh==='B'){rope.push(hh);}else msg='Tippe zuerst auf einen Haken: an der Decke oder an der unteren Flasche.';draw();return;}
+    if(!Array.isArray(hh)){msg='Das Seil hat schon einen Anfang. Tippe jetzt auf die nächste Rolle.';draw();return;}
+    const j=hh[1],k=rope.length-1,prev=rope[rope.length-1],lp=prev==='A'?'T':prev==='B'?'B':pl[prev];
+    if(pl[j]!==hh[0]){msg='Auf diesem Platz sitzt keine Rolle. Setze sie zuerst in Schritt ①.';draw();return;}
+    if(j!==k){msg='Lege das Seil der Reihe nach von links nach rechts durch: als Nächstes kommt die Rolle in Spalte '+(k+1)+'.';draw();return;}
+    if(pl[j]===lp){msg=lp==='T'?'Nach oben muss eine lose Rolle unten folgen: Das Seil läuft von oben nach unten.':'Von unten muss das Seil nach oben zu einer festen Rolle laufen.';draw();return;}
+    rope.push(j);draw();});
+  $('[data-m]',el).onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.v;msg='';$$('button',e.currentTarget).forEach(x=>x.classList.toggle('on',x===b));draw();};
+  $('[data-u]',el).onclick=()=>{res=null;msg='';if(mode==='seil'&&rope.length)rope.pop();else if(mode==='rollen'){const i=pl.map((x,j)=>x?j:-1).filter(j=>j>=0).pop();if(i!=null&&i>=0&&!rope.length)pl[i]=null;}draw();};
+  $('[data-x]',el).onclick=()=>{pl=Array(N).fill(null);rope=[];res=null;msg='';mode='rollen';$$('[data-m] button',el).forEach(x=>x.classList.toggle('on',x.dataset.v==='rollen'));draw();};
+  $('[data-c]',el).onclick=()=>{const np=rope.length-1,used=new Set(rope.slice(1)),unused=pl.map((x,j)=>x&&!used.has(j)?j:-1).filter(j=>j>=0);
+    if(np<1){msg='Lege zuerst ein Seil: Anfang an einem Haken, dann mindestens eine Rolle.';draw();return;}
+    if(pl[rope[rope.length-1]]!=='T'){msg='Führe das Seil zum Schluss über eine feste Rolle oben. Dann kannst du das freie Ende von unten ziehen.';draw();return;}
+    if(unused.length){msg='Mindestens eine Rolle hat kein Seil. Lege das Seil auch durch diese Rolle oder entferne sie.';draw();return;}
+    const n=np;res={ok:1,n};t0=now();run=true;msg=`Zähle an der unteren Flasche: ${n} senkrechte Seilstücke ziehen sie mit ${M(cc(2,'F_Z'))} nach oben. Also ${M(n+'·'+cc(2,'F_Z')+' = '+cc(1,'F_G'))}: Bei ${M(cc(1,'F_G ≈ 196,2 N'))} braucht man nur ${M(cc(2,'F_Z ≈ '+de(FG/n,1)+' N'))}. Steigt die Last um ${M(cc(1,'h'))}, zieht die Hand ${M(cc(2,'s')+' = '+n+'·'+cc(1,'h'))}.`;draw();};
+  draws.push(draw);};
+
+/* Flaschenzug-Abbildung für Aufgaben: n tragende Seilstücke, Last mit Masse (Text), wahlweise Hand und Kraftmesser */
+function fzFig(n,o={}){return cv=>{const g=setup(cv);if(!g)return;const{c,w,h}=g;const rr=Math.max(6,Math.min(w*.04,h*.05)),r=rr/.86,ceil=16,yT=ceil+r*2.3,KH=Math.max(24,h*.13),KW=KH*1.35,gy=h-8,x0=w*.5-rr*(n+1),yL=gy-KH-r*2.6-12;
+  c.fillStyle='#f6f8fb';c.fillRect(0,0,w,h);decke3(c,x0-rr*3,x0+rr*(2*n+4),ceil,8);seil(c,[[x0+rr*n,ceil],[x0+rr*n,yT-r*1.55]],2);
+  const yE=yL-r*.3+(o.ext||0),Z=fzugN(c,{n,rr,x0,yT,yL,yE,sw:2.2});if(Z.hook){seil(c,[Z.hook,[Z.hook[0],Z.hook[1]+10]],2);kiste3(c,Z.hook[0]-KW/2,Z.hook[1]+10,KW,KH,{kg:o.kg||''});}
+  const xe=x0+2*rr*n;hand3(c,xe,yE+2,Math.max(.13,rr*.017),{rot:P,sleeve:'#2f8f83'});if(o.F!==false){arrow(c,xe+24,yE-14,xe+24,yE+26,CZ,2.6);vlab(c,xe+30,yE+12,'F','Z',CZ,{noVec:1});}};}
+[2,3,4,5,6].forEach(n=>{FIG['fz8_'+n]=fzFig(n);});
+
 /* ===== content.js ===== */
 /* ================= Aufgaben ================= */
 const ZETTEL='<p class="muted">Rechne auf einem Zettel. Eingegeben und geprüft wird nur das Ergebnis. Runde erst am Ende.</p>';
@@ -1549,6 +1676,9 @@ v6:{title:'Deine Vorhersage',ns:1,qs:[
 /* Abschnitt 7: Vorhersage */
 v7:{title:'Deine Vorhersage',ns:1,qs:[
  {t:'pred',q:'Ein Verkehrsschild zeigt eine Steigung von 100 %. Wie steil ist die Straße? Raten ist ausdrücklich erlaubt.',a:1,o:[['senkrecht, also 90°','Probiere es gleich in der Grafik aus.'],['45°','Probiere es gleich in der Grafik aus.'],['100°','Steiler als senkrecht geht es nicht. Probiere es in der Grafik aus.'],['etwa 30°','Probiere es in der Grafik aus.']]}]},
+/* Abschnitt 8: Vorhersage */
+v8:{title:'Deine Vorhersage',ns:1,qs:[
+ {t:'pred',q:'Eine Last hängt an einem Seil, das über eine feste Rolle an der Decke läuft. Du ziehst am anderen Ende erst senkrecht nach unten, dann schräg zur Seite. Was zeigt der Kraftmesser beim schrägen Ziehen? Raten ist ausdrücklich erlaubt.',a:2,o:[['mehr als beim senkrechten Ziehen','Probiere es gleich in der Grafik aus.'],['weniger als beim senkrechten Ziehen','Probiere es gleich in der Grafik aus.'],['gleich viel','Probiere es gleich in der Grafik aus.'],['nichts, weil die Rolle die Last trägt','Die Rolle hängt an der Decke, aber das Seil muss die Last halten. Probiere es aus.']]}]},
 };
 
 /* ===== stufen.js ===== */
@@ -2178,6 +2308,90 @@ QZ.k7={title:'Kurztest 7 · Rechnen an der schiefen Ebene',qs:[]};
 {const T=p=>{const W=p.m*G*p.h+p.FR*p.s;return {t:'num',q:`Eine Last mit ${M('m = '+p.m+' kg')} wird gleichmäßig über eine ${M('s = '+nz(p.s)+' m')} lange Rampe ${M('h = '+nz(p.h)+' m')} hoch gezogen. Die Reibungskraft beträgt ${M('F_R = '+p.FR+' N')}. Berechne die gesamte Arbeit.`,f:[{l:'W ≈',a:W,u:'J',h:[[p.m*G*p.h,null,'Das ist nur die Hubarbeit. Die Reibungsarbeit kommt dazu.']]}],hint:HN,e:`${M('W = F_G·h + F_R·s ≈ '+R0(p.m*G*p.h)+' J + '+tsd(p.FR*p.s)+' J ≈ '+R0(W)+' J')}.`};};
  QZ.k7.qs.push(V5('k7.4',T,[{m:40,s:3,h:1,FR:30},{m:25,s:2,h:.6,FR:20},{m:60,s:4,h:1.2,FR:45},{m:15,s:1.5,h:.4,FR:10},{m:70,s:3.5,h:.9,FR:50}]));}
 
+/* ================= Abschnitt 8: Rollen und Flaschenzug ================= */
+/* kleines SVG eines Flaschenzugs mit n tragenden Seilstücken (für Auswahlaufgaben) */
+const fzMini=n=>{const rr=6,X=k=>16+2*rr*k,fest=j=>(n-j)%2===1,yT=26,yL=70,W_=X(n)+18;let s=`<svg class="fzmini" viewBox="0 0 ${W_} 120" width="${W_*1.05}" height="126" aria-label="Flaschenzug"><path d="M4 8 H${W_-4}" stroke="#7d8696" stroke-width="5"/>`;
+  for(let k=0;k<n;k++){const t=k===0&&n%2===0?8:yT,b=k===0&&n%2===1?80:yL;s+=`<path d="M${X(k)} ${t} V${b}" stroke="#a87a3c" stroke-width="2"/>`;}
+  s+=`<path d="M${X(n)} ${yT} V106" stroke="#a87a3c" stroke-width="2"/>`;const lo=[];
+  for(let j=0;j<n;j++){const x=X(j)+rr,f=fest(j),y=f?yT:yL;if(f)s+=`<path d="M${x} 8 V${y}" stroke="#7d8696" stroke-width="2"/>`;else{lo.push(x);s+=`<path d="M${x} ${y} V80" stroke="#7d8696" stroke-width="2"/>`;}s+=`<circle cx="${x}" cy="${y}" r="${rr+1}" fill="#f4c430" stroke="#a37b0e" stroke-width="1.2"/><circle cx="${x}" cy="${y}" r="1.8" fill="#7d8696"/>`;}
+  const xa=Math.min(X(0),...lo)-6,xb=Math.max(...lo,X(0))+6;s+=`<rect x="${xa}" y="80" width="${xb-xa}" height="4" fill="#7d8696"/><path d="M${(xa+xb)/2} 84 V90" stroke="#5d6675" stroke-width="2"/><rect x="${(xa+xb)/2-14}" y="90" width="28" height="20" rx="2" fill="#c38b52" stroke="#7a5230"/>`;
+  return s+`</svg>`;};
+/* Aufgabe 1: Zugkraft durch Zählen */
+{const T=(p,i)=>{const FG=p.m*G,F=FG/p.n;return {t:'num',q:`Die Last hat die Masse ${M('m = '+p.m+' kg')}. Mit welcher Kraft muss man am Seilende ziehen, um sie gleichmäßig zu heben? Rollen und Seil sind gewichtslos, Reibung spielt keine Rolle. ${qfig('fz8_'+p.n,'cvfz')}`,
+  f:[{l:'F_Z ≈',a:F,u:'N',h:[[FG,null,'Das ist die Gewichtskraft. Zähle die Seilstücke, die die untere Flasche nach oben ziehen.'],[FG/(p.n+1),null,'Das freie Seilende zieht nach unten. Es zählt nicht mit.'],...(p.n>2?[[FG/(p.n-1),null,'Zähle alle senkrechten Seilstücke an der unteren Flasche, auch ein Seilende, das dort festgeknotet ist.']]:[])]}],hint:HN,
+  t2:`Schreibe an jedes senkrechte Seilstück, das die untere Flasche nach oben zieht, ${M(cc(2,'F_Z'))}. Es sind ${p.n}. Also ${M(p.n+'·'+cc(2,'F_Z')+' = '+cc(1,'F_G'))}.`,
+  e:`${p.n} Seilstücke ziehen die untere Flasche nach oben: ${M(p.n+'·'+cc(2,'F_Z')+' = '+cc(1,'F_G')+' = '+p.m+' kg · 9,81 N/kg ≈ '+R1(FG)+' N')}, also ${M(cc(2,'F_Z')+' ≈ '+R1(F)+' N')}.`};};
+ const P=[{n:4,m:60},{n:3,m:45},{n:2,m:30},{n:5,m:100},{n:6,m:150}];
+ QZ.u8={title:'Übungen · Rollen und Flaschenzug',app:1,qs:[V5('u8.0',T,P)]};
+ MT('u8.0',1,'Am Seil entlang: An jedes senkrechte Seilstück, das die untere Flasche nach oben zieht, '+M(cc(2,'F_Z'))+' schreiben. Dann an der Last zählen.','',{gr:'fz'});}
+
+/* Aufgabe 2: Weg der Hand */
+{const T=p=>{const s=p.n*p.h;return {t:'num',q:`Mit dem abgebildeten Flaschenzug wird eine Last gleichmäßig um ${M(cc(1,'h = '+nz(p.h)+' m'))} gehoben. Wie viel Seil muss man am Seilende herausziehen? ${qfig('fz8_'+p.n,'cvfz')}`,
+  f:[{l:'s =',a:s,u:'m',h:[[p.h,null,'Das wäre bei einer festen Rolle so. Hier wird jedes tragende Seilstück kürzer.'],[p.h/p.n,null,'Die Hand muss weiter ziehen als die Last steigt, nicht weniger weit.'],[(p.n+1)*p.h,null,'Das freie Seilende trägt nicht. Zähle nur die Seilstücke an der unteren Flasche.']]}],hint:HN,
+  t2:`Steigt die Last um ${M('h')}, wird jedes der ${p.n} tragenden Seilstücke um ${M('h')} kürzer.`,
+  e:`${p.n} tragende Seilstücke werden je um ${M(nz(p.h)+' m')} kürzer: ${M(cc(2,'s')+' = '+p.n+' · '+nz(p.h)+' m = '+nz(s)+' m')}.`};};
+ const P=[{n:3,h:1.5},{n:4,h:2.5},{n:2,h:3},{n:6,h:.8},{n:5,h:1.2}];
+ QZ.u8.qs.push(V5('u8.1',T,P));
+ MT('u8.1',1,'Jedes Seilstück, das die untere Flasche trägt, wird um die Hubhöhe kürzer.','',{gr:'fz'});}
+
+/* Aufgabe 3: Welcher Flaschenzug? (Auswahl mit Abbildungen) */
+{const T=(p,i)=>{const all=[2,3,4,5],r=i%4,o=all.map(n=>[fzMini(n),n===p.n?'':'Zähle die senkrechten Seilstücke an der unteren Flasche: Es sind '+n+'.']),O=o.slice(r).concat(o.slice(0,r)),a=O.findIndex(x=>x[1]==='');
+  return Object.assign(MCa(`Mit welchem Flaschenzug braucht man ${p.t} der Gewichtskraft der Last? Rollen und Seil sind gewichtslos.`,a,O,`${p.n} Seilstücke ziehen die untere Flasche nach oben: ${M(p.n+'·'+cc(2,'F_Z')+' = '+cc(1,'F_G'))}.`),{t2:'Zähle bei jedem Flaschenzug die senkrechten Seilstücke, die die untere Flasche nach oben ziehen. Ein festgeknotetes Seilende zählt mit, das freie Seilende nicht.'});};
+ QZ.u8.qs.push(V5('u8.2',T,[{n:3,t:'ein Drittel'},{n:4,t:'ein Viertel'},{n:2,t:'die Hälfte'},{n:5,t:'ein Fünftel'},{n:4,t:'ein Viertel'}]));
+ MT('u8.2',2,'Ein festgeknotetes Seilende an der unteren Flasche zieht auch nach oben.','',{gr:'fz'});}
+
+/* Aufgabe 4: feste Rolle, schräg ziehen (Pool) */
+{const L=[
+ MCa(`Über eine feste Rolle hängt eine Last mit ${M('F_G = 120 N')}. Paul zieht das Seil erst senkrecht nach unten, dann schräg zur Seite. Was zeigt der Kraftmesser beim schrägen Ziehen?`,2,[['mehr als '+M('120 N'),'Die feste Rolle lenkt die Kraft nur um. An der Größe ändert sie nichts.'],['weniger als '+M('120 N'),'Eine feste Rolle spart keine Kraft, egal in welche Richtung man zieht.'],['genau '+M('120 N'),''],[M('0 N')+', weil die Rolle die Last trägt','Die Rolle hängt an der Decke, aber das Seil muss die Last trotzdem halten.']],'Die feste Rolle ändert nur die Richtung der Kraft. Im ganzen Seil wirkt dieselbe Kraft.'),
+ MCa('Wozu benutzt man eine einzelne feste Rolle, wenn sie keine Kraft spart?',1,[['um Arbeit zu sparen','Ohne Reibung bleibt die Arbeit gleich, mit Reibung wird sie sogar etwas größer.'],['um die Richtung der Kraft zu ändern, zum Beispiel nach unten zu ziehen statt nach oben',''],['um den Weg zu halbieren','Bei der festen Rolle bewegt sich die Hand genau so weit wie die Last.'],['um die Last leichter zu machen','Die Masse der Last ändert sich nicht.']],'Mit einer festen Rolle kann man nach unten ziehen und dabei sein eigenes Gewicht nutzen.'),
+ MCa(`Eine Last hängt an einer losen Rolle. Ein Seilende ist an der Decke befestigt, am anderen zieht Lea senkrecht nach oben. Die Last hat ${M('F_G = 80 N')}. Welche Kraft braucht Lea?`,0,[[M('40 N'),''],[M('80 N'),'Zwei Seilstücke tragen die lose Rolle. Beide ziehen mit derselben Kraft.'],[M('160 N'),'Mit einer losen Rolle braucht man weniger Kraft, nicht mehr.'],[M('20 N'),'Es sind zwei tragende Seilstücke, nicht vier.']],'Zwei Seilstücke ziehen die lose Rolle nach oben: '+M('2·F_Z = F_G')+', also '+M('40 N')+'.'),
+ MCa('Bei einer losen Rolle hebt Lea die Last um '+M('50 cm')+'. Wie weit muss sie das Seil ziehen?',3,[[M('25 cm'),'Die Hand muss weiter ziehen als die Last steigt.'],[M('50 cm'),'Das wäre bei einer festen Rolle so.'],[M('75 cm'),'Zwei Seilstücke werden je um '+M('50 cm')+' kürzer.'],[M('100 cm'),'']],'Beide tragenden Seilstücke werden um '+M('50 cm')+' kürzer: Lea zieht '+M('100 cm')+'.'),
+ MCa(`Eine Last mit ${M('F_G = 200 N')} hängt an einer festen Rolle. Tim zieht waagrecht. Welche Kraft braucht er?`,1,[[M('100 N'),'Eine feste Rolle spart keine Kraft.'],[M('200 N'),''],['mehr als '+M('200 N')+', weil er waagrecht zieht','Die Richtung spielt bei der festen Rolle keine Rolle.'],[M('0 N'),'Das Seil muss die Last halten.']],'Die feste Rolle lenkt nur um: '+M('200 N')+' in jeder Richtung.')];
+ QZ.u8.qs.push(L[0]);KV('u8.3',L.slice(1));
+ MT('u8.3',1,'Eine feste Rolle ändert nur die Richtung. Bei einer losen Rolle tragen zwei Seilstücke.','Zeichne die Seilstücke, die die Last oder die lose Rolle nach oben ziehen, und schreibe an jedes '+M('F_Z')+'. Bei der festen Rolle ist es eines, bei der losen Rolle sind es zwei. Beim Weg: Jedes tragende Seilstück wird um die Hubhöhe kürzer.',{gr:'fz',pool:1});}
+
+/* Vertiefung 5: mit Gewicht der unteren Flasche */
+{const T=p=>{const F=(p.m+p.mf)*G/p.n;return {t:'num',q:`Mit dem abgebildeten Flaschenzug wird eine Last (${M('m = '+p.m+' kg')}) gleichmäßig gehoben. Die untere Flasche mit ihren Rollen hat die Masse ${M('m_F = '+nz(p.mf)+' kg')}. Mit welcher Kraft muss man ziehen? ${qfig('fz8_'+p.n,'cvfz')}`,
+  f:[{l:'F_Z ≈',a:F,u:'N',h:[[p.m*G/p.n,null,'Die untere Flasche wird mit angehoben. Ihr Gewicht kommt zur Last dazu.'],[(p.m+p.mf)*G,null,'Zähle die tragenden Seilstücke.']]}],hint:HN,
+  t2:`Die Seilstücke tragen Last und untere Flasche: ${M(p.n+'·F_Z = (m + m_F)·g')}.`,
+  e:`${M(p.n+'·F_Z = ('+p.m+' kg + '+nz(p.mf)+' kg) · 9,81 N/kg ≈ '+R1((p.m+p.mf)*G)+' N')}, also ${M('F_Z ≈ '+R1(F)+' N')}.`};};
+ QZ.u8w={title:'Übungen · Rollen und Flaschenzug',app:1,qs:[V5('u8w.0',T,[{n:4,m:80,mf:6},{n:3,m:50,mf:4.5},{n:2,m:35,mf:2},{n:5,m:120,mf:8},{n:6,m:200,mf:12}])]};
+ MT('u8w.0',2,'Die untere Flasche wird mit gehoben. Ihr Gewicht kommt zur Last dazu.','',{gr:'fz'});}
+
+/* Vertiefung 6: mit Reibung, zusätzliche Arbeit */
+{const T=p=>{const FG=p.m*G,s=p.n*p.h,W=p.F*s,WH=FG*p.h;return {t:'num',q:`Mit einem Flaschenzug mit ${p.n} tragenden Seilstücken wird eine Last (${M('m = '+p.m+' kg')}) gleichmäßig ${M('h = '+nz(p.h)+' m')} hoch gehoben. Wegen der Reibung in den Rollen zeigt der Kraftmesser ${M('F_Z = '+p.F+' N')}. Berechne die Arbeit am Seilende und die Hubarbeit.`,
+  f:[{l:'W ≈',a:W,u:'J',h:[[p.F*p.h,null,'Am Seilende ist der Weg '+p.n+'-mal so lang wie die Hubhöhe.']]},{l:'W_H ≈',a:WH,u:'J',h:[[p.F*s,null,'Das ist die Arbeit am Seilende. Die Hubarbeit ist '+M('F_G·h')+'.']]}],hint:HN,
+  t2:`Seilende: ${M('s = '+p.n+'·h')}, ${M('W = F_Z·s')}. Hubarbeit: ${M('W_H = F_G·h')}. Der Unterschied ist die Arbeit gegen die Reibung.`,
+  e:`${M('s = '+p.n+' · '+nz(p.h)+' m = '+nz(s)+' m')}, ${M('W = '+p.F+' N · '+nz(s)+' m = '+tsd(W)+' J')}. ${M('W_H = '+R1(FG)+' N · '+nz(p.h)+' m ≈ '+R0(WH)+' J')}. Etwa ${M(R0(W-WH)+' J')} gehen auf das Konto der Reibung.`};};
+ QZ.u8w.qs.push(V5('u8w.1',T,[{n:4,m:40,h:2,F:115},{n:3,m:30,h:1.5,F:112},{n:2,m:25,h:2.4,F:135},{n:5,m:90,h:1.2,F:200},{n:6,m:120,h:1,F:225}]));
+ MT('u8w.1',2,'Die Arbeit am Seilende ist '+M('F_Z·s')+' mit '+M('s = n·h')+'. Ohne Reibung wäre sie genau so groß wie die Hubarbeit.','',{gr:'fz'});}
+
+/* Vertiefung 7: Wie viele tragende Seilstücke? */
+{const T=p=>{const FG=p.m*G,n=Math.ceil(FG/p.F-1e-9);return {t:'num',q:`${p.q} Wie viele tragende Seilstücke braucht der Flaschenzug mindestens? Rollen und Seil sind gewichtslos, Reibung spielt keine Rolle.`,
+  f:[{l:'n =',a:n,u:'',tol:.01,h:[[FG/p.F,.06,'Es gibt nur ganze Seilstücke. Runde auf.'],[Math.floor(FG/p.F),.01,'Mit dieser Anzahl wäre die nötige Kraft noch zu groß. Runde auf, nicht ab.']]}],hint:'Schreibe nur die Zahl.',
+  t2:`${M('n·F_Z = F_G')}: Teile die Gewichtskraft durch die Kraft, die man aufbringen kann, und runde auf.`,
+  e:`${M('F_G = '+p.m+' kg · 9,81 N/kg ≈ '+R1(FG)+' N')}. ${M(fr(R1(FG)+' N',p.F+' N')+' ≈ '+de(FG/p.F,2))}, also mindestens ${M(String(n))} Seilstücke.`};};
+ QZ.u8w.qs.push(V5('u8w.2',T,[{q:`Ein Motor mit ${M('m = 180 kg')} soll aus einem Auto gehoben werden. Mia kann höchstens mit ${M('F_Z = 500 N')} ziehen.`,m:180,F:500},{q:`Ein Boot mit ${M('m = 140 kg')} soll an der Garagendecke hochgezogen werden. Tom schafft höchstens ${M('F_Z = 300 N')}.`,m:140,F:300},{q:`Ein Klavier mit ${M('m = 260 kg')} soll durchs Fenster nach oben. Zwei Helfer ziehen zusammen höchstens mit ${M('F_Z = 700 N')}.`,m:260,F:700},{q:`Ein Kanu mit ${M('m = 32 kg')} soll unter die Decke. Lisa schafft höchstens ${M('F_Z = 120 N')}.`,m:32,F:120},{q:`Eine Palette Ziegel mit ${M('m = 420 kg')} soll aufs Gerüst. Die Winde schafft höchstens ${M('F_Z = 1500 N')}.`,m:420,F:1500}]));
+ MT('u8w.2',2,'Wie oft passt die aufbringbare Kraft in die Gewichtskraft? Es gibt nur ganze Seilstücke.','',{gr:'fz'});}
+
+/* Kurztest 8 */
+QZ.k8={title:'Kurztest 8 · Rollen und Flaschenzug',qs:[]};
+{const L=[
+ MCa('Was bewirkt eine feste Rolle?',2,[['Sie halbiert die nötige Kraft.','Das macht eine lose Rolle.'],['Sie spart Arbeit.','Ohne Reibung bleibt die Arbeit gleich.'],['Sie ändert nur die Richtung der Kraft.',''],['Sie verdoppelt den Weg.','Bei der festen Rolle bewegt sich die Hand genau so weit wie die Last.']],'Feste Rolle: nur Umlenkung, gleiche Kraft, gleicher Weg.'),
+ MCa('Welche Seilstücke zählt man beim Verfahren „am Seil entlang“?',1,[['alle Seilstücke','Das freie Seilende und Stücke oben an der Decke zählen nicht.'],['die senkrechten Seilstücke, die die untere Flasche nach oben ziehen',''],['nur das freie Seilende','Das freie Seilende trägt die Last nicht.'],['die Rollen an der Decke','Gezählt werden Seilstücke, nicht Rollen.']],'Gezählt werden die senkrechten Seilstücke, die die untere Flasche nach oben ziehen.'),
+ MCa('Ein Flaschenzug hat 4 tragende Seilstücke. Die Last steigt um '+M('1 m')+'. Wie viel Seil zieht man heraus?',3,[[M('0,25 m'),'Die Hand zieht weiter, als die Last steigt.'],[M('1 m'),'Jedes der 4 Seilstücke wird kürzer.'],[M('2 m'),'Es sind 4 tragende Seilstücke.'],[M('4 m'),'']],'4 Seilstücke je '+M('1 m')+' kürzer: '+M('4 m')+'.'),
+ MCa('Ein Seilende ist an der unteren Flasche festgeknotet. Zählt es beim Abzählen mit?',0,[['Ja, es zieht die untere Flasche nach oben.',''],['Nein, Seilenden zählen nie.','Das freie Seilende zählt nicht. Ein festgeknotetes Ende, das nach oben zieht, schon.'],['Nur, wenn es schräg ist.','Es zählt, wenn es senkrecht nach oben zieht.'],['Es zählt doppelt.','Ein Seilstück trägt einmal '+M('F_Z')+'.']],'Jedes senkrechte Seilstück, das nach oben zieht, trägt '+M('F_Z')+'.'),
+ MCa('Spart ein Flaschenzug Arbeit (ohne Reibung)?',2,[['Ja, weil man weniger Kraft braucht.','Weniger Kraft, aber längerer Weg.'],['Ja, weil die Rollen mithelfen.','Rollen lenken das Seil nur.'],['Nein, er spart Kraft, aber der Weg wird entsprechend länger.',''],['Nein, er braucht immer mehr Arbeit, auch ohne Reibung.','Ohne Reibung ist die Arbeit gleich.']],M('F_Z·s = F_G·h')+': weniger Kraft, längerer Weg, gleiche Arbeit.')];
+ QZ.k8.qs.push(L[0]);KV('k8.0',L.slice(1));}
+{const T=p=>{const F=p.m*G/p.n;return {t:'num',q:`Bestimme die Zugkraft. Die Last hat ${M('m = '+p.m+' kg')}. ${qfig('fz8_'+p.n,'cvfz')}`,f:[{l:'F_Z ≈',a:F,u:'N',h:[[p.m*G,null,'Zähle die tragenden Seilstücke.'],[p.m*G/(p.n+1),null,'Das freie Seilende zählt nicht.']]}],hint:HN,e:`${M(p.n+'·F_Z = F_G ≈ '+R1(p.m*G)+' N')}, also ${M('F_Z ≈ '+R1(F)+' N')}.`};};
+ QZ.k8.qs.push(V5('k8.1',T,[{n:3,m:24},{n:4,m:50},{n:5,m:70},{n:2,m:18},{n:6,m:90}]));}
+{const T=p=>{const s=p.n*p.h;return {t:'num',q:`Ein Flaschenzug hat ${p.n} tragende Seilstücke. Die Last steigt um ${M(nz(p.h)+' m')}. Wie viel Seil zieht man heraus?`,f:[{l:'s =',a:s,u:'m',h:[[p.h,null,'Jedes tragende Seilstück wird kürzer.'],[p.h/p.n,null,'Die Hand zieht weiter, als die Last steigt.']]}],hint:HN,e:`${M('s = '+p.n+' · '+nz(p.h)+' m = '+nz(s)+' m')}.`};};
+ QZ.k8.qs.push(V5('k8.2',T,[{n:4,h:1.5},{n:3,h:2},{n:6,h:.5},{n:2,h:2.5},{n:5,h:.8}]));}
+{const T=p=>{const F=p.m*G/2;return {t:'num',q:`Eine Last mit ${M('m = '+p.m+' kg')} hängt an einer losen Rolle. Ein Seilende ist an der Decke befestigt, am anderen wird senkrecht nach oben gezogen. Welche Kraft ist nötig?`,f:[{l:'F_Z ≈',a:F,u:'N',h:[[p.m*G,null,'Zwei Seilstücke tragen die lose Rolle.']]}],hint:HN,e:`${M('2·F_Z = F_G ≈ '+R1(p.m*G)+' N')}, also ${M('F_Z ≈ '+R1(F)+' N')}.`};};
+ QZ.k8.qs.push(V5('k8.3',T,[{m:12},{m:25},{m:8},{m:40},{m:15}]));}
+{const T=p=>{const n=p.n;return {t:'num',q:`Ein Flaschenzug braucht für eine Last mit ${M('F_G = '+p.FG+' N')} nur die Zugkraft ${M('F_Z = '+p.F+' N')}. Wie viele tragende Seilstücke hat er?`,f:[{l:'n =',a:n,u:'',tol:.01,h:[]}],hint:'Schreibe nur die Zahl.',e:`${M('n = '+fr(p.FG+' N',p.F+' N')+' = '+n)}.`};};
+ QZ.k8.qs.push(V5('k8.4',T,[{FG:600,F:150,n:4},{FG:450,F:150,n:3},{FG:900,F:180,n:5},{FG:360,F:180,n:2},{FG:720,F:120,n:6}]));}
+
 /* ================= Kursabzeichen (Freigabe Stefan 21.12.2026) und Kursverzierung „Seil über Rollen“ ================= */
 const GR=g=>Object.keys(META).filter(k=>META[k].gr===g);
 const KD='rgba(0,0,0,.22)';
@@ -2195,13 +2409,13 @@ const KABZ=[
 const VERZ={jeSeite:3,kachel:'<circle cx="0" cy=".7" r="1.9"/><circle cx="0" cy=".7" r=".4"/><path d="M-6.8 -1.2 H6.8" stroke-width="1.6"/>'};
 
 /* Abschnitt jeder Übung und jedes Kurztests */
-const QSEC={u2:'2',u2w:'2',k2:'2',u3:'3',u3w:'3',k3:'3',u4:'4',u4w:'4',k4:'4',u5:'5',u5w:'5',k5:'5',u6:'6',u6w:'6',k6:'6',u7:'7',u7w:'7',k7:'7'};
+const QSEC={u2:'2',u2w:'2',k2:'2',u3:'3',u3w:'3',k3:'3',u4:'4',u4w:'4',k4:'4',u5:'5',u5w:'5',k5:'5',u6:'6',u6w:'6',k6:'6',u7:'7',u7w:'7',k7:'7',u8:'8',u8w:'8',k8:'8'};
 const TITEL=(id,j)=>{const Z=QZ[id],t=Z.title.replace(/^Übungen? · /,'');return 'Abschnitt '+QSEC[id]+' · '+t+(Z.qs.length>1||qOff(id)?', Aufgabe '+(j+1+qOff(id)):'');};
 const PRG=[
- {t:'Fit-Check und Kurztests',n:'Für die PDF-Zusammenfassung muss jeder Kurztest bestanden sein (ab 75 %).',r:[['Fit-Check','fit'],['Kurztest 2 · Arbeit in der Physik','k2'],['Kurztest 3 · Arbeit als Fläche','k3'],['Kurztest 4 · Hubarbeit und Reibungsarbeit','k4'],['Kurztest 5 · Beschleunigungsarbeit','k5'],['Kurztest 6 · Schiefe Ebene als Kraftwandler','k6'],['Kurztest 7 · Rechnen an der schiefen Ebene','k7']]},
- {t:'Übungen (Basis)',r:[['Abschnitt 2 · Arbeit in der Physik','u2'],['Abschnitt 3 · Arbeit als Fläche','u3'],['Abschnitt 4 · Hubarbeit und Reibungsarbeit','u4'],['Abschnitt 5 · Beschleunigungsarbeit','u5'],['Abschnitt 6 · Schiefe Ebene','u6'],['Abschnitt 7 · Rechnen an der schiefen Ebene','u7']]},
- {t:'Weitere Übungen · Vertiefung',f:1,r:[['Abschnitt 2 · Arbeit in der Physik','u2w'],['Abschnitt 3 · Arbeit als Fläche','u3w'],['Abschnitt 4 · Hubarbeit und Reibungsarbeit','u4w'],['Abschnitt 5 · Beschleunigungsarbeit','u5w'],['Abschnitt 6 · Schiefe Ebene','u6w'],['Abschnitt 7 · Rechnen an der schiefen Ebene','u7w']]}];
-const CHK=['im Alltag und in der Physik zwischen „arbeiten“ und Arbeit im physikalischen Sinn unterscheiden.','begründen, warum eine Kraft keine Arbeit verrichtet: kein Weg oder Kraft senkrecht zum Weg.','die Arbeit als Fläche unter dem Graphen im Kraft-Weg-Diagramm erkennen und bestimmen.','die Arbeit bei konstanter Kraft mit '+M('W = F·s')+' berechnen und in J und kJ angeben.','die Hubarbeit mit '+M('W_H = m·g·h')+' und die Reibungsarbeit mit '+M('W_R = F_R·s')+' berechnen, auch rückwärts und durch Hochrechnen.','die Beschleunigungsarbeit mit '+M('W_B = '+fr('1','2')+'·m·v²')+' berechnen und nach '+M('v')+' oder '+M('m')+' umstellen.','an der schiefen Ebene Zugkraft, Weg und Arbeit berechnen und begründen, warum sie ohne Reibung keine Arbeit spart.','mit der Steigung in Prozent rechnen und die Arbeit an der schiefen Ebene mit Reibung bestimmen.'];
+ {t:'Fit-Check und Kurztests',n:'Für die PDF-Zusammenfassung muss jeder Kurztest bestanden sein (ab 75 %).',r:[['Fit-Check','fit'],['Kurztest 2 · Arbeit in der Physik','k2'],['Kurztest 3 · Arbeit als Fläche','k3'],['Kurztest 4 · Hubarbeit und Reibungsarbeit','k4'],['Kurztest 5 · Beschleunigungsarbeit','k5'],['Kurztest 6 · Schiefe Ebene als Kraftwandler','k6'],['Kurztest 7 · Rechnen an der schiefen Ebene','k7'],['Kurztest 8 · Rollen und Flaschenzug','k8']]},
+ {t:'Übungen (Basis)',r:[['Abschnitt 2 · Arbeit in der Physik','u2'],['Abschnitt 3 · Arbeit als Fläche','u3'],['Abschnitt 4 · Hubarbeit und Reibungsarbeit','u4'],['Abschnitt 5 · Beschleunigungsarbeit','u5'],['Abschnitt 6 · Schiefe Ebene','u6'],['Abschnitt 7 · Rechnen an der schiefen Ebene','u7'],['Abschnitt 8 · Rollen und Flaschenzug','u8']]},
+ {t:'Weitere Übungen · Vertiefung',f:1,r:[['Abschnitt 2 · Arbeit in der Physik','u2w'],['Abschnitt 3 · Arbeit als Fläche','u3w'],['Abschnitt 4 · Hubarbeit und Reibungsarbeit','u4w'],['Abschnitt 5 · Beschleunigungsarbeit','u5w'],['Abschnitt 6 · Schiefe Ebene','u6w'],['Abschnitt 7 · Rechnen an der schiefen Ebene','u7w'],['Abschnitt 8 · Rollen und Flaschenzug','u8w']]}];
+const CHK=['im Alltag und in der Physik zwischen „arbeiten“ und Arbeit im physikalischen Sinn unterscheiden.','begründen, warum eine Kraft keine Arbeit verrichtet: kein Weg oder Kraft senkrecht zum Weg.','die Arbeit als Fläche unter dem Graphen im Kraft-Weg-Diagramm erkennen und bestimmen.','die Arbeit bei konstanter Kraft mit '+M('W = F·s')+' berechnen und in J und kJ angeben.','die Hubarbeit mit '+M('W_H = m·g·h')+' und die Reibungsarbeit mit '+M('W_R = F_R·s')+' berechnen, auch rückwärts und durch Hochrechnen.','die Beschleunigungsarbeit mit '+M('W_B = '+fr('1','2')+'·m·v²')+' berechnen und nach '+M('v')+' oder '+M('m')+' umstellen.','an der schiefen Ebene Zugkraft, Weg und Arbeit berechnen und begründen, warum sie ohne Reibung keine Arbeit spart.','mit der Steigung in Prozent rechnen und die Arbeit an der schiefen Ebene mit Reibung bestimmen.','bei Rollen und Flaschenzügen am Seil entlang die Zugkraft und den Weg der Hand bestimmen.'];
 Object.keys(QZ).forEach(id=>{if(/^u/.test(id))QZ[id].lvl=/w$/.test(id)?'Vertiefung':'Basis';});
 const more=id=>`<details class="more"><summary><span class="plus"></span>Weitere Übungen · Vertiefung</summary>${quiz(id)}</details>`;
 
@@ -2393,7 +2607,26 @@ const SECS=[
  ${ZETTEL}
  ${quiz('u7')}${more('u7w')}
  ${quiz('k7')}`},
- ...[[8,'Rollen und Flaschenzug',50],[9,'Mehrere Seile',35],[10,'Goldene Regel',30],[11,'Exkurse',20]].map(([n,t,m])=>({t:n+' '+t,min:m,h:()=>`<h2>${n} · ${t}</h2>${BAU(n)}`})),
+ {t:'8 Rollen und Flaschenzug',q:'k8',min:50,h:()=>`
+ <h2>8 · Rollen und Flaschenzug: am Seil entlang</h2>
+ <p>Mit dem Flaschenzug brauchte Ben im Einstieg nur ${M(cc(2,'F_Z ≈ 98 N'))}, ein Viertel der Gewichtskraft. Woher kommt das? Ein Flaschenzug besteht aus <strong>festen Rollen</strong>, die an der Decke hängen, und <strong>losen Rollen</strong>, die mit der Last nach oben wandern.</p>
+ ${quiz('v8')}
+ ${wid('rolle8','Feste und lose Rolle')}
+ ${merke('Feste und lose Rolle',`<p><strong>Feste Rolle:</strong> Sie lenkt die Kraft nur um. Man kann in jede Richtung ziehen und braucht immer ${M(cc(2,'F_Z')+' = '+cc(1,'F_G'))}. Die Hand bewegt sich genau so weit wie die Last.</p><p><strong>Lose Rolle:</strong> Die Last hängt an zwei Seilstücken, die beide mit ${M(cc(2,'F_Z'))} nach oben ziehen: ${M('2·'+cc(2,'F_Z')+' = '+cc(1,'F_G'))}. Dafür zieht die Hand doppelt so weit, wie die Last steigt.</p>`)}
+ ${versuch('Flaschenzug aus der Sammlung',`<p>Euer Lehrer bringt einen Flaschenzug mit einer festen und einer losen Rolle mit.</p><ol><li>Messt mit dem Kraftmesser die Gewichtskraft ${M(cc(1,'F_G'))} der Last.</li><li>Hebt die Last mit dem Flaschenzug gleichmäßig an und lest die Zugkraft ${M(cc(2,'F_Z'))} ab.</li><li>Markiert am Seil, wie weit ihr zieht, während die Last um ${M('20 cm')} steigt.</li><li>Vergleicht: Wie viele Seilstücke tragen die untere Rolle? Passt das zu euren Messwerten? Warum ist ${M(cc(2,'F_Z'))} etwas größer als erwartet?</li></ol>`)}
+ <h3>Das Verfahren: am Seil entlang</h3>
+ <p>Für Flaschenzüge brauchst du keine Formel. Du gehst einfach am Seil entlang:</p>
+ ${wid('seil8','Am Seil entlang')}
+ ${merke('Am Seil entlang',`<ol><li>Am Seilende wirkt die Zugkraft ${M(cc(2,'F_Z'))}. Im ganzen Seil wirkt dieselbe Kraft.</li><li>Schreibe ${M(cc(2,'F_Z'))} an jedes <strong>senkrechte</strong> Seilstück, das die untere Flasche nach <strong>oben</strong> zieht. Auch ein dort festgeknotetes Seilende zählt mit, das freie Seilende nicht.</li><li>Zähle an der Last: zum Beispiel ${M('4·'+cc(2,'F_Z')+' = '+cc(1,'F_G'))}.</li><li>Den Weg bekommst du genauso: Steigt die Last um ${M(cc(1,'h'))}, wird jedes tragende Seilstück um ${M(cc(1,'h'))} kürzer, zum Beispiel ${M(cc(2,'s')+' = 4·'+cc(1,'h'))}.</li></ol>`)}
+ <p>Kraft mal Weg bleibt dabei gleich: ${M(cc(2,'F_Z')+'·'+cc(2,'s')+' = '+fr(cc(1,'F_G'),'4')+'·4·'+cc(1,'h')+' = '+cc(1,'F_G')+'·'+cc(1,'h'))}. Auch der Flaschenzug spart Kraft, aber keine Arbeit.</p>
+ <h3>Flaschenzug-Bausatz</h3>
+ <p>Baue selbst Flaschenzüge: Setze Rollen, lege das Seil durch und lass die Last hochziehen. Wie viele Seilstücke tragen die untere Flasche?</p>
+ ${wid('bau8','Flaschenzug-Bausatz')}
+ <h3>Übungen</h3>
+ ${ZETTEL}
+ ${quiz('u8')}${more('u8w')}
+ ${quiz('k8')}`},
+ ...[[9,'Mehrere Seile',35],[10,'Goldene Regel',30],[11,'Exkurse',20]].map(([n,t,m])=>({t:n+' '+t,min:m,h:()=>`<h2>${n} · ${t}</h2>${BAU(n)}`})),
 
 {t:'Zusammenfassung',fin:()=>fin(),h:()=>`
  <h2>Zusammenfassung und Ergebnisprotokoll</h2>
@@ -2403,7 +2636,8 @@ const SECS=[
   <li><strong>Hubarbeit und Reibungsarbeit:</strong> ${M('W_H = m·g·h')} (nur der Höhenunterschied zählt, 1 L Wasser entspricht 1 kg), ${M('W_R = F_R·s')} (gleichmäßig über waagrechten Boden).</li>
   <li><strong>Beschleunigungsarbeit:</strong> ${M('W_B = '+fr('1','2')+'·m·v²')} (aus dem Stand, ${M('v')} in m/s): doppelte Geschwindigkeit, vierfache Arbeit.</li>
   <li><strong>Schiefe Ebene (ohne Reibung):</strong> ${M('F_Z = F_G·'+fr('h','s'))}, ${M('F_Z·s = F_G·h')}: Sie spart Kraft, aber keine Arbeit. Mit Reibung kommt ${M('F_R·s')} dazu.</li>
-  <li><strong>Steigung und Reibung:</strong> Steigung ${M('= '+fr('h','b')+' = tan(α)')} (z. B. ${M('12 %')}); mit Reibung ${M('W = F_G·h + F_R·s')}.</li></ul>`)}
+  <li><strong>Steigung und Reibung:</strong> Steigung ${M('= '+fr('h','b')+' = tan(α)')} (z. B. ${M('12 %')}); mit Reibung ${M('W = F_G·h + F_R·s')}.</li>
+  <li><strong>Rollen und Flaschenzug:</strong> Feste Rolle lenkt nur um. Am Seil entlang: ${M('F_Z')} an jedes senkrechte Seilstück, das die untere Flasche nach oben zieht, dann zählen, z. B. ${M('4·F_Z = F_G')} und ${M('s = 4·h')}.</li></ul>`)}
  <h3>Checkliste: Das kann ich …</h3>
  <div id="chk"></div>
  <h3>Deine Ergebnisse</h3>
