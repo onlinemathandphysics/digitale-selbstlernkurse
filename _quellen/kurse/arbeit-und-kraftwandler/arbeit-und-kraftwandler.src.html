@@ -329,6 +329,8 @@ ol[type="a"]{list-style:none;counter-reset:abc;padding-left:1.9em}ol[type="a"]>l
 @media (max-width:900px){.hero{grid-template-columns:1fr}.hero .herocv{width:100%;max-width:460px;justify-self:center}}
 .cvwann{aspect-ratio:16/6.4}@media (max-width:640px){.cvwann{aspect-ratio:16/9}}
 .wn-tab td:first-child{width:52%}.wn-tab td{text-align:left}
+.cvhub{aspect-ratio:16/7}.cvauto{aspect-ratio:16/4.2}.cvschr{aspect-ratio:16/7;max-width:620px;margin:0 auto}
+@media (max-width:640px){.cvhub{aspect-ratio:4/5}.cvauto{aspect-ratio:16/6}.cvschr{aspect-ratio:4/2.6}}
 </style>
 <style id="designs">DESIGN_CSS</style>
 <style id="sbfix"></style>
@@ -962,6 +964,19 @@ function kraftmesserL(c,x0,y0,x1,y1,val,max,o={}){const L=Math.hypot(x1-x0,y1-y0
 function kpfeil(c,x1,y1,x2,y2,col,main,sub,o={}){arrow(c,x1,y1,x2,y2,col,o.lw||3.4);if(!main)return;const mx=(x1+x2)/2+(o.lo?o.lo[0]:14),my=(y1+y2)/2+(o.lo?o.lo[1]:0);
   if(o.val)vstack(c,mx,my,main,sub,col,o.val);else vlab(c,mx,my,main,sub,col);}
 
+/* Pkw (aus „Kräfte und ihre Wirkungen“), Mitte im Ursprung, s = Maßstab */
+function car3(c,s,hb){const y0=hb*s,r=.42*s,yw=y0-r,col='#e04848';shad(c,0,y0+.03*s,2.3*s,.14*s,.3);
+  c.save();c.fillStyle=vg(c,-.95*s,.55*s,col,.35,.35);c.strokeStyle=DK(col,.45);c.lineWidth=1.4;c.beginPath();
+  c.moveTo(-2.15*s,.45*s);c.lineTo(-2.2*s,-.1*s);c.quadraticCurveTo(-2.15*s,-.3*s,-1.85*s,-.35*s);c.lineTo(-1.25*s,-.4*s);c.lineTo(-.85*s,-.95*s);c.quadraticCurveTo(-.75*s,-1.02*s,-.6*s,-1.02*s);c.lineTo(.55*s,-1.02*s);c.quadraticCurveTo(.7*s,-1.0*s,.8*s,-.92*s);c.lineTo(1.3*s,-.42*s);c.lineTo(1.95*s,-.32*s);c.quadraticCurveTo(2.25*s,-.25*s,2.25*s,.05*s);c.lineTo(2.2*s,.45*s);c.quadraticCurveTo(2.2*s,.55*s,2.05*s,.55*s);c.lineTo(-2.0*s,.55*s);c.quadraticCurveTo(-2.15*s,.55*s,-2.15*s,.45*s);c.closePath();c.fill();c.stroke();
+  /* Fenster */c.fillStyle=vg(c,-.9*s,-.4*s,'#9fd3ff',.45,.15);c.strokeStyle='#5d6782';c.lineWidth=1.1;
+  c.beginPath();c.moveTo(-1.05*s,-.42*s);c.lineTo(-.75*s,-.86*s);c.lineTo(-.2*s,-.86*s);c.lineTo(-.2*s,-.42*s);c.closePath();c.fill();c.stroke();
+  c.beginPath();c.moveTo(-.05*s,-.42*s);c.lineTo(-.05*s,-.86*s);c.lineTo(.5*s,-.86*s);c.lineTo(1.0*s,-.42*s);c.closePath();c.fill();c.stroke();
+  /* Glanzlinie, Türen, Griffe, Lichter */c.strokeStyle='rgba(255,255,255,.45)';c.lineWidth=2;c.beginPath();c.moveTo(-1.9*s,-.25*s);c.lineTo(1.9*s,-.2*s);c.stroke();
+  c.strokeStyle=DK(col,.35);c.lineWidth=1;c.beginPath();c.moveTo(-.12*s,-.42*s);c.lineTo(-.12*s,.45*s);c.moveTo(1.05*s,-.4*s);c.lineTo(1.05*s,.4*s);c.moveTo(-1.15*s,-.4*s);c.lineTo(-1.15*s,.45*s);c.stroke();
+  box3(c,-.5*s,-.18*s,.22*s,.06*s,'#3a3f47',1);box3(c,.6*s,-.18*s,.22*s,.06*s,'#3a3f47',1);
+  box3(c,2.05*s,-.2*s,.18*s,.18*s,'#f5d76e',2);box3(c,-2.22*s,-.18*s,.12*s,.2*s,'#8b1e1e',2);box3(c,-2.25*s,.28*s,4.5*s,.14*s,'#4b5160',3,{line:0});c.restore();
+  [-1.35*s,1.35*s].forEach(x=>{c.fillStyle='#2b2f36';c.beginPath();c.arc(x,yw,r*1.12,P,2*P);c.fill();wheel3(c,x,yw,r,'#c3cad8',{sp:6});});}
+
 /* Kastenwagen (Seitenansicht, Fahrerhaus rechts, ohne Markenzeichen). (x,gy) = Heck auf Bodenhöhe; k = px pro m; Ladeboden in H m Höhe; Länge 5,2 m.
    Hecktüren um 270° aufgeklappt und an die Seite gelegt. */
 const KW_L=5.2;
@@ -1252,6 +1267,65 @@ W.wann=el=>{const MO=Object.keys(WANN);
   $('[data-m]',el).onclick=ev=>{const b=ev.target.closest('button');if(!b||run)return;mode=b.dataset.v;$$('button',ev.currentTarget).forEach(x=>x.classList.toggle('on',x===b));draw();};
   $('[data-run]',el).onclick=()=>{if(run)return;run=true;t0=now();draw();};draws.push(draw);};
 
+/* ================= Abschnitt 4: Hubarbeit, Reibungsarbeit, schräge Kraft, Auto-Widget ================= */
+/* Hilfen: Szene links, F-s-Diagramm rechts (schmal: untereinander) */
+const split4=(w,h)=>{const nar=w<520;return nar?{nar,S:{x:0,y:0,w,h:h*.5},D:{x:0,y:h*.5,w,h:h*.5}}:{nar,S:{x:0,y:0,w:w*.46,h},D:{x:w*.48,y:0,w:w*.52,h}};};
+/* Diagramm mit Rechteck: Höhe Fb (Beschriftung Fl, Farbe Fc), Breite sb (Beschriftung sL), Fläche Wl */
+function rechteckDia(c,B,o){const R=fsDia(c,{box:B,s:[0,1.45],F:[0,1.3],ds:.25,dF:.25,sl:1e9,Fl:1e9,smaxL:-1,ml:60,mb:30,mt:24,g:[[0,1,1,1]],col:o.col||CY,Fsub:o.Fsub||'',Fcol:o.Fac||CI,areas:[{r:[0,1],fill:o.fill||'rgba(201,154,0,.26)'}]});
+  c.save();c.strokeStyle='rgba(61,74,102,.45)';c.setLineDash([4,3]);c.lineWidth=1.2;c.beginPath();c.moveTo(R.X(0),R.Y(1));c.lineTo(R.X(0)-6,R.Y(1));c.moveTo(R.X(1),R.Y(0));c.lineTo(R.X(1),R.Y(0)+6);c.stroke();c.restore();
+  vlab(c,R.X(0)-40,R.Y(1)+5,o.Fl[0],o.Fl[1],o.Fc,{noVec:1});vlab(c,R.X(1)-6,R.Y(0)+22,o.sL[0],o.sL[1]||'',o.sc,{noVec:1});
+  vlab(c,R.X(.5)-14,R.Y(.5)+6,'W',o.Wsub,CI,{noVec:1});return R;}
+FIG.hub4=cv=>{const g=setup(cv);if(!g)return;const{c,w,h}=g;const L=split4(w,h),S=L.S,k=Math.min(S.w/2.7,(S.h-34)/2.62),gy=S.y+S.h-12,X=x=>S.x+(S.w-2.2*k)/2+x*k,Y=y=>gy-y*k,KW=.62,KH=.46,H=1.4,ar=Math.max(.5*k,30);
+  {const gr=c.createLinearGradient(0,S.y,0,gy);gr.addColorStop(0,'#eef4fc');gr.addColorStop(1,'#f8f6f0');c.fillStyle=gr;c.fillRect(S.x,S.y,S.w,gy-S.y);}c.save();c.beginPath();c.rect(S.x,S.y,S.w,S.h);c.clip();boden(c,S.x+S.w,gy,{col:'#c8ced8'});c.restore();
+  const xc=1.0;decke3(c,X(.3),X(1.7),Y(2.55),10);haken(c,X(xc),Y(2.55),8);
+  c.save();c.globalAlpha=.3;kiste3(c,X(xc-KW/2),Y(KH),KW*k,KH*k,{kg:'',shad:0});c.restore();
+  seil(c,[[X(xc),Y(2.55)+8],[X(xc),Y(H+KH)]],2.4);kiste3(c,X(xc-KW/2),Y(H+KH),KW*k,KH*k,{kg:''});
+  arrow(c,X(xc)-5,Y(H+KH),X(xc)-5,Y(H+KH)-ar,CY,3.4);vlab(c,X(xc)-30,Y(H+KH)-ar*.5,'F','Z',CY,{});
+  arrow(c,X(xc),Y(H),X(xc),Y(H)+ar,CB,3.4);vlab(c,X(xc)+10,Y(H)+ar*.75,'F','G',CB,{});
+  const xh=X(xc+KW/2+.38);c.save();c.strokeStyle=CB;c.lineWidth=1.2;c.setLineDash([4,3]);c.beginPath();c.moveTo(X(xc+KW/2)+3,Y(H));c.lineTo(xh+5,Y(H));c.stroke();c.restore();arrow(c,xh,Y(H/2),xh,Y(H),CB,1.6);arrow(c,xh,Y(H/2),xh,gy,CB,1.6);vlab(c,xh+8,Y(H/2)+5,'h','',CB,{noVec:1});
+  rechteckDia(c,L.D,{Fl:['F','G'],Fc:CB,sL:['h'],sc:CB,Wsub:'H'});};
+FIG.reib4=cv=>{const g=setup(cv);if(!g)return;const{c,w,h}=g;const L=split4(w,h),S=L.S,k=Math.min(S.w/3.9,(S.h-20)/2.0),gy=S.y+S.h-12,X=x=>S.x+(S.w-3.7*k)/2+x*k,Y=y=>gy-y*k,KW=.6,KH=.95,yr=.82,ar=Math.max(.55*k,32),x0=.1,x1=1.35,ps=1.62*k;
+  {const gr=c.createLinearGradient(0,S.y,0,gy);gr.addColorStop(0,'#eef4fc');gr.addColorStop(1,'#f8f6f0');c.fillStyle=gr;c.fillRect(S.x,S.y,S.w,gy-S.y);}c.save();c.beginPath();c.rect(S.x,S.y,S.w,S.h);c.clip();boden(c,S.x+S.w,gy,{col:'#c8ced8'});c.restore();
+  c.save();c.globalAlpha=.3;kiste3(c,X(x0),Y(KH),KW*k,KH*k,{shad:0});c.restore();kiste3(c,X(x1),Y(KH),KW*k,KH*k,{});
+  /* Mia zieht rückwärts gehend am waagrechten Seil */const hx=X(x1+KW+1.0),hy=Y(yr);seil(c,[[X(x1+KW),hy],[hx,hy]],2.2);personSchiebt(c,hx+ps*.17,gy,ps,1.0,[hx,hy],{dir:-1,lean:-.24,step:.09,p:{shirt:'#d64545',pants:'#2f3d5c',hair:'#6b3d1f',tail:1}});
+  const xa=X(x1+KW),ya=hy-8;arrow(c,xa,ya,xa+ar,ya,CY,3.4);vlab(c,xa+ar*.3,ya-12,'F','Z',CY,{});
+  const cx=X(x1+KW/2);arrow(c,cx,gy-2,cx-ar,gy-2,CR,3.4);vlab(c,cx-ar-24,gy-6,'F','R',CR,{});
+  const ys=Y(KH+.22);arrow(c,X(x0+KW/2),ys,X(x1+KW/2),ys,CY,1.6);arrow(c,X(x1+KW/2),ys,X(x0+KW/2),ys,CY,1.6);vlab(c,(X(x0)+X(x1))/2+KW*k/2-4,ys-10,'s','',CY,{noVec:1});
+  rechteckDia(c,L.D,{Fl:['F','R'],Fc:CR,sL:['s'],sc:CY,Wsub:'R',col:CR,fill:'rgba(214,69,69,.18)'});};
+/* Ergänzung: schräg ziehende Kraft am Schlitten */
+FIG.schraeg4=cv=>{const g=setup(cv);if(!g)return;const{c,w,h}=g;const k=Math.min(w/5.2,h/2.5),gy=h-14,X=x=>(w-5*k)/2+x*k,Y=y=>gy-y*k,al=30*RAD,F=1.9,ar=F*k;
+  {const gr=c.createLinearGradient(0,0,0,gy);gr.addColorStop(0,'#eef4fc');gr.addColorStop(1,'#f4f7fb');c.fillStyle=gr;c.fillRect(0,0,w,gy);}boden(c,w,gy,{col:'#dfe7f1'});
+  /* Schlitten */const sx=.6,sw=1.5;c.save();c.strokeStyle='#5d6782';c.lineWidth=Math.max(3,.06*k);c.lineCap='round';c.beginPath();c.moveTo(X(sx),Y(.04));c.lineTo(X(sx+sw),Y(.04));c.quadraticCurveTo(X(sx+sw+.22),Y(.04),X(sx+sw+.2),Y(.28));c.stroke();
+  [sx+.2,sx+.75,sx+1.3].forEach(x=>{c.beginPath();c.moveTo(X(x),Y(.04));c.lineTo(X(x),Y(.3));c.stroke();});c.restore();wood(c,X(sx-.05),Y(.42),(sw+.15)*k,.12*k,'#b98a55',{r:3});
+  const p0=[X(sx+sw+.2),Y(.3)],u=[C_(al),-S_(al)],p1=[p0[0]+u[0]*ar,p0[1]+u[1]*ar];
+  c.save();c.strokeStyle='rgba(61,74,102,.5)';c.lineWidth=1.2;c.setLineDash([5,4]);c.beginPath();c.moveTo(p1[0],p1[1]);c.lineTo(p1[0],p0[1]);c.moveTo(p0[0],p0[1]);c.lineTo(p0[0]+ar*1.25,p0[1]);c.stroke();c.restore();
+  arrow(c,p0[0],p0[1],p1[0],p1[1],CY,3.4);vlab(c,(p0[0]+p1[0])/2-6,(p0[1]+p1[1])/2-14,'F','',CY,{});
+  arrow(c,p0[0],p0[1]+1,p1[0],p0[1]+1,CY,2.4,[7,4]);vlab(c,(p0[0]+p1[0])/2,p0[1]+22,'F','s',CY,{noVec:0});
+  c.save();c.strokeStyle=CV;c.lineWidth=1.6;c.beginPath();c.arc(p0[0],p0[1],Math.min(ar*.42,46),-al,0);c.stroke();c.restore();txt(c,'α',p0[0]+Math.min(ar*.42,46)+10,p0[1]-Math.min(ar*.42,46)*.25,CV,{font:'italic 16px KaTeX_Math'});
+  const ys=Y(-.0)+0;arrow(c,X(.2),Y(1.75),X(1.9),Y(1.75),CI,1.6,[6,4]);vlab(c,X(1.05),Y(1.75)-10,'s','',CI,{noVec:1});txt(c,'Wegrichtung',X(1.05),Y(1.75)+14,CI,{font:'12px system-ui,sans-serif'});};
+
+/* Versuch Treppenhaus: Auto mit m = 1200 kg bekommt die eigene Hubarbeit als Beschleunigungsarbeit */
+W.auto=el=>{el.insertAdjacentHTML('beforeend',`<div class="row"><label class="fld"><span>Deine Hubarbeit ${M('W =')}</span><input type="text" inputmode="decimal" data-w placeholder="z. B. 2,1" style="width:6em"> <span>${M('kJ')}</span></label><button class="btn orange sm" data-run>▶&#xFE0E; Auto losfahren lassen</button></div>
+   <canvas class="cvauto"></canvas><div class="dl-ro"><span data-v></span></div><p class="small" data-c></p>
+   <p class="small muted">Das Auto hat ${M('m = 1200 kg')} und startet aus dem Stand. Es bekommt deine Hubarbeit als Arbeit zum Beschleunigen. Reibung und Luftwiderstand spielen hier keine Rolle. Wie das Widget die Geschwindigkeit berechnet, erfährst du in Abschnitt 5.</p>`);
+  const cv=$('canvas',el),inp=$('[data-w]',el);let v=0,t0=null,run=false,xA=0;
+  const VG=[['Schrittgeschwindigkeit',5],['ein gemütlicher Radfahrer',15],['ein schneller Radfahrer',30],['Tempo 50 in der Stadt',50],['Tempo 100 auf der Landstraße',100],['Autobahn-Richtgeschwindigkeit',130]];
+  function draw(){const g=setup(cv,run);if(!g)return;const{c,w,h}=g;const D=30,k=w/D,gy=h-Math.max(14,h*.16),X=x=>x*k;
+    if(run){const t=now()-t0,ta=1.2;xA=v<=0?0:(t<ta?v*t*t/(2*ta):v*ta/2+v*(t-ta));if(xA>D+5||t>14){run=false;}else requestAnimationFrame(draw);}
+    {const gr=c.createLinearGradient(0,0,0,gy);gr.addColorStop(0,'#eaf2fb');gr.addColorStop(1,'#f6f4ee');c.fillStyle=gr;c.fillRect(0,0,w,gy);}
+    c.fillStyle='#6d7380';c.fillRect(0,gy-4,w,h-gy+4);c.fillStyle='#8a909c';c.fillRect(0,gy-4,w,3);c.strokeStyle='#f4f6f9';c.lineWidth=2;c.setLineDash([.9*k,.9*k]);c.beginPath();c.moveTo(0,gy+(h-gy)*.55);c.lineTo(w,gy+(h-gy)*.55);c.stroke();c.setLineDash([]);
+    c.fillStyle=tk('--ink');c.font='11px system-ui,sans-serif';c.textAlign='center';for(let m=0;m<=D;m+=5){c.fillStyle='#4a5266';c.fillRect(X(m+1)-1,gy-16,2,12);c.fillText(m+' m',X(m+1),gy-22);}
+    const s=4.0/4.45*k;c.save();c.translate(X(1+xA)+2.2*s,gy-s-4);car3(c,s,1);c.restore();
+    if(run&&v>0){c.strokeStyle='rgba(61,74,102,.35)';c.lineWidth=1.5;for(let i=0;i<3;i++){c.beginPath();c.moveTo(X(1+xA)-6-i*4,gy-s*.6-i*s*.25);c.lineTo(X(1+xA)-6-i*4-Math.min(40,v*3),gy-s*.6-i*s*.25);c.stroke();}}}
+  $('[data-run]',el).onclick=()=>{const W_=parseFloat((inp.value||'').replace(',','.'));if(!(W_>0)){$('[data-c]',el).innerHTML='Gib zuerst deine Hubarbeit in kJ ein, zum Beispiel <strong>2,1</strong>.';return;}
+    const Wc=Math.min(W_,5000);v=Math.sqrt(2*Wc*1000/1200);const kmh=v*3.6;$('[data-v]',el).innerHTML=M(cc(6,'v ≈ '+de(kmh,kmh<10?1:0)+' km/h'));
+    let b=VG[0];VG.forEach(x=>{if(Math.abs(x[1]-kmh)<Math.abs(b[1]-kmh))b=x;});$('[data-c]',el).innerHTML='Mit '+M(de(Wc,1)+' kJ')+' fährt das Auto mit etwa '+M(de(kmh,kmh<10?1:0)+' km/h')+' los. Das ist ungefähr so schnell wie '+b[0]+' ('+M(b[1]+' km/h')+').';
+    xA=0;run=true;t0=now();draw();};
+  draws.push(draw);};
+
+/* Grafiken in aufgeklappten Kästen sofort zeichnen */
+addEventListener('toggle',e=>{const d=e.target;if(d&&d.open&&d.querySelector&&d.querySelector('canvas'))requestAnimationFrame(redraw);},true);
+
 /* ===== content.js ===== */
 /* ================= Aufgaben ================= */
 const ZETTEL='<p class="muted">Rechne auf einem Zettel. Eingegeben und geprüft wird nur das Ergebnis. Runde erst am Ende.</p>';
@@ -1291,6 +1365,10 @@ v3:{title:'Deine Vorhersage',ns:1,qs:[
 /* Abschnitt 2: Vorhersage */
 v2:{title:'Deine Vorhersage',ns:1,qs:[
  {t:'pred',q:'Ben hilft weiter beim Umzug. In welcher Situation verrichtet Ben im Sinne der Physik <strong>Arbeit an der Kiste</strong>? Raten ist ausdrücklich erlaubt.',a:2,o:[['Er hält die Kiste eine halbe Minute lang ruhig fest.','Probiere es gleich in der Grafik aus.'],['Er trägt die Kiste gleichmäßig über den ebenen Flur.','Probiere es gleich in der Grafik aus. Achte auf die Richtungen von Kraft und Weg.'],['Er schiebt die Kiste über den Boden.','Probiere es gleich in der Grafik aus.'],['in allen drei Situationen, anstrengend ist ja jede','Anstrengend ist jede. Ob es Arbeit im Sinne der Physik ist, zeigt dir die Grafik.']]}]},
+
+/* Abschnitt 4: Vorhersage */
+v4:{title:'Deine Vorhersage',ns:1,qs:[
+ {t:'pred',q:`Mia trägt einen Wasserkasten gleichmäßig über die Treppe in den ersten Stock, ${M('3 m')} höher. Paul zieht denselben Kasten am Seil senkrecht vom Hof auf den Balkon im ersten Stock, ebenfalls ${M('3 m')} höher. Wer verrichtet mehr Arbeit am Kasten? Raten ist ausdrücklich erlaubt.`,a:2,o:[['Mia, weil der Weg über die Treppe länger ist','Der Weg ist länger. Aber zeigt Mias Kraft auf dem ganzen Weg in Wegrichtung?'],['Paul, weil er die ganze Gewichtskraft am Seil halten muss','Auch Mia muss den Kasten mit der ganzen Gewichtskraft nach oben halten.'],['beide gleich viel','Lies weiter, dann siehst du, warum.'],['keiner von beiden, weil der Kasten oben ruhig steht','Unterwegs bewegt sich der Kasten nach oben. Lies weiter.']]}]},
 };
 
 /* ===== stufen.js ===== */
@@ -1539,6 +1617,115 @@ QZ.k3.qs.push(MCa('Wann darf man die Arbeit mit W = F · s berechnen?',1,[['imme
  QZ.k3.qs.push(V5('k3.4',T,[{F1:200,s1:2,F2:100,s2:4,dF:25},{F1:50,s1:3,F2:150,s2:2,dF:25},{F1:120,s1:4,F2:60,s2:3,dF:20},{F1:300,s1:1,F2:100,s2:6,dF:50},{F1:80,s1:2,F2:40,s2:5,dF:10}]));}
 /* Kurztest 3, Frage 1 ist ein Pool: Version 1 steht in QZ, 2 bis 5 in VER */
 
+/* ================= Abschnitt 4: Hubarbeit und Reibungsarbeit ================= */
+const R0=x=>tsd(Math.round(x)),R1=x=>tsd(Math.round(x*10)/10),R2=x=>tsd(Math.round(x*100)/100);
+/* Aufgabe 1: Hubarbeit W = m·g·h */
+{const T=p=>{const W=p.m*G*p.h,kJ=p.u==='kJ',a=kJ?W/1000:W;return {t:'num',q:`${p.q} Berechne die Hubarbeit${kJ?' in kJ':''}.`,
+  f:[{l:'W_H ≈',a,u:p.u,h:[[kJ?p.m*p.h/1000:p.m*p.h,null,'Du hast mit der Masse statt mit der Gewichtskraft gerechnet. Die Kraft ist F_G = m · g.'],[kJ?p.m*G/1000:p.m*G,null,'Das ist die Gewichtskraft. Multipliziere sie noch mit der Hubhöhe h.'],...(kJ?[[W,null,'Das ist die Hubarbeit in J. Gesucht ist sie in kJ.']]:[])]}],hint:HN,
+  t2:`Beim gleichmäßigen Heben ist die Kraft so groß wie die Gewichtskraft: ${M('F_G = '+nz(p.m)+' kg · 9,81 N/kg')}. Dann ${M('W_H = F_G·h')}.`,
+  e:`${M('W_H = m·g·h = '+nz(p.m)+' kg · 9,81 N/kg · '+nz(p.h)+' m ≈ '+R0(W)+' J'+(kJ?' ≈ '+R1(W/1000)+' kJ':''))}.`};};
+ const P=[{q:`Lena hebt ihren Koffer mit ${M('m = 18 kg')} gleichmäßig ${M('1,6 m')} hoch in die Gepäckablage.`,m:18,h:1.6,u:'J'},
+  {q:`Ein Kran hebt einen Betonkübel mit ${M('m = 850 kg')} gleichmäßig ${M('14 m')} hoch.`,m:850,h:14,u:'kJ'},
+  {q:`Ein Gewichtheber stemmt eine Hantel mit ${M('m = 120 kg')} gleichmäßig ${M('2,1 m')} hoch.`,m:120,h:2.1,u:'J'},
+  {q:`Ein Gabelstapler hebt eine Palette mit ${M('m = 640 kg')} gleichmäßig ${M('3,5 m')} hoch.`,m:640,h:3.5,u:'kJ'},
+  {q:`Tom hebt eine Getränkekiste mit ${M('m = 16,5 kg')} gleichmäßig ${M('0,9 m')} hoch auf die Ladefläche.`,m:16.5,h:.9,u:'J'}];
+ QZ.u4={title:'Übungen · Hubarbeit und Reibungsarbeit',app:1,qs:[V5('u4.0',T,P)]};
+ MT('u4.0',1,'Beim gleichmäßigen Heben braucht man die Gewichtskraft '+M('F_G = m·g')+'. Der Weg ist die Hubhöhe '+M('h')+'.','',{gr:'hub'});}
+
+/* Aufgabe 2: Hochrechnen, Wasser (1 L entspricht 1 kg) */
+{const T=p=>{const m=p.n*p.m1,W=m*G*p.h;return {t:'num',q:`${p.q} Berechne die gesamte Hubarbeit in kJ.${p.w?' Die Masse der Behälter spielt keine Rolle.':''}`,
+  f:[{l:'W_H ≈',a:W/1000,u:'kJ',h:[[W,null,'Das ist die Hubarbeit in J. Gesucht ist sie in kJ.'],...(p.n>1?[[p.m1*G*p.h/1000,null,`Das ist die Arbeit für ${p.eins}. Rechne auf alle hoch.`]]:[]),[m*p.h/1000,null,'Du hast mit der Masse statt mit der Gewichtskraft gerechnet.']]}],hint:HN,
+  t2:`Gesamtmasse: ${M('m = '+(p.n>1?p.n+' · '+nz(p.m1)+' kg = ':'')+tsd(m)+' kg')}${p.w?' (1 L Wasser entspricht 1 kg)':''}. Dann ${M('W_H = m·g·h')}.`,
+  e:`${M('m = '+tsd(m)+' kg')}, ${M('W_H = '+tsd(m)+' kg · 9,81 N/kg · '+nz(p.h)+' m ≈ '+R0(W)+' J ≈ '+R1(W/1000)+' kJ')}.`};};
+ const P=[{q:`Eine Pumpe fördert ${M('2500 L')} Wasser aus einem Brunnen gleichmäßig ${M('18 m')} nach oben in einen Hochbehälter.`,n:1,m1:2500,h:18,w:0,eins:''},
+  {q:`Lisa trägt 12 Gießkannen mit je ${M('8 L')} Wasser vom Hof auf die Dachterrasse, ${M('7,5 m')} höher.`,n:12,m1:8,h:7.5,w:1,eins:'eine Gießkanne'},
+  {q:`Die Feuerwehr pumpt ${M('800 L')} Löschwasser auf eine Höhe von ${M('22 m')}.`,n:1,m1:800,h:22,w:0,eins:''},
+  {q:`Ein Dachdecker zieht 40 Dachziegel mit je ${M('3,2 kg')} gleichmäßig auf ein ${M('11 m')} hohes Dach.`,n:40,m1:3.2,h:11,w:0,eins:'einen Ziegel'},
+  {q:`Für eine Gartenparty werden 6 Getränkekästen mit je ${M('17 kg')} vom Keller ins Erdgeschoss getragen, ${M('2,8 m')} höher.`,n:6,m1:17,h:2.8,w:0,eins:'einen Kasten'}];
+ QZ.u4.qs.push(V5('u4.1',T,P));
+ MT('u4.1',2,'Zuerst die gesamte Masse bestimmen (1 L Wasser entspricht 1 kg), dann '+M('W_H = m·g·h')+'.','',{gr:'hub'});}
+
+/* Aufgabe 3: Reibungsarbeit W = F_R·s */
+{const T=p=>{const s=p.km?p.s*1000:p.s,F=p.kN?p.F*1000:p.F,W=F*s,kJ=p.u==='kJ',a=kJ?W/1000:W;return {t:'num',q:`${p.q} Berechne die Arbeit, die die Zugkraft dabei verrichtet${kJ?', in kJ':''}.`,
+  f:[{l:'W ≈',a,u:p.u,h:[...(kJ?[[W,null,'Das ist die Arbeit in J. Gesucht ist sie in kJ.']]:[]),[kJ?(F+s)/1000:F+s,null,'Kraft und Weg werden multipliziert, nicht addiert.']]}],hint:HN,
+  t2:`Bei gleichmäßiger Bewegung gilt ${M('F_Z = F_R')} (Kräftegleichgewicht). Also ${M('W = F_R·s')}${p.km||p.kN?', vorher in N und m umrechnen':''}.`,
+  e:`${M('F_Z = F_R = '+tsd(F)+' N')}, ${M('W = '+tsd(F)+' N · '+tsd(s)+' m = '+tsd(W)+' J'+(kJ?' = '+nz(W/1000)+' kJ':''))}.`};};
+ const P=[{q:`Ein Schrank wird gleichmäßig ${M('4,5 m')} weit über den Boden geschoben. Die Reibungskraft beträgt ${M('F_R = 320 N')}.`,F:320,s:4.5,u:'J'},
+  {q:`Ein Schlitten wird gleichmäßig ${M('1,2 km')} weit über eine ebene Schneefläche gezogen. Die Reibungskraft beträgt ${M('F_R = 45 N')}.`,F:45,s:1.2,km:1,u:'kJ'},
+  {q:`Eine Waschmaschine wird gleichmäßig ${M('2,5 m')} weit über die Fliesen geschoben. Die Reibungskraft beträgt ${M('F_R = 280 N')}.`,F:280,s:2.5,u:'J'},
+  {q:`Ein Pferd zieht einen Baumstamm gleichmäßig ${M('350 m')} weit über den Waldboden. Die Reibungskraft beträgt ${M('F_R = 1,8 kN')}.`,F:1.8,kN:1,s:350,u:'kJ'},
+  {q:`Ein Kind zieht einen Bollerwagen gleichmäßig ${M('0,8 km')} weit über einen ebenen Weg. Die Reibungskraft beträgt ${M('F_R = 35 N')}.`,F:35,s:.8,km:1,u:'kJ'}];
+ QZ.u4.qs.push(V5('u4.2',T,P));
+ MT('u4.2',1,'Gleichmäßige Bewegung: Die Zugkraft ist genau so groß wie die Reibungskraft. Dann '+M('W = F·s')+'.','',{});}
+
+/* Aufgabe 4: Rückwärts rechnen – Höhe oder Masse */
+{const T=p=>{const Wj=p.W*1000,a=p.g==='h'?Wj/(p.m*G):Wj/(p.h*G);return {t:'num',q:p.q,
+  f:[{l:(p.g==='h'?'h':'m')+' ≈',a,u:p.g==='h'?'m':'kg',h:[[p.g==='h'?p.W/(p.m*G):p.W/(p.h*G),null,'Rechne die Arbeit zuerst in J um: 1 kJ = 1000 J.'],[p.g==='h'?Wj/p.m:Wj/p.h,null,'Du hast g vergessen: W_H = m · g · h.']]}],hint:HN,
+  t2:p.g==='h'?`Stelle ${M('W_H = m·g·h')} nach ${M('h')} um: ${M('h = '+fr('W_H','m·g'))}. Die Arbeit in J einsetzen.`:`Stelle ${M('W_H = m·g·h')} nach ${M('m')} um: ${M('m = '+fr('W_H','g·h'))}. Die Arbeit in J einsetzen.`,
+  e:p.g==='h'?`${M('h = '+fr('W_H','m·g')+' = '+fr(tsd(Wj)+' J',nz(p.m)+' kg · 9,81 N/kg')+' ≈ '+R1(a)+' m')}.`:`${M('m = '+fr('W_H','g·h')+' = '+fr(tsd(Wj)+' J','9,81 N/kg · '+nz(p.h)+' m')+' ≈ '+R1(a)+' kg')}.`};};
+ const P=[{q:`Ein Kran hebt eine Last mit ${M('m = 450 kg')} gleichmäßig an und verrichtet dabei die Hubarbeit ${M('W_H = 66,2 kJ')}. Wie hoch hebt er die Last?`,g:'h',m:450,W:66.2},
+  {q:`Eine Bergsteigerin hat mit Ausrüstung die Masse ${M('m = 72 kg')}. Beim Aufstieg verrichtet ihre Kraft die Hubarbeit ${M('W_H = 600 kJ')}. Welchen Höhenunterschied überwindet sie?`,g:'h',m:72,W:600},
+  {q:`Eine Gewichtheberin stemmt eine Hantel ${M('2,0 m')} hoch und verrichtet dabei ${M('W_H = 2,6 kJ')} Hubarbeit. Welche Masse hat die Hantel?`,g:'m',h:2,W:2.6},
+  {q:`Ein Aufzug hebt eine Kabine mit Fahrgästen (${M('m = 960 kg')}) und verrichtet dabei ${M('W_H = 113 kJ')} Hubarbeit. Wie hoch fährt der Aufzug?`,g:'h',m:960,W:113},
+  {q:`Ein Gabelstapler hebt eine Palette ${M('4,2 m')} hoch und verrichtet dabei ${M('W_H = 24,7 kJ')} Hubarbeit. Welche Masse hat die Palette?`,g:'m',h:4.2,W:24.7}];
+ QZ.u4.qs.push(V5('u4.3',T,P));
+ MT('u4.3',2,'Stelle '+M('W_H = m·g·h')+' nach der gesuchten Größe um. Rechne die Arbeit vorher in J um.','',{gr:'hub'});}
+
+/* Vertiefung 5: Fehlersuche (Pool) */
+{const FSQ=(q,l,a,fb,e,t2)=>({t:'mc',q:q+CALC(l)+'In welcher Zeile steckt der Fehler?',a,o:ZEILEN(l.length).map((z,i)=>[z,i===a?'':fb[i]||(i<a?'Diese Zeile stimmt.':'Diese Zeile rechnet mit der Zeile davor richtig weiter. Der Fehler steckt davor.')]),e,t2});
+ const L=[
+  FSQ(`Mia (${M('m = 55 kg')}) steigt eine Treppe hinauf. Die Treppe ist ${M('5 m')} lang und überwindet ${M('3 m')} Höhe. Mia rechnet ihre Hubarbeit aus:`,['W_H = F_G·h','W_H = 55 kg · 9,81 N/kg · 5 m','W_H ≈ 2698 J'],1,{},`Für die Hubarbeit zählt nur der Höhenunterschied ${M('h = 3 m')}, nicht die Länge der Treppe: ${M('W_H = 55 kg · 9,81 N/kg · 3 m ≈ 1619 J')}.`,'Welcher Weg zählt bei der Hubarbeit: die Länge der Treppe oder die Höhe?'),
+  FSQ(`Ein Apfel mit ${M('m = 180 g')} wird ${M('2 m')} hochgehoben. Leon rechnet:`,['W_H = m·g·h','W_H = 180 · 9,81 N/kg · 2 m','W_H = 3531,6 J'],1,{},`Die Masse muss in kg eingesetzt werden: ${M('180 g = 0,18 kg')}. Richtig: ${M('W_H = 0,18 kg · 9,81 N/kg · 2 m ≈ 3,5 J')}.`,'In welcher Einheit muss die Masse in die Formel?'),
+  FSQ(`Eine Kiste mit ${M('m = 25 kg')} wird ${M('4 m')} hochgehoben. Sara rechnet:`,['W_H = F_G·h','W_H = 25 kg · 4 m','W_H = 100 J'],1,{},`Statt der Gewichtskraft wurde die Masse eingesetzt. Richtig: ${M('F_G = 25 kg · 9,81 N/kg ≈ 245 N')} und ${M('W_H ≈ 245 N · 4 m ≈ 981 J')}.`,'Ist 25 kg eine Kraft?'),
+  FSQ(`Eine Kiste mit ${M('m = 40 kg')} wird gleichmäßig ${M('6 m')} weit über den Boden geschoben. Die Reibungskraft beträgt ${M('F_R = 120 N')}. Jan rechnet:`,['W = F_G·s','W = 392,4 N · 6 m','W = 2354,4 J'],0,{},`Beim Schieben über waagrechten Boden zählt die Zugkraft, und die ist so groß wie die Reibungskraft: ${M('W = F_R·s = 120 N · 6 m = 720 J')}. Die Gewichtskraft steht senkrecht zum Weg.`,'Welche Kraft zeigt beim Schieben in Wegrichtung?'),
+  FSQ(`${M('200 L')} Wasser werden ${M('5 m')} hoch gepumpt. Emma rechnet:`,['m = 200 kg','W_H = 200 kg · 9,81 N/kg · 5 m','W_H = 9810 J = 98,1 kJ'],2,{},`${M('9810 J = 9,81 kJ')}, weil ${M('1 kJ = 1000 J')}.`,'Prüfe die Umrechnung in kJ.')];
+ QZ.u4w={title:'Übungen · Hubarbeit und Reibungsarbeit',app:1,qs:[L[0]]};KV('u4w.0',L.slice(1));
+ MT('u4w.0',2,'Prüfe Zeile für Zeile: richtige Kraft? richtiger Weg? richtige Einheiten?','',{fs:1,pool:1,gr:'hub'});}
+
+/* Vertiefung 6: Treppenlauf hochrechnen */
+{const T=p=>{const h=p.n*p.st/100,W=p.m*G*h;return {t:'num',q:`${p.q} Berechne die Hubarbeit in kJ.`,
+  f:[{l:'W_H ≈',a:W/1000,u:'kJ',h:[[p.m*G*p.n*p.st/1000,null,'Die Stufenhöhe ist in cm angegeben. Rechne sie in m um.'],[W,null,'Das ist die Hubarbeit in J. Gesucht ist sie in kJ.'],[p.m*G*p.st/100/1000,null,'Das ist die Arbeit für eine Stufe. Rechne auf alle Stufen hoch.']]}],hint:HN,
+  t2:`Höhe: ${M('h = '+p.n+' · '+nz(p.st/100)+' m = '+nz(h)+' m')}. Dann ${M('W_H = m·g·h')}.`,
+  e:`${M('h = '+p.n+' · '+nz(p.st/100)+' m = '+nz(h)+' m')}, ${M('W_H = '+p.m+' kg · 9,81 N/kg · '+nz(h)+' m ≈ '+R0(W)+' J ≈ '+R1(W/1000)+' kJ')}.`};};
+ const P=[{q:`Beim Treppenlauf auf einen Aussichtsturm steigt Paul (${M('m = 68 kg')}) 260 Stufen mit je ${M('17 cm')} Höhe hinauf.`,m:68,n:260,st:17},
+  {q:`Eine Postbotin (${M('m = 62 kg')}) steigt an einem Tag insgesamt 1450 Stufen mit je ${M('18 cm')} Höhe hinauf.`,m:62,n:1450,st:18},
+  {q:`Beim Stadionlauf rennt Tim (${M('m = 75 kg')}) 380 Stufen mit je ${M('16 cm')} Höhe die Tribüne hinauf.`,m:75,n:380,st:16},
+  {q:`Ein Hausmeister (${M('m = 84 kg')}) steigt an einem Tag 920 Stufen mit je ${M('17 cm')} Höhe hinauf.`,m:84,n:920,st:17},
+  {q:`Lea (${M('m = 58 kg')}) steigt auf den Kirchturm, 310 Stufen mit je ${M('19 cm')} Höhe.`,m:58,n:310,st:19}];
+ QZ.u4w.qs.push(V5('u4w.1',T,P));
+ MT('u4w.1',2,'Zuerst die Höhe: Anzahl der Stufen mal Stufenhöhe (in m). Dann '+M('W_H = m·g·h')+'.','',{gr:'hub'});}
+
+/* Vertiefung 7: schräg ziehende Kraft (Ergänzung) */
+{const T=p=>{const s=p.km?p.s*1000:p.s,Fs=p.F*C_(p.a*RAD),W=Fs*s;return {t:'num',q:`${p.q} Berechne die Arbeit der Zugkraft in kJ. (Ergänzung, siehe Kasten „Schräg ziehende Kraft“)`,
+  f:[{l:'W ≈',a:W/1000,u:'kJ',h:[[p.F*s/1000,null,'Für die Arbeit zählt nur der Teil der Kraft, der in Wegrichtung zeigt.'],[p.F*S_(p.a*RAD)*s/1000,null,'Der Teil in Wegrichtung liegt am Winkel an: Kosinus, nicht Sinus.'],[p.F*C_(p.a)*s/1000,.02,'Stelle den Taschenrechner auf DEG (Grad).'],[W,null,'Das ist die Arbeit in J. Gesucht ist sie in kJ.']]}],hint:HN,
+  t2:`Teil in Wegrichtung: ${M('F_s = F·cos(α) = '+p.F+' N · cos('+p.a+'°)')}. Dann ${M('W = F_s·s')}.`,
+  e:`${M('F_s = '+p.F+' N · cos('+p.a+'°) ≈ '+R1(Fs)+' N')}, ${M('W = F_s·s ≈ '+R1(Fs)+' N · '+tsd(s)+' m ≈ '+R0(W)+' J ≈ '+R2(W/1000)+' kJ')}.`};};
+ const P=[{q:`Jonas zieht einen Schlitten gleichmäßig ${M('150 m')} weit über eine ebene Schneefläche. Die Schnur ist um ${M('α = 30°')} gegen die Waagrechte geneigt, er zieht mit ${M('F = 60 N')}.`,F:60,a:30,s:150},
+  {q:`Nina zieht ihren Rollkoffer gleichmäßig ${M('400 m')} weit zum Bahnhof. Der Griff ist um ${M('α = 40°')} gegen die Waagrechte geneigt, sie zieht mit ${M('F = 45 N')}.`,F:45,a:40,s:400},
+  {q:`Ein Kind zieht einen Bollerwagen gleichmäßig ${M('0,6 km')} weit über einen ebenen Weg. Die Deichsel ist um ${M('α = 25°')} gegen die Waagrechte geneigt, die Zugkraft beträgt ${M('F = 70 N')}.`,F:70,a:25,s:.6,km:1},
+  {q:`Herr Weber schiebt einen Rasenmäher gleichmäßig ${M('120 m')} weit über den ebenen Rasen. Der Holm ist um ${M('α = 35°')} gegen die Waagrechte geneigt, er drückt entlang des Holms mit ${M('F = 80 N')}.`,F:80,a:35,s:120},
+  {q:`Früher zogen Pferde Lastkähne vom Ufer aus über Kanäle. Das Seil bildet mit der Fahrtrichtung den Winkel ${M('α = 20°')}, das Pferd zieht mit ${M('F = 900 N')} gleichmäßig ${M('2 km')} weit.`,F:900,a:20,s:2,km:1}];
+ QZ.u4w.qs.push(V5('u4w.2',T,P));
+ MT('u4w.2',3,'Nur der Teil der Kraft in Wegrichtung zählt. Er liegt am Winkel '+M('α')+' an.','',{});}
+
+/* Kurztest 4 */
+QZ.k4={title:'Kurztest 4 · Hubarbeit und Reibungsarbeit',qs:[]};
+{const L=[
+ MCa('Wovon hängt die Hubarbeit ab, wenn ein Körper gleichmäßig gehoben wird?',0,[['von der Masse des Körpers und vom Höhenunterschied',''],['nur von der Masse des Körpers','Auch die Höhe spielt eine Rolle: doppelte Höhe, doppelte Arbeit.'],['von der Länge des Weges, egal wie er verläuft','Bei der Hubarbeit zählt nur der Höhenunterschied, nicht die Länge des Weges.'],['von der Zeit, die das Heben dauert','Die Zeit spielt für die Arbeit keine Rolle.']],'W_H = m · g · h: Masse und Höhenunterschied.'),
+ MCa('Ben trägt eine Kiste über die Treppe 3 m hoch. Mia zieht dieselbe Kiste am Seil senkrecht 3 m hoch. Vergleiche die Hubarbeit.',2,[['Ben verrichtet mehr, sein Weg ist länger.','Bei der Hubarbeit zählt nur der Höhenunterschied.'],['Mia verrichtet mehr, sie zieht senkrecht.','Auch Ben hebt die Kiste um 3 m an.'],['Beide verrichten gleich viel Hubarbeit.',''],['Ben verrichtet keine Hubarbeit, er trägt ja nur.','Auf der Treppe bewegt sich die Kiste auch nach oben.']],'Gleiche Masse, gleicher Höhenunterschied: gleiche Hubarbeit.'),
+ MCa('Eine Kiste wird gleichmäßig über waagrechten Boden gezogen. Wie groß ist die Zugkraft?',1,[['so groß wie die Gewichtskraft der Kiste','Die Gewichtskraft steht senkrecht zum Weg. Gezogen wird gegen die Reibung.'],['so groß wie die Reibungskraft',''],['größer als die Reibungskraft','Dann würde die Kiste immer schneller.'],['null, weil die Kiste gleichmäßig gleitet','Ohne Zugkraft würde die Reibung die Kiste abbremsen.']],'Gleichmäßige Bewegung: Kräftegleichgewicht, F_Z = F_R.'),
+ MCa('Die Masse eines Körpers wird verdoppelt, die Hubhöhe halbiert. Was passiert mit der Hubarbeit?',3,[['Sie wird doppelt so groß.','Die Hubhöhe wird auch verändert.'],['Sie wird halb so groß.','Die Masse wird auch verändert.'],['Sie wird viermal so groß.','2 · 1/2 = 1.'],['Sie bleibt gleich.','']],'W_H = m · g · h: Faktor 2 und Faktor 1/2 heben sich auf.'),
+ MCa('Welche Masse haben 750 L Wasser ungefähr?',2,[['7,5 kg','1 L Wasser entspricht 1 kg.'],['75 kg','1 L Wasser entspricht 1 kg.'],['750 kg',''],['7500 kg','1 L Wasser entspricht 1 kg.']],'1 L Wasser entspricht 1 kg: 750 L entsprechen 750 kg.')];
+ QZ.k4.qs.push(L[0]);KV('k4.0',L.slice(1));}
+{const T=p=>{const W=p.m*G*p.h;return {t:'num',q:`${p.q} Berechne die Hubarbeit.`,f:[{l:'W_H ≈',a:W,u:'J',h:[[p.m*p.h,null,'Du hast mit der Masse statt mit der Gewichtskraft gerechnet.'],[p.m*G,null,'Das ist die Gewichtskraft. Multipliziere noch mit h.']]}],hint:HN,e:`${M('W_H = '+nz(p.m)+' kg · 9,81 N/kg · '+nz(p.h)+' m ≈ '+R0(W)+' J')}.`};};
+ QZ.k4.qs.push(V5('k4.1',T,[{q:`Eine Schultasche (${M('m = 7,5 kg')}) wird ${M('1,2 m')} hoch auf den Tisch gehoben.`,m:7.5,h:1.2},{q:`Ein Sack Zement (${M('m = 25 kg')}) wird ${M('1,4 m')} hoch auf einen Anhänger gehoben.`,m:25,h:1.4},{q:`Eine Kiste Mineralwasser (${M('m = 14 kg')}) wird ${M('2,6 m')} hoch ins Regal gehoben.`,m:14,h:2.6},{q:`Ein Kind (${M('m = 20 kg')}) wird ${M('0,8 m')} hoch auf den Arm genommen.`,m:20,h:.8},{q:`Ein Fahrrad (${M('m = 15 kg')}) wird ${M('1,9 m')} hoch auf den Dachträger gehoben.`,m:15,h:1.9}]));}
+{const T=p=>{const W=p.F*p.s;return {t:'num',q:`${p.q} Berechne die Arbeit der Zugkraft.`,f:[{l:'W =',a:W,u:'J',h:[[p.F+p.s,null,'Kraft und Weg werden multipliziert, nicht addiert.']]}],hint:HN,e:`${M('F_Z = F_R = '+p.F+' N')}, ${M('W = '+p.F+' N · '+nz(p.s)+' m = '+tsd(W)+' J')}.`};};
+ QZ.k4.qs.push(V5('k4.2',T,[{q:`Ein Regal wird gleichmäßig ${M('3,5 m')} über den Boden geschoben, ${M('F_R = 260 N')}.`,F:260,s:3.5},{q:`Ein Schlitten wird gleichmäßig ${M('80 m')} über den Schnee gezogen, ${M('F_R = 25 N')}.`,F:25,s:80},{q:`Ein Sofa wird gleichmäßig ${M('2,5 m')} über das Parkett geschoben, ${M('F_R = 340 N')}.`,F:340,s:2.5},{q:`Ein Handwagen wird gleichmäßig ${M('150 m')} weit gezogen, ${M('F_R = 40 N')}.`,F:40,s:150},{q:`Eine Kiste wird gleichmäßig ${M('12 m')} über den Hof geschoben, ${M('F_R = 95 N')}.`,F:95,s:12}]));}
+{const T=p=>{const W=p.L*G*p.h;return {t:'num',q:`${M(tsd(p.L)+' L')} Wasser werden gleichmäßig ${M(nz(p.h)+' m')} hoch gepumpt. Berechne die Hubarbeit in kJ.`,f:[{l:'W_H ≈',a:W/1000,u:'kJ',h:[[W,null,'Das ist die Hubarbeit in J. Gesucht ist sie in kJ.'],[p.L*p.h/1000,null,'Du hast mit der Masse statt mit der Gewichtskraft gerechnet.']]}],hint:HN,e:`${M('m = '+tsd(p.L)+' kg')}, ${M('W_H = '+tsd(p.L)+' kg · 9,81 N/kg · '+nz(p.h)+' m ≈ '+R1(W/1000)+' kJ')}.`};};
+ QZ.k4.qs.push(V5('k4.3',T,[{L:300,h:6},{L:1200,h:4.5},{L:150,h:12},{L:900,h:2.5},{L:2000,h:9}]));}
+{const T=p=>{const h=p.W*1000/(p.m*G);return {t:'num',q:`Beim gleichmäßigen Heben eines Körpers mit ${M('m = '+p.m+' kg')} wird die Hubarbeit ${M('W_H = '+nz(p.W)+' kJ')} verrichtet. Wie groß ist die Hubhöhe?`,f:[{l:'h ≈',a:h,u:'m',h:[[p.W/(p.m*G),null,'Rechne die Arbeit in J um.'],[p.W*1000/p.m,null,'Du hast g vergessen.']]}],hint:HN,e:`${M('h = '+fr('W_H','m·g')+' = '+fr(tsd(p.W*1000)+' J',p.m+' kg · 9,81 N/kg')+' ≈ '+R1(h)+' m')}.`};};
+ QZ.k4.qs.push(V5('k4.4',T,[{m:80,W:9.4},{m:250,W:12.3},{m:60,W:5.3},{m:1200,W:47.1},{m:35,W:2.1}]));}
+
 /* ================= Kursabzeichen (Freigabe Stefan 21.12.2026) und Kursverzierung „Seil über Rollen“ ================= */
 const GR=g=>Object.keys(META).filter(k=>META[k].gr===g);
 const KD='rgba(0,0,0,.22)';
@@ -1556,13 +1743,13 @@ const KABZ=[
 const VERZ={jeSeite:3,kachel:'<circle cx="0" cy=".7" r="1.9"/><circle cx="0" cy=".7" r=".4"/><path d="M-6.8 -1.2 H6.8" stroke-width="1.6"/>'};
 
 /* Abschnitt jeder Übung und jedes Kurztests */
-const QSEC={u2:'2',u2w:'2',k2:'2',u3:'3',u3w:'3',k3:'3'};
+const QSEC={u2:'2',u2w:'2',k2:'2',u3:'3',u3w:'3',k3:'3',u4:'4',u4w:'4',k4:'4'};
 const TITEL=(id,j)=>{const Z=QZ[id],t=Z.title.replace(/^Übungen? · /,'');return 'Abschnitt '+QSEC[id]+' · '+t+(Z.qs.length>1||qOff(id)?', Aufgabe '+(j+1+qOff(id)):'');};
 const PRG=[
- {t:'Fit-Check und Kurztests',n:'Für die PDF-Zusammenfassung muss jeder Kurztest bestanden sein (ab 75 %).',r:[['Fit-Check','fit'],['Kurztest 2 · Arbeit in der Physik','k2'],['Kurztest 3 · Arbeit als Fläche','k3']]},
- {t:'Übungen (Basis)',r:[['Abschnitt 2 · Arbeit in der Physik','u2'],['Abschnitt 3 · Arbeit als Fläche','u3']]},
- {t:'Weitere Übungen · Vertiefung',f:1,r:[['Abschnitt 2 · Arbeit in der Physik','u2w'],['Abschnitt 3 · Arbeit als Fläche','u3w']]}];
-const CHK=['im Alltag und in der Physik zwischen „arbeiten“ und Arbeit im physikalischen Sinn unterscheiden.','begründen, warum eine Kraft keine Arbeit verrichtet: kein Weg oder Kraft senkrecht zum Weg.','die Arbeit als Fläche unter dem Graphen im Kraft-Weg-Diagramm erkennen und bestimmen.','die Arbeit bei konstanter Kraft mit '+M('W = F·s')+' berechnen und in J und kJ angeben.'];
+ {t:'Fit-Check und Kurztests',n:'Für die PDF-Zusammenfassung muss jeder Kurztest bestanden sein (ab 75 %).',r:[['Fit-Check','fit'],['Kurztest 2 · Arbeit in der Physik','k2'],['Kurztest 3 · Arbeit als Fläche','k3'],['Kurztest 4 · Hubarbeit und Reibungsarbeit','k4']]},
+ {t:'Übungen (Basis)',r:[['Abschnitt 2 · Arbeit in der Physik','u2'],['Abschnitt 3 · Arbeit als Fläche','u3'],['Abschnitt 4 · Hubarbeit und Reibungsarbeit','u4']]},
+ {t:'Weitere Übungen · Vertiefung',f:1,r:[['Abschnitt 2 · Arbeit in der Physik','u2w'],['Abschnitt 3 · Arbeit als Fläche','u3w'],['Abschnitt 4 · Hubarbeit und Reibungsarbeit','u4w']]}];
+const CHK=['im Alltag und in der Physik zwischen „arbeiten“ und Arbeit im physikalischen Sinn unterscheiden.','begründen, warum eine Kraft keine Arbeit verrichtet: kein Weg oder Kraft senkrecht zum Weg.','die Arbeit als Fläche unter dem Graphen im Kraft-Weg-Diagramm erkennen und bestimmen.','die Arbeit bei konstanter Kraft mit '+M('W = F·s')+' berechnen und in J und kJ angeben.','die Hubarbeit mit '+M('W_H = m·g·h')+' und die Reibungsarbeit mit '+M('W_R = F_R·s')+' berechnen, auch rückwärts und durch Hochrechnen.'];
 Object.keys(QZ).forEach(id=>{if(/^u/.test(id))QZ[id].lvl=/w$/.test(id)?'Vertiefung':'Basis';});
 const more=id=>`<details class="more"><summary><span class="plus"></span>Weitere Übungen · Vertiefung</summary>${quiz(id)}</details>`;
 
@@ -1664,13 +1851,44 @@ const SECS=[
  ${ZETTEL}
  ${quiz('u3')}${more('u3w')}
  ${quiz('k3')}`},
-...[[4,'Hubarbeit und Reibungsarbeit',45],[5,'Beschleunigungsarbeit',40],[6,'Schiefe Ebene als Kraftwandler',40],[7,'Rechnen an der schiefen Ebene',45],[8,'Rollen und Flaschenzug',50],[9,'Mehrere Seile',35],[10,'Goldene Regel',30],[11,'Exkurse',20]].map(([n,t,m])=>({t:n+' '+t,min:m,h:()=>`<h2>${n} · ${t}</h2>${BAU(n)}`})),
+{t:'4 Hubarbeit und Reibungsarbeit',q:'k4',min:45,h:()=>`
+ <h2>4 · Hubarbeit und Reibungsarbeit</h2>
+ <p>Zwei Situationen kommen besonders oft vor: Ein Körper wird gleichmäßig <strong>gehoben</strong>, oder er wird gleichmäßig über waagrechten Boden <strong>gezogen oder geschoben</strong>. In beiden Fällen ist die Kraft auf dem ganzen Weg konstant. Die Fläche im ${M('F')}-${M('s')}-Diagramm ist ein Rechteck, und es gilt ${M('W = F·s')}.</p>
+ ${quiz('v4')}
+ <h3>Hubarbeit</h3>
+ <p>Wer einen Körper gleichmäßig hebt, muss genau so stark nach oben ziehen, wie die Gewichtskraft nach unten zieht (Kräftegleichgewicht): ${M(cc(6,'F_Z')+' = '+cc(1,'F_G')+' = m·g')}. Der Weg ist die Hubhöhe ${M(cc(1,'h'))}.</p>
+ <div class="figure">${fig('hub4','cvhub')}</div>
+ <p>Und wenn der Weg nicht senkrecht verläuft, zum Beispiel über eine Treppe? Dann zeigt die Kraft nach oben, der Weg aber schräg nach oben. Wie in Abschnitt 2 zählt nur der Teil des Weges in Kraftrichtung, also der Höhenunterschied. Die Hubarbeit ist dieselbe wie beim senkrechten Heben.</p>
+ ${merke('Hubarbeit',`<p>Wird ein Körper mit der Masse ${M('m')} gleichmäßig um die Höhe ${M(cc(1,'h'))} gehoben, ist die <strong>Hubarbeit</strong></p>${big('W_H = '+cc(1,'F_G')+'·'+cc(1,'h')+' = m·g·'+cc(1,'h'))}<p>Es zählt nur der Höhenunterschied, nicht die Länge des Weges. Für Wasser gilt: ${M('1 L')} Wasser entspricht ${M('1 kg')}.</p>`)}
+ <h4>Beispiel 1: Hochrechnen</h4>
+ <p>Ein Dachdecker zieht mit einem Seilaufzug 24 Dachziegel mit je ${M('m = 2,8 kg')} gleichmäßig auf das Dach, ${M(cc(1,'h = 9,5 m'))} hoch. Berechne die Hubarbeit.</p>
+ ${steps([['m = 24 · 2,8 kg = 67,2 kg','Zuerst die gesamte Masse aller Ziegel.'],[cc(1,'F_G')+' = 67,2 kg · 9,81 N/kg ≈ 659,2 N','Die Gewichtskraft aller Ziegel.'],['W_H = '+cc(1,'F_G')+'·'+cc(1,'h')+' ≈ 659,2 N · '+cc(1,'9,5 m'),'Einsetzen.'],['W_H ≈ 6263 J ≈ 6,3 kJ','Ausrechnen und in kJ umrechnen.']])}
+ <h4>Beispiel 2: Wasser</h4>
+ <p>Die Feuerwehr pumpt ${M('500 L')} Löschwasser gleichmäßig auf ${M(cc(1,'h = 12 m'))} Höhe. Berechne die Hubarbeit.</p>
+ ${steps([['m = 500 kg','1 L Wasser entspricht 1 kg.'],['W_H = m·g·'+cc(1,'h')+' = 500 kg · 9,81 N/kg · '+cc(1,'12 m'),'Einsetzen.'],['W_H = 58\u2009860 J ≈ 58,9 kJ','Ausrechnen und in kJ umrechnen.']])}
+ ${box('plain','Wenn Wasser herunterfällt',`<p>Fällt Wasser herunter, zum Beispiel in einem Wasserfall oder im Rohr eines Wasserkraftwerks, verrichtet die Gewichtskraft Arbeit am Wasser: Kraft und Weg zeigen beide nach unten. Für ${M('500 L')} Wasser und ${M('12 m')} Fallhöhe sind das wieder ${M('58,9 kJ')}, genau so viel, wie die Feuerwehr zum Hochpumpen braucht.</p>`)}
+ <h3>Reibungsarbeit</h3>
+ <p>Wird ein Körper gleichmäßig über waagrechten Boden gezogen oder geschoben, ist die Zugkraft genau so groß wie die Reibungskraft (Kräftegleichgewicht): ${M(cc(6,'F_Z')+' = '+cc(4,'F_R'))}. Die Gewichtskraft steht senkrecht zum Weg und spielt für die Arbeit keine Rolle.</p>
+ <div class="figure">${fig('reib4','cvhub')}</div>
+ ${merke('Reibungsarbeit',`<p>Wird ein Körper gleichmäßig um die Strecke ${M(cc(6,'s'))} über waagrechten Boden gezogen, ist die <strong>Reibungsarbeit</strong></p>${big('W_R = '+cc(4,'F_R')+'·'+cc(6,'s'))}`)}
+ <h4>Beispiel 3</h4>
+ <p>Ein Schrank wird gleichmäßig ${M(cc(6,'s = 4,5 m'))} weit über den Boden geschoben. Die Reibungskraft beträgt ${M(cc(4,'F_R = 320 N'))}. Berechne die Arbeit.</p>
+ ${steps([[cc(6,'F_Z')+' = '+cc(4,'F_R')+' = 320 N','Gleichmäßige Bewegung: Kräftegleichgewicht.'],['W_R = '+cc(4,'320 N')+' · '+cc(6,'4,5 m')+' = 1440 J','Einsetzen und ausrechnen.']])}
+ <details><summary>Ergänzung: Schräg ziehende Kraft</summary><p>Zieht man einen Schlitten an einer schrägen Schnur, zeigt die Kraft ${M(cc(6,'F'))} nur teilweise in Wegrichtung. Für die Arbeit zählt nur der Teil ${M(cc(6,'F_s'))} in Wegrichtung. Er liegt im Kräftedreieck am Winkel ${M(cc(5,'α'))} an:</p><div class="figure">${fig('schraeg4','cvschr')}</div>${big(cc(6,'F_s')+' = '+cc(6,'F')+'·cos('+cc(5,'α')+')')}${big('W = '+cc(6,'F')+'·cos('+cc(5,'α')+')·s')}<p>Beispiel: ${M(cc(6,'F = 60 N'))}, ${M(cc(5,'α = 30°'))}, ${M('s = 150 m')}: ${M(cc(6,'F_s')+' = 60 N · cos(30°) ≈ 52,0 N')} und ${M('W ≈ 52,0 N · 150 m ≈ 7794 J ≈ 7,8 kJ')}.</p></details>
+ ${versuch('Hubarbeit im Treppenhaus',`<p>Jede und jeder arbeitet für sich.</p><ol><li>Zählt die Stufen von einem Stockwerk zum nächsten und messt die Höhe einer Stufe. Berechnet daraus die Höhe ${M(cc(1,'h'))} eines Stockwerks.</li><li>Steig ein oder mehrere Stockwerke gleichmäßig hinauf.</li><li>Berechne deine Hubarbeit ${M('W_H = m·g·'+cc(1,'h'))} mit deiner eigenen Masse. Wenn du deine Masse nicht verwenden möchtest, rechne mit ${M('m = 60 kg')}.</li><li>Gib deine Hubarbeit in kJ unten ein: So schnell würde ein Auto mit ${M('m = 1200 kg')} fahren, wenn es genau diese Arbeit zum Beschleunigen bekäme.</li></ol>`)}
+ ${wid('auto','Deine Hubarbeit im Auto')}
+ <h3>Übungen</h3>
+ ${ZETTEL}
+ ${quiz('u4')}${more('u4w')}
+ ${quiz('k4')}`},
+ ...[[5,'Beschleunigungsarbeit',40],[6,'Schiefe Ebene als Kraftwandler',40],[7,'Rechnen an der schiefen Ebene',45],[8,'Rollen und Flaschenzug',50],[9,'Mehrere Seile',35],[10,'Goldene Regel',30],[11,'Exkurse',20]].map(([n,t,m])=>({t:n+' '+t,min:m,h:()=>`<h2>${n} · ${t}</h2>${BAU(n)}`})),
 
 {t:'Zusammenfassung',fin:()=>fin(),h:()=>`
  <h2>Zusammenfassung und Ergebnisprotokoll</h2>
  ${box('merke','Das Wichtigste auf einen Blick',`<ul>
   <li><strong>Arbeit im Sinne der Physik:</strong> Eine Kraft verrichtet Arbeit, wenn sich der Körper bewegt und die Kraft (zumindest teilweise) in Wegrichtung zeigt. Keine Arbeit: kein Weg oder Kraft senkrecht zum Weg.</li>
-  <li><strong>Arbeit als Fläche:</strong> Die Arbeit ist die Fläche zwischen Graph und ${M('s')}-Achse im Kraft-Weg-Diagramm. Bei konstanter Kraft in Wegrichtung: ${M('W = F·s')}, Einheit ${M('1 J = 1 N·m')}.</li></ul>`)}
+  <li><strong>Arbeit als Fläche:</strong> Die Arbeit ist die Fläche zwischen Graph und ${M('s')}-Achse im Kraft-Weg-Diagramm. Bei konstanter Kraft in Wegrichtung: ${M('W = F·s')}, Einheit ${M('1 J = 1 N·m')}.</li>
+  <li><strong>Hubarbeit und Reibungsarbeit:</strong> ${M('W_H = m·g·h')} (nur der Höhenunterschied zählt, 1 L Wasser entspricht 1 kg), ${M('W_R = F_R·s')} (gleichmäßig über waagrechten Boden).</li></ul>`)}
  <h3>Checkliste: Das kann ich …</h3>
  <div id="chk"></div>
  <h3>Deine Ergebnisse</h3>
