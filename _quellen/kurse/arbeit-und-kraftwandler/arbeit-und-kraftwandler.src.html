@@ -343,6 +343,9 @@ ol[type="a"]{list-style:none;counter-reset:abc;padding-left:1.9em}ol[type="a"]>l
 .fzmini{display:inline-block;vertical-align:middle}
 .cvp9{aspect-ratio:16/10.5;max-width:640px;margin:6px auto 0}@media (max-width:640px){.cvp9{aspect-ratio:4/4.8}}
 .cvpf{aspect-ratio:4/3.6;max-width:340px;margin:8px auto 0}
+.cvg10{aspect-ratio:16/9;max-width:640px;margin:6px auto 0}@media (max-width:640px){.cvg10{aspect-ratio:4/3.4}}
+.cvfl11{aspect-ratio:16/9;max-width:680px;margin:0 auto}@media (max-width:640px){.cvfl11{aspect-ratio:4/5}}
+.cvsc11{aspect-ratio:16/8;max-width:680px;margin:0 auto}@media (max-width:640px){.cvsc11{aspect-ratio:4/3.4}}
 </style>
 <style id="designs">DESIGN_CSS</style>
 <style id="sbfix"></style>
@@ -1671,6 +1674,45 @@ W.pot9=el=>{el.insertAdjacentHTML('beforeend',`<div class="row"><div class="seg"
 [1,2,3].forEach(k=>{FIG['pot9_'+k]=cv=>{const g=setup(cv);if(!g)return;const{c,w,h}=g;potDraw(c,w,h,{k,kg:''});};});
 FIG.gg9=cv=>{const g=setup(cv);if(!g)return;const{c,w,h}=g;potDraw(c,w,h,{k:1,kg:'',gg:' '});};
 
+/* ================= Abschnitt 10: Goldene Regel ================= */
+W.gold10=el=>{const WG=[['heben','Heben',392.4,.8,CB,'rgba(42,111,219,.18)'],['rampe','Rampe',156.96,2,CY,'rgba(201,154,0,.22)'],['fz','Flaschenzug',98.1,3.2,CO,'rgba(224,122,31,.2)']];
+  el.insertAdjacentHTML('beforeend',`<div class="row"><div class="seg" data-m>${WG.map((x,i)=>`<button data-v="${i}" class="on">${x[1]}</button>`).join('')}</div></div><canvas class="cvg10"></canvas><p class="small" data-t></p>`);
+  const cv=$('canvas',el),on=[1,1,1];
+  function draw(){const g=setup(cv);if(!g)return;const{c,w,h}=g;const R=fsDia(c,{box:{x:0,y:0,w,h},s:[0,3.6],F:[0,450],ds:.4,dF:50,sl:.8,Fl:100,ml:52,mb:30,mt:24,g:[],draw:false,Fsub:'',Fcol:CI});
+    WG.forEach((x,i)=>{if(!on[i])return;c.fillStyle=x[5];c.fillRect(R.X(0),R.Y(x[2]),R.X(x[3])-R.X(0),R.Y(0)-R.Y(x[2]));c.strokeStyle=x[4];c.lineWidth=2.4;c.strokeRect(R.X(0),R.Y(x[2]),R.X(x[3])-R.X(0),R.Y(0)-R.Y(x[2]));
+      txt(c,x[1],R.X(x[3])-6,R.Y(x[2])-10,x[4],{font:'700 12px system-ui,sans-serif',al:'right'});});
+    $('[data-t]',el).innerHTML=WG.filter((x,i)=>on[i]).map(x=>x[1]+': '+M(de(x[2],0)+' N · '+de(x[3],1)+' m ≈ 314 J')).join(' &nbsp; ')+'<br>Drei verschiedene Rechtecke, aber alle mit derselben Fläche.';}
+  $('[data-m]',el).onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.v;on[i]=1-on[i];b.classList.toggle('on',!!on[i]);draw();};draws.push(draw);};
+
+/* ================= Abschnitt 11: Exkurse ================= */
+/* Echter Flaschenzug: Rollen nebeneinander in zwei Flaschen (Gehäusen), mit Haken */
+FIG.flasche11=cv=>{const g=setup(cv);if(!g)return;const{c,w,h}=g;const nar=w<480,n=4,rr=Math.max(7,Math.min(w*(nar?.05:.032),h*.045)),r=rr/.86,ceil=16,yT=ceil+r*3.6,yL=h*.62,x0=(nar?w*.5:w*.32)-rr*n,X=k=>x0+2*rr*k;
+  {const gr=c.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#eef4fc');gr.addColorStop(1,'#f6f4ee');c.fillStyle=gr;c.fillRect(0,0,w,h);}decke3(c,x0-rr*4,x0+rr*(2*n+4),ceil,9);
+  const Z=fzugN(c,{n,rr,x0,yT,yL,yE:h*.9,sw:2.4});
+  /* Gehäuse (Wangen) vor den Rollen, halb durchsichtig */const hous=(xa,xb,y,up)=>{c.save();c.fillStyle='rgba(125,134,150,.32)';c.strokeStyle='#5d6675';c.lineWidth=1.6;c.beginPath();c.roundRect(xa,y-r*1.25,xb-xa,r*2.5,r*1.1);c.fill();c.stroke();
+    c.strokeStyle='rgba(255,255,255,.5)';c.lineWidth=2;c.beginPath();c.moveTo(xa+r*.6,y-r*1.05);c.lineTo(xb-r*.6,y-r*1.05);c.stroke();sph(c,(xa+xb)/2,y,r*.3,'#9aa3b2',{hi:.6,lo:.35});c.restore();
+    const hx=(xa+xb)/2;if(up){haken(c,hx,ceil+2,r*.9);box3(c,hx-r*.35,y-r*1.25-r*.9,r*.7,r*.9,'#6b7280',2);}else{box3(c,hx-r*.35,y+r*1.25,r*.7,r*.6,'#6b7280',2);haken(c,hx,y+r*1.85,r*.9);}};
+  hous(X(0)+rr*.2,X(n)-rr*.2,yT,1);hous(X(0)-rr*.4,X(n-1)+rr*.4,yL,0);
+  const hk=(X(0)+X(n-1))/2-rr*.4,KH=Math.max(28,h*.13),KW=KH*1.4,yk=yL+r*1.85+r*1.6;seil(c,[[hk,yL+r*2.7],[hk,yk]],2.2);kiste3(c,hk-KW/2,yk,KW,KH,{kg:'400 N'});
+  hand3(c,X(n),h*.9+2,Math.max(.14,rr*.018),{rot:P,sleeve:'#2f8f83'});
+  if(!nar){const lx=X(n)+rr*6,lab=(y,t1,t2)=>{c.save();c.strokeStyle='rgba(61,74,102,.45)';c.lineWidth=1;c.beginPath();c.moveTo(lx-6,y);c.lineTo(X(n)+rr*1.5,y);c.stroke();c.restore();txt(c,t1,lx,y-8,CI,{font:'700 13px system-ui,sans-serif',al:'left'});txt(c,t2,lx,y+9,'#5d6675',{font:'12px system-ui,sans-serif',al:'left'});};
+    lab(yT,'obere Flasche','Rollen auf einer Achse, Reibung im Lager');lab(yL,'untere Flasche','wird mit angehoben: Eigengewicht');lab(h*.86,'Zugseil','Seil ist steif, auch das kostet Kraft');}};
+/* Schraube als aufgewickelte schiefe Ebene */
+FIG.schraube11=cv=>{const g=setup(cv);if(!g)return;const{c,w,h}=g;const nar=w<480;c.fillStyle='#f7f9fc';c.fillRect(0,0,w,h);
+  const H=h*.62,bt=nar?w*.5:w*.42,ax=nar?w*.06:w*.08,ay=h*.84,nT=4,ph=H/nT;
+  /* abgewickeltes Dreieck: Basis = Umfang, Höhe = Ganghöhe; hier vier Windungen übereinander */
+  c.save();for(let i=0;i<nT;i++){c.fillStyle=i%2?'rgba(201,154,0,.2)':'rgba(201,154,0,.32)';c.beginPath();c.moveTo(ax,ay-i*ph);c.lineTo(ax+bt,ay-i*ph);c.lineTo(ax+bt,ay-(i+1)*ph);c.closePath();c.fill();c.strokeStyle=CY;c.lineWidth=2;c.beginPath();c.moveTo(ax,ay-i*ph);c.lineTo(ax+bt,ay-(i+1)*ph);c.stroke();}
+  c.strokeStyle=CI;c.lineWidth=1.4;c.strokeRect(ax,ay-H,bt,H);c.restore();
+  arrow(c,ax+bt/2,ay+14,ax+bt,ay+14,CI,1.4);arrow(c,ax+bt/2,ay+14,ax,ay+14,CI,1.4);txt(c,'Umfang 2πr',ax+bt/2,ay+28,CI,{font:'italic 14px KaTeX_Main'});
+  arrow(c,ax+bt+12,ay-ph/2,ax+bt+12,ay-ph,CB,1.4);arrow(c,ax+bt+12,ay-ph/2,ax+bt+12,ay,CB,1.4);vlab(c,ax+bt+18,ay-ph/2+5,'P','',CB,{noVec:1});
+  txt(c,'eine Windung = eine schiefe Ebene',nar?ax+4:ax+bt/2,ay-H-14,CI,{font:`600 ${nar?11:12}px system-ui,sans-serif`,al:nar?'left':'center'});
+  /* Zylinder mit Gewinde */const cx=nar?w*.8:w*.74,cr=nar?w*.09:Math.min(w*.07,h*.13),top=ay-H,ey=cr*.32;
+  c.fillStyle=(()=>{const gg=c.createLinearGradient(cx-cr,0,cx+cr,0);gg.addColorStop(0,'#8d96a8');gg.addColorStop(.45,'#e6eaf1');gg.addColorStop(1,'#7c8597');return gg;})();c.fillRect(cx-cr,top,2*cr,H);
+  c.beginPath();c.ellipse(cx,top,cr,ey,0,0,7);c.fillStyle='#d7dce5';c.fill();c.strokeStyle='#5d6675';c.lineWidth=1.2;c.stroke();c.beginPath();c.moveTo(cx-cr,top);c.lineTo(cx-cr,ay);c.moveTo(cx+cr,top);c.lineTo(cx+cr,ay);c.stroke();c.beginPath();c.ellipse(cx,ay,cr,ey,0,0,P);c.stroke();
+  /* sichtbare Gewindegänge (vorne) */c.strokeStyle=CY;c.lineWidth=3;for(let i=0;i<nT;i++){c.beginPath();for(let t=0;t<=1.001;t+=.02){const a=P*(1-t),x=cx+cr*C_(a),y=ay-i*ph-ph*(t*.5)+ey*S_(a);t?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();}
+  c.save();c.setLineDash([4,4]);c.strokeStyle='rgba(201,154,0,.55)';c.lineWidth=2;for(let i=0;i<nT;i++){c.beginPath();for(let t=0;t<=1.001;t+=.02){const a=-P*t,x=cx+cr*C_(a),y=ay-i*ph-ph*(.5+t*.5)+ey*S_(a);t?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();}c.restore();
+  if(!nar)txt(c,'aufgewickelt',(ax+bt+cx-cr)/2+6,ay-H/2-10,CI,{font:'600 12px system-ui,sans-serif'});arrow(c,ax+bt+34,ay-H/2,cx-cr-10,ay-H/2,CI,1.6);};
+
 /* ===== content.js ===== */
 /* ================= Aufgaben ================= */
 const ZETTEL='<p class="muted">Rechne auf einem Zettel. Eingegeben und geprüft wird nur das Ergebnis. Runde erst am Ende.</p>';
@@ -2508,6 +2550,68 @@ QZ.k9={title:'Kurztest 9 · Mehrere Seile',qs:[]};
   {q:'Ein Aufzug hat ein Gegengewicht, das so schwer ist wie die leere Kabine. Was muss der Motor beim gleichmäßigen Heben nur noch aufbringen?',o:['die Gewichtskraft der Fahrgäste','die Gewichtskraft von Kabine und Fahrgästen','die doppelte Gewichtskraft der Kabine','gar keine Kraft'],f:['Das Gegengewicht trägt die Kabine.','Das Gegengewicht hilft nicht nach unten.','Die Fahrgäste müssen gehoben werden.'],e:'Das Gegengewicht gleicht die Kabine aus, übrig bleiben die Fahrgäste.'},
   {q:'Ein Seil beginnt am Haken einer losen Rolle, die von zwei Seilstücken mit je '+M('3·F_Z')+' gehalten wird. Welche Kraft wirkt im neuen Seil?',o:[M('6·F_Z'),M('3·F_Z'),M('F_Z'),M('9·F_Z')],f:['Die Rolle wird von zwei Seilstücken gehalten.','Das ist die Kraft im Seil darüber.','Die Kräfte werden addiert, nicht multipliziert.'],e:'Zwei Seilstücke mit je '+M('3·F_Z')+': '+M('6·F_Z')+'.'}]));}
 
+/* ================= Abschnitt 10: Goldene Regel der Mechanik ================= */
+/* Aufgabe 1: Goldene Regel rechnen */
+{const T=p=>{const F2=p.F1*p.s1/p.s2;return {t:'num',q:`${p.q} Reibung spielt keine Rolle. Berechne ${p.ask}.`,
+  f:[{l:p.l,a:F2,u:p.u,h:[[p.F1*p.s2/p.s1,null,'Wege und Kräfte sind vertauscht. Die kleine Kraft gehört zum langen Weg.'],[p.F1,null,'Ein Kraftwandler ändert die Kraft.']]}],hint:HN,
+  t2:`Goldene Regel: ${M('F_1·s_1 = F_2·s_2')}. Stelle nach der gesuchten Kraft um.`,
+  e:`${M('F_2 = '+fr('F_1·s_1','s_2')+' = '+fr(p.F1+' N · '+nz(p.s1)+' '+p.su,nz(p.s2)+' '+p.su)+' = '+tsd(F2)+' N')}.`};};
+ const P=[{q:`Bei einer Seilwinde zieht Lisa die Kurbel mit ${M('F_1 = 80 N')} auf einem Weg von ${M('s_1 = 12 m')}. Die Last wird dabei ${M('s_2 = 0,6 m')} gehoben.`,ask:'die Kraft, mit der die Winde die Last hebt',l:'F_2 =',u:'N',F1:80,s1:12,s2:.6,su:'m'},
+  {q:`Bei einem Wagenheber drückt Tom den Griff mit ${M('F_1 = 150 N')} insgesamt ${M('s_1 = 240 cm')} weit nach unten. Das Auto hebt sich dabei um ${M('s_2 = 4 cm')}.`,ask:'die Kraft, mit der der Wagenheber das Auto hebt',l:'F_2 =',u:'N',F1:150,s1:240,s2:4,su:'cm'},
+  {q:`An einer Hebebühne drückt man ein Pedal mit ${M('F_1 = 200 N')} insgesamt ${M('s_1 = 9 m')} weit (viele Pumpstöße). Die Last steigt dabei um ${M('s_2 = 0,15 m')}.`,ask:'die Kraft, mit der die Hebebühne die Last hebt',l:'F_2 =',u:'N',F1:200,s1:9,s2:.15,su:'m'},
+  {q:`Ein Kraftwandler hebt eine Last mit ${M('F_2 = 2400 N')} um ${M('s_2 = 0,5 m')}. Am Eingang bewegt man den Griff ${M('s_1 = 6 m')} weit.`,ask:'die nötige Kraft am Griff',l:'F_1 =',u:'N',F1:2400,s1:.5,s2:6,su:'m'},
+  {q:`Mit einem Flaschenzug wird eine Last mit ${M('F_2 = 900 N')} um ${M('s_2 = 1,5 m')} gehoben. Dabei werden ${M('s_1 = 9 m')} Seil herausgezogen.`,ask:'die Zugkraft',l:'F_1 =',u:'N',F1:900,s1:1.5,s2:9,su:'m'}];
+ QZ.u10={title:'Übungen · Goldene Regel',app:1,qs:[V5('u10.0',T,P)]};
+ MT('u10.0',1,'Ohne Reibung ist die Arbeit am Eingang so groß wie am Ausgang: '+M('F_1·s_1 = F_2·s_2')+'.','',{});}
+
+/* Aufgabe 2: Aussagen zur Goldenen Regel (Pool) */
+{const L=[
+ MCa('Welche Aussage ist die Goldene Regel der Mechanik?',1,[['Was man an Weg spart, gewinnt man an Arbeit.','Arbeit kann man mit einem Kraftwandler nicht gewinnen.'],['Was man an Kraft spart, muss man an Weg zusetzen.',''],['Ein Kraftwandler spart Kraft und Weg zugleich.','Dann würde er Arbeit sparen.'],['Je mehr Rollen, desto weniger Arbeit.','Mehr Rollen sparen Kraft, aber keine Arbeit.']],'Weniger Kraft gibt es nur gegen mehr Weg: Die Arbeit bleibt gleich.'),
+ MCa(`Ein Kraftwandler braucht nur ein Fünftel der Kraft. Was gilt (ohne Reibung) für den Weg?`,2,[['Er ist ein Fünftel so lang.','Weniger Kraft bedeutet längeren Weg.'],['Er bleibt gleich.','Dann würde Arbeit gespart.'],['Er ist fünfmal so lang.',''],['Er ist 25-mal so lang.','Kraft und Weg ändern sich mit demselben Faktor.']],'Kraft durch 5, Weg mal 5: gleiche Arbeit.'),
+ MCa('Ein Händler wirbt: „Unser Flaschenzug spart die Hälfte der Arbeit!“ Was stimmt?',0,[['Er spart die Hälfte der Kraft, aber nicht der Arbeit.',''],['Das stimmt, wenn er 2 tragende Seilstücke hat.','Dann halbiert sich die Kraft, der Weg verdoppelt sich.'],['Das stimmt nur ohne Reibung.','Ohne Reibung ist die Arbeit gleich, mit Reibung sogar größer.'],['Das stimmt, wenn die Rollen sehr leicht sind.','Auch leichte Rollen sparen keine Arbeit.']],'Kein Kraftwandler spart Arbeit. Mit Reibung braucht man sogar mehr.'),
+ MCa('Warum braucht man mit einem echten Kraftwandler etwas mehr Arbeit als ohne?',3,[['weil die Goldene Regel nur für Rampen gilt','Sie gilt für alle Kraftwandler.'],['weil der Weg kürzer wird','Der Weg ist durch die Bauweise festgelegt.'],['weil die Last schwerer wird','Die Last bleibt gleich.'],['weil zusätzlich Arbeit gegen die Reibung verrichtet werden muss','']],'Reibung kostet zusätzliche Arbeit.'),
+ MCa('Rampe, Flaschenzug und Heben bringen Bens Kiste auf dieselbe Höhe. Was ist (ohne Reibung) bei allen drei gleich?',1,[['die Kraft','Die Kraft ist bei jedem Weg anders.'],['die Arbeit',''],['der Weg der Hand','Der Weg ist bei jedem Weg anders.'],['nichts','Die Arbeit ist gleich.']],'Gleiche Arbeit, '+M('314 J')+', auf drei verschiedenen Wegen.')];
+ QZ.u10.qs.push(L[0]);KV('u10.1',L.slice(1));
+ MT('u10.1',1,'Kraftwandler sparen Kraft. Was ist mit Weg und Arbeit?','Denke an die Rechtecke im '+M('F')+'-'+M('s')+'-Diagramm: niedriger, aber breiter.',{pool:1});}
+
+/* Vertiefung 3: Rampe mit loser Rolle (★★★) */
+{const T=p=>{const FG=p.m*G,FH=FG*p.h/p.s,FZ=FH/2,sH=2*p.s;return {t:'num',q:`Eine Kiste (${M('m = '+p.m+' kg')}) soll über eine ${M('s = '+nz(p.s)+' m')} lange Rampe ${M('h = '+nz(p.h)+' m')} hoch. An der Kiste ist eine lose Rolle befestigt. Das Seil läuft parallel zur Rampe: Ein Ende ist oben an der Ladekante befestigt, am anderen zieht Ben, ebenfalls parallel zur Rampe. Reibung spielt keine Rolle. Berechne Bens Zugkraft und seinen Weg.`,
+  f:[{l:'F_Z ≈',a:FZ,u:'N',h:[[FH,null,'Die lose Rolle wird von zwei Seilstücken gezogen.'],[FG/2,null,'Auf der Rampe muss nur die Hangabtriebskraft überwunden werden.']]},{l:'s_Ben =',a:sH,u:'m',h:[[p.s,null,'Mit der losen Rolle zieht Ben doppelt so weit.']]}],hint:HN,
+  t2:`Erst die Rampe: ${M('F_H = F_G·'+fr('h','s'))}. Dann die lose Rolle: ${M('2·F_Z = F_H')}, und Ben zieht doppelt so weit, wie die Kiste die Rampe hinaufrutscht.`,
+  e:`${M('F_H = '+R1(FG)+' N · '+fr(nz(p.h)+' m',nz(p.s)+' m')+' ≈ '+R1(FH)+' N')}, ${M('F_Z = '+fr('F_H','2')+' ≈ '+R1(FZ)+' N')}, ${M('s_Ben = 2 · '+nz(p.s)+' m = '+nz(sH)+' m')}. Probe: ${M(R1(FZ)+' N · '+nz(sH)+' m ≈ '+R0(FG*p.h)+' J = F_G·h')}.`};};
+ QZ.u10w={title:'Übungen · Goldene Regel',app:1,qs:[V5('u10w.0',T,[{m:120,s:3,h:1},{m:200,s:4,h:1.2},{m:80,s:2.5,h:.8},{m:150,s:3.6,h:.9},{m:100,s:2,h:.75}])]};
+ MT('u10w.0',3,'Zwei Kraftwandler hintereinander: erst die Rampe, dann die lose Rolle.','',{gr:'fz'});}
+
+/* Vertiefung 4: Messung prüfen */
+{const T=p=>{const W1=p.F1*p.s1,W2=p.FG*p.h;return {t:'num',q:`An einem Flaschenzug werden gemessen: Zugkraft ${M('F_Z = '+p.F1+' N')}, Zugweg ${M('s = '+nz(p.s1)+' m')}, Gewichtskraft der Last ${M('F_G = '+p.FG+' N')}, Hubhöhe ${M('h = '+nz(p.h)+' m')}. Wie viel Arbeit geht durch Reibung verloren, also wie viel größer ist ${M('F_Z·s')} als ${M('F_G·h')}?`,
+  f:[{l:'ΔW =',a:W1-W2,u:'J',h:[[W1,null,'Das ist die Arbeit am Seilende. Ziehe die Hubarbeit ab.'],[W2,null,'Das ist die Hubarbeit.']]}],hint:HN,t2:`${M('ΔW = F_Z·s − F_G·h')}.`,
+  e:`${M('F_Z·s = '+tsd(W1)+' J')}, ${M('F_G·h = '+tsd(W2)+' J')}, ${M('ΔW = '+tsd(W1-W2)+' J')}.`};};
+ QZ.u10w.qs.push(V5('u10w.1',T,[{F1:130,s1:4,FG:480,h:1},{F1:72,s1:6,FG:400,h:1},{F1:110,s1:3,FG:300,h:1},{F1:260,s1:2,FG:480,h:1},{F1:55,s1:8,FG:400,h:1}]));
+ MT('u10w.1',2,'Ohne Reibung wären '+M('F_Z·s')+' und '+M('F_G·h')+' gleich. Der Unterschied ist die Arbeit gegen die Reibung.','',{gr:'fz'});}
+
+/* Kurztest 10 */
+QZ.k10={title:'Kurztest 10 · Goldene Regel',qs:[]};
+{const L=[
+ MCa('Wie lautet die Goldene Regel der Mechanik?',0,[['Was man an Kraft spart, muss man an Weg zusetzen.',''],['Was man an Weg spart, spart man auch an Kraft.','Kraft und Weg verhalten sich umgekehrt.'],['Mit Rollen spart man Arbeit.','Rollen sparen Kraft, keine Arbeit.'],['Je länger der Weg, desto mehr Arbeit.','Bei Kraftwandlern bleibt die Arbeit gleich.']],'Weniger Kraft gegen mehr Weg.'),
+ MCa('Für welche Kraftwandler gilt die Goldene Regel?',3,[['nur für Flaschenzüge','Auch für Rampen.'],['nur für schiefe Ebenen','Auch für Flaschenzüge.'],['nur ohne Rollen','Gerade auch mit Rollen.'],['für alle Kraftwandler, zum Beispiel Rampe, Flaschenzug, Schraube','']],'Sie gilt für alle Kraftwandler.'),
+ MCa('Ein Kraftwandler soll die Kraft auf ein Zehntel senken. Was gilt für den Weg?',1,[['ein Zehntel','Weniger Kraft, mehr Weg.'],['zehnmal so lang',''],['hundertmal so lang','Derselbe Faktor wie bei der Kraft.'],['gleich','Dann würde Arbeit gespart.']],'Faktor 10 beim Weg.'),
+ MCa('Was zeigt das '+M('F')+'-'+M('s')+'-Diagramm für zwei Kraftwandler, die dieselbe Last gleich hoch heben (ohne Reibung)?',2,[['gleich hohe Rechtecke','Die Kräfte sind verschieden.'],['gleich breite Rechtecke','Die Wege sind verschieden.'],['gleich große Rechtecke',''],['Dreiecke','Bei konstanter Kraft sind es Rechtecke.']],'Gleiche Fläche = gleiche Arbeit.'),
+ MCa('Mit Reibung gilt für einen Kraftwandler:',0,[['Die Arbeit am Eingang ist größer als die Arbeit am Ausgang.',''],['Die Arbeit am Eingang ist kleiner.','Reibung kostet zusätzliche Arbeit.'],['Die Arbeit ist gleich.','Das gilt nur ohne Reibung.'],['Es wird keine Arbeit verrichtet.','Doch, sogar mehr.']],'Reibung kostet zusätzliche Arbeit.')];
+ QZ.k10.qs.push(L[0]);KV('k10.0',L.slice(1));}
+{const T=p=>{const F2=p.F1*p.s1/p.s2;return {t:'num',q:`An einem Kraftwandler (ohne Reibung) wirkt am Eingang ${M('F_1 = '+p.F1+' N')} auf dem Weg ${M('s_1 = '+nz(p.s1)+' m')}. Am Ausgang ist der Weg ${M('s_2 = '+nz(p.s2)+' m')}. Berechne ${M('F_2')}.`,f:[{l:'F_2 =',a:F2,u:'N',h:[[p.F1*p.s2/p.s1,null,'Die kleine Kraft gehört zum langen Weg.']]}],hint:HN,e:`${M('F_2 = '+fr('F_1·s_1','s_2')+' = '+tsd(F2)+' N')}.`};};
+ QZ.k10.qs.push(V5('k10.1',T,[{F1:50,s1:4,s2:.5},{F1:120,s1:3,s2:.2},{F1:80,s1:10,s2:.4},{F1:200,s1:1.5,s2:.25},{F1:30,s1:6,s2:.3}]));}
+{const T=p=>{const s1=p.F2*p.s2/p.F1;return {t:'num',q:`Ein Kraftwandler (ohne Reibung) hebt eine Last mit ${M('F_2 = '+p.F2+' N')} um ${M('s_2 = '+nz(p.s2)+' m')}. Am Eingang wirkt ${M('F_1 = '+p.F1+' N')}. Wie lang ist der Weg am Eingang?`,f:[{l:'s_1 =',a:s1,u:'m',h:[[p.F1*p.s2/p.F2,null,'Die kleine Kraft gehört zum langen Weg.']]}],hint:HN,e:`${M('s_1 = '+fr('F_2·s_2','F_1')+' = '+nz(s1)+' m')}.`};};
+ QZ.k10.qs.push(V5('k10.2',T,[{F2:600,s2:.5,F1:150},{F2:1200,s2:.3,F1:200},{F2:900,s2:1,F1:300},{F2:2000,s2:.2,F1:125},{F2:450,s2:2,F1:150}]));}
+{const T=p=>{const W=p.F*p.s;return {t:'num',q:`Ben bringt seine Kiste (${M('m = 40 kg')}) auf einem neuen Weg in den Kastenwagen (${M('h = 0,8 m')}). Er braucht dabei ${M('F = '+p.F+' N')}. Wie lang ist sein Weg ohne Reibung?`,f:[{l:'s ≈',a:392.4*.8/p.F,u:'m',h:[[p.F*.8/392.4,null,'Die kleine Kraft gehört zum langen Weg.']]}],hint:HN,e:`${M('s = '+fr('F_G·h','F')+' = '+fr('392,4 N · 0,8 m',p.F+' N')+' ≈ '+de(392.4*.8/p.F,2)+' m')}.`};};
+ QZ.k10.qs.push(V5('k10.3',T,[{F:120},{F:60},{F:200},{F:80},{F:150}]));}
+{const T=(p,i)=>{const r=(i+1)%4,L=p.o.map((x,j)=>[x,j?p.f[j-1]:'']),O=L.slice(r).concat(L.slice(0,r));return MCa(p.q,(4-r)%4,O,p.e);};
+ QZ.k10.qs.push(V5('k10.4',T,[
+  {q:'Eine Rampe halbiert die Kraft. Welcher Flaschenzug leistet dasselbe?',o:['einer mit 2 tragenden Seilstücken','einer mit 4 tragenden Seilstücken','eine feste Rolle','einer mit 3 tragenden Seilstücken'],f:['Der viertelt die Kraft.','Die halbiert die Kraft nicht.','Der drittelt die Kraft.'],e:'2 tragende Seilstücke: halbe Kraft, doppelter Weg.'},
+  {q:'Was haben Rampe und Flaschenzug gemeinsam?',o:['Beide sparen Kraft, aber keine Arbeit.','Beide sparen Arbeit.','Beide verkürzen den Weg.','Beide brauchen Rollen.'],f:['Ohne Reibung ist die Arbeit gleich.','Der Weg wird länger.','Eine Rampe hat keine Rollen.'],e:'Goldene Regel: Kraft gegen Weg.'},
+  {q:'Ben zieht seine Kiste über eine '+M('4 m')+' lange Rampe statt über die '+M('2 m')+' lange. Was gilt (ohne Reibung)?',o:['Die Kraft halbiert sich, die Arbeit bleibt.','Die Arbeit halbiert sich.','Die Kraft verdoppelt sich.','Die Arbeit verdoppelt sich.'],f:['Die Arbeit hängt nur von der Höhe ab.','Längere Rampe, kleinere Kraft.','Die Arbeit hängt nur von der Höhe ab.'],e:'Doppelter Weg, halbe Kraft.'},
+  {q:'Warum kann es keinen Flaschenzug geben, der Arbeit spart?',o:['Weil Kraft und Weg immer im selben Maß wechseln: Kraft mal Weg bleibt gleich.','Weil Rollen zu schwer sind.','Weil Seile sich dehnen.','Weil man immer senkrecht ziehen muss.'],f:['Auch leichte Rollen sparen keine Arbeit.','Auch ein ideales Seil spart keine Arbeit.','Die Richtung ist egal.'],e:'Goldene Regel.'},
+  {q:'Was bedeutet „Kraftwandler“?',o:['Ein Gerät, das eine kleine Kraft auf einem langen Weg in eine große Kraft auf einem kurzen Weg umwandelt (oder umgekehrt).','Ein Gerät, das Arbeit erzeugt.','Ein Gerät, das Kraft speichert.','Ein Gerät, das die Gewichtskraft verkleinert.'],f:['Arbeit kann man nicht erzeugen.','Gespeichert wird hier nichts.','Die Gewichtskraft bleibt gleich.'],e:'Kraftwandler wandeln Kraft und Weg, nicht die Arbeit.'}]));}
+
 /* ================= Kursabzeichen (Freigabe Stefan 21.12.2026) und Kursverzierung „Seil über Rollen“ ================= */
 const GR=g=>Object.keys(META).filter(k=>META[k].gr===g);
 const KD='rgba(0,0,0,.22)';
@@ -2525,13 +2629,13 @@ const KABZ=[
 const VERZ={jeSeite:3,kachel:'<circle cx="0" cy=".7" r="1.9"/><circle cx="0" cy=".7" r=".4"/><path d="M-6.8 -1.2 H6.8" stroke-width="1.6"/>'};
 
 /* Abschnitt jeder Übung und jedes Kurztests */
-const QSEC={u2:'2',u2w:'2',k2:'2',u3:'3',u3w:'3',k3:'3',u4:'4',u4w:'4',k4:'4',u5:'5',u5w:'5',k5:'5',u6:'6',u6w:'6',k6:'6',u7:'7',u7w:'7',k7:'7',u8:'8',u8w:'8',k8:'8',u9:'9',u9w:'9',k9:'9'};
+const QSEC={u2:'2',u2w:'2',k2:'2',u3:'3',u3w:'3',k3:'3',u4:'4',u4w:'4',k4:'4',u5:'5',u5w:'5',k5:'5',u6:'6',u6w:'6',k6:'6',u7:'7',u7w:'7',k7:'7',u8:'8',u8w:'8',k8:'8',u9:'9',u9w:'9',k9:'9',u10:'10',u10w:'10',k10:'10'};
 const TITEL=(id,j)=>{const Z=QZ[id],t=Z.title.replace(/^Übungen? · /,'');return 'Abschnitt '+QSEC[id]+' · '+t+(Z.qs.length>1||qOff(id)?', Aufgabe '+(j+1+qOff(id)):'');};
 const PRG=[
- {t:'Fit-Check und Kurztests',n:'Für die PDF-Zusammenfassung muss jeder Kurztest bestanden sein (ab 75 %).',r:[['Fit-Check','fit'],['Kurztest 2 · Arbeit in der Physik','k2'],['Kurztest 3 · Arbeit als Fläche','k3'],['Kurztest 4 · Hubarbeit und Reibungsarbeit','k4'],['Kurztest 5 · Beschleunigungsarbeit','k5'],['Kurztest 6 · Schiefe Ebene als Kraftwandler','k6'],['Kurztest 7 · Rechnen an der schiefen Ebene','k7'],['Kurztest 8 · Rollen und Flaschenzug','k8'],['Kurztest 9 · Mehrere Seile','k9']]},
- {t:'Übungen (Basis)',r:[['Abschnitt 2 · Arbeit in der Physik','u2'],['Abschnitt 3 · Arbeit als Fläche','u3'],['Abschnitt 4 · Hubarbeit und Reibungsarbeit','u4'],['Abschnitt 5 · Beschleunigungsarbeit','u5'],['Abschnitt 6 · Schiefe Ebene','u6'],['Abschnitt 7 · Rechnen an der schiefen Ebene','u7'],['Abschnitt 8 · Rollen und Flaschenzug','u8'],['Abschnitt 9 · Mehrere Seile','u9']]},
- {t:'Weitere Übungen · Vertiefung',f:1,r:[['Abschnitt 2 · Arbeit in der Physik','u2w'],['Abschnitt 3 · Arbeit als Fläche','u3w'],['Abschnitt 4 · Hubarbeit und Reibungsarbeit','u4w'],['Abschnitt 5 · Beschleunigungsarbeit','u5w'],['Abschnitt 6 · Schiefe Ebene','u6w'],['Abschnitt 7 · Rechnen an der schiefen Ebene','u7w'],['Abschnitt 8 · Rollen und Flaschenzug','u8w'],['Abschnitt 9 · Mehrere Seile','u9w']]}];
-const CHK=['im Alltag und in der Physik zwischen „arbeiten“ und Arbeit im physikalischen Sinn unterscheiden.','begründen, warum eine Kraft keine Arbeit verrichtet: kein Weg oder Kraft senkrecht zum Weg.','die Arbeit als Fläche unter dem Graphen im Kraft-Weg-Diagramm erkennen und bestimmen.','die Arbeit bei konstanter Kraft mit '+M('W = F·s')+' berechnen und in J und kJ angeben.','die Hubarbeit mit '+M('W_H = m·g·h')+' und die Reibungsarbeit mit '+M('W_R = F_R·s')+' berechnen, auch rückwärts und durch Hochrechnen.','die Beschleunigungsarbeit mit '+M('W_B = '+fr('1','2')+'·m·v²')+' berechnen und nach '+M('v')+' oder '+M('m')+' umstellen.','an der schiefen Ebene Zugkraft, Weg und Arbeit berechnen und begründen, warum sie ohne Reibung keine Arbeit spart.','mit der Steigung in Prozent rechnen und die Arbeit an der schiefen Ebene mit Reibung bestimmen.','bei Rollen und Flaschenzügen am Seil entlang die Zugkraft und den Weg der Hand bestimmen.','Flaschenzüge mit mehreren Seilen und mit Gegengewicht am Seil entlang berechnen.'];
+ {t:'Fit-Check und Kurztests',n:'Für die PDF-Zusammenfassung muss jeder Kurztest bestanden sein (ab 75 %).',r:[['Fit-Check','fit'],['Kurztest 2 · Arbeit in der Physik','k2'],['Kurztest 3 · Arbeit als Fläche','k3'],['Kurztest 4 · Hubarbeit und Reibungsarbeit','k4'],['Kurztest 5 · Beschleunigungsarbeit','k5'],['Kurztest 6 · Schiefe Ebene als Kraftwandler','k6'],['Kurztest 7 · Rechnen an der schiefen Ebene','k7'],['Kurztest 8 · Rollen und Flaschenzug','k8'],['Kurztest 9 · Mehrere Seile','k9'],['Kurztest 10 · Goldene Regel','k10']]},
+ {t:'Übungen (Basis)',r:[['Abschnitt 2 · Arbeit in der Physik','u2'],['Abschnitt 3 · Arbeit als Fläche','u3'],['Abschnitt 4 · Hubarbeit und Reibungsarbeit','u4'],['Abschnitt 5 · Beschleunigungsarbeit','u5'],['Abschnitt 6 · Schiefe Ebene','u6'],['Abschnitt 7 · Rechnen an der schiefen Ebene','u7'],['Abschnitt 8 · Rollen und Flaschenzug','u8'],['Abschnitt 9 · Mehrere Seile','u9'],['Abschnitt 10 · Goldene Regel','u10']]},
+ {t:'Weitere Übungen · Vertiefung',f:1,r:[['Abschnitt 2 · Arbeit in der Physik','u2w'],['Abschnitt 3 · Arbeit als Fläche','u3w'],['Abschnitt 4 · Hubarbeit und Reibungsarbeit','u4w'],['Abschnitt 5 · Beschleunigungsarbeit','u5w'],['Abschnitt 6 · Schiefe Ebene','u6w'],['Abschnitt 7 · Rechnen an der schiefen Ebene','u7w'],['Abschnitt 8 · Rollen und Flaschenzug','u8w'],['Abschnitt 9 · Mehrere Seile','u9w'],['Abschnitt 10 · Goldene Regel','u10w']]}];
+const CHK=['im Alltag und in der Physik zwischen „arbeiten“ und Arbeit im physikalischen Sinn unterscheiden.','begründen, warum eine Kraft keine Arbeit verrichtet: kein Weg oder Kraft senkrecht zum Weg.','die Arbeit als Fläche unter dem Graphen im Kraft-Weg-Diagramm erkennen und bestimmen.','die Arbeit bei konstanter Kraft mit '+M('W = F·s')+' berechnen und in J und kJ angeben.','die Hubarbeit mit '+M('W_H = m·g·h')+' und die Reibungsarbeit mit '+M('W_R = F_R·s')+' berechnen, auch rückwärts und durch Hochrechnen.','die Beschleunigungsarbeit mit '+M('W_B = '+fr('1','2')+'·m·v²')+' berechnen und nach '+M('v')+' oder '+M('m')+' umstellen.','an der schiefen Ebene Zugkraft, Weg und Arbeit berechnen und begründen, warum sie ohne Reibung keine Arbeit spart.','mit der Steigung in Prozent rechnen und die Arbeit an der schiefen Ebene mit Reibung bestimmen.','bei Rollen und Flaschenzügen am Seil entlang die Zugkraft und den Weg der Hand bestimmen.','Flaschenzüge mit mehreren Seilen und mit Gegengewicht am Seil entlang berechnen.','die Goldene Regel der Mechanik formulieren und anwenden: Was man an Kraft spart, muss man an Weg zusetzen.'];
 Object.keys(QZ).forEach(id=>{if(/^u/.test(id))QZ[id].lvl=/w$/.test(id)?'Vertiefung':'Basis';});
 const more=id=>`<details class="more"><summary><span class="plus"></span>Weitere Übungen · Vertiefung</summary>${quiz(id)}</details>`;
 
@@ -2754,7 +2858,35 @@ const SECS=[
  ${ZETTEL}
  ${quiz('u9')}${more('u9w')}
  ${quiz('k9')}`},
- ...[[10,'Goldene Regel',30],[11,'Exkurse',20]].map(([n,t,m])=>({t:n+' '+t,min:m,h:()=>`<h2>${n} · ${t}</h2>${BAU(n)}`})),
+ {t:'10 Goldene Regel',q:'k10',min:30,h:()=>`
+ <h2>10 · Die Goldene Regel der Mechanik</h2>
+ <p>Jetzt kannst du die Frage aus dem Einstieg endgültig beantworten: Muss Ben dadurch, dass er an Kraft spart, auch weniger arbeiten? Vergleiche die drei Wege im ${M('F')}-${M('s')}-Diagramm.</p>
+ ${wid('gold10','Bens drei Wege im Vergleich')}
+ <p>Heben, Rampe, Flaschenzug: Die Kraft wird kleiner, der Weg im selben Maß länger. Die Fläche, also die Arbeit, bleibt gleich. Ben spart Kraft, aber keine Arbeit.</p>
+ ${merke('Goldene Regel der Mechanik',`<p><strong>Was man an Kraft spart, muss man an Weg zusetzen.</strong></p><p>Ohne Reibung ist bei jedem Kraftwandler die Arbeit am Eingang so groß wie am Ausgang:</p>${big('F_1·s_1 = F_2·s_2')}<p>Das gilt für die schiefe Ebene, für Rollen und Flaschenzüge und für alle anderen Kraftwandler. Mit Reibung braucht man am Eingang sogar etwas mehr Arbeit.</p>`)}
+ ${box('plain','Der Deal, noch einmal',`<p>Im Einstieg hieß es: Weniger Kraft gibt es nur gegen mehr Weg. Die Goldene Regel macht daraus eine genaue Aussage: Kraft und Weg ändern sich im selben Maß, die Arbeit bleibt gleich. Ein Gerät, das Arbeit spart, gibt es nicht.</p>`)}
+ <h4>Beispiel</h4>
+ <p>Mit einer Seilwinde kurbelt Lisa mit ${M('F_1 = 80 N')} auf einem Weg von ${M('s_1 = 12 m')}. Die Last steigt dabei um ${M('s_2 = 0,6 m')}. Welche Last kann die Winde (ohne Reibung) heben?</p>
+ ${steps([['F_1·s_1 = F_2·s_2','Goldene Regel.'],['F_2 = '+fr('F_1·s_1','s_2')+' = '+fr('80 N · 12 m','0,6 m'),'Nach der gesuchten Kraft umstellen und einsetzen.'],['F_2 = 1600 N','Die Winde hebt eine Last von 1600 N, das Zwanzigfache von Lisas Kraft, dafür auf einem Zwanzigstel des Weges.']])}
+ <h3>Übungen</h3>
+ ${ZETTEL}
+ ${quiz('u10')}${more('u10w')}
+ ${quiz('k10')}`},
+ {t:'11 Exkurse',min:20,h:()=>`
+ <h2>11 · Exkurse für Expertinnen und Experten</h2>
+ <p>Diese beiden Exkurse sind freiwillig. Sie zeigen, wie Kraftwandler in der Wirklichkeit aussehen.</p>
+ <h3>Exkurs 1: Der echte Flaschenzug</h3>
+ <div class="figure">${fig('flasche11','cvfl11')}</div>
+ <p>Bei einem echten Flaschenzug sitzen die Rollen nebeneinander auf gemeinsamen Achsen in zwei Gehäusen, den <strong>Flaschen</strong>. Daher kommt der Name. Die obere Flasche hängt an der Decke, an der unteren hängt die Last. Das Verfahren „am Seil entlang“ funktioniert genauso: Hier tragen 4 Seilstücke die untere Flasche.</p>
+ <p>In Wirklichkeit braucht man aber mehr Kraft als ${M(fr(cc(1,'F_G'),'4'))}:</p>
+ <ul><li>Die <strong>untere Flasche</strong> mit ihren Rollen wird mit angehoben. Ihr Gewicht kommt zur Last dazu.</li><li>In den <strong>Achsen der Rollen</strong> gibt es Reibung, und das Seil muss sich um jede Rolle biegen.</li></ul>
+ ${box('plain','Ein Messbeispiel',`<p>Last ${M(cc(1,'F_G = 400 N'))}, untere Flasche ${M('m_F = 2 kg')}, 4 tragende Seilstücke, Hubhöhe ${M(cc(1,'h = 1 m'))}, also ${M(cc(2,'s = 4 m'))}.</p><table class="res"><tr><td>ohne Reibung, ohne Flasche</td><td>${M(cc(2,'F_Z = 100 N'))}</td></tr><tr><td>mit dem Gewicht der Flasche</td><td>${M(cc(2,'F_Z')+' = '+fr('400 N + 19,6 N','4')+' ≈ 105 N')}</td></tr><tr><td>gemessen</td><td>${M(cc(2,'F_Z = 125 N'))}</td></tr></table><p>Am Seilende werden ${M('125 N · 4 m = 500 J')} verrichtet, als Hubarbeit an der Last kommen ${M('400 N · 1 m = 400 J')} an. Die restlichen ${M('100 J')} gehen in das Anheben der Flasche und in die Reibung.</p>`)}
+ <h3>Exkurs 2: Die Schraube, eine aufgewickelte schiefe Ebene</h3>
+ <div class="figure">${fig('schraube11','cvsc11')}</div>
+ <p>Wickelt man ein rechtwinkliges Papierdreieck um einen Bleistift, entsteht eine Schraubenlinie: Das Gewinde einer Schraube ist eine schiefe Ebene, die um einen Zylinder gewickelt ist. Bei einer Umdrehung kommt die Schraube um die <strong>Ganghöhe</strong> ${M('P')} voran, der Weg entlang des Gewindes ist dabei etwa der Umfang ${M('2πr')}.</p>
+ <p>Nach der Goldenen Regel verstärkt die Schraube die Kraft also etwa um den Faktor ${M(fr('2πr','P'))}. Dreht man nicht direkt an der Schraube, sondern an einer Kurbel oder einem Schraubenschlüssel mit dem Radius ${M('R')}, ist der Weg der Hand pro Umdrehung sogar ${M('2πR')}.</p>
+ ${box('plain','Beispiel: Wagenheber mit Spindel',`<p>Die Spindel eines Wagenhebers hat die Ganghöhe ${M('P = 2 mm')}. Die Kurbel hat den Radius ${M('R = 20 cm')}. Pro Umdrehung bewegt sich die Hand um ${M('2π · 200 mm ≈ 1257 mm')}, das Auto steigt um ${M('2 mm')}. Ohne Reibung wäre die Kraft am Auto etwa ${M('628')}-mal so groß wie an der Kurbel. Weil Schrauben viel Reibung haben, ist es in Wirklichkeit deutlich weniger. Die Reibung hat aber einen Vorteil: Die Schraube dreht sich unter der Last nicht von selbst zurück.</p>`)}
+ ${versuch('Gewinde aus Papier',`<p>Schneide aus Papier ein rechtwinkliges Dreieck (etwa ${M('20 cm')} lang, ${M('8 cm')} hoch) und male die schräge Seite dick an. Lege die lange Kathete an einen Bleistift und wickle das Dreieck auf. Die angemalte Kante läuft als Schraubenlinie um den Stift.</p>`)}`},
 
 {t:'Zusammenfassung',fin:()=>fin(),h:()=>`
  <h2>Zusammenfassung und Ergebnisprotokoll</h2>
@@ -2766,7 +2898,8 @@ const SECS=[
   <li><strong>Schiefe Ebene (ohne Reibung):</strong> ${M('F_Z = F_G·'+fr('h','s'))}, ${M('F_Z·s = F_G·h')}: Sie spart Kraft, aber keine Arbeit. Mit Reibung kommt ${M('F_R·s')} dazu.</li>
   <li><strong>Steigung und Reibung:</strong> Steigung ${M('= '+fr('h','b')+' = tan(α)')} (z. B. ${M('12 %')}); mit Reibung ${M('W = F_G·h + F_R·s')}.</li>
   <li><strong>Rollen und Flaschenzug:</strong> Feste Rolle lenkt nur um. Am Seil entlang: ${M('F_Z')} an jedes senkrechte Seilstück, das die untere Flasche nach oben zieht, dann zählen, z. B. ${M('4·F_Z = F_G')} und ${M('s = 4·h')}.</li>
-  <li><strong>Mehrere Seile:</strong> Beginnt am Haken einer losen Rolle ein neues Seil, steht an allen seinen senkrechten Stücken die Kraft, die diese Rolle nach oben zieht. Potenzflaschenzug mit 2 losen Rollen: ${M('4·F_Z = F_G')}.</li></ul>`)}
+  <li><strong>Mehrere Seile:</strong> Beginnt am Haken einer losen Rolle ein neues Seil, steht an allen seinen senkrechten Stücken die Kraft, die diese Rolle nach oben zieht. Potenzflaschenzug mit 2 losen Rollen: ${M('4·F_Z = F_G')}.</li>
+  <li><strong>Goldene Regel der Mechanik:</strong> Was man an Kraft spart, muss man an Weg zusetzen: ${M('F_1·s_1 = F_2·s_2')}. Kein Kraftwandler spart Arbeit.</li></ul>`)}
  <h3>Checkliste: Das kann ich …</h3>
  <div id="chk"></div>
  <h3>Deine Ergebnisse</h3>
