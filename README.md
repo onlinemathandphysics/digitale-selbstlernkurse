@@ -43,6 +43,7 @@ Der Kurs entspricht dem in Naturwissenschaften 12 Nichttechnik. Er trägt die Be
 | Lernbereich | Angebot | Datei |
 |---|---|---|
 | LB 1 – Kräfte und ihre Wirkungen | Selbstlernkurs: Kräfte und ihre Wirkungen | `kraefte-und-ihre-wirkungen.html` |
+| LB 1 – Kräfte und ihre Wirkungen | Selbstlernkurs: Mechanische Arbeit und Kraftwandler | `arbeit-und-kraftwandler.html` |
 
 **Naturwissenschaften Vorklasse F10|B11 Nichttechnik** (Ordner `naturwissenschaften/vorklasse-f10-b11-nichttechnik/`)
 
@@ -79,6 +80,7 @@ naturwissenschaften/
   fosbos-12-nichttechnik/
     index.html                      Übersicht Naturwissenschaften 12 Nichttechnik
     kraefte-und-ihre-wirkungen.html
+    arbeit-und-kraftwandler.html
   vorklasse-f10-b11-nichttechnik/
     index.html                      Übersicht Naturwissenschaften Vorklasse F10|B11 Nichttechnik
     kraefte-und-ihre-wirkungen.html
