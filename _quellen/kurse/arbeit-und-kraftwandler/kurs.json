@@ -1,0 +1,29 @@
+{
+ "titel": "Mechanische Arbeit und Kraftwandler",
+ "quelltext": "arbeit-und-kraftwandler.src.html",
+ "ausgaben": [
+  {
+   "datei": "naturwissenschaften/fosbos-12-nichttechnik/arbeit-und-kraftwandler.html",
+   "teile_aus": "naturwissenschaften/fosbos-12-nichttechnik/kraefte-und-ihre-wirkungen.html"
+  }
+ ],
+ "teile": {
+  "PDFLIB_SRC": [
+   "<script type=\"text/plain\" id=\"pdflib-src\">/* pdf-lib (MIT-Lizenz) */",
+   "</script>"
+  ],
+  "HAND_TTF_B64": [
+   "const HAND_TTF='",
+   "'"
+  ],
+  "SHEET_PDF_B64": [
+   "const SHEET_PDF='",
+   "'"
+  ],
+  "SHEET_THUMB_B64": [
+   "const SHEET_THUMB='",
+   "'"
+  ]
+ },
+ "design": "kraefte"
+}
