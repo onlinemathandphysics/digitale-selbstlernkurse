@@ -333,6 +333,8 @@ ol[type="a"]{list-style:none;counter-reset:abc;padding-left:1.9em}ol[type="a"]>l
 @media (max-width:640px){.cvhub{aspect-ratio:4/5}.cvauto{aspect-ratio:16/6}.cvschr{aspect-ratio:4/2.6}}
 .cvwv{aspect-ratio:16/8.5;max-width:720px;margin:6px auto 0}@media (max-width:640px){.cvwv{aspect-ratio:4/3.4}}
 .cve6{aspect-ratio:16/7}@media (max-width:640px){.cve6{aspect-ratio:4/5}}
+.cvst{aspect-ratio:16/6.5;max-width:700px;margin:6px auto 0}@media (max-width:640px){.cvst{aspect-ratio:4/3}}
+.cvrod{aspect-ratio:13/7.5;max-width:640px;margin:0 auto}
 </style>
 <style id="designs">DESIGN_CSS</style>
 <style id="sbfix"></style>
@@ -1476,6 +1478,24 @@ W.ebene6=el=>{el.insertAdjacentHTML('beforeend',`<div class="sl"><label for="e6-
 FIG.lad6=ladF({al:'',m:'',b:'3,20 m',h:'1,10 m'});
 FIG.rst6=rampeF({al:'',L:'s = 4,0 m',H:'h = 0,60 m'});
 
+/* ================= Abschnitt 7: Steigung in Prozent ================= */
+W.steig=el=>{el.insertAdjacentHTML('beforeend',`<div class="sl"><label for="st-p">Steigung</label><input type="range" id="st-p" min="0" max="120" step="1" value="12"><span class="ro" data-p></span></div>
+  <canvas class="cvst"></canvas><div class="dl-ro"><span data-a></span><span data-h></span><span data-s></span></div>`);
+  const cv=$('canvas',el),ip=$('#st-p',el);
+  function draw(){const g=setup(cv);if(!g)return;const{c,w,h}=g;const p=+ip.value,t=p/100,al=Math.atan(t),nar=w<480;
+    const bw=Math.min(w*.62,(h-60)/Math.max(t,.35)),x0=(w-bw)/2-(nar?10:0),y0=h-34,x1=x0+bw,y1=y0-bw*t;
+    {const gr=c.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#eef4fc');gr.addColorStop(1,'#f8f6f0');c.fillStyle=gr;c.fillRect(0,0,w,h);}
+    c.fillStyle=vg(c,y1,y0,'#c9a27a',.25,.25);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y0);c.lineTo(x1,y1);c.closePath();c.fill();c.strokeStyle=CI;c.lineWidth=2;c.stroke();
+    if(t>.03)ra(c,x1,y0,P,13,CI);
+    c.strokeStyle=CV;c.lineWidth=2;c.beginPath();c.arc(x0,y0,Math.min(70,bw*.3),-al,0);c.stroke();txt(c,'α',x0+Math.min(70,bw*.3)+12,y0-Math.min(70,bw*.3)*Math.sin(al/2)-4,CV,{font:'italic 17px KaTeX_Math'});
+    vlab(c,(x0+x1)/2-6,y0+22,'b','',CI,{noVec:1,post:'= 100 m'});if(t>.03)vlab(c,x1+8,(y0+y1)/2+5,'h','',CB,{noVec:1,post:'= '+de(p,0)+' m'});
+    /* Verkehrsschild */const sx=nar?w-46:w-70,sy=34,sr=nar?24:30;c.save();c.fillStyle='#fff';c.strokeStyle='#d64545';c.lineWidth=sr*.18;c.lineJoin='round';c.beginPath();c.moveTo(sx,sy-sr);c.lineTo(sx+sr*1.05,sy+sr*.75);c.lineTo(sx-sr*1.05,sy+sr*.75);c.closePath();c.fill();c.stroke();
+    c.fillStyle='#1f2a44';c.font=`700 ${sr*.42}px system-ui,sans-serif`;c.textAlign='center';c.fillText(p+' %',sx,sy+sr*.5);c.restore();
+    $('[data-p]',el).innerHTML=M(p+' %');$('[data-a]',el).innerHTML=M(cc(5,'α ≈ '+de(al/RAD,1)+'°'));$('[data-h]',el).innerHTML='auf '+M('100 m')+' waagrecht '+M(cc(1,'h = '+p+' m'));$('[data-s]',el).innerHTML='Länge '+M('s ≈ '+de(Math.hypot(100,p),1)+' m');}
+  ip.oninput=draw;draws.push(draw);};
+FIG.rodel7=rodelF({});
+FIG.gef7=gefF({al:'',b:'100 m waagrecht',h:'12 m'});
+
 /* ===== content.js ===== */
 /* ================= Aufgaben ================= */
 const ZETTEL='<p class="muted">Rechne auf einem Zettel. Eingegeben und geprüft wird nur das Ergebnis. Runde erst am Ende.</p>';
@@ -1526,6 +1546,9 @@ v5:{title:'Deine Vorhersage',ns:1,qs:[
 /* Abschnitt 6: Vorhersage */
 v6:{title:'Deine Vorhersage',ns:1,qs:[
  {t:'pred',q:'Ben zieht die Kiste über die 2 m lange Rampe in den Kastenwagen, statt sie 0,8 m hochzuheben. Er braucht dafür nur 157 N statt 392 N. Wie ist es mit der Arbeit? Raten ist ausdrücklich erlaubt.',a:2,o:[['Mit der Rampe verrichtet er weniger Arbeit, weil er weniger Kraft braucht.','Die Kraft ist kleiner. Aber wie lang ist der Weg? Probiere es in der Grafik aus.'],['Mit der Rampe verrichtet er mehr Arbeit, weil der Weg länger ist.','Der Weg ist länger. Aber wie groß ist die Kraft? Probiere es in der Grafik aus.'],['Er verrichtet in beiden Fällen gleich viel Arbeit.','Probiere es gleich in der Grafik aus.'],['Auf der Rampe verrichtet er keine Arbeit, weil er die Kiste nicht hebt.','Auch auf der Rampe kommt die Kiste nach oben, und Ben zieht in Wegrichtung.']]}]},
+/* Abschnitt 7: Vorhersage */
+v7:{title:'Deine Vorhersage',ns:1,qs:[
+ {t:'pred',q:'Ein Verkehrsschild zeigt eine Steigung von 100 %. Wie steil ist die Straße? Raten ist ausdrücklich erlaubt.',a:1,o:[['senkrecht, also 90°','Probiere es gleich in der Grafik aus.'],['45°','Probiere es gleich in der Grafik aus.'],['100°','Steiler als senkrecht geht es nicht. Probiere es in der Grafik aus.'],['etwa 30°','Probiere es in der Grafik aus.']]}]},
 };
 
 /* ===== stufen.js ===== */
@@ -2075,6 +2098,86 @@ QZ.k6={title:'Kurztest 6 · Schiefe Ebene als Kraftwandler',qs:[]};
   {q:'Mit welcher Gleichung berechnet man die Zugkraft an der Rampe ohne Reibung?',o:[M('F_Z = F_G·'+fr('h','s')),M('F_Z = F_G·'+fr('s','h')),M('F_Z = F_G·h·s'),M('F_Z = '+fr('F_G','h·s'))],f:['Bei einer längeren Rampe muss die Kraft kleiner werden.','Die Einheit stimmt nicht: '+M('N·m²')+'.','Die Einheit stimmt nicht.'],e:M('F_Z·s = F_G·h')+', also '+M('F_Z = F_G·'+fr('h','s'))+'.'},
   {q:'Was zeigt das Kraft-Weg-Diagramm für Heben und für die Rampe ohne Reibung?',o:['zwei gleich große Rechtecke','zwei gleich hohe Rechtecke','zwei gleich breite Rechtecke','ein Rechteck und ein Dreieck'],f:['Die Rampe braucht weniger Kraft: Das Rechteck ist niedriger.','Der Weg auf der Rampe ist länger: Das Rechteck ist breiter.','Die Kraft ist auf dem ganzen Weg konstant: zwei Rechtecke.'],e:'Niedriger und breiter, aber gleich große Fläche: gleiche Arbeit.'}]));}
 
+/* ================= Abschnitt 7: Rechnen an der schiefen Ebene ================= */
+/* Aufgabe 1: Steigung → Höhe und Winkel */
+{const T=p=>{const h=p.b*p.p/100,al=Math.atan(p.p/100)/RAD;return {t:'num',q:`${p.q} Wie groß sind der Höhenunterschied ${M('h')} und der Neigungswinkel ${M('α')}?`,
+  f:[{l:'h =',a:h,u:'m',h:[[p.p*p.b,null,'Die Steigung in Prozent muss durch 100 geteilt werden: '+M(p.p+' % = '+nz(p.p/100))+'.']]},{l:'α ≈',a:al,u:'°',h:[[Math.atan(p.p)/RAD,null,'Rechne mit '+M('tan(α) = '+nz(p.p/100))+', nicht mit '+M(String(p.p))+'.']]}],hint:HN,
+  t2:`${M(p.p+' %')} bedeutet ${M('h = '+nz(p.p/100)+'·b')}. Für den Winkel: ${M('tan(α) = '+fr('h','b')+' = '+nz(p.p/100))}.`,
+  e:`${M('h = '+nz(p.p/100)+' · '+tsd(p.b)+' m = '+nz(h)+' m')}, ${M('α = tan⁻¹('+nz(p.p/100)+') ≈ '+de(al,1)+'°')}.`};};
+ const P=[{q:`Ein Verkehrsschild zeigt ${M('12 %')} Steigung. Auf der Karte ist die Straße waagrecht gemessen ${M('b = 800 m')} lang.`,p:12,b:800},
+  {q:`Eine Rollstuhlrampe hat ${M('6 %')} Steigung und ist waagrecht gemessen ${M('b = 7,5 m')} lang.`,p:6,b:7.5},
+  {q:`Ein Passsträßchen hat ${M('15 %')} Steigung. Waagrecht gemessen ist es ${M('b = 2400 m')} lang.`,p:15,b:2400},
+  {q:`Eine Garageneinfahrt hat ${M('18 %')} Steigung und ist waagrecht gemessen ${M('b = 5 m')} lang.`,p:18,b:5},
+  {q:`Eine Bergbahn überwindet ${M('25 %')} Steigung auf einer waagrecht gemessenen Strecke von ${M('b = 1600 m')}.`,p:25,b:1600}];
+ QZ.u7={title:'Übungen · Rechnen an der schiefen Ebene',app:1,qs:[V5('u7.0',T,P)]};
+ MT('u7.0',1,'Steigung in Prozent: Höhe durch waagrechte Strecke. '+M('12 %')+' heißt '+M('h = 0,12·b')+' und '+M('tan(α) = 0,12')+'.','',{gr:'rampe'});}
+
+/* Aufgabe 2: Hubarbeit auf einer Straße mit Steigung (Weg entlang der Straße) */
+{const T=p=>{const al=Math.atan(p.p/100),s=p.s*1000,h=s*Math.sin(al),W=p.m*G*h;return {t:'num',q:`${p.q} Berechne den Höhenunterschied und die Hubarbeit in kJ.`,
+  f:[{l:'h ≈',a:h,u:'m',h:[[s,null,'Das ist die Länge der Straße, nicht die Höhe.'],[s*p.p,null,'Die Steigung in Prozent muss durch 100 geteilt werden.']]},{l:'W_H ≈',a:W/1000,u:'kJ',h:[[p.m*G*s/1000,null,'Für die Hubarbeit zählt nur die Höhe, nicht die Länge der Straße.'],[W,null,'Das ist die Arbeit in J.']]}],hint:HN,
+  t2:`${M('α = tan⁻¹('+nz(p.p/100)+')')}, dann ${M('h = s·sin(α)')} mit ${M('s = '+tsd(s)+' m')} und ${M('W_H = m·g·h')}.`,
+  e:`${M('α = tan⁻¹('+nz(p.p/100)+') ≈ '+de(al/RAD,2)+'°')}, ${M('h = '+tsd(s)+' m · sin('+de(al/RAD,2)+'°) ≈ '+de(h,1)+' m')}, ${M('W_H = '+p.m+' kg · 9,81 N/kg · '+de(h,1)+' m ≈ '+R1(W/1000)+' kJ')}.`};};
+ const P=[{q:`Eine Radfahrerin mit Rad (${M('m = 72 kg')}) fährt ${M('s = 1,5 km')} auf einer Straße mit ${M('8 %')} Steigung bergauf.`,m:72,s:1.5,p:8},
+  {q:`Ein Wanderer mit Rucksack (${M('m = 85 kg')}) geht ${M('s = 2,0 km')} auf einem Forstweg mit ${M('10 %')} Steigung bergauf.`,m:85,s:2,p:10},
+  {q:`Ein Lieferwagen (${M('m = 2800 kg')}) fährt ${M('s = 0,6 km')} eine Rampe mit ${M('6 %')} Steigung hinauf.`,m:2800,s:.6,p:6},
+  {q:`Eine Skaterin (${M('m = 58 kg')}) schiebt ${M('s = 0,4 km')} eine Straße mit ${M('12 %')} Steigung hinauf.`,m:58,s:.4,p:12},
+  {q:`Ein Bus (${M('m = 14\u2009000 kg')}) fährt ${M('s = 3,0 km')} eine Passstraße mit ${M('7 %')} Steigung hinauf.`,m:14000,s:3,p:7}];
+ QZ.u7.qs.push(V5('u7.1',T,P));
+ MT('u7.1',2,'Zuerst den Winkel aus der Steigung, dann die Höhe aus der Länge der Straße: '+M('h = s·sin(α)')+'.','',{gr:'rampe'});}
+
+/* Aufgabe 3: Zugkraft und Arbeit mit Reibung bei gegebenem Winkel */
+{const T=p=>{const FG=p.m*G,FH=FG*Math.sin(p.a*RAD),FZ=FH+p.FR,W=FZ*p.s;return {t:'num',q:`${p.q} Die Reibungskraft beträgt ${M('F_R = '+p.FR+' N')}. Berechne die Zugkraft entlang des Hangs und die Arbeit.`,
+  f:[{l:'F_Z ≈',a:FZ,u:'N',h:[[FH,null,'Das ist nur die Hangabtriebskraft. Die Reibung kommt dazu.'],[FG*Math.cos(p.a*RAD)+p.FR,null,'Die Hangabtriebskraft ist '+M('F_G·sin(α)')+', nicht '+M('F_G·cos(α)')+'.']]},{l:'W ≈',a:W/1000,u:'kJ',h:[[FH*p.s/1000,null,'Das wäre die Arbeit ohne Reibung.'],[W,null,'Das ist die Arbeit in J.']]}],hint:HN,
+  t2:`${M('F_H = F_G·sin(α)')}, ${M('F_Z = F_H + F_R')}, ${M('W = F_Z·s')}.`,
+  e:`${M('F_H = '+R1(FG)+' N · sin('+p.a+'°) ≈ '+R1(FH)+' N')}, ${M('F_Z ≈ '+R1(FZ)+' N')}, ${M('W ≈ '+R1(FZ)+' N · '+tsd(p.s)+' m ≈ '+R2(W/1000)+' kJ')}.`};};
+ const P=[{q:`Ein Schlitten mit Holz (${M('m = 45 kg')}) wird ${M('s = 80 m')} gleichmäßig einen Hang mit ${M('α = 12°')} hinaufgezogen.`,m:45,a:12,s:80,FR:30},
+  {q:`Ein Bollerwagen (${M('m = 60 kg')}) wird ${M('s = 120 m')} gleichmäßig einen Weg mit ${M('α = 6°')} hinaufgezogen.`,m:60,a:6,s:120,FR:25},
+  {q:`Eine Kiste (${M('m = 35 kg')}) wird ${M('s = 4 m')} gleichmäßig eine Rampe mit ${M('α = 20°')} hinaufgezogen.`,m:35,a:20,s:4,FR:50},
+  {q:`Ein Handwagen mit Brennholz (${M('m = 90 kg')}) wird ${M('s = 50 m')} gleichmäßig eine Einfahrt mit ${M('α = 8°')} hinaufgezogen.`,m:90,a:8,s:50,FR:40},
+  {q:`Ein Rodelschlitten mit Kind (${M('m = 28 kg')}) wird ${M('s = 150 m')} gleichmäßig einen Hang mit ${M('α = 14°')} hinaufgezogen.`,m:28,a:14,s:150,FR:12}];
+ QZ.u7.qs.push(V5('u7.2',T,P));
+ MT('u7.2',2,'Zugkraft = Hangabtriebskraft + Reibungskraft. Dann '+M('W = F_Z·s')+'.','',{gr:'rampe'});}
+
+/* Vertiefung 4: Rodlerin (Grafik aus dem Kräfte-Kurs) */
+{const T=p=>{const FG=p.m*G,FH=FG*Math.sin(14*RAD),FZ=FH+p.FR,W=FZ*p.s,h=p.s*Math.sin(14*RAD),WH=FG*h;return {t:'num',q:`${qfig('rodel7','cvrod')}Die Rodlerin zieht ihren Schlitten (${M('m = '+p.m+' kg')}) gleichmäßig ${M('s = '+p.s+' m')} weit den Hang mit ${M('α = 14°')} wieder hinauf. Die Reibungskraft beträgt ${M('F_R = '+p.FR+' N')}. Wie viel Arbeit verrichtet sie insgesamt, und wie viel davon ist Hubarbeit?`,
+  f:[{l:'W ≈',a:W,u:'J',h:[[WH,null,'Das ist nur die Hubarbeit. Gegen die Reibung kommt noch Arbeit dazu.']]},{l:'W_H ≈',a:WH,u:'J',h:[[FG*p.s,null,'Für die Hubarbeit zählt nur die Höhe '+M('h = s·sin(α)')+'.']]}],hint:HN,
+  t2:`${M('W = (F_H + F_R)·s')} mit ${M('F_H = F_G·sin(14°)')}. Hubarbeit: ${M('W_H = F_G·h')} mit ${M('h = s·sin(14°)')}.`,
+  e:`${M('F_H ≈ '+R1(FH)+' N')}, ${M('W ≈ ('+R1(FH)+' N + '+p.FR+' N) · '+p.s+' m ≈ '+R0(W)+' J')}. ${M('h ≈ '+de(h,1)+' m')}, ${M('W_H ≈ '+R0(WH)+' J')}. Der Rest, ${M(p.FR+' N · '+p.s+' m = '+tsd(p.FR*p.s)+' J')}, ist Reibungsarbeit.`};};
+ const P=[{m:8,s:120,FR:6},{m:12,s:90,FR:9},{m:10,s:150,FR:7},{m:15,s:60,FR:12},{m:9,s:200,FR:5}];
+ QZ.u7w={title:'Übungen · Rechnen an der schiefen Ebene',app:1,qs:[V5('u7w.0',T,P)]};
+ MT('u7w.0',2,'Die gesamte Arbeit ist Hubarbeit plus Reibungsarbeit: '+M('W = F_G·h + F_R·s')+'.','',{gr:'rampe'});}
+
+/* Vertiefung 5: Reibungskraft aus einer Messung (★★★) */
+{const T=p=>{const FG=p.m*G,FH=FG*p.h/p.s,FR=p.F-FH,WR=FR*p.s;return {t:'num',q:`${p.q} Wie groß ist die Reibungskraft, und wie viel Arbeit wird wegen der Reibung zusätzlich verrichtet?`,
+  f:[{l:'F_R ≈',a:FR,u:'N',h:[[p.F,null,'Das ist die gemessene Zugkraft. Ein Teil davon ist die Hangabtriebskraft.'],[p.F-FG,null,'Abgezogen wird die Hangabtriebskraft, nicht die Gewichtskraft.']]},{l:'W_R ≈',a:WR,u:'J',h:[[FR*p.h,null,'Die Reibung wirkt entlang der Rampe: Weg s.']]}],hint:HN,
+  t2:`Ohne Reibung wäre ${M('F_Z = F_G·'+fr('h','s'))}. Der Unterschied zur gemessenen Kraft ist die Reibungskraft. Dann ${M('W_R = F_R·s')}.`,
+  e:`${M('F_H = '+R1(FG)+' N · '+fr(nz(p.h)+' m',nz(p.s)+' m')+' ≈ '+R1(FH)+' N')}, ${M('F_R ≈ '+p.F+' N − '+R1(FH)+' N ≈ '+R1(FR)+' N')}, ${M('W_R ≈ '+R1(FR)+' N · '+nz(p.s)+' m ≈ '+R0(WR)+' J')}.`};};
+ const P=[{q:`Eine Kiste (${M('m = 50 kg')}) wird gleichmäßig über eine ${M('s = 3,0 m')} lange Rampe ${M('h = 1,0 m')} hoch gezogen. Der Kraftmesser zeigt ${M('F_Z = 210 N')}.`,m:50,s:3,h:1,F:210},
+  {q:`Ein Sack Erde (${M('m = 40 kg')}) wird gleichmäßig über ein ${M('s = 2,5 m')} langes Brett ${M('h = 0,8 m')} hoch gezogen. Der Kraftmesser zeigt ${M('F_Z = 175 N')}.`,m:40,s:2.5,h:.8,F:175},
+  {q:`Ein Getränkekasten (${M('m = 16 kg')}) wird gleichmäßig über eine ${M('s = 1,6 m')} lange Rampe ${M('h = 0,5 m')} hoch gezogen. Der Kraftmesser zeigt ${M('F_Z = 72 N')}.`,m:16,s:1.6,h:.5,F:72},
+  {q:`Ein Fass (${M('m = 90 kg')}) wird gleichmäßig über eine ${M('s = 4,0 m')} lange Rampe ${M('h = 1,2 m')} hoch gezogen. Der Kraftmesser zeigt ${M('F_Z = 350 N')}.`,m:90,s:4,h:1.2,F:350},
+  {q:`Eine Werkzeugkiste (${M('m = 25 kg')}) wird gleichmäßig über ein ${M('s = 2,0 m')} langes Brett ${M('h = 0,6 m')} hoch gezogen. Der Kraftmesser zeigt ${M('F_Z = 105 N')}.`,m:25,s:2,h:.6,F:105}];
+ QZ.u7w.qs.push(V5('u7w.1',T,P));
+ MT('u7w.1',3,'Die gemessene Zugkraft besteht aus Hangabtriebskraft und Reibungskraft.','',{});}
+
+/* Kurztest 7 */
+QZ.k7={title:'Kurztest 7 · Rechnen an der schiefen Ebene',qs:[]};
+{const L=[
+ MCa('Was bedeutet eine Steigung von '+M('10 %')+'?',2,[['Auf '+M('100 m')+' Straße steigt sie um '+M('1 m')+'.',M('10 %')+' von '+M('100 m')+' sind '+M('10 m')+'.'],['Der Neigungswinkel beträgt '+M('10°')+'.',M('10 %')+' und '+M('10°')+' sind verschieden: '+M('tan(α) = 0,1')+' ergibt etwa '+M('5,7°')+'.'],['Auf '+M('100 m')+' waagrechter Strecke steigt sie um '+M('10 m')+'.',''],['Die Straße ist zu 10 % fertig.','Gemeint ist die Steilheit.']],'Steigung ist Höhe durch waagrechte Strecke: '+M(fr('h','b'))+'.'),
+ MCa('Welche Steigung hat eine Rampe mit dem Neigungswinkel '+M('45°')+'?',1,[[M('45 %'),M('tan(45°) = 1')+', also '+M('100 %')+'.'],[M('100 %'),''],[M('50 %'),M('tan(45°) = 1')+'.'],['unendlich','Unendlich wäre erst bei '+M('90°')+'.']],M('tan(45°) = 1 = 100 %')+'.'),
+ MCa('Wie berechnet man aus der Steigung in Prozent den Neigungswinkel?',3,[[M('α')+' = Steigung · '+M('90°'),'So einfach ist der Zusammenhang nicht.'],[M('sin(α)')+' = Steigung','Die Steigung ist Höhe durch waagrechte Strecke.'],[M('cos(α)')+' = Steigung','Die Steigung ist Höhe durch waagrechte Strecke.'],[M('tan(α)')+' = Steigung als Dezimalzahl','']],M('tan(α) = '+fr('h','b'))+'.'),
+ MCa('Eine Kiste wird mit Reibung eine Rampe hinaufgezogen. Was gilt für die Zugkraft?',0,[['Sie ist Hangabtriebskraft plus Reibungskraft.',''],['Sie ist gleich der Hangabtriebskraft.','Die Reibung bremst zusätzlich.'],['Sie ist Hangabtriebskraft minus Reibungskraft.','Beim Hinaufziehen bremst die Reibung, ihre Kraft wird addiert.'],['Sie ist gleich der Gewichtskraft.','Auf der Rampe braucht man nur einen Teil der Gewichtskraft, plus die Reibung.']],M('F_Z = F_H + F_R')+'.'),
+ MCa('Auf einer Straße wird der Weg entlang der Fahrbahn gemessen. Wie berechnet man daraus den Höhenunterschied?',2,[[M('h = s·tan(α)'),'Mit dem Tangens rechnet man aus der waagrechten Strecke.'],[M('h = s·cos(α)'),'Die Höhe liegt dem Winkel gegenüber.'],[M('h = s·sin(α)'),''],[M('h = s'),'Die Straße ist länger als der Höhenunterschied.']],'Die Straße ist die Hypotenuse: '+M('h = s·sin(α)')+'.')];
+ QZ.k7.qs.push(L[0]);KV('k7.0',L.slice(1));}
+{const T=p=>{const al=Math.atan(p.p/100)/RAD;return {t:'num',q:`Eine Straße hat ${M(p.p+' %')} Steigung. Berechne den Neigungswinkel.`,f:[{l:'α ≈',a:al,u:'°',h:[[Math.atan(p.p)/RAD,null,'Rechne mit '+M(nz(p.p/100))+', nicht mit '+M(String(p.p))+'.']]}],hint:HN,e:`${M('α = tan⁻¹('+nz(p.p/100)+') ≈ '+de(al,1)+'°')}.`};};
+ QZ.k7.qs.push(V5('k7.1',T,[{p:8},{p:14},{p:20},{p:5},{p:30}]));}
+{const T=p=>{const h=p.b*p.p/100;return {t:'num',q:`Eine Rampe hat ${M(p.p+' %')} Steigung und ist waagrecht gemessen ${M('b = '+nz(p.b)+' m')} lang. Wie groß ist der Höhenunterschied?`,f:[{l:'h =',a:h,u:'m',h:[[p.p*p.b,null,'Prozent durch 100 teilen.']]}],hint:HN,e:`${M('h = '+nz(p.p/100)+' · '+nz(p.b)+' m = '+nz(h)+' m')}.`};};
+ QZ.k7.qs.push(V5('k7.2',T,[{p:6,b:12},{p:15,b:40},{p:10,b:8.5},{p:4,b:25},{p:20,b:3.5}]));}
+{const T=p=>{const FZ=p.m*G*Math.sin(p.a*RAD)+p.FR;return {t:'num',q:`Eine Last mit ${M('m = '+p.m+' kg')} wird gleichmäßig einen Hang mit ${M('α = '+p.a+'°')} hinaufgezogen. Die Reibungskraft beträgt ${M('F_R = '+p.FR+' N')}. Berechne die Zugkraft.`,f:[{l:'F_Z ≈',a:FZ,u:'N',h:[[FZ-p.FR,null,'Das ist nur die Hangabtriebskraft.']]}],hint:HN,e:`${M('F_Z = F_G·sin(α) + F_R ≈ '+R1(FZ)+' N')}.`};};
+ QZ.k7.qs.push(V5('k7.3',T,[{m:30,a:15,FR:20},{m:50,a:10,FR:35},{m:20,a:25,FR:15},{m:80,a:5,FR:60},{m:40,a:18,FR:25}]));}
+{const T=p=>{const W=p.m*G*p.h+p.FR*p.s;return {t:'num',q:`Eine Last mit ${M('m = '+p.m+' kg')} wird gleichmäßig über eine ${M('s = '+nz(p.s)+' m')} lange Rampe ${M('h = '+nz(p.h)+' m')} hoch gezogen. Die Reibungskraft beträgt ${M('F_R = '+p.FR+' N')}. Berechne die gesamte Arbeit.`,f:[{l:'W ≈',a:W,u:'J',h:[[p.m*G*p.h,null,'Das ist nur die Hubarbeit. Die Reibungsarbeit kommt dazu.']]}],hint:HN,e:`${M('W = F_G·h + F_R·s ≈ '+R0(p.m*G*p.h)+' J + '+tsd(p.FR*p.s)+' J ≈ '+R0(W)+' J')}.`};};
+ QZ.k7.qs.push(V5('k7.4',T,[{m:40,s:3,h:1,FR:30},{m:25,s:2,h:.6,FR:20},{m:60,s:4,h:1.2,FR:45},{m:15,s:1.5,h:.4,FR:10},{m:70,s:3.5,h:.9,FR:50}]));}
+
 /* ================= Kursabzeichen (Freigabe Stefan 21.12.2026) und Kursverzierung „Seil über Rollen“ ================= */
 const GR=g=>Object.keys(META).filter(k=>META[k].gr===g);
 const KD='rgba(0,0,0,.22)';
@@ -2092,13 +2195,13 @@ const KABZ=[
 const VERZ={jeSeite:3,kachel:'<circle cx="0" cy=".7" r="1.9"/><circle cx="0" cy=".7" r=".4"/><path d="M-6.8 -1.2 H6.8" stroke-width="1.6"/>'};
 
 /* Abschnitt jeder Übung und jedes Kurztests */
-const QSEC={u2:'2',u2w:'2',k2:'2',u3:'3',u3w:'3',k3:'3',u4:'4',u4w:'4',k4:'4',u5:'5',u5w:'5',k5:'5',u6:'6',u6w:'6',k6:'6'};
+const QSEC={u2:'2',u2w:'2',k2:'2',u3:'3',u3w:'3',k3:'3',u4:'4',u4w:'4',k4:'4',u5:'5',u5w:'5',k5:'5',u6:'6',u6w:'6',k6:'6',u7:'7',u7w:'7',k7:'7'};
 const TITEL=(id,j)=>{const Z=QZ[id],t=Z.title.replace(/^Übungen? · /,'');return 'Abschnitt '+QSEC[id]+' · '+t+(Z.qs.length>1||qOff(id)?', Aufgabe '+(j+1+qOff(id)):'');};
 const PRG=[
- {t:'Fit-Check und Kurztests',n:'Für die PDF-Zusammenfassung muss jeder Kurztest bestanden sein (ab 75 %).',r:[['Fit-Check','fit'],['Kurztest 2 · Arbeit in der Physik','k2'],['Kurztest 3 · Arbeit als Fläche','k3'],['Kurztest 4 · Hubarbeit und Reibungsarbeit','k4'],['Kurztest 5 · Beschleunigungsarbeit','k5'],['Kurztest 6 · Schiefe Ebene als Kraftwandler','k6']]},
- {t:'Übungen (Basis)',r:[['Abschnitt 2 · Arbeit in der Physik','u2'],['Abschnitt 3 · Arbeit als Fläche','u3'],['Abschnitt 4 · Hubarbeit und Reibungsarbeit','u4'],['Abschnitt 5 · Beschleunigungsarbeit','u5'],['Abschnitt 6 · Schiefe Ebene','u6']]},
- {t:'Weitere Übungen · Vertiefung',f:1,r:[['Abschnitt 2 · Arbeit in der Physik','u2w'],['Abschnitt 3 · Arbeit als Fläche','u3w'],['Abschnitt 4 · Hubarbeit und Reibungsarbeit','u4w'],['Abschnitt 5 · Beschleunigungsarbeit','u5w'],['Abschnitt 6 · Schiefe Ebene','u6w']]}];
-const CHK=['im Alltag und in der Physik zwischen „arbeiten“ und Arbeit im physikalischen Sinn unterscheiden.','begründen, warum eine Kraft keine Arbeit verrichtet: kein Weg oder Kraft senkrecht zum Weg.','die Arbeit als Fläche unter dem Graphen im Kraft-Weg-Diagramm erkennen und bestimmen.','die Arbeit bei konstanter Kraft mit '+M('W = F·s')+' berechnen und in J und kJ angeben.','die Hubarbeit mit '+M('W_H = m·g·h')+' und die Reibungsarbeit mit '+M('W_R = F_R·s')+' berechnen, auch rückwärts und durch Hochrechnen.','die Beschleunigungsarbeit mit '+M('W_B = '+fr('1','2')+'·m·v²')+' berechnen und nach '+M('v')+' oder '+M('m')+' umstellen.','an der schiefen Ebene Zugkraft, Weg und Arbeit berechnen und begründen, warum sie ohne Reibung keine Arbeit spart.'];
+ {t:'Fit-Check und Kurztests',n:'Für die PDF-Zusammenfassung muss jeder Kurztest bestanden sein (ab 75 %).',r:[['Fit-Check','fit'],['Kurztest 2 · Arbeit in der Physik','k2'],['Kurztest 3 · Arbeit als Fläche','k3'],['Kurztest 4 · Hubarbeit und Reibungsarbeit','k4'],['Kurztest 5 · Beschleunigungsarbeit','k5'],['Kurztest 6 · Schiefe Ebene als Kraftwandler','k6'],['Kurztest 7 · Rechnen an der schiefen Ebene','k7']]},
+ {t:'Übungen (Basis)',r:[['Abschnitt 2 · Arbeit in der Physik','u2'],['Abschnitt 3 · Arbeit als Fläche','u3'],['Abschnitt 4 · Hubarbeit und Reibungsarbeit','u4'],['Abschnitt 5 · Beschleunigungsarbeit','u5'],['Abschnitt 6 · Schiefe Ebene','u6'],['Abschnitt 7 · Rechnen an der schiefen Ebene','u7']]},
+ {t:'Weitere Übungen · Vertiefung',f:1,r:[['Abschnitt 2 · Arbeit in der Physik','u2w'],['Abschnitt 3 · Arbeit als Fläche','u3w'],['Abschnitt 4 · Hubarbeit und Reibungsarbeit','u4w'],['Abschnitt 5 · Beschleunigungsarbeit','u5w'],['Abschnitt 6 · Schiefe Ebene','u6w'],['Abschnitt 7 · Rechnen an der schiefen Ebene','u7w']]}];
+const CHK=['im Alltag und in der Physik zwischen „arbeiten“ und Arbeit im physikalischen Sinn unterscheiden.','begründen, warum eine Kraft keine Arbeit verrichtet: kein Weg oder Kraft senkrecht zum Weg.','die Arbeit als Fläche unter dem Graphen im Kraft-Weg-Diagramm erkennen und bestimmen.','die Arbeit bei konstanter Kraft mit '+M('W = F·s')+' berechnen und in J und kJ angeben.','die Hubarbeit mit '+M('W_H = m·g·h')+' und die Reibungsarbeit mit '+M('W_R = F_R·s')+' berechnen, auch rückwärts und durch Hochrechnen.','die Beschleunigungsarbeit mit '+M('W_B = '+fr('1','2')+'·m·v²')+' berechnen und nach '+M('v')+' oder '+M('m')+' umstellen.','an der schiefen Ebene Zugkraft, Weg und Arbeit berechnen und begründen, warum sie ohne Reibung keine Arbeit spart.','mit der Steigung in Prozent rechnen und die Arbeit an der schiefen Ebene mit Reibung bestimmen.'];
 Object.keys(QZ).forEach(id=>{if(/^u/.test(id))QZ[id].lvl=/w$/.test(id)?'Vertiefung':'Basis';});
 const more=id=>`<details class="more"><summary><span class="plus"></span>Weitere Übungen · Vertiefung</summary>${quiz(id)}</details>`;
 
@@ -2267,7 +2370,30 @@ const SECS=[
  ${ZETTEL}
  ${quiz('u6')}${more('u6w')}
  ${quiz('k6')}`},
- ...[[7,'Rechnen an der schiefen Ebene',45],[8,'Rollen und Flaschenzug',50],[9,'Mehrere Seile',35],[10,'Goldene Regel',30],[11,'Exkurse',20]].map(([n,t,m])=>({t:n+' '+t,min:m,h:()=>`<h2>${n} · ${t}</h2>${BAU(n)}`})),
+ {t:'7 Rechnen an der schiefen Ebene',q:'k7',min:45,h:()=>`
+ <h2>7 · Rechnen an der schiefen Ebene</h2>
+ <p>Bei Straßen und Rampen steht oft kein Winkel dran, sondern eine <strong>Steigung in Prozent</strong>. Und draußen gibt es fast immer Reibung. Beides lernst du in diesem Abschnitt.</p>
+ ${quiz('v7')}
+ <h3>Steigung in Prozent</h3>
+ <p>Die Steigung vergleicht den Höhenunterschied ${M(cc(1,'h'))} mit der <strong>waagrechten</strong> Strecke ${M('b')} (der Basis), nicht mit der Länge der Straße.</p>
+ ${wid('steig','Steigung und Winkel')}
+ ${merke('Steigung',`${big('Steigung = '+fr(cc(1,'h'),'b')+' = tan('+cc(5,'α')+')')}<p>Eine Steigung von ${M('12 %')} bedeutet: Auf ${M('100 m')} waagrechter Strecke geht es ${M('12 m')} nach oben, und ${M('tan('+cc(5,'α')+') = 0,12')}, also ${M(cc(5,'α')+' ≈ 6,8°')}. Eine Steigung von ${M('100 %')} entspricht ${M('45°')}.</p><p>Ist die Länge ${M('s')} entlang der Straße bekannt, gilt ${M(cc(1,'h')+' = s·sin('+cc(5,'α')+')')}.</p>`)}
+ <h4>Beispiel 1: Mit dem Rad bergauf</h4>
+ <div class="figure">${fig('gef7','cvst')}</div>
+ <p>Eine Radfahrerin mit Rad (${M('m = 72 kg')}) fährt eine Straße mit ${M('12 %')} Steigung hinauf. Waagrecht gemessen ist die Strecke ${M('b = 100 m')} lang. Berechne den Neigungswinkel, die Länge der Straße und die Hubarbeit.</p>
+ ${steps([[cc(5,'α')+' = tan⁻¹(0,12) ≈ 6,84°','Aus der Steigung den Winkel.'],['s = '+rt('(100 m)² + (12 m)²')+' ≈ 100,7 m','Länge der Straße mit dem Satz des Pythagoras. Sie ist kaum länger als die Basis.'],['W_H = 72 kg · 9,81 N/kg · '+cc(1,'12 m')+' ≈ 8476 J ≈ 8,5 kJ','Für die Hubarbeit zählt nur die Höhe.']])}
+ <h3>Mit Reibung</h3>
+ <p>Mit Reibung muss man zusätzlich zur Hangabtriebskraft die Reibungskraft aufbringen: ${M(cc(6,'F_Z')+' = '+cc(3,'F_H')+' + '+cc(4,'F_R'))}. Die gesamte Arbeit setzt sich aus Hubarbeit und Reibungsarbeit zusammen:</p>
+ ${big('W = '+cc(6,'F_Z')+'·s = '+cc(1,'F_G')+'·'+cc(1,'h')+' + '+cc(4,'F_R')+'·s')}
+ <h4>Beispiel 2: Die Rodlerin</h4>
+ <div class="figure">${fig('rodel7','cvrod')}</div>
+ <p>Die Rodlerin aus dem Kräfte-Kurs zieht ihren Schlitten (${M('m = 10 kg')}) gleichmäßig ${M('s = 150 m')} den Hang mit ${M(cc(5,'α = 14°'))} wieder hinauf. Die Reibungskraft beträgt ${M(cc(4,'F_R = 7 N'))}. Berechne die gesamte Arbeit.</p>
+ ${steps([[cc(3,'F_H')+' = 98,1 N · sin(14°) ≈ 23,7 N','Hangabtriebskraft.'],[cc(6,'F_Z')+' ≈ 23,7 N + '+cc(4,'7 N')+' = 30,7 N','Zugkraft gegen Hangabtrieb und Reibung.'],['W ≈ 30,7 N · 150 m ≈ 4610 J ≈ 4,6 kJ','Arbeit entlang des Hangs (mit ungerundeten Werten).'],['W_H ≈ 3560 J, &nbsp; W_R = 7 N · 150 m = 1050 J','Zur Probe: Hubarbeit ('+cc(1,'h')+' ≈ 36,3 m) und Reibungsarbeit ergeben zusammen dieselbe Arbeit.']])}
+ <h3>Übungen</h3>
+ ${ZETTEL}
+ ${quiz('u7')}${more('u7w')}
+ ${quiz('k7')}`},
+ ...[[8,'Rollen und Flaschenzug',50],[9,'Mehrere Seile',35],[10,'Goldene Regel',30],[11,'Exkurse',20]].map(([n,t,m])=>({t:n+' '+t,min:m,h:()=>`<h2>${n} · ${t}</h2>${BAU(n)}`})),
 
 {t:'Zusammenfassung',fin:()=>fin(),h:()=>`
  <h2>Zusammenfassung und Ergebnisprotokoll</h2>
@@ -2276,7 +2402,8 @@ const SECS=[
   <li><strong>Arbeit als Fläche:</strong> Die Arbeit ist die Fläche zwischen Graph und ${M('s')}-Achse im Kraft-Weg-Diagramm. Bei konstanter Kraft in Wegrichtung: ${M('W = F·s')}, Einheit ${M('1 J = 1 N·m')}.</li>
   <li><strong>Hubarbeit und Reibungsarbeit:</strong> ${M('W_H = m·g·h')} (nur der Höhenunterschied zählt, 1 L Wasser entspricht 1 kg), ${M('W_R = F_R·s')} (gleichmäßig über waagrechten Boden).</li>
   <li><strong>Beschleunigungsarbeit:</strong> ${M('W_B = '+fr('1','2')+'·m·v²')} (aus dem Stand, ${M('v')} in m/s): doppelte Geschwindigkeit, vierfache Arbeit.</li>
-  <li><strong>Schiefe Ebene (ohne Reibung):</strong> ${M('F_Z = F_G·'+fr('h','s'))}, ${M('F_Z·s = F_G·h')}: Sie spart Kraft, aber keine Arbeit. Mit Reibung kommt ${M('F_R·s')} dazu.</li></ul>`)}
+  <li><strong>Schiefe Ebene (ohne Reibung):</strong> ${M('F_Z = F_G·'+fr('h','s'))}, ${M('F_Z·s = F_G·h')}: Sie spart Kraft, aber keine Arbeit. Mit Reibung kommt ${M('F_R·s')} dazu.</li>
+  <li><strong>Steigung und Reibung:</strong> Steigung ${M('= '+fr('h','b')+' = tan(α)')} (z. B. ${M('12 %')}); mit Reibung ${M('W = F_G·h + F_R·s')}.</li></ul>`)}
  <h3>Checkliste: Das kann ich …</h3>
  <div id="chk"></div>
  <h3>Deine Ergebnisse</h3>
