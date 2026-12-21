@@ -332,6 +332,7 @@ ol[type="a"]{list-style:none;counter-reset:abc;padding-left:1.9em}ol[type="a"]>l
 .cvhub{aspect-ratio:16/7}.cvauto{aspect-ratio:16/4.2}.cvschr{aspect-ratio:16/7;max-width:620px;margin:0 auto}
 @media (max-width:640px){.cvhub{aspect-ratio:4/5}.cvauto{aspect-ratio:16/6}.cvschr{aspect-ratio:4/2.6}}
 .cvwv{aspect-ratio:16/8.5;max-width:720px;margin:6px auto 0}@media (max-width:640px){.cvwv{aspect-ratio:4/3.4}}
+.cve6{aspect-ratio:16/7}@media (max-width:640px){.cve6{aspect-ratio:4/5}}
 </style>
 <style id="designs">DESIGN_CSS</style>
 <style id="sbfix"></style>
@@ -1066,6 +1067,106 @@ function fsDia(c,sp){const b=sp.box,ml=sp.ml??50,mb=sp.mb??34,mr=sp.mr??16,mt=sp
   /* Graph */if(sp.g&&sp.draw!==false){const up=sp.upto??Infinity;c.strokeStyle=sp.col||CY;c.lineWidth=sp.glw||3;c.lineJoin='round';c.beginPath();let first=true;sp.g.forEach(p=>{if(p[0]>up)return;const s1=Math.min(p[1],up);const F1=p[2]+(p[3]-p[2])*(s1-p[0])/((p[1]-p[0])||1);if(first){c.moveTo(X(p[0]),Y(p[2]));first=false;}else c.lineTo(X(p[0]),Y(p[2]));c.lineTo(X(s1),Y(F1));});c.stroke();}
   c.restore();return{X,Y};}
 
+/* ===== aus „Kräfte und ihre Wirkungen“ übernommen, Beschriftungen als Parameter ===== */
+function ebeneGeo(al,FGk){const u=[C_(al),S_(al)],n=[-S_(al),C_(al)],Pt=[0,0],Gt=[0,-FGk],FH=FGk*S_(al),Ht=[-u[0]*FH,-u[1]*FH],Nt=[Ht[0]-Gt[0],Ht[1]-Gt[1]];return{u,n,Pt,Gt,Ht,Nt};}
+function rodel3(c,s,al){c.save();c.rotate(-al);c.scale(-1,1);/* Blick hangabwärts; Kufen auf y = 1,15 s */
+  const yb=1.15*s;shad(c,-.1*s,yb+.02*s,2.1*s,.11*s,.28);
+  /* Schneestaub hinter dem Schlitten */
+  [[-1.62,-.08,.1,.5],[-1.85,-.2,.075,.42],[-2.02,-.05,.065,.35],[-1.6,-.26,.055,.38],[-2.15,-.17,.045,.28],[-2.3,-.03,.04,.22]].forEach(([x,y,r,a])=>{c.fillStyle=`rgba(255,255,255,${a+.3})`;c.beginPath();c.arc(x*s,yb+y*s,r*s,0,7);c.fill();});
+  c.strokeStyle='rgba(110,130,165,.4)';c.lineWidth=Math.max(1,s*.03);c.lineCap='round';[[.25,.55],[.5,.75],[.75,.5]].forEach(([y,l])=>{c.beginPath();c.moveTo(-1.65*s,yb-y*s);c.lineTo(-(1.65+l)*s,yb-y*s);c.stroke();});
+  /* Kufen, Streben, Sitzbrett */
+  const holz='#7a4520';c.strokeStyle=holz;c.lineWidth=Math.max(2.4,s*.1);c.beginPath();c.moveTo(-1.45*s,yb-.04*s);c.lineTo(.95*s,yb-.04*s);c.quadraticCurveTo(1.5*s,yb-.04*s,1.55*s,yb-.45*s);c.stroke();
+  c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=Math.max(1,s*.025);c.beginPath();c.moveTo(-1.4*s,yb-.07*s);c.lineTo(.9*s,yb-.07*s);c.stroke();
+  c.strokeStyle=holz;c.lineWidth=Math.max(1.8,s*.07);[-1.1,-.3,.5].forEach(x=>{c.beginPath();c.moveTo(x*s,yb-.06*s);c.lineTo(x*s,yb-.44*s);c.stroke();});
+  box3(c,-1.4*s,yb-.58*s,2.25*s,.17*s,'#c98b4a',3);c.strokeStyle='rgba(90,50,20,.35)';c.lineWidth=1;[-.65,.1].forEach(x=>{c.beginPath();c.moveTo(x*s,yb-.57*s);c.lineTo(x*s,yb-.42*s);c.stroke();});
+  /* Rodlerin: sitzt, Beine nach vorn, Hände am Seil; Mütze mit Bommel, Schal weht nach hinten */
+  const J={hip:[-.5*s,yb-.7*s],sh:[-.74*s,yb-1.55*s],hd:[-.79*s,yb-1.86*s],kb:[.12*s,yb-1.0*s],fb:[.72*s,yb-.64*s],kf:[.06*s,yb-.96*s],ff:[.78*s,yb-.6*s]},S=2.6*s,hr=S*.068;
+  const schal='#f07a1a',sc=c.createLinearGradient(-1.6*s,0,J.sh[0],0);sc.addColorStop(0,LT(schal,.15));sc.addColorStop(1,DK(schal,.12));
+  c.fillStyle=sc;c.strokeStyle=DK(schal,.35);c.lineWidth=1;c.beginPath();c.moveTo(J.sh[0]+.02*s,J.sh[1]-.12*s);c.bezierCurveTo(-1.05*s,J.sh[1]-.2*s,-1.3*s,J.sh[1]+.05*s,-1.62*s,J.sh[1]-.08*s);
+  c.lineTo(-1.58*s,J.sh[1]+.06*s);c.bezierCurveTo(-1.3*s,J.sh[1]+.2*s,-1.05*s,J.sh[1]+.02*s,J.sh[0]+.02*s,J.sh[1]+.04*s);c.closePath();c.fill();c.stroke();
+  person3(c,J,S,{dir:1,th:1.5,shirt:'#d64545',pants:'#2f3d5c',shoe:'#1f2a44',skin:'#e8b98f',hair:'#8a5330',belt:0,tail:0,
+    armB:[[-.3*s,yb-1.22*s],[.2*s,yb-1.12*s]],armF:[[-.26*s,yb-1.18*s],[.26*s,yb-1.08*s]]});
+  /* Jackenärmel bis zum Handgelenk und Handschuhe */{const aw=S*.045*1.5,el=[-.26*s,yb-1.18*s],ha=[.26*s,yb-1.08*s],wr=[el[0]+(ha[0]-el[0])*.86,el[1]+(ha[1]-el[1])*.86];
+    tube(c,[J.sh,el,wr],aw*1.12,'#d64545');tube(c,[wr,[wr[0]+(ha[0]-el[0])*.03,wr[1]+(ha[1]-el[1])*.03]],aw*1.18,LT('#d64545',.5));sph(c,ha[0],ha[1],aw*.66,'#1f2a44',{hi:.35});}
+  tube(c,[[J.sh[0]-.08*s,J.sh[1]-.06*s],[J.sh[0]+.1*s,J.sh[1]-.1*s]],s*.1,schal);
+  /* Mütze */{const hx=J.hd[0],hy=J.hd[1]-hr*.36,m='#2a6fdb';c.save();c.beginPath();c.ellipse(hx,hy,hr*1.12,hr*1.02,0,P,2*P);c.closePath();c.fillStyle=vg(c,hy-hr,hy,m,.3,.25);c.fill();c.strokeStyle=DK(m,.35);c.lineWidth=1;c.stroke();
+    box3(c,hx-hr*1.16,hy-hr*.12,hr*2.32,hr*.3,LT(m,.55),hr*.15,{line:0});c.restore();sph(c,hx-hr*.15,hy-hr*1.12,hr*.38,'#ffffff',{hi:.5,lo:.3});}
+  /* Zugseil zur Schlittenspitze */c.strokeStyle='#5d6782';c.lineWidth=Math.max(1.2,s*.035);c.beginPath();c.moveTo(.24*s,yb-1.1*s);c.quadraticCurveTo(1.0*s,yb-.95*s,1.5*s,yb-.42*s);c.stroke();
+  c.restore();}
+function tanne3(c,x,y,h){const w=h*.42;c.fillStyle='#6b4a2e';c.fillRect(x-w*.08,y-h*.12,w*.16,h*.14);
+  [[0,.62,1],[.24,.5,.8],[.44,.38,.6]].forEach(([dy,hh,k])=>{const yb_=y-h*.1-dy*h,yt=yb_-hh*h,ww=w*k,g=c.createLinearGradient(x-ww,0,x+ww,0);g.addColorStop(0,'#2f6b4f');g.addColorStop(.5,'#3f8a66');g.addColorStop(1,'#245540');
+    c.fillStyle=g;c.beginPath();c.moveTo(x,yt);c.lineTo(x+ww,yb_);c.quadraticCurveTo(x,yb_-hh*h*.12,x-ww,yb_);c.closePath();c.fill();
+    c.fillStyle='rgba(255,255,255,.9)';c.beginPath();c.moveTo(x,yt);c.lineTo(x+ww*.42,yt+hh*h*.42);c.quadraticCurveTo(x,yt+hh*h*.3,x-ww*.42,yt+hh*h*.42);c.closePath();c.fill();});}
+function floor3(G_,y0){const{c,X,Y,w,h}=G_,gy=Y(y0);const g=c.createLinearGradient(0,gy,0,h);g.addColorStop(0,'#d9cdb4');g.addColorStop(1,'#bfae8e');c.fillStyle=g;c.fillRect(0,gy,w,h-gy);c.strokeStyle='#9c8a68';c.lineWidth=2;c.beginPath();c.moveTo(0,gy);c.lineTo(w,gy);c.stroke();}
+const rampeF=(o={})=>cv=>{const g=setup(cv);if(!g)return;const{c,w,h}=g;const L=w*.78,a=Math.asin(.15),x0=w*.1,y0=h*.72,x1=x0+L*C_(a),y1=y0-L*S_(a);floor3({c,X:x=>x,Y:y=>y,w,h},y0);
+  shad(c,(x0+x1)/2,y0+2,L*.5,6,.25);c.fillStyle=vg(c,y1,y0,'#c9a27a',.25,.25);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y0);c.lineTo(x1,y1);c.closePath();c.fill();c.strokeStyle=CI;c.lineWidth=2.2;c.stroke();
+  ra(c,x1,y0,P,16);c.strokeStyle=CV;c.lineWidth=2.2;c.beginPath();c.arc(x0,y0,70,-a,0);c.stroke();
+  const fs='700 15px system-ui,sans-serif';if(o.al!=='')txt(c,o.al??'α = ?',x0+70,y0+20,o.alc||CO,{font:fs});txt(c,o.L??'Länge 4,0 m',x0+L*.2,y0-L*.2*S_(a)-22,CI,{font:fs});txt(c,o.H??'Höhe 0,60 m',x1,y1-14,CI,{font:fs,al:'right'});
+  c.save();c.translate(x0+L*.47*C_(a),y0-L*.47*S_(a));c.rotate(-a);box3(c,-14,-24,28,24,'#2a6fdb',4);c.restore();};
+const ladF=(o={})=>cv=>{const g=setup(cv);if(!g)return;const{c,w,h}=g;const k=Math.min(w/620,h/300),ox=(w-620*k)/2,oy=h-300*k,PX=x=>ox+x*k,PY=y=>oy+y*k;
+  {const gg=c.createLinearGradient(0,0,0,h);gg.addColorStop(0,'#eef4fb');gg.addColorStop(1,'#e3ebf5');c.fillStyle=gg;c.fillRect(0,0,w,h);}
+  floor3({c,X:x=>x,Y:y=>y,w,h},PY(262));
+  const A=[52,262],B=[314,172],a=Math.atan2(A[1]-B[1],B[0]-A[0]);
+  c.save();c.translate(ox,oy);c.scale(k,k);
+  /* Lkw (Heck links, Fahrerhaus rechts) */
+  shad(c,460,262,170,7,.3);
+  box3(c,316,186,280,14,'#3a3f47',3);
+  c.fillStyle=vg(c,40,172,'#e9edf3',.2,.15);c.beginPath();c.roundRect(318,40,196,132,[6,6,2,2]);c.fill();c.strokeStyle='#9aa3b5';c.lineWidth=1.4;c.stroke();
+  c.strokeStyle='rgba(60,70,90,.18)';c.lineWidth=2;[358,398,438,478].forEach(x=>{c.beginPath();c.moveTo(x,46);c.lineTo(x,168);c.stroke();});
+  c.strokeStyle='rgba(255,255,255,.6)';c.lineWidth=2;c.beginPath();c.moveTo(326,46);c.lineTo(506,46);c.stroke();
+  box3(c,314,166,204,10,'#5d6782',2);
+  c.fillStyle=vg(c,78,200,'#f07a1a',.3,.3);c.beginPath();c.moveTo(522,200);c.lineTo(522,86);c.quadraticCurveTo(522,78,530,78);c.lineTo(572,78);c.quadraticCurveTo(592,80,600,114);c.lineTo(606,150);c.lineTo(606,200);c.closePath();c.fill();c.strokeStyle=DK('#f07a1a',.4);c.lineWidth=1.4;c.stroke();
+  c.fillStyle=vg(c,88,124,'#9fd3ff',.45,.15);c.beginPath();c.moveTo(556,88);c.lineTo(574,88);c.quadraticCurveTo(588,90,594,120);c.lineTo(556,120);c.closePath();c.fill();c.strokeStyle='#5d6782';c.lineWidth=1.2;c.stroke();
+  c.strokeStyle=DK('#f07a1a',.35);c.lineWidth=1.2;c.beginPath();c.moveTo(548,84);c.lineTo(548,194);c.stroke();box3(c,536,130,8,4,'#3a3f47',1);
+  box3(c,600,170,8,12,'#f5d76e',2);
+  [372,424,566].forEach(x=>wheel3(c,x,240,22,'#c3cad8',{sp:6}));
+  /* Steigungsdreieck */
+  c.fillStyle='rgba(42,111,219,.07)';c.beginPath();c.moveTo(...A);c.lineTo(...B);c.lineTo(B[0],A[1]);c.closePath();c.fill();
+  c.strokeStyle=CI;c.lineWidth=1.6;c.setLineDash([6,5]);c.beginPath();c.moveTo(B[0],B[1]);c.lineTo(B[0],A[1]);c.stroke();c.setLineDash([]);
+  /* Rampe (Aluminiumplanke) */
+  c.save();c.translate(...A);c.rotate(-a);const L=Math.hypot(B[0]-A[0],B[1]-A[1]);
+  c.fillStyle=vg(c,-1,9,'#b7bfcc',.35,.3);c.beginPath();c.roundRect(-2,-1,L+4,9,2);c.fill();c.strokeStyle='#7d8698';c.lineWidth=1.2;c.stroke();
+  c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=1;for(let x=14;x<L;x+=16){c.beginPath();c.moveTo(x,1);c.lineTo(x+5,1);c.stroke();}
+  /* Waschmaschine, steht senkrecht auf der Rampe */
+  c.translate(L*.5,-1);const W=50,H=66;shad(c,0,0,W*.7,4,.3);
+  c.fillStyle=vg(c,-H,0,'#f4f6f9',.2,.18);c.beginPath();c.roundRect(-W/2,-H,W,H,4);c.fill();c.strokeStyle='#9aa3b5';c.lineWidth=1.3;c.stroke();
+  c.strokeStyle='#c3cad8';c.lineWidth=1;c.beginPath();c.moveTo(-W/2,-H+13);c.lineTo(W/2,-H+13);c.stroke();
+  box3(c,-W/2+5,-H+4,14,5,'#c3cad8',1);sph(c,W/2-9,-H+6.5,3.6,'#8a93a8',{hi:.6});
+  sph(c,0,-H/2+4,17,'#c3cad8',{hi:.5,lo:.3});sph(c,0,-H/2+4,12.5,'#5d7fb8',{hi:.75,lo:.25});
+  c.fillStyle='rgba(255,255,255,.45)';c.beginPath();c.ellipse(-4,-H/2-1,5,3,-.6,0,7);c.fill();
+  c.restore();
+  ra(c,B[0],A[1],P,14);
+  c.restore();
+  /* Winkel und Beschriftung */
+  const rA=Math.max(30,50*k);c.strokeStyle=CV;c.lineWidth=2.2;c.beginPath();c.arc(PX(A[0]),PY(A[1]),rA,-a,0);c.stroke();
+  const fs=`700 ${w<480?12:15}px system-ui,sans-serif`,ly=PY(A[1])+(w<480?13:20);
+  if(o.al!=='')txt(c,o.al??'α = ?',PX(A[0])+rA+4,ly,o.alc||CO,{font:fs,al:'left'});
+  txt(c,o.b??'3,20 m',PX(255),ly,CI,{font:fs});
+  txt(c,o.h??'1,10 m',PX(B[0])-8,PY((A[1]+B[1])/2+10),CI,{font:fs,al:'right'});
+  /* m kursiv wie im Formelsatz */
+  const mx=PX(A[0]+(B[0]-A[0])*.5-62),my=PY(A[1]+(B[1]-A[1])*.5-78);c.save();c.font=mf(fs,true);const wm=c.measureText('m').width;c.font=fs;const wr=c.measureText(' = ?').width;c.restore();
+  if(o.m!==''){txt(c,'m',mx-(wm+wr)/2,my,CI,{font:mf(fs,true),al:'left'});txt(c,' = '+(o.m??'?'),mx-(wm+wr)/2+wm,my,CI,{font:fs,al:'left'});}};
+const gefF=(o={})=>cv=>{const g=setup(cv);if(!g)return;const{c,w,h}=g;const x0=Math.max(w*.1,52),x1=w*.82,y0=h*.72,y1=y0-(x1-x0)*.12;floor3({c,X:x=>x,Y:y=>y,w,h},y0);
+  c.fillStyle=vg(c,y1,y0,'#8a93a8',.25,.25);c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y0);c.lineTo(x0,y1);c.closePath();c.fill();c.strokeStyle=CI;c.lineWidth=2.2;c.stroke();
+  ra(c,x0,y0,-P/2,16);c.strokeStyle=CV;c.lineWidth=2.2;c.beginPath();c.arc(x1,y0,70,P,P+Math.atan(.12));c.stroke();
+  const fs='700 15px system-ui,sans-serif';if(o.al!=='')txt(c,o.al??'α = ?',x1-40,y0+20,o.alc||CO,{font:fs});txt(c,o.b??'100 m waagrecht',(x0+x1)/2-40,y0+20,CI,{font:fs});txt(c,o.h??'12 m',x0-8,(y0+y1)/2,CI,{font:fs,al:'right'});
+  box3(c,w*.86,h*.08,w*.1,w*.1,'#ffffff',6);c.fillStyle=CR;c.beginPath();c.moveTo(w*.91,h*.08+w*.015);c.lineTo(w*.95,h*.08+w*.085);c.lineTo(w*.87,h*.08+w*.085);c.closePath();c.fill();c.fillStyle='#fff';c.beginPath();c.moveTo(w*.91,h*.08+w*.03);c.lineTo(w*.94,h*.08+w*.08);c.lineTo(w*.88,h*.08+w*.08);c.closePath();c.fill();c.fillStyle=CI;c.font='700 10px system-ui';c.textAlign='center';c.fillText('12 %',w*.91,h*.08+w*.072);};
+const rodelF=(o={})=>cv=>{const al=14*RAD,KR=1.7,G_=grid(cv,{x:[-7.6,5.4],y:[-4.3,3.2],grid:false});if(!G_)return;const{c,X,Y,w,h,s}=G_,{u,n}=ebeneGeo(al,1),q=[-n[0]*1.15*KR,-n[1]*1.15*KR],base=[q[0]-u[0]*6.4,q[1]-u[1]*6.4],top=[q[0]+u[0]*14,q[1]+u[1]*14],yb=base[1];
+  const sky=c.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#bcd9f2');sky.addColorStop(.7,'#e9f2fb');sky.addColorStop(1,'#f5f9fd');c.fillStyle=sky;c.fillRect(0,0,w,h);
+  const sun=c.createRadialGradient(w*.86,h*.16,2,w*.86,h*.16,h*.22);sun.addColorStop(0,'rgba(255,244,200,.95)');sun.addColorStop(.35,'rgba(255,236,170,.55)');sun.addColorStop(1,'rgba(255,236,170,0)');c.fillStyle=sun;c.fillRect(0,0,w,h);
+  /* Berge mit Schneekappen, zwei Ebenen */
+  const berg=(pts,col,cap)=>{c.fillStyle=col;c.beginPath();c.moveTo(0,Y(yb));pts.forEach(([x,y])=>c.lineTo(x*w,Y(yb)-y*s));c.lineTo(w,Y(yb));c.closePath();c.fill();
+    c.fillStyle=cap;for(let i=1;i<pts.length-1;i++){const[x,y]=pts[i],[xa,ya]=pts[i-1],[xb,yb2]=pts[i+1];if(y<Math.max(ya,yb2))continue;const t=.32;c.beginPath();c.moveTo(x*w,Y(yb)-y*s);c.lineTo((x+(xa-x)*t)*w,Y(yb)-(y+(ya-y)*t)*s);c.lineTo((x+(xa-x)*t*.6)*w,Y(yb)-(y+(ya-y)*t*1.15)*s+s*.15);c.lineTo((x+(xb-x)*t*.55)*w,Y(yb)-(y+(yb2-y)*t*1.1)*s+s*.1);c.lineTo((x+(xb-x)*t)*w,Y(yb)-(y+(yb2-y)*t)*s);c.closePath();c.fill();}};
+  berg([[0,3.2],[.14,4.6],[.3,3.4],[.47,5.1],[.66,3.6],[.82,4.4],[1,3.3]],'#aebfd6','#f4f8fc');berg([[0,2.2],[.2,3.1],[.38,2.3],[.58,3.4],[.78,2.4],[1,2.9]],'#93a9c6','#eef4fb');
+  /* Hang */const gq=c.createLinearGradient(X(base[0]),Y(top[1]),X(top[0]),Y(yb));gq.addColorStop(0,'#ffffff');gq.addColorStop(1,'#d7e3f1');c.fillStyle=gq;
+  c.beginPath();c.moveTo(X(base[0]),Y(base[1]));c.lineTo(X(top[0]),Y(top[1]));c.lineTo(X(top[0]),Y(yb));c.closePath();c.fill();
+  c.fillStyle='#e9f0f8';c.fillRect(0,Y(yb),w,h-Y(yb));c.strokeStyle='#8a93a8';c.lineWidth=2;c.beginPath();c.moveTo(0,Y(yb));c.lineTo(w,Y(yb));c.stroke();c.beginPath();c.moveTo(X(base[0]),Y(base[1]));c.lineTo(X(top[0]),Y(top[1]));c.stroke();
+  /* Glitzer im Schnee */c.fillStyle='rgba(255,255,255,.95)';for(let i=0;i<40;i++){const t=((i*37)%100)/100,d=((i*53)%100)/100,p=[base[0]+u[0]*(1+t*11)+d*0,base[1]+u[1]*(1+t*11)-d*2.2];if(p[1]<yb+.1)continue;c.beginPath();c.arc(X(p[0]),Y(p[1]),1.2,0,7);c.fill();}
+  /* Bäume: am Hang hinter der Bahn und auf dem flachen Boden links */[[3.4,2.9],[5.6,2.3]].forEach(([t,hh])=>{const p=[base[0]+u[0]*(6.4+t),base[1]+u[1]*(6.4+t)];tanne3(c,X(p[0]),Y(p[1])+s*.06,hh*s);});
+  tanne3(c,X(-7.05),Y(yb)+s*.06,2.1*s);
+  c.strokeStyle=CV;c.lineWidth=2.2;c.beginPath();c.arc(X(base[0]),Y(base[1]),s*2.4,-al,0);c.stroke();txt(c,'α',X(base[0])+s*3.1*C_(al/2),Y(base[1])-s*3.1*S_(al/2),CV);
+  c.save();c.translate(X(0),Y(0));rodel3(c,s*KR,al);c.restore();};
+
 /* ===== widgets.js ===== */
 /* ================= Interaktive Grafiken und Bilder ================= */
 
@@ -1346,6 +1447,35 @@ W.wv=el=>{el.insertAdjacentHTML('beforeend',`<div class="sl"><label for="wv-v">$
     const st=W*1000/(60*G*3);$('[data-t]',el).innerHTML=v<8?'Stelle eine Geschwindigkeit ein.':`Grauer Punkt: Halb so schnell (${M(de(v/2,v%2?1:0)+' km/h')}) braucht nur ein Viertel der Arbeit, ${M((W/4<100?de(W/4,1):de(W/4,0))+' kJ')}. Zum Vergleich: ${M((W<100?de(W,1):de(W,0))+' kJ')} Hubarbeit verrichtest du, wenn du mit ${M('m = 60 kg')} etwa ${de(st,0)} Stockwerke mit je ${M('3 m')} hinaufsteigst.`;}
   iv.oninput=im.oninput=draw;draws.push(draw);};
 
+/* ================= Abschnitt 6: Schiefe Ebene als Kraftwandler ================= */
+/* Kiste (m = 40 kg) auf die Ladekante (h = 0,8 m): Rampenlänge s einstellbar, wahlweise mit Reibung (F_R = 0,1 · F_N) */
+W.ebene6=el=>{el.insertAdjacentHTML('beforeend',`<div class="sl"><label for="e6-s">${M('s')}</label><input type="range" id="e6-s" min="0.8" max="4" step="0.1" value="2"><span class="ro" data-s></span></div>
+  <div class="row"><div class="seg" data-r><button data-v="0" class="on">ohne Reibung</button><button data-v="1">mit Reibung</button></div></div>
+  <canvas class="cve6"></canvas><div class="dl-ro"><span data-f></span><span data-w></span></div><p class="small" data-t></p>`);
+  const cv=$('canvas',el),is=$('#e6-s',el);let rb=0;const m=40,H=.8,FG=m*G;
+  function draw(){const g=setup(cv);if(!g)return;const{c,w,h}=g;const s=+is.value,al=Math.asin(Math.min(1,H/s)),FH=FG*H/s,FN=FG*C_(al),FR=rb&&s>H+1e-6?.1*FN:0,FZ=FH+FR,W_=FZ*s,L=split4(w,h),S=L.S;
+    /* Szene */const k=Math.min(S.w/4.8,(S.h-24)/1.9),gy=S.y+S.h-12,X=x=>S.x+(S.w-4.7*k)/2+x*k,Y=y=>gy-y*k,xb=4.1,b=Math.sqrt(Math.max(0,s*s-H*H)),x0=xb-b;
+    {const gr=c.createLinearGradient(0,S.y,0,gy);gr.addColorStop(0,'#eef4fc');gr.addColorStop(1,'#f8f6f0');c.fillStyle=gr;c.fillRect(S.x,S.y,S.w,gy-S.y);}c.save();c.beginPath();c.rect(S.x,S.y,S.w,S.h);c.clip();boden(c,S.x+S.w,gy,{col:'#c8ced8'});
+    /* Ladekante */box3(c,X(xb),Y(H),.6*k,H*k,'#9aa3b2',2);wood(c,X(xb),Y(H)-.05*k,.6*k,.06*k,'#b07a43',{line:1});
+    if(s>H+.01)brett3(c,X(x0),gy,X(xb),Y(H),Math.max(5,.08*k));
+    /* Kiste in der Mitte der Rampe */const KW=.5,KH=.38,d=s*.5,P0=[x0+d*C_(al),d*S_(al)];c.save();c.translate(X(P0[0]),Y(P0[1]));c.rotate(-al);kiste3(c,-KW/2*k,-KH*k,KW*k,KH*k,{kg:k>60?'40 kg':'',shad:0});
+     const sc=Math.max(.16*k,22)/100,cy=-KH/2*k;arrow(c,KW/2*k,cy,KW/2*k+FZ*sc,cy,CY,3.2);vlab(c,KW/2*k+FZ*sc*.35,cy+18,'F','Z',CY,{});
+     if(FR)arrow(c,-KW/2*k,-2,-KW/2*k-FR*sc,-2,CR,3);c.restore();
+    /* Maße s und h */
+    const xh=X(xb+.75);c.save();c.strokeStyle=CB;c.setLineDash([4,3]);c.lineWidth=1.1;c.beginPath();c.moveTo(X(xb+.6),Y(H));c.lineTo(xh+4,Y(H));c.stroke();c.restore();arrow(c,xh,Y(H/2),xh,Y(H),CB,1.6);arrow(c,xh,Y(H/2),xh,gy,CB,1.6);vlab(c,xh+8,Y(H/2)+5,'h','',CB,{noVec:1});
+    if(s>H+.01){const o_=.62,ox=-S_(al)*o_,oy=C_(al)*o_;const a1=[X(x0+ox),Y(oy)],a2=[X(xb+ox),Y(H+oy)];c.save();c.strokeStyle='rgba(201,154,0,.5)';c.lineWidth=1;c.setLineDash([3,3]);c.beginPath();c.moveTo(X(x0),gy);c.lineTo(a1[0],a1[1]);c.moveTo(X(xb),Y(H));c.lineTo(a2[0],a2[1]);c.stroke();c.restore();arrow(c,(a1[0]+a2[0])/2,(a1[1]+a2[1])/2,a2[0],a2[1],CY,1.6);arrow(c,(a1[0]+a2[0])/2,(a1[1]+a2[1])/2,a1[0],a1[1],CY,1.6);vlab(c,(a1[0]+a2[0])/2-8,(a1[1]+a2[1])/2-10,'s','',CY,{noVec:1});
+      c.save();c.strokeStyle=CV;c.lineWidth=1.5;c.beginPath();c.arc(X(x0),gy,Math.min(.6*k,40),-al,0);c.stroke();c.restore();}
+    c.restore();
+    /* Diagramm: Rechteck F_Z · s und gestrichelt F_G · h */const D=L.D,R=fsDia(c,{box:D,s:[0,4.4],F:[0,450],ds:.5,dF:50,sl:1,Fl:100,ml:L.nar?44:52,mb:30,mt:24,g:[],draw:false,Fsub:'',Fcol:CI});
+    c.fillStyle='rgba(201,154,0,.28)';c.fillRect(R.X(0),R.Y(FH),R.X(s)-R.X(0),R.Y(0)-R.Y(FH));if(FR){c.fillStyle='rgba(214,69,69,.25)';c.fillRect(R.X(0),R.Y(FZ),R.X(s)-R.X(0),R.Y(FH)-R.Y(FZ));}
+    c.strokeStyle=CY;c.lineWidth=2.6;c.beginPath();c.moveTo(R.X(0),R.Y(FZ));c.lineTo(R.X(s),R.Y(FZ));c.stroke();
+    c.save();c.strokeStyle=CB;c.lineWidth=2;c.setLineDash([6,4]);c.strokeRect(R.X(0),R.Y(FG),R.X(H)-R.X(0),R.Y(0)-R.Y(FG));c.restore();vlab(c,R.X(H)+6,R.Y(FG)+2,'F','G',CB,{noVec:1});vlab(c,R.X(H/2)-4,R.Y(0)-8,'h','',CB,{noVec:1});
+    $('[data-s]',el).innerHTML=M(de(s,1)+' m');$('[data-f]',el).innerHTML=M(cc(6,'F_Z ≈ '+de(FZ,0)+' N'))+(s>H+.01?' &nbsp; '+M(cc(5,'α ≈ '+de(al/RAD,1)+'°')):'');$('[data-w]',el).innerHTML=M('W = '+cc(6,'F_Z')+'·'+cc(6,'s')+' ≈ '+de(W_,0)+' J');
+    $('[data-t]',el).innerHTML=(s<=H+.01?'Bei '+M('s = h')+' ist die Rampe senkrecht: Das ist Heben.':'Gestrichelt: Heben mit '+M(cc(1,'F_G')+'·'+cc(1,'h')+' ≈ 314 J')+'.')+(FR?' Mit Reibung ist die Fläche größer: Zur Fläche fürs Heben kommt die rote Fläche dazu, '+M(cc(4,'F_R')+'·'+cc(6,'s')+' ≈ '+de(FR*s,0)+' J')+'.':s>H+.01?' Ohne Reibung sind beide Flächen gleich groß.':'');}
+  is.oninput=draw;$('[data-r]',el).onclick=e=>{const b=e.target.closest('button');if(!b)return;rb=+b.dataset.v;$$('button',e.currentTarget).forEach(x=>x.classList.toggle('on',x===b));draw();};draws.push(draw);};
+FIG.lad6=ladF({al:'',m:'',b:'3,20 m',h:'1,10 m'});
+FIG.rst6=rampeF({al:'',L:'s = 4,0 m',H:'h = 0,60 m'});
+
 /* ===== content.js ===== */
 /* ================= Aufgaben ================= */
 const ZETTEL='<p class="muted">Rechne auf einem Zettel. Eingegeben und geprüft wird nur das Ergebnis. Runde erst am Ende.</p>';
@@ -1393,6 +1523,9 @@ v4:{title:'Deine Vorhersage',ns:1,qs:[
 /* Abschnitt 5: Vorhersage */
 v5:{title:'Deine Vorhersage',ns:1,qs:[
  {t:'pred',q:'Zwei gleiche Autos starten aus dem Stand. Das erste beschleunigt auf 50 km/h, das zweite auf 100 km/h. Wie viel Arbeit braucht das zweite Auto im Vergleich zum ersten? Raten ist ausdrücklich erlaubt.',a:2,o:[['gleich viel, es ist ja dasselbe Auto','Probiere es gleich in der Grafik aus.'],['doppelt so viel','Das klingt naheliegend. Probiere es in der Grafik aus.'],['viermal so viel','Probiere es gleich in der Grafik aus.'],['halb so viel','Für mehr Geschwindigkeit braucht man sicher nicht weniger Arbeit. Probiere es in der Grafik aus.']]}]},
+/* Abschnitt 6: Vorhersage */
+v6:{title:'Deine Vorhersage',ns:1,qs:[
+ {t:'pred',q:'Ben zieht die Kiste über die 2 m lange Rampe in den Kastenwagen, statt sie 0,8 m hochzuheben. Er braucht dafür nur 157 N statt 392 N. Wie ist es mit der Arbeit? Raten ist ausdrücklich erlaubt.',a:2,o:[['Mit der Rampe verrichtet er weniger Arbeit, weil er weniger Kraft braucht.','Die Kraft ist kleiner. Aber wie lang ist der Weg? Probiere es in der Grafik aus.'],['Mit der Rampe verrichtet er mehr Arbeit, weil der Weg länger ist.','Der Weg ist länger. Aber wie groß ist die Kraft? Probiere es in der Grafik aus.'],['Er verrichtet in beiden Fällen gleich viel Arbeit.','Probiere es gleich in der Grafik aus.'],['Auf der Rampe verrichtet er keine Arbeit, weil er die Kiste nicht hebt.','Auch auf der Rampe kommt die Kiste nach oben, und Ben zieht in Wegrichtung.']]}]},
 };
 
 /* ===== stufen.js ===== */
@@ -1843,6 +1976,105 @@ QZ.k5={title:'Kurztest 5 · Beschleunigungsarbeit',qs:[]};
   {q:'Ein Lkw hat die zehnfache Masse eines Autos. Beide erreichen dieselbe Geschwindigkeit. Was gilt?',r:'Am Lkw wird zehnmal so viel Beschleunigungsarbeit verrichtet.',f:[['An beiden wird gleich viel Arbeit verrichtet.','Die Masse geht in die Formel ein.'],['Am Lkw wird hundertmal so viel Arbeit verrichtet.','Die Masse geht nicht im Quadrat ein.'],['Am Auto wird mehr Arbeit verrichtet.','Mehr Masse braucht mehr Arbeit.']],e:'Die Masse geht einfach ein.'},
   {q:'Ein Zug beschleunigt auf 120 km/h statt auf 40 km/h. Was gilt für die Beschleunigungsarbeit?',r:'Sie ist neunmal so groß.',f:[['Sie ist dreimal so groß.','Die Geschwindigkeit geht im Quadrat ein.'],['Sie ist achtzigmal so groß.','Es zählt das Verhältnis der Geschwindigkeiten: 3.'],['Sie ist sechsmal so groß.','3 im Quadrat ist 9.']],e:'Faktor '+M('3')+' bei '+M('v')+': Faktor '+M('9')+' bei '+M('W_B')+'.'}]));}
 
+/* ================= Abschnitt 6: Schiefe Ebene als Kraftwandler ================= */
+/* Aufgabe 1: Zugkraft an der Rampe ohne Reibung, F_Z = F_G · h / s */
+{const T=p=>{const FG=p.m*G,F=FG*p.h/p.s;return {t:'num',q:`${p.q} Reibung spielt keine Rolle. Mit welcher Kraft muss ${p.w} gleichmäßig entlang der Rampe ziehen?`,
+  f:[{l:'F_Z ≈',a:F,u:'N',h:[[FG,null,'Das ist die Gewichtskraft. Auf der Rampe braucht man nur die Hangabtriebskraft.'],[FG*p.s/p.h,null,'Höhe und Länge sind vertauscht: '+M('F_Z = F_G·'+fr('h','s'))+'.'],[p.m*p.h/p.s,null,'Rechne mit der Gewichtskraft '+M('F_G = m·g')+', nicht mit der Masse.']]}],hint:HN,
+  t2:`${M(cc(1,'F_G')+' = '+nz(p.m)+' kg · 9,81 N/kg ≈ '+R1(FG)+' N')}. Dann ${M(cc(6,'F_Z')+' = '+cc(3,'F_H')+' = '+cc(1,'F_G')+'·'+fr('h','s'))}.`,
+  e:`${M(cc(6,'F_Z')+' = '+cc(1,'F_G')+'·'+fr('h','s')+' = '+R1(FG)+' N · '+fr(nz(p.h)+' m',nz(p.s)+' m')+' ≈ '+R1(F)+' N')}.`};};
+ const P=[{q:`Ein Rollstuhl mit Fahrerin (${M('m = 95 kg')}) wird über eine ${M('s = 4,0 m')} lange Rampe ${M('h = 0,60 m')} hoch geschoben.`,w:'man',m:95,h:.6,s:4},
+  {q:`Ein Motorrad (${M('m = 210 kg')}) wird über eine ${M('s = 2,5 m')} lange Rampe auf einen Anhänger mit ${M('h = 0,70 m')} geschoben.`,w:'man',m:210,h:.7,s:2.5},
+  {q:`Ein Fass (${M('m = 120 kg')}) wird über ein ${M('s = 3,2 m')} langes Brett auf eine ${M('h = 1,0 m')} hohe Laderampe gezogen.`,w:'man',m:120,h:1,s:3.2},
+  {q:`Ein Kinderwagen mit Kind (${M('m = 22 kg')}) wird über eine ${M('s = 1,8 m')} lange Rampe ${M('h = 0,30 m')} hoch geschoben.`,w:'man',m:22,h:.3,s:1.8},
+  {q:`Eine Kiste (${M('m = 60 kg')}) wird über eine ${M('s = 3,0 m')} lange Rampe auf eine ${M('h = 1,2 m')} hohe Ladefläche gezogen.`,w:'man',m:60,h:1.2,s:3}];
+ QZ.u6={title:'Übungen · Schiefe Ebene',app:1,qs:[V5('u6.0',T,P)]};
+ MT('u6.0',1,'Ohne Reibung ist die Zugkraft die Hangabtriebskraft: '+M(cc(6,'F_Z')+' = '+cc(1,'F_G')+'·'+fr('h','s'))+'.','',{gr:'rampe'});}
+
+/* Aufgabe 2: Arbeit über die Rampe = Arbeit beim Heben */
+{const T=p=>{const FG=p.m*G,F=FG*p.h/p.s,W=FG*p.h;return {t:'num',q:`${p.q} Reibung spielt keine Rolle. Berechne die Arbeit, die dabei verrichtet wird.`,
+  f:[{l:'W ≈',a:W,u:'J',h:[[FG*p.s,null,'Mit der ganzen Gewichtskraft zählt nur der Höhenunterschied h, nicht die Länge der Rampe.'],[F*p.h,null,'Mit der Hangabtriebskraft zählt der Weg entlang der Rampe, nicht die Höhe.']]}],hint:HN,
+  t2:`Ohne Reibung ist die Arbeit über die Rampe genau so groß wie beim senkrechten Heben: ${M('W = '+cc(1,'F_G')+'·'+cc(1,'h'))}. Du kannst auch ${M(cc(6,'F_Z')+'·'+cc(6,'s'))} rechnen.`,
+  e:`${M('W = '+cc(1,'F_G')+'·'+cc(1,'h')+' = '+R1(FG)+' N · '+nz(p.h)+' m ≈ '+R0(W)+' J')}. Zur Probe: ${M(cc(6,'F_Z')+'·'+cc(6,'s')+' ≈ '+R1(F)+' N · '+nz(p.s)+' m ≈ '+R0(W)+' J')}.`};};
+ const P=[{q:`Ein Sack Kartoffeln (${M('m = 25 kg')}) wird über ein ${M('s = 2,4 m')} langes Brett ${M('h = 0,9 m')} hoch auf einen Anhänger gezogen.`,m:25,h:.9,s:2.4},
+  {q:`Ein Klavier (${M('m = 240 kg')}) wird über eine ${M('s = 3,5 m')} lange Rampe ${M('h = 0,8 m')} hoch in einen Transporter geschoben.`,m:240,h:.8,s:3.5},
+  {q:`Ein Rasenmäher (${M('m = 32 kg')}) wird über eine ${M('s = 1,5 m')} lange Rampe ${M('h = 0,5 m')} hoch in den Kofferraum geschoben.`,m:32,h:.5,s:1.5},
+  {q:`Ein Getränkefass (${M('m = 55 kg')}) wird über eine ${M('s = 2,0 m')} lange Rampe ${M('h = 0,6 m')} hoch gerollt.`,m:55,h:.6,s:2},
+  {q:`Eine Waschmaschine (${M('m = 70 kg')}) wird über eine ${M('s = 3,0 m')} lange Rampe ${M('h = 1,1 m')} hoch in einen Lkw geschoben.`,m:70,h:1.1,s:3}];
+ QZ.u6.qs.push(V5('u6.1',T,P));
+ MT('u6.1',2,'Ohne Reibung spart die Rampe keine Arbeit: Es zählt nur der Höhenunterschied.','',{gr:'rampe'});}
+
+/* Aufgabe 3: Wie lang muss die Rampe sein? */
+{const T=p=>{const FG=p.m*G,s=FG*p.h/p.F;return {t:'num',q:`${p.q} Reibung spielt keine Rolle. Wie lang muss die Rampe mindestens sein?`,
+  f:[{l:'s ≈',a:s,u:'m',h:[[p.F*p.h/FG,null,'Kraft und Gewichtskraft sind vertauscht: '+M('s = '+fr('F_G·h','F_Z'))+'.'],[p.m*p.h/p.F,null,'Rechne mit der Gewichtskraft, nicht mit der Masse.']]}],hint:HN,
+  t2:`Aus ${M('F_Z·s = F_G·h')} folgt ${M('s = '+fr('F_G·h','F_Z'))}.`,
+  e:`${M('s = '+fr(cc(1,'F_G')+'·'+cc(1,'h'),cc(6,'F_Z'))+' = '+fr(R1(FG)+' N · '+nz(p.h)+' m',p.F+' N')+' ≈ '+de(s,2)+' m')}.`};};
+ const P=[{q:`Ein Rollstuhlfahrer mit Rollstuhl hat ${M('m = 100 kg')}. Er soll eine Stufe von ${M('h = 0,45 m')} über eine Rampe hinauffahren und dabei mit höchstens ${M('F_Z = 70 N')} auskommen.`,m:100,h:.45,F:70},
+  {q:`Ein Fass (${M('m = 180 kg')}) soll ${M('h = 1,2 m')} hoch auf einen Lkw. Zwei Helfer schaffen zusammen höchstens ${M('F_Z = 600 N')}.`,m:180,h:1.2,F:600},
+  {q:`Eine Schubkarre mit Erde (${M('m = 90 kg')}) soll über ein Brett auf eine ${M('h = 0,5 m')} hohe Mauer. Lisa schafft höchstens ${M('F_Z = 250 N')}.`,m:90,h:.5,F:250},
+  {q:`Ein Motorroller (${M('m = 110 kg')}) soll ${M('h = 0,6 m')} hoch auf einen Anhänger. Tim schafft höchstens ${M('F_Z = 300 N')}.`,m:110,h:.6,F:300},
+  {q:`Ein Getränkekasten-Stapel auf einer Sackkarre (${M('m = 75 kg')}) soll eine ${M('h = 0,35 m')} hohe Kante hinauf. Die Fahrerin schafft höchstens ${M('F_Z = 150 N')}.`,m:75,h:.35,F:150}];
+ QZ.u6.qs.push(V5('u6.2',T,P));
+ MT('u6.2',2,'Ohne Reibung gilt '+M('F_Z·s = F_G·h')+'. Stelle nach '+M('s')+' um.','',{gr:'rampe'});}
+
+/* Aufgabe 4: Vergleich zweier Rampen (Pool) */
+{const T=(p,i)=>{const r=i%4,L=p.o.map((x,j)=>[x,j?p.f[j-1]:'']),O=L.slice(r).concat(L.slice(0,r));return Object.assign(MCa(p.q,(4-r)%4,O,p.e),{t2:p.t2});};
+ QZ.u6.qs.push(V5('u6.3',T,[
+  {q:'Zwei Rampen führen auf dieselbe Ladefläche. Rampe B ist doppelt so lang wie Rampe A. Dieselbe Kiste wird ohne Reibung hinaufgezogen. Was gilt für Rampe B?',o:['halbe Kraft, gleiche Arbeit','halbe Kraft, halbe Arbeit','doppelte Kraft, gleiche Arbeit','gleiche Kraft, doppelte Arbeit'],f:['Die Arbeit hängt ohne Reibung nur von der Höhe ab, und die ist gleich.','Bei einer längeren Rampe wird die Kraft kleiner, nicht größer.','Bei derselben Höhe wird die Kraft kleiner, wenn die Rampe länger ist.'],e:'Doppelter Weg, halbe Kraft: Die Fläche '+M('F·s')+' bleibt gleich, also gleiche Arbeit.',t2:'Was ändert sich am Rechteck im F-s-Diagramm, wenn s doppelt so groß und F halb so groß wird?'},
+  {q:'Eine Kiste wird einmal senkrecht '+M('1 m')+' hochgehoben und einmal ohne Reibung über eine '+M('3 m')+' lange Rampe auf dieselbe Höhe gezogen. Was gilt?',o:['Auf der Rampe braucht man ein Drittel der Kraft, die Arbeit ist gleich.','Auf der Rampe ist die Arbeit dreimal so groß.','Auf der Rampe ist die Arbeit ein Drittel so groß.','Kraft und Arbeit sind gleich.'],f:['Die Kraft ist kleiner, der Weg dreimal so lang: Das gleicht sich aus.','Mit dem längeren Weg ist auch die Kraft kleiner.','Auf der Rampe braucht man weniger Kraft.'],e:'Ein Drittel der Kraft, dreifacher Weg: gleiche Arbeit.',t2:'Vergleiche Kraft und Weg: Wie ändern sie sich?'},
+  {q:'Rampe A ist steiler als Rampe B. Beide führen auf dieselbe Höhe. Auf welcher Rampe braucht man ohne Reibung mehr Kraft, und wo wird mehr Arbeit verrichtet?',o:['Auf A mehr Kraft, die Arbeit ist gleich.','Auf A mehr Kraft und mehr Arbeit.','Auf B mehr Kraft, die Arbeit ist gleich.','Auf B mehr Kraft und mehr Arbeit.'],f:['Die Arbeit hängt ohne Reibung nur von der Höhe ab.','An der flacheren Rampe braucht man weniger Kraft.','An der flacheren Rampe braucht man weniger Kraft, und die Arbeit hängt nur von der Höhe ab.'],e:'Steiler heißt: kürzerer Weg, größere Kraft. Die Arbeit '+M('F_G·h')+' ist gleich.',t2:'Eine steile Rampe ist kurz. Was bedeutet das für die Kraft?'},
+  {q:'Ein Möbelpacker kann eine Kiste nicht hochheben. Über eine Rampe kann er sie hinaufschieben. Warum?',o:['Auf der Rampe braucht er nur die Hangabtriebskraft, die kleiner ist als die Gewichtskraft.','Auf der Rampe verrichtet er weniger Arbeit.','Auf der Rampe wird die Kiste leichter.','Auf der Rampe ist die Gewichtskraft kleiner.'],f:['Ohne Reibung ist die Arbeit gleich groß. Nur die Kraft ist kleiner.','Die Masse der Kiste ändert sich nicht.','Die Gewichtskraft ist überall gleich. Er muss aber nur einen Teil davon aufbringen.'],e:M('F_H = F_G·sin(α)')+' ist kleiner als '+M('F_G')+'. Dafür ist der Weg länger.',t2:'Welche Kraft muss er auf der Rampe aufbringen?'},
+  {q:'Ben zieht seine Kiste einmal über eine '+M('2 m')+' lange und einmal über eine '+M('4 m')+' lange Rampe in den Kastenwagen (ohne Reibung). Was gilt für die längere Rampe?',o:['Die Kraft halbiert sich, die Arbeit bleibt '+M('314 J')+'.','Die Kraft halbiert sich, die Arbeit halbiert sich auch.','Die Kraft bleibt gleich, die Arbeit verdoppelt sich.','Kraft und Arbeit verdoppeln sich.'],f:['Die Arbeit hängt ohne Reibung nur von der Höhe ab.','Bei derselben Höhe wird die Kraft kleiner, wenn die Rampe länger ist.','An einer längeren Rampe braucht man weniger Kraft.'],e:'Doppelter Weg, halbe Kraft: '+M('78,5 N · 4 m ≈ 314 J')+'.',t2:'Wie hängt die Zugkraft von der Länge der Rampe ab, wenn die Höhe gleich bleibt?'}]));
+ MT('u6.3',1,'Ohne Reibung gilt '+M('F_Z·s = F_G·h')+': Die Arbeit hängt nur von der Höhe ab.','',{gr:'rampe',pool:1});}
+
+/* Vertiefung 5: mit Reibung */
+{const T=p=>{const FG=p.m*G,FH=FG*p.h/p.s,FZ=FH+p.FR,W=FZ*p.s,Wh=FG*p.h;return {t:'num',q:`${p.q} Längs der Rampe bremst eine Reibungskraft ${M('F_R = '+p.FR+' N')}. Berechne die Zugkraft und die gesamte Arbeit.`,
+  f:[{l:'F_Z ≈',a:FZ,u:'N',h:[[FH,null,'Das ist nur die Hangabtriebskraft. Die Reibung kommt noch dazu.'],[FH-p.FR,null,'Die Reibung bremst: Ihre Kraft wird addiert.']]},{l:'W ≈',a:W,u:'J',h:[[Wh,null,'Das wäre die Arbeit ohne Reibung. Mit Reibung zieht man stärker.'],[FZ*p.h,null,'Die Zugkraft wirkt entlang der Rampe: Weg s, nicht h.']]}],hint:HN,
+  t2:`${M('F_H = F_G·'+fr('h','s'))}, dann ${M('F_Z = F_H + F_R')} und ${M('W = F_Z·s')}.`,
+  e:`${M('F_H = '+R1(FG)+' N · '+fr(nz(p.h)+' m',nz(p.s)+' m')+' ≈ '+R1(FH)+' N')}, ${M('F_Z ≈ '+R1(FH)+' N + '+p.FR+' N = '+R1(FZ)+' N')}, ${M('W ≈ '+R1(FZ)+' N · '+nz(p.s)+' m ≈ '+R0(W)+' J')}. Ohne Reibung wären es nur ${M(R0(Wh)+' J')}.`};};
+ const P=[{q:`Eine Kiste (${M('m = 50 kg')}) wird über eine ${M('s = 2,5 m')} lange Rampe ${M('h = 0,75 m')} hoch gezogen.`,m:50,h:.75,s:2.5,FR:40},
+  {q:`Ein Schrank (${M('m = 80 kg')}) wird über eine ${M('s = 3,0 m')} lange Rampe ${M('h = 0,9 m')} hoch geschoben.`,m:80,h:.9,s:3,FR:120},
+  {q:`Ein Sack Zement (${M('m = 25 kg')}) wird über ein ${M('s = 2,0 m')} langes Brett ${M('h = 0,8 m')} hoch gezogen.`,m:25,h:.8,s:2,FR:35},
+  {q:`Ein Holzstapel auf einem Schlitten (${M('m = 70 kg')}) wird ${M('s = 12 m')} weit einen Hang hinaufgezogen, der Höhenunterschied ist ${M('h = 2,0 m')}.`,m:70,h:2,s:12,FR:60},
+  {q:`Eine Kühltruhe (${M('m = 65 kg')}) wird über eine ${M('s = 2,2 m')} lange Rampe ${M('h = 0,7 m')} hoch geschoben.`,m:65,h:.7,s:2.2,FR:90}];
+ QZ.u6w={title:'Übungen · Schiefe Ebene',app:1,qs:[V5('u6w.0',T,P)]};
+ MT('u6w.0',2,'Mit Reibung braucht man die Hangabtriebskraft und zusätzlich die Reibungskraft: '+M('F_Z = F_H + F_R')+'.','',{gr:'rampe'});}
+
+/* Vertiefung 6: Laderampe mit Waschmaschine (Grafik aus dem Kräfte-Kurs, ★★★) */
+{const T=p=>{const s=Math.hypot(p.h,p.b),FG=p.m*G,FZ=FG*p.h/s,W=FG*p.h;return {t:'num',q:`${p.q} ${qfig('lad6','cvq')}Reibung spielt keine Rolle. Berechne die Länge der Rampe, die Zugkraft entlang der Rampe und die Arbeit.`,
+  f:[{l:'s ≈',a:s,u:'m',h:[[p.h+p.b,null,'Die Rampe ist die Hypotenuse des rechtwinkligen Dreiecks: Satz des Pythagoras.']]},{l:'F_Z ≈',a:FZ,u:'N',h:[[FG*p.h/p.b,null,'Teile durch die Länge der Rampe s, nicht durch die waagrechte Strecke b.'],[FG,null,'Das ist die Gewichtskraft.']]},{l:'W ≈',a:W,u:'J',h:[[FZ*p.b,null,'Die Kraft wirkt entlang der Rampe: Weg s, nicht b.'],[FG*s,null,'Mit der Gewichtskraft zählt nur die Höhe h.']]}],hint:HN,
+  t2:`${M('s = '+rt('h² + b²'))}, dann ${M('F_Z = F_G·'+fr('h','s'))} und ${M('W = F_Z·s = F_G·h')}.`,
+  e:`${M('s = '+rt('('+nz(p.h)+' m)² + ('+nz(p.b)+' m)²')+' ≈ '+de(s,2)+' m')}, ${M('F_Z = '+R1(FG)+' N · '+fr(nz(p.h)+' m',de(s,2)+' m')+' ≈ '+R1(FZ)+' N')}, ${M('W = F_G·h ≈ '+R0(W)+' J')}.`};};
+ const P=[{q:`Eine Waschmaschine mit ${M('m = 75 kg')} wird über die Laderampe in den Lkw geschoben (Maße in der Grafik).`,m:75,h:1.1,b:3.2},
+  {q:`Ein Trockner mit ${M('m = 45 kg')} wird über die Laderampe in den Lkw geschoben (Maße in der Grafik).`,m:45,h:1.1,b:3.2},
+  {q:`Ein Kühlschrank mit ${M('m = 62 kg')} wird über die Laderampe in den Lkw geschoben (Maße in der Grafik).`,m:62,h:1.1,b:3.2},
+  {q:`Ein Geschirrspüler mit ${M('m = 48 kg')} wird über die Laderampe in den Lkw geschoben (Maße in der Grafik).`,m:48,h:1.1,b:3.2},
+  {q:`Ein Herd mit ${M('m = 58 kg')} wird über die Laderampe in den Lkw geschoben (Maße in der Grafik).`,m:58,h:1.1,b:3.2}];
+ QZ.u6w.qs.push(V5('u6w.1',T,P));
+ MT('u6w.1',3,'Die Rampe ist die Hypotenuse im rechtwinkligen Dreieck mit '+M('h')+' und '+M('b')+'.','',{});}
+
+/* Kurztest 6 */
+QZ.k6={title:'Kurztest 6 · Schiefe Ebene als Kraftwandler',qs:[]};
+{const L=[
+ MCa('Was spart man mit einer schiefen Ebene (ohne Reibung) im Vergleich zum senkrechten Heben?',1,[['Arbeit','Ohne Reibung ist die Arbeit gleich groß.'],['Kraft, dafür wird der Weg länger',''],['Kraft und Weg','Der Weg wird länger, nicht kürzer.'],['Weg, dafür braucht man mehr Kraft','Auf der Rampe braucht man weniger Kraft, aber einen längeren Weg.']],'Weniger Kraft gegen mehr Weg, die Arbeit bleibt gleich.'),
+ MCa('Wovon hängt die Arbeit beim Hinaufziehen über eine Rampe ohne Reibung ab?',0,[['von der Gewichtskraft und vom Höhenunterschied',''],['nur von der Länge der Rampe','Eine längere Rampe senkt die Kraft. Die Arbeit hängt nur von der Höhe ab.'],['vom Neigungswinkel allein','Der Winkel verändert Kraft und Weg, aber nicht die Arbeit.'],['von der Zeit','Die Zeit spielt für die Arbeit keine Rolle.']],'Ohne Reibung: '+M('W = F_G·h')+'.'),
+ MCa('Wie ändert sich die Arbeit über eine Rampe, wenn Reibung dazukommt?',2,[['Sie wird kleiner.','Mit Reibung braucht man mehr Kraft.'],['Sie bleibt gleich.','Mit Reibung muss man zusätzlich gegen die Reibungskraft ziehen.'],['Sie wird größer, um '+M('F_R·s')+'.',''],['Sie hängt dann nicht mehr vom Weg ab.','Gerade mit Reibung hängt die Arbeit vom Weg ab.']],'Mit Reibung: '+M('W = (F_H + F_R)·s = F_G·h + F_R·s')+'.'),
+ MCa('Warum kann man eine Kiste, die zu schwer zum Heben ist, oft noch über eine Rampe hinaufschieben?',3,[['weil man auf der Rampe weniger Arbeit verrichtet','Ohne Reibung ist die Arbeit gleich.'],['weil die Kiste auf der Rampe leichter wird','Die Masse ändert sich nicht.'],['weil die Gewichtskraft auf der Rampe verschwindet','Die Gewichtskraft wirkt weiter, man muss aber nur einen Teil davon aufbringen.'],['weil man nur die Hangabtriebskraft aufbringen muss','']],M('F_H = F_G·sin(α) < F_G')+'.'),
+ MCa('Eine Rampe wird bei gleicher Höhe doppelt so lang gemacht. Was passiert ohne Reibung mit der nötigen Zugkraft?',0,[['Sie wird halb so groß.',''],['Sie wird doppelt so groß.','Bei einer längeren Rampe wird es leichter.'],['Sie bleibt gleich.','Die Rampe wird flacher.'],['Sie wird ein Viertel so groß.',M('F_Z·s')+' bleibt gleich: doppeltes '+M('s')+', halbe Kraft.']],M('F_Z·s = F_G·h')+': doppelter Weg, halbe Kraft.')];
+ QZ.k6.qs.push(L[0]);KV('k6.0',L.slice(1));}
+{const T=p=>{const F=p.m*G*p.h/p.s;return {t:'num',q:`Eine Last mit ${M('m = '+p.m+' kg')} wird ohne Reibung über eine ${M('s = '+nz(p.s)+' m')} lange Rampe ${M('h = '+nz(p.h)+' m')} hoch gezogen. Berechne die Zugkraft.`,f:[{l:'F_Z ≈',a:F,u:'N',h:[[p.m*G,null,'Das ist die Gewichtskraft.'],[p.m*G*p.s/p.h,null,'h und s sind vertauscht.']]}],hint:HN,e:`${M('F_Z = F_G·'+fr('h','s')+' ≈ '+R1(F)+' N')}.`};};
+ QZ.k6.qs.push(V5('k6.1',T,[{m:30,h:.6,s:2},{m:80,h:.5,s:2.5},{m:45,h:1,s:4},{m:120,h:.9,s:3},{m:15,h:.4,s:1.6}]));}
+{const T=p=>{const W=p.m*G*p.h;return {t:'num',q:`Eine Last mit ${M('m = '+p.m+' kg')} wird ohne Reibung über eine ${M('s = '+nz(p.s)+' m')} lange Rampe ${M('h = '+nz(p.h)+' m')} hoch gezogen. Berechne die Arbeit.`,f:[{l:'W ≈',a:W,u:'J',h:[[p.m*G*p.s,null,'Mit der Gewichtskraft zählt nur die Höhe.']]}],hint:HN,e:`${M('W = F_G·h ≈ '+R0(W)+' J')}.`};};
+ QZ.k6.qs.push(V5('k6.2',T,[{m:40,h:.8,s:3},{m:25,h:1.2,s:4},{m:60,h:.5,s:2},{m:90,h:.7,s:2.8},{m:35,h:1.5,s:5}]));}
+{const T=p=>{const s=p.m*G*p.h/p.F;return {t:'num',q:`Eine Last mit ${M('m = '+p.m+' kg')} soll ohne Reibung ${M('h = '+nz(p.h)+' m')} hoch. Man kann höchstens ${M('F_Z = '+p.F+' N')} aufbringen. Wie lang muss die Rampe mindestens sein?`,f:[{l:'s ≈',a:s,u:'m',h:[[p.F*p.h/(p.m*G),null,'Kraft und Gewichtskraft sind vertauscht.']]}],hint:HN,e:`${M('s = '+fr('F_G·h','F_Z')+' ≈ '+de(s,2)+' m')}.`};};
+ QZ.k6.qs.push(V5('k6.3',T,[{m:100,h:.5,F:200},{m:60,h:.9,F:150},{m:150,h:.4,F:300},{m:80,h:1,F:250},{m:40,h:1.2,F:120}]));}
+{const T=(p,i)=>{const r=(i+1)%4,L=p.o.map((x,j)=>[x,j?p.f[j-1]:'']),O=L.slice(r).concat(L.slice(0,r));return MCa(p.q,(4-r)%4,O,p.e);};
+ QZ.k6.qs.push(V5('k6.4',T,[
+  {q:'Die Kraftwandler-Regel bei der schiefen Ebene (ohne Reibung) lautet:',o:[M('F_Z·s = F_G·h'),M('F_Z·h = F_G·s'),M('F_Z = F_G'),M('F_Z + s = F_G + h')],f:['Die längere Strecke gehört zur kleineren Kraft.','Auf der Rampe braucht man weniger Kraft als beim Heben.','Es werden Produkte verglichen, keine Summen.'],e:'Die Arbeit ist gleich: '+M('F_Z·s = F_G·h')+'.'},
+  {q:'An welcher Rampe braucht man ohne Reibung die kleinste Kraft? Alle führen auf dieselbe Höhe.',o:['an der längsten Rampe','an der kürzesten Rampe','an der steilsten Rampe','an allen gleich'],f:['Kurze Rampen sind steil: große Kraft.','Steil heißt: große Kraft.','Die Kraft hängt von der Länge ab.'],e:'Lange Rampe: kleine Kraft.'},
+  {q:'Ben zieht die Kiste über eine Rampe. Welche Größe ist dabei größer als beim senkrechten Heben?',o:['der Weg','die Kraft','die Arbeit ohne Reibung','die Gewichtskraft der Kiste'],f:['Auf der Rampe braucht man weniger Kraft.','Ohne Reibung ist die Arbeit gleich.','Die Gewichtskraft ändert sich nicht.'],e:'Der Weg ist länger, dafür ist die Kraft kleiner.'},
+  {q:'Mit welcher Gleichung berechnet man die Zugkraft an der Rampe ohne Reibung?',o:[M('F_Z = F_G·'+fr('h','s')),M('F_Z = F_G·'+fr('s','h')),M('F_Z = F_G·h·s'),M('F_Z = '+fr('F_G','h·s'))],f:['Bei einer längeren Rampe muss die Kraft kleiner werden.','Die Einheit stimmt nicht: '+M('N·m²')+'.','Die Einheit stimmt nicht.'],e:M('F_Z·s = F_G·h')+', also '+M('F_Z = F_G·'+fr('h','s'))+'.'},
+  {q:'Was zeigt das Kraft-Weg-Diagramm für Heben und für die Rampe ohne Reibung?',o:['zwei gleich große Rechtecke','zwei gleich hohe Rechtecke','zwei gleich breite Rechtecke','ein Rechteck und ein Dreieck'],f:['Die Rampe braucht weniger Kraft: Das Rechteck ist niedriger.','Der Weg auf der Rampe ist länger: Das Rechteck ist breiter.','Die Kraft ist auf dem ganzen Weg konstant: zwei Rechtecke.'],e:'Niedriger und breiter, aber gleich große Fläche: gleiche Arbeit.'}]));}
+
 /* ================= Kursabzeichen (Freigabe Stefan 21.12.2026) und Kursverzierung „Seil über Rollen“ ================= */
 const GR=g=>Object.keys(META).filter(k=>META[k].gr===g);
 const KD='rgba(0,0,0,.22)';
@@ -1860,13 +2092,13 @@ const KABZ=[
 const VERZ={jeSeite:3,kachel:'<circle cx="0" cy=".7" r="1.9"/><circle cx="0" cy=".7" r=".4"/><path d="M-6.8 -1.2 H6.8" stroke-width="1.6"/>'};
 
 /* Abschnitt jeder Übung und jedes Kurztests */
-const QSEC={u2:'2',u2w:'2',k2:'2',u3:'3',u3w:'3',k3:'3',u4:'4',u4w:'4',k4:'4',u5:'5',u5w:'5',k5:'5'};
+const QSEC={u2:'2',u2w:'2',k2:'2',u3:'3',u3w:'3',k3:'3',u4:'4',u4w:'4',k4:'4',u5:'5',u5w:'5',k5:'5',u6:'6',u6w:'6',k6:'6'};
 const TITEL=(id,j)=>{const Z=QZ[id],t=Z.title.replace(/^Übungen? · /,'');return 'Abschnitt '+QSEC[id]+' · '+t+(Z.qs.length>1||qOff(id)?', Aufgabe '+(j+1+qOff(id)):'');};
 const PRG=[
- {t:'Fit-Check und Kurztests',n:'Für die PDF-Zusammenfassung muss jeder Kurztest bestanden sein (ab 75 %).',r:[['Fit-Check','fit'],['Kurztest 2 · Arbeit in der Physik','k2'],['Kurztest 3 · Arbeit als Fläche','k3'],['Kurztest 4 · Hubarbeit und Reibungsarbeit','k4'],['Kurztest 5 · Beschleunigungsarbeit','k5']]},
- {t:'Übungen (Basis)',r:[['Abschnitt 2 · Arbeit in der Physik','u2'],['Abschnitt 3 · Arbeit als Fläche','u3'],['Abschnitt 4 · Hubarbeit und Reibungsarbeit','u4'],['Abschnitt 5 · Beschleunigungsarbeit','u5']]},
- {t:'Weitere Übungen · Vertiefung',f:1,r:[['Abschnitt 2 · Arbeit in der Physik','u2w'],['Abschnitt 3 · Arbeit als Fläche','u3w'],['Abschnitt 4 · Hubarbeit und Reibungsarbeit','u4w'],['Abschnitt 5 · Beschleunigungsarbeit','u5w']]}];
-const CHK=['im Alltag und in der Physik zwischen „arbeiten“ und Arbeit im physikalischen Sinn unterscheiden.','begründen, warum eine Kraft keine Arbeit verrichtet: kein Weg oder Kraft senkrecht zum Weg.','die Arbeit als Fläche unter dem Graphen im Kraft-Weg-Diagramm erkennen und bestimmen.','die Arbeit bei konstanter Kraft mit '+M('W = F·s')+' berechnen und in J und kJ angeben.','die Hubarbeit mit '+M('W_H = m·g·h')+' und die Reibungsarbeit mit '+M('W_R = F_R·s')+' berechnen, auch rückwärts und durch Hochrechnen.','die Beschleunigungsarbeit mit '+M('W_B = '+fr('1','2')+'·m·v²')+' berechnen und nach '+M('v')+' oder '+M('m')+' umstellen.'];
+ {t:'Fit-Check und Kurztests',n:'Für die PDF-Zusammenfassung muss jeder Kurztest bestanden sein (ab 75 %).',r:[['Fit-Check','fit'],['Kurztest 2 · Arbeit in der Physik','k2'],['Kurztest 3 · Arbeit als Fläche','k3'],['Kurztest 4 · Hubarbeit und Reibungsarbeit','k4'],['Kurztest 5 · Beschleunigungsarbeit','k5'],['Kurztest 6 · Schiefe Ebene als Kraftwandler','k6']]},
+ {t:'Übungen (Basis)',r:[['Abschnitt 2 · Arbeit in der Physik','u2'],['Abschnitt 3 · Arbeit als Fläche','u3'],['Abschnitt 4 · Hubarbeit und Reibungsarbeit','u4'],['Abschnitt 5 · Beschleunigungsarbeit','u5'],['Abschnitt 6 · Schiefe Ebene','u6']]},
+ {t:'Weitere Übungen · Vertiefung',f:1,r:[['Abschnitt 2 · Arbeit in der Physik','u2w'],['Abschnitt 3 · Arbeit als Fläche','u3w'],['Abschnitt 4 · Hubarbeit und Reibungsarbeit','u4w'],['Abschnitt 5 · Beschleunigungsarbeit','u5w'],['Abschnitt 6 · Schiefe Ebene','u6w']]}];
+const CHK=['im Alltag und in der Physik zwischen „arbeiten“ und Arbeit im physikalischen Sinn unterscheiden.','begründen, warum eine Kraft keine Arbeit verrichtet: kein Weg oder Kraft senkrecht zum Weg.','die Arbeit als Fläche unter dem Graphen im Kraft-Weg-Diagramm erkennen und bestimmen.','die Arbeit bei konstanter Kraft mit '+M('W = F·s')+' berechnen und in J und kJ angeben.','die Hubarbeit mit '+M('W_H = m·g·h')+' und die Reibungsarbeit mit '+M('W_R = F_R·s')+' berechnen, auch rückwärts und durch Hochrechnen.','die Beschleunigungsarbeit mit '+M('W_B = '+fr('1','2')+'·m·v²')+' berechnen und nach '+M('v')+' oder '+M('m')+' umstellen.','an der schiefen Ebene Zugkraft, Weg und Arbeit berechnen und begründen, warum sie ohne Reibung keine Arbeit spart.'];
 Object.keys(QZ).forEach(id=>{if(/^u/.test(id))QZ[id].lvl=/w$/.test(id)?'Vertiefung':'Basis';});
 const more=id=>`<details class="more"><summary><span class="plus"></span>Weitere Übungen · Vertiefung</summary>${quiz(id)}</details>`;
 
@@ -2016,7 +2248,26 @@ const SECS=[
  ${ZETTEL}
  ${quiz('u5')}${more('u5w')}
  ${quiz('k5')}`},
- ...[[6,'Schiefe Ebene als Kraftwandler',40],[7,'Rechnen an der schiefen Ebene',45],[8,'Rollen und Flaschenzug',50],[9,'Mehrere Seile',35],[10,'Goldene Regel',30],[11,'Exkurse',20]].map(([n,t,m])=>({t:n+' '+t,min:m,h:()=>`<h2>${n} · ${t}</h2>${BAU(n)}`})),
+ {t:'6 Schiefe Ebene als Kraftwandler',q:'k6',min:40,h:()=>`
+ <h2>6 · Die schiefe Ebene als Kraftwandler</h2>
+ <p>Zurück zu Ben: Über die ${M('2 m')} lange Rampe braucht er nur ${M(cc(6,'F_Z ≈ 157 N'))} statt ${M(cc(1,'F_G ≈ 392 N'))} beim Heben. Eine Rampe ist eine <strong>schiefe Ebene</strong>. Jetzt kannst du die Frage aus dem Einstieg beantworten: Muss Ben dadurch, dass er an Kraft spart, auch weniger arbeiten?</p>
+ ${quiz('v6')}
+ ${wid('ebene6','Rampe und Arbeit')}
+ <p>Verändere die Länge ${M('s')} der Rampe. Vergleiche das gelbe Rechteck (Rampe) mit dem gestrichelten Rechteck (Heben). Schalte danach die Reibung ein.</p>
+ <p>Ohne Reibung muss Ben auf der Rampe nur die Hangabtriebskraft aufbringen: ${M(cc(6,'F_Z')+' = '+cc(3,'F_H')+' = '+cc(1,'F_G')+'·sin('+cc(5,'α')+')')}. Im rechtwinkligen Dreieck aus Rampe, Höhe und Basis ist ${M('sin('+cc(5,'α')+') = '+fr(cc(1,'h'),cc(6,'s')))}. Damit wird die Arbeit über die Rampe</p>
+ ${big('W = '+cc(6,'F_Z')+'·'+cc(6,'s')+' = '+cc(1,'F_G')+'·'+fr(cc(1,'h'),cc(6,'s'))+'·'+cc(6,'s')+' = '+cc(1,'F_G')+'·'+cc(1,'h'))}
+ <p>Das ist genau die Hubarbeit beim senkrechten Heben. Im ${M('F')}-${M('s')}-Diagramm sind beide Rechtecke gleich groß: Das Rechteck der Rampe ist niedriger, dafür breiter.</p>
+ ${merke('Schiefe Ebene (ohne Reibung)',`<p>Auf einer schiefen Ebene mit der Länge ${M(cc(6,'s'))} und der Höhe ${M(cc(1,'h'))} braucht man nur die Zugkraft</p>${big(cc(6,'F_Z')+' = '+cc(1,'F_G')+'·'+fr(cc(1,'h'),cc(6,'s')))}<p>Die Arbeit ist dieselbe wie beim Heben: ${M(cc(6,'F_Z')+'·'+cc(6,'s')+' = '+cc(1,'F_G')+'·'+cc(1,'h'))}. Die schiefe Ebene ist ein <strong>Kraftwandler</strong>: Sie spart Kraft, aber keine Arbeit. Weniger Kraft gibt es nur gegen mehr Weg.</p><p>Mit Reibung braucht man zusätzlich die Reibungskraft: ${M(cc(6,'F_Z')+' = '+cc(3,'F_H')+' + '+cc(4,'F_R'))}. Dann ist die Arbeit größer als beim Heben, und zwar um ${M(cc(4,'F_R')+'·'+cc(6,'s'))}.</p>`)}
+ <h4>Beispiel: Ben und die Rampe</h4>
+ <p>Ben zieht die Kiste (${M('m = 40 kg')}) ohne Reibung über die Rampe mit ${M(cc(6,'s = 2 m'))} auf den Ladeboden in ${M(cc(1,'h = 0,8 m'))} Höhe. Berechne die Zugkraft und die Arbeit und vergleiche mit dem Heben.</p>
+ ${steps([[cc(1,'F_G')+' = 40 kg · 9,81 N/kg = 392,4 N','Gewichtskraft der Kiste.'],[cc(6,'F_Z')+' = 392,4 N · '+fr(cc(1,'0,8 m'),cc(6,'2 m'))+' ≈ 157 N','Zugkraft entlang der Rampe.'],['W = '+cc(6,'157 N')+' · '+cc(6,'2 m')+' ≈ 314 J','Arbeit über die Rampe (mit dem ungerundeten Wert gerechnet).'],['W_H = 392,4 N · '+cc(1,'0,8 m')+' ≈ 314 J','Beim Heben: dieselbe Arbeit. Ben spart Kraft, aber keine Arbeit.']])}
+ ${box('plain','Zu schwer zum Heben?',`<p>Ein Klavier mit ${M('m = 240 kg')} hat die Gewichtskraft ${M('F_G ≈ 2354 N')}. Zwei Möbelpacker können es nicht hochheben. Über eine ${M('3,5 m')} lange Rampe auf ${M('0,8 m')} Höhe brauchen sie ohne Reibung nur ${M('F_Z ≈ 538 N')}, also jeder etwa ${M('269 N')}. Das schaffen sie. Rollstuhlrampen, Serpentinen am Berg und Auffahrten in Parkhäusern funktionieren nach demselben Prinzip.</p>`)}
+ ${versuch('Rampe aus Ordnern',`<p>Ihr braucht einen Kraftmesser, ein Spielzeugauto, ein Brett (etwa ${M('60 cm')}), ein paar Ordner und ein Maßband.</p><ol><li>Hängt das Auto an den Kraftmesser und lest die Gewichtskraft ${M(cc(1,'F_G'))} ab.</li><li>Legt das Brett auf einen Ordnerstapel. Messt die Höhe ${M(cc(1,'h'))} und die Länge ${M(cc(6,'s'))} der Rampe.</li><li>Zieht das Auto mit dem Kraftmesser gleichmäßig die Rampe hinauf, der Kraftmesser parallel zum Brett. Lest ${M(cc(6,'F_Z'))} ab.</li><li>Berechnet ${M(cc(6,'F_Z')+'·'+cc(6,'s'))} und ${M(cc(1,'F_G')+'·'+cc(1,'h'))} und vergleicht. Wiederholt den Versuch mit einer steileren Rampe.</li></ol><p>Weil das Auto rollt, ist die Reibung klein. Die beiden Produkte sollten fast gleich sein.</p>`)}
+ <h3>Übungen</h3>
+ ${ZETTEL}
+ ${quiz('u6')}${more('u6w')}
+ ${quiz('k6')}`},
+ ...[[7,'Rechnen an der schiefen Ebene',45],[8,'Rollen und Flaschenzug',50],[9,'Mehrere Seile',35],[10,'Goldene Regel',30],[11,'Exkurse',20]].map(([n,t,m])=>({t:n+' '+t,min:m,h:()=>`<h2>${n} · ${t}</h2>${BAU(n)}`})),
 
 {t:'Zusammenfassung',fin:()=>fin(),h:()=>`
  <h2>Zusammenfassung und Ergebnisprotokoll</h2>
@@ -2024,7 +2275,8 @@ const SECS=[
   <li><strong>Arbeit im Sinne der Physik:</strong> Eine Kraft verrichtet Arbeit, wenn sich der Körper bewegt und die Kraft (zumindest teilweise) in Wegrichtung zeigt. Keine Arbeit: kein Weg oder Kraft senkrecht zum Weg.</li>
   <li><strong>Arbeit als Fläche:</strong> Die Arbeit ist die Fläche zwischen Graph und ${M('s')}-Achse im Kraft-Weg-Diagramm. Bei konstanter Kraft in Wegrichtung: ${M('W = F·s')}, Einheit ${M('1 J = 1 N·m')}.</li>
   <li><strong>Hubarbeit und Reibungsarbeit:</strong> ${M('W_H = m·g·h')} (nur der Höhenunterschied zählt, 1 L Wasser entspricht 1 kg), ${M('W_R = F_R·s')} (gleichmäßig über waagrechten Boden).</li>
-  <li><strong>Beschleunigungsarbeit:</strong> ${M('W_B = '+fr('1','2')+'·m·v²')} (aus dem Stand, ${M('v')} in m/s): doppelte Geschwindigkeit, vierfache Arbeit.</li></ul>`)}
+  <li><strong>Beschleunigungsarbeit:</strong> ${M('W_B = '+fr('1','2')+'·m·v²')} (aus dem Stand, ${M('v')} in m/s): doppelte Geschwindigkeit, vierfache Arbeit.</li>
+  <li><strong>Schiefe Ebene (ohne Reibung):</strong> ${M('F_Z = F_G·'+fr('h','s'))}, ${M('F_Z·s = F_G·h')}: Sie spart Kraft, aber keine Arbeit. Mit Reibung kommt ${M('F_R·s')} dazu.</li></ul>`)}
  <h3>Checkliste: Das kann ich …</h3>
  <div id="chk"></div>
  <h3>Deine Ergebnisse</h3>
