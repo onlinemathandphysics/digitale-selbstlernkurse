@@ -341,6 +341,8 @@ ol[type="a"]{list-style:none;counter-reset:abc;padding-left:1.9em}ol[type="a"]>l
 .cvb8{aspect-ratio:16/10;max-width:680px;margin:6px auto 0;cursor:pointer}@media (max-width:640px){.cvb8{aspect-ratio:4/4.4}}
 .cvfz{aspect-ratio:4/3.3;max-width:340px;margin:8px auto 0}
 .fzmini{display:inline-block;vertical-align:middle}
+.cvp9{aspect-ratio:16/10.5;max-width:640px;margin:6px auto 0}@media (max-width:640px){.cvp9{aspect-ratio:4/4.8}}
+.cvpf{aspect-ratio:4/3.6;max-width:340px;margin:8px auto 0}
 </style>
 <style id="designs">DESIGN_CSS</style>
 <style id="sbfix"></style>
@@ -1623,6 +1625,52 @@ function fzFig(n,o={}){return cv=>{const g=setup(cv);if(!g)return;const{c,w,h}=g
   const xe=x0+2*rr*n;hand3(c,xe,yE+2,Math.max(.13,rr*.017),{rot:P,sleeve:'#2f8f83'});if(o.F!==false){arrow(c,xe+24,yE-14,xe+24,yE+26,CZ,2.6);vlab(c,xe+30,yE+12,'F','Z',CZ,{noVec:1});}};}
 [2,3,4,5,6].forEach(n=>{FIG['fz8_'+n]=fzFig(n);});
 
+/* ================= Abschnitt 9: Mehrere Seile ================= */
+/* Potenzflaschenzug mit k losen Rollen (Seil i hängt am Haken von Rolle i−1), wahlweise k = 1 mit Gegengewicht.
+   o.e: Hub (0…1), o.st: Schritt für Beschriftungen, o.kg: Masse der Last (Text), o.gg: Masse des Gegengewichts */
+function potDraw(c,w,h,o){const k=o.k,rr=Math.max(6,Math.min(w*.034,h*.04)),r=rr/.86,ceil=18,yF=ceil+r*2.2,KH=Math.max(24,h*.1),gy=h-10,Hs=Math.min(r*7.5,(gy-KH-yF-r*2.6-26)/k),lift=Math.min(Hs*.55/Math.pow(2,k-1),(gy-yF-r*3-KH*.8-50)/Math.pow(2,k))*(o.e||0);
+  const xF=w*(o.gg?.62:.6),xL=[0],yL=[0],ar=Math.max(26,Math.min(48,h*.09));for(let i=1;i<=k;i++){xL[i]=i===1?xF-2*rr:xL[i-1]-rr;yL[i]=yF+Hs*i-Math.pow(2,k-i)*lift;}
+  {const gr=c.createLinearGradient(0,0,0,gy);gr.addColorStop(0,'#eef4fc');gr.addColorStop(1,'#f8f6f0');c.fillStyle=gr;c.fillRect(0,0,w,gy);}boden(c,w,gy,{col:'#c8ced8'});decke3(c,Math.min(xL[k]-rr*(o.gg?8:3),w*.1),xF+rr*4,ceil,9);
+  const hook=i=>yL[i]+r*1.6;
+  /* Seile */for(let i=1;i<=k;i++){seil(c,[[xL[i]-rr,ceil],[xL[i]-rr,yL[i]]],2.4);seil(c,[[xL[i]+rr,yL[i]],[xL[i]+rr,i===1?yF:hook(i-1)]],2.4);}
+  const yE=yF+r*1.4+Math.pow(2,k)*lift+(o.gg?r*2:0);seil(c,[[xF+rr,yF],[xF+rr,yE]],2.4);
+  /* feste Rolle */buegel(c,xF,yF,ceil,r);rolle3(c,xF,yF,r);c.save();c.lineCap='round';c.strokeStyle=SEIL;c.lineWidth=2.4;c.beginPath();c.arc(xF,yF,rr,P,2*P);c.stroke();c.restore();sph(c,xF,yF,r*.26,'#c3cad6',{hi:.6,lo:.35});
+  /* lose Rollen */for(let i=1;i<=k;i++){buegel(c,xL[i],yL[i],hook(i)-4,r);haken(c,xL[i],hook(i)-5,6);rolle3(c,xL[i],yL[i],r);c.save();c.lineCap='round';c.strokeStyle=SEIL;c.lineWidth=2.4;c.beginPath();c.arc(xL[i],yL[i],rr,0,P);c.stroke();c.restore();sph(c,xL[i],yL[i],r*.26,'#c3cad6',{hi:.6,lo:.35});}
+  /* Last */let KW=KH*1.35,lx=xL[k],ly=hook(k)+10;let F2;if(o.gg){F2=[xL[1]-rr-4.5*rr,yF];const ax=F2[0]+rr;KW=Math.max(KW,2*(lx-ax)+28);}
+  seil(c,[[lx,hook(k)],[lx,ly]],2);kiste3(c,lx-KW/2,ly,KW,KH,{kg:o.kg||''});
+  if(o.gg){const ax=F2[0]+rr,ygg=yF+Hs*1.2+lift;seil(c,[[ax,ly],[ax,F2[1]]],2.4);seil(c,[[F2[0]-rr,F2[1]],[F2[0]-rr,ygg]],2.4);buegel(c,F2[0],F2[1],ceil,r);rolle3(c,F2[0],F2[1],r);c.save();c.lineCap='round';c.strokeStyle=SEIL;c.lineWidth=2.4;c.beginPath();c.arc(F2[0],F2[1],rr,P,2*P);c.stroke();c.restore();sph(c,F2[0],F2[1],r*.26,'#c3cad6',{hi:.6,lo:.35});
+    box3(c,F2[0]-rr-KH*.35,ygg,KH*.7,KH*.9,'#6b7280',3);txt(c,o.gg+' kg',F2[0]-rr,ygg+KH*.45,'#fff',{font:'600 11px system-ui,sans-serif'});}
+  hand3(c,xF+rr,yE+2,Math.max(.14,rr*.019),{rot:P,sleeve:'#2f8f83'});
+  return{xL,yL,xF,yF,rr,r,ceil,hook,lx,ly,KW,KH,yE,ar,F2,lift};}
+const LBL=(c,x,y,t,col)=>{const m=t.match(/^(\d*)\s*·?\s*F_?(\w*)$/);if(m){if(m[1]){txt(c,m[1]+' ·',x-12,y-5,col,{font:'700 13px KaTeX_Main'});vlab(c,x,y,'F',m[2],col,{noVec:1,fs:13});}else vlab(c,x-6,y,'F',m[2],col,{noVec:1,fs:13});}};
+const PT9={
+ p2:{k:2,kg:'80 kg',m:80,t:['① Seil 1 endet in Bens Hand: Überall in Seil 1 wirkt '+M(cc(2,'F_Z'))+'. Seil 1 trägt die obere lose Rolle mit zwei Seilstücken.','② Die obere lose Rolle wird also mit '+M('2·'+cc(2,'F_Z'))+' nach oben gezogen.','③ An ihrem Haken beginnt ein <strong>neues Seil</strong>. Es zieht mit genau dieser Kraft: An allen senkrechten Stücken von Seil 2 steht '+M('2·'+cc(2,'F_Z'))+'.','④ Seil 2 trägt die untere lose Rolle mit zwei Seilstücken: '+M('2·2·'+cc(2,'F_Z')+' = 4·'+cc(2,'F_Z')+' = '+cc(1,'F_G'))+'. Bei '+M('80 kg')+' braucht Ben nur '+M(cc(2,'F_Z')+' ≈ 196 N')+'.','⑤ Und der Weg? Steigt die Last um '+M(cc(1,'h'))+', steigt die obere lose Rolle um '+M('2·'+cc(1,'h'))+', und Ben zieht '+M(cc(2,'s')+' = 4·'+cc(1,'h'))+'.']},
+ p3:{k:3,kg:'160 kg',m:160,t:['① In Seil 1 wirkt überall '+M(cc(2,'F_Z'))+'.','② Die oberste lose Rolle wird mit '+M('2·'+cc(2,'F_Z'))+' nach oben gezogen.','③ Neues Seil an ihrem Haken: Seil 2 zieht überall mit '+M('2·'+cc(2,'F_Z'))+', die mittlere Rolle also mit '+M('4·'+cc(2,'F_Z'))+'. Seil 3 zieht überall mit '+M('4·'+cc(2,'F_Z'))+'.','④ An der Last: '+M('2·4·'+cc(2,'F_Z')+' = 8·'+cc(2,'F_Z')+' = '+cc(1,'F_G'))+'. Bei '+M('160 kg')+' sind das nur '+M(cc(2,'F_Z')+' ≈ 196 N')+'.','⑤ Steigt die Last um '+M(cc(1,'h'))+', zieht Ben '+M(cc(2,'s')+' = 8·'+cc(1,'h'))+' Seil heraus.']},
+ gg:{k:1,kg:'50 kg',m:50,gg:30,t:['① Die Last hängt an einer losen Rolle. Dazu hängt an der Last ein zweites Seil, das über eine feste Rolle zu einem Gegengewicht mit '+M('30 kg')+' führt.','② In Seil 1 wirkt überall '+M(cc(2,'F_Z'))+'. Es trägt die lose Rolle mit zwei Seilstücken: '+M('2·'+cc(2,'F_Z'))+'.','③ Das zweite Seil hält das Gegengewicht. In ihm wirkt überall dessen Gewichtskraft, '+M(cc(1,'F_{G,2}')+' ≈ 294 N')+'. Auch dieses Seil zieht die Last nach oben.','④ An der Last zählen: '+M('2·'+cc(2,'F_Z')+' + 294 N = '+cc(1,'F_G')+' ≈ 491 N')+'. Also '+M('2·'+cc(2,'F_Z')+' ≈ 196 N')+' und '+M(cc(2,'F_Z')+' ≈ 98 N')+'. So arbeitet auch ein Aufzug: Das Gegengewicht trägt einen großen Teil der Last.','⑤ Steigt die Last um '+M(cc(1,'h'))+', zieht Ben '+M(cc(2,'s')+' = 2·'+cc(1,'h'))+' Seil heraus. Das Gegengewicht sinkt dabei um '+M(cc(1,'h'))+'.']}};
+W.pot9=el=>{el.insertAdjacentHTML('beforeend',`<div class="row"><div class="seg" data-m><button data-v="p2" class="on">2 lose Rollen</button><button data-v="p3">3 lose Rollen</button><button data-v="gg">mit Gegengewicht</button></div></div>
+  <canvas class="cvp9"></canvas><div class="s8t" data-t></div><div class="row"><button class="btn sec sm" data-p>‹ zurück</button><button class="btn orange sm" data-n>nächster Schritt ›</button><button class="btn sec sm" data-a>↻ noch einmal</button></div>`);
+  const cv=$('canvas',el);let ex='p2',st=0,t0=now(),run=false;
+  function draw(){const g=setup(cv,run);if(!g)return;const{c,w,h}=g;const E=PT9[ex],tt=now()-t0;let e=st>=4?Math.min(1,tt/2.6):0;e=.5-.5*C_(P*e);
+    const D=potDraw(c,w,h,{k:E.k,kg:E.kg,gg:E.gg,e}),{xL,yL,xF,yF,rr,r,hook,lx,ly,KH,yE,ar}=D,k=E.k;
+    /* Kraft am Seilende */arrow(c,xF+rr+16,yE-ar*.9,xF+rr+16,yE-ar*.1,CZ,2.6);LBL(c,xF+rr+24,yE-ar*.4,'F_Z',CZ);
+    const up=(x,y,t,col,lo)=>{arrow(c,x,y,x,y-ar*.55,col,2.4);LBL(c,x+(lo?-30:6),y-ar*.35,t,col);};
+    const show=st>=4?k:st>=3?k:st>=2?Math.min(k,2):1;
+    if(ex!=='gg'){if(st>=0){up(xL[1]-rr,yL[1]-r*1.1,'F_Z',CZ,1);up(xL[1]+rr,yL[1]-r*1.1,'F_Z',CZ,0);}
+      if(st>=1){c.save();c.strokeStyle='rgba(224,122,31,.5)';c.lineWidth=1.4;c.setLineDash([3,3]);c.strokeRect(xL[1]-rr-8,yL[1]-r*1.3,2*rr+16,r*2.6);c.restore();LBL(c,xL[1]+rr+8,yL[1]+r*1.1,'2·F_Z',CZ);}
+      for(let i=2;i<=k;i++){if(st>=(i===2?2:3)){const f=Math.pow(2,i-1);up(xL[i]-rr,yL[i]-r*1.1,f+'·F_Z',CZ,1);up(xL[i]+rr,yL[i]-r*1.1,f+'·F_Z',CZ,0);}}
+      if(st>=3){arrow(c,lx,ly+KH/2,lx,ly+KH/2+ar*.8,CB,3);LBL(c,lx+10,ly+KH/2+ar*.6,'F_G',CB);LBL(c,lx+18,hook(k)+2,Math.pow(2,k)+'·F_Z',CZ);}}
+    else{up(xL[1]-rr,yL[1]-r*1.1,'F_Z',CZ,1);if(st>=1)up(xL[1]+rr,yL[1]-r*1.1,'F_Z',CZ,0);
+      if(st>=2){const ax=D.F2[0]+rr;arrow(c,ax,ly-4,ax,ly-4-ar*.6,CB,2.4);txt(c,'294 N',ax-30,ly-ar*.4,CB,{font:'600 12px KaTeX_Main'});}
+      if(st>=3){arrow(c,lx,ly+KH/2,lx,ly+KH/2+ar*.8,CB,3);LBL(c,lx+10,ly+KH/2+ar*.6,'F_G',CB);}}
+    $('[data-t]',el).innerHTML=E.t[st];$('[data-p]',el).disabled=st===0;$('[data-n]',el).disabled=st===4;
+    if(run&&st===4&&tt<2.7)requestAnimationFrame(draw);else run=false;}
+  const go=s=>{st=Math.max(0,Math.min(4,s));t0=now();run=true;draw();};
+  $('[data-n]',el).onclick=()=>go(st+1);$('[data-p]',el).onclick=()=>go(st-1);$('[data-a]',el).onclick=()=>go(0);
+  $('[data-m]',el).onclick=e=>{const b=e.target.closest('button');if(!b)return;ex=b.dataset.v;$$('button',e.currentTarget).forEach(x=>x.classList.toggle('on',x===b));go(0);};draws.push(draw);};
+/* Abbildungen für Aufgaben */
+[1,2,3].forEach(k=>{FIG['pot9_'+k]=cv=>{const g=setup(cv);if(!g)return;const{c,w,h}=g;potDraw(c,w,h,{k,kg:''});};});
+FIG.gg9=cv=>{const g=setup(cv);if(!g)return;const{c,w,h}=g;potDraw(c,w,h,{k:1,kg:'',gg:' '});};
+
 /* ===== content.js ===== */
 /* ================= Aufgaben ================= */
 const ZETTEL='<p class="muted">Rechne auf einem Zettel. Eingegeben und geprüft wird nur das Ergebnis. Runde erst am Ende.</p>';
@@ -1679,6 +1727,9 @@ v7:{title:'Deine Vorhersage',ns:1,qs:[
 /* Abschnitt 8: Vorhersage */
 v8:{title:'Deine Vorhersage',ns:1,qs:[
  {t:'pred',q:'Eine Last hängt an einem Seil, das über eine feste Rolle an der Decke läuft. Du ziehst am anderen Ende erst senkrecht nach unten, dann schräg zur Seite. Was zeigt der Kraftmesser beim schrägen Ziehen? Raten ist ausdrücklich erlaubt.',a:2,o:[['mehr als beim senkrechten Ziehen','Probiere es gleich in der Grafik aus.'],['weniger als beim senkrechten Ziehen','Probiere es gleich in der Grafik aus.'],['gleich viel','Probiere es gleich in der Grafik aus.'],['nichts, weil die Rolle die Last trägt','Die Rolle hängt an der Decke, aber das Seil muss die Last halten. Probiere es aus.']]}]},
+/* Abschnitt 9: Vorhersage */
+v9:{title:'Deine Vorhersage',ns:1,qs:[
+ {t:'pred',q:'Ein Flaschenzug hat zwei lose Rollen. Jede hängt an ihrem eigenen Seil: Das Seil der unteren Rolle ist am Haken der oberen Rolle befestigt. Welcher Anteil der Gewichtskraft ist als Zugkraft nötig? Raten ist ausdrücklich erlaubt.',a:2,o:[['die Hälfte','Probiere es gleich im Beispiel aus.'],['ein Drittel','Probiere es gleich im Beispiel aus.'],['ein Viertel','Probiere es gleich im Beispiel aus.'],['ein Achtel','Probiere es gleich im Beispiel aus.']]}]},
 };
 
 /* ===== stufen.js ===== */
@@ -2392,6 +2443,71 @@ QZ.k8={title:'Kurztest 8 · Rollen und Flaschenzug',qs:[]};
 {const T=p=>{const n=p.n;return {t:'num',q:`Ein Flaschenzug braucht für eine Last mit ${M('F_G = '+p.FG+' N')} nur die Zugkraft ${M('F_Z = '+p.F+' N')}. Wie viele tragende Seilstücke hat er?`,f:[{l:'n =',a:n,u:'',tol:.01,h:[]}],hint:'Schreibe nur die Zahl.',e:`${M('n = '+fr(p.FG+' N',p.F+' N')+' = '+n)}.`};};
  QZ.k8.qs.push(V5('k8.4',T,[{FG:600,F:150,n:4},{FG:450,F:150,n:3},{FG:900,F:180,n:5},{FG:360,F:180,n:2},{FG:720,F:120,n:6}]));}
 
+/* ================= Abschnitt 9: Mehrere Seile ================= */
+/* Aufgabe 1: Potenzflaschenzug, Zugkraft */
+{const T=p=>{const FG=p.m*G,n=Math.pow(2,p.k),F=FG/n;return {t:'num',q:`Am abgebildeten Flaschenzug hängt eine Last mit ${M('m = '+p.m+' kg')}. Rollen und Seile sind gewichtslos, Reibung spielt keine Rolle. Mit welcher Kraft muss man am Seilende ziehen? ${qfig('pot9_'+p.k,'cvpf')}`,
+  f:[{l:'F_Z ≈',a:F,u:'N',h:[[FG,null,'Das ist die Gewichtskraft.'],...(p.k>2?[[FG/(2*p.k),null,'Bei mehreren Seilen werden die Kräfte nicht addiert, sondern weitergegeben: Jede lose Rolle verdoppelt die Kraft im nächsten Seil.']]:[]),...(p.k>1?[[FG/(n/2),null,'Prüfe, ob du jede lose Rolle mitgezählt hast.']]:[])]}],hint:HN,
+  t2:`Seil 1: ${M('F_Z')}. Die oberste lose Rolle zieht mit ${M('2·F_Z')}, damit wirkt in Seil 2 überall ${M('2·F_Z')}${p.k>2?', in Seil 3 überall '+M('4·F_Z'):''}. An der Last: ${M(n+'·F_Z = F_G')}.`,
+  e:`${M(n+'·F_Z = F_G = '+p.m+' kg · 9,81 N/kg ≈ '+R1(FG)+' N')}, also ${M('F_Z ≈ '+R1(F)+' N')}.`};};
+ const P=[{k:2,m:60},{k:3,m:120},{k:1,m:24},{k:2,m:150},{k:3,m:200}];
+ QZ.u9={title:'Übungen · Mehrere Seile',app:1,qs:[V5('u9.0',T,P)]};
+ MT('u9.0',2,'Gehe am Seil entlang. Am Haken einer losen Rolle beginnt ein neues Seil, das mit der Kraft zieht, die diese Rolle nach oben zieht.','',{gr:'fz'});}
+
+/* Aufgabe 2: Weg beim Potenzflaschenzug */
+{const T=p=>{const n=Math.pow(2,p.k),s=n*p.h;return {t:'num',q:`Mit dem abgebildeten Flaschenzug wird eine Last um ${M('h = '+nz(p.h)+' m')} gehoben. Wie viel Seil muss man am Seilende herausziehen? ${qfig('pot9_'+p.k,'cvpf')}`,
+  f:[{l:'s =',a:s,u:'m',h:[[p.h,null,'Die Hand zieht viel weiter, als die Last steigt.'],...(p.k>2?[[2*p.k*p.h,null,'Die Wege verdoppeln sich von Rolle zu Rolle: erst die untere Rolle, dann die nächste darüber.']]:[])]}],hint:HN,
+  t2:`Steigt die unterste lose Rolle um ${M('h')}, wird ihr Seil auf beiden Seiten um ${M('h')} kürzer: Die Rolle darüber steigt um ${M('2·h')}. Das geht so weiter bis zur Hand.`,
+  e:`Jede lose Rolle verdoppelt den Weg: ${M('s = '+n+' · '+nz(p.h)+' m = '+nz(s)+' m')}. Kraft mal Weg bleibt gleich: ${M(fr('F_G',String(n))+'·'+n+'·h = F_G·h')}.`};};
+ QZ.u9.qs.push(V5('u9.1',T,[{k:2,h:1.5},{k:3,h:.5},{k:1,h:2},{k:2,h:.8},{k:3,h:1.2}]));
+ MT('u9.1',2,'Beim Potenzflaschenzug verdoppelt sich der Weg von Rolle zu Rolle.','',{gr:'fz'});}
+
+/* Aufgabe 3: lose Rolle mit Gegengewicht */
+{const T=p=>{const FG=p.m*G,F2=p.mg*G,F=(FG-F2)/2;return {t:'num',q:`Eine Last mit ${M('m = '+p.m+' kg')} hängt an einer losen Rolle. Zusätzlich ist an der Last ein Seil befestigt, das über eine feste Rolle zu einem Gegengewicht mit ${M('m_2 = '+p.mg+' kg')} führt (siehe Abbildung). Mit welcher Kraft muss man am Seilende ziehen? ${qfig('gg9','cvpf')}`,
+  f:[{l:'F_Z ≈',a:F,u:'N',h:[[FG/2,null,'Das Gegengewicht hilft mit: Sein Seil zieht die Last auch nach oben.'],[FG-F2,null,'Die lose Rolle wird von zwei Seilstücken getragen.'],[(FG+F2)/2,null,'Das Seil zum Gegengewicht zieht die Last nach oben, nicht nach unten.']]}],hint:HN,
+  t2:`An der Last zählen: zwei Seilstücke mit ${M('F_Z')} und das Seil zum Gegengewicht mit ${M('F_{G,2} = m_2·g')}. Zusammen gleich ${M('F_G')}.`,
+  e:`${M('2·F_Z + '+R1(F2)+' N = '+R1(FG)+' N')}, also ${M('F_Z ≈ '+R1(F)+' N')}.`};};
+ QZ.u9.qs.push(V5('u9.2',T,[{m:50,mg:30},{m:80,mg:40},{m:120,mg:90},{m:60,mg:20},{m:200,mg:150}]));
+ MT('u9.2',2,'Auch das Seil zum Gegengewicht zieht die Last nach oben. In ihm wirkt die Gewichtskraft des Gegengewichts.','',{gr:'fz'});}
+
+/* Vertiefung 4: Potenzflaschenzug mit Rollengewicht (★★★) */
+{const T=p=>{const FR=p.mr*G,FG=p.m*G;let need=FG;for(let i=0;i<p.k;i++)need=(need+FR)/2;return {t:'num',q:`Am abgebildeten Flaschenzug hängt eine Last mit ${M('m = '+p.m+' kg')}. Jede lose Rolle hat die Masse ${M('m_R = '+nz(p.mr)+' kg')}. Reibung spielt keine Rolle. Mit welcher Kraft muss man ziehen? ${qfig('pot9_'+p.k,'cvpf')}`,
+  f:[{l:'F_Z ≈',a:need,u:'N',h:[[FG/Math.pow(2,p.k),null,'Das wäre ohne Rollengewicht. Jede lose Rolle muss mit angehoben werden.'],[(FG+p.k*FR)/Math.pow(2,p.k),null,'Fast. Das Gewicht der oberen Rollen wird weniger oft halbiert als das der unteren.']]}],hint:HN,
+  t2:`Von unten nach oben: Seil an der untersten Rolle trägt Last und Rolle, ${M('2·T = F_G + F_R')}. Das nächste Seil trägt dieses Seil und die nächste Rolle, und so weiter.`,
+  e:(()=>{let s='',x=FG,lab='F_G';for(let i=0;i<p.k;i++){const y=(x+FR)/2;s+=M('2·T_'+(p.k-i)+' = '+R1(x)+' N + '+R1(FR)+' N ⇒ T_'+(p.k-i)+' ≈ '+R1(y)+' N')+(i<p.k-1?', ':'');x=y;}return s+'. Im obersten Seil wirkt '+M('F_Z ≈ '+R1(need)+' N')+'.';})()};};
+ QZ.u9w={title:'Übungen · Mehrere Seile',app:1,qs:[V5('u9w.0',T,[{k:2,m:60,mr:2},{k:2,m:100,mr:3},{k:3,m:120,mr:2},{k:2,m:40,mr:1.5},{k:3,m:200,mr:4}])]};
+ MT('u9w.0',3,'Rechne von unten nach oben. An jeder losen Rolle tragen zwei Seilstücke das, was darunter hängt, plus die Rolle selbst.','',{gr:'fz'});}
+
+/* Vertiefung 5: Wie viele lose Rollen? */
+{const T=p=>{const FG=p.m*G,k=Math.ceil(Math.log2(FG/p.F)-1e-9);return {t:'num',q:`Mit einem Potenzflaschenzug (wie in der Abbildung, aber mit beliebig vielen losen Rollen) soll eine Last mit ${M('m = '+p.m+' kg')} gehoben werden. Man kann höchstens mit ${M('F_Z = '+p.F+' N')} ziehen. Wie viele lose Rollen braucht man mindestens? ${qfig('pot9_2','cvpf')}`,
+  f:[{l:'Anzahl:',a:k,u:'',tol:.01,h:[[Math.ceil(FG/p.F),.01,'Beim Potenzflaschenzug verdoppelt jede lose Rolle die Kraft: 2, 4, 8, 16 …'],[k-1,.01,'Mit einer Rolle weniger wäre die Kraft noch zu groß.']]}],hint:'Schreibe nur die Zahl.',
+  t2:`Mit ${M('k')} losen Rollen gilt ${M('2^k·F_Z = F_G')}. Probiere ${M('k = 1, 2, 3 …')} aus.`,
+  e:`${M('F_G ≈ '+R1(FG)+' N')}. ${M(fr('F_G','F_Z')+' ≈ '+de(FG/p.F,2))}. ${M('2^'+(k-1)+' = '+Math.pow(2,k-1))} reicht nicht, ${M('2^'+k+' = '+Math.pow(2,k))} reicht: ${M(String(k))} lose Rollen.`};};
+ QZ.u9w.qs.push(V5('u9w.1',T,[{m:200,F:300},{m:90,F:250},{m:500,F:400},{m:60,F:100},{m:350,F:250}]));
+ MT('u9w.1',2,'Jede lose Rolle im Potenzflaschenzug verdoppelt die Kraft.','',{gr:'fz'});}
+
+/* Kurztest 9 */
+QZ.k9={title:'Kurztest 9 · Mehrere Seile',qs:[]};
+{const L=[
+ MCa('Am Haken einer losen Rolle beginnt ein neues Seil. Welche Kraft wirkt in diesem neuen Seil?',1,[[M('F_Z')+', wie im ersten Seil','Das neue Seil muss die lose Rolle halten. Sie wird von mehr als einem Seilstück nach oben gezogen.'],['die Kraft, mit der die lose Rolle nach oben gezogen wird',''],['die halbe Zugkraft','Die Kraft wird größer, nicht kleiner.'],['die Gewichtskraft der Last','Das gilt erst ganz unten an der Last.']],'Das neue Seil zieht mit der Kraft, die an der losen Rolle nach oben zieht.'),
+ MCa('Ein Potenzflaschenzug hat 3 lose Rollen. Welcher Anteil der Gewichtskraft ist als Zugkraft nötig?',3,[['ein Drittel','Jede Rolle verdoppelt: '+M('2·2·2')+'.'],['ein Sechstel','Die Faktoren werden multipliziert, nicht addiert.'],['ein Viertel','Das wären 2 lose Rollen.'],['ein Achtel','']],M('2·2·2 = 8')+'.'),
+ MCa('Ein Potenzflaschenzug hat 2 lose Rollen. Die Last steigt um '+M('1 m')+'. Wie viel Seil zieht man heraus?',2,[[M('1 m'),'Die Hand zieht weiter.'],[M('2 m'),'Das wäre bei einer losen Rolle.'],[M('4 m'),''],[M('8 m'),'Das wären 3 lose Rollen.']],'Jede lose Rolle verdoppelt den Weg: '+M('4 m')+'.'),
+ MCa('Wozu dient ein Gegengewicht, zum Beispiel beim Aufzug?',0,[['Sein Seil zieht die Last mit nach oben, man braucht weniger Kraft.',''],['Es macht die Last schwerer.','Das Seil des Gegengewichts zieht die Last nach oben.'],['Es verdoppelt den Weg.','Der Weg ändert sich durch das Gegengewicht nicht.'],['Es spart die Rollen.','Auch mit Gegengewicht braucht man Rollen.']],'Das Gegengewicht trägt einen Teil der Last.'),
+ MCa('Spart ein Potenzflaschenzug Arbeit (ohne Reibung)?',1,[['Ja, er braucht viel weniger Kraft.','Dafür wird der Weg im selben Maß länger.'],['Nein, die Kraft wird kleiner, der Weg im selben Maß länger.',''],['Ja, weil die Kräfte sich verdoppeln.','Kraft mal Weg bleibt gleich.'],['Nein, er braucht mehr Arbeit.','Ohne Reibung ist die Arbeit gleich.']],M('F_Z·s = F_G·h')+'.')];
+ QZ.k9.qs.push(L[0]);KV('k9.0',L.slice(1));}
+{const T=p=>{const F=p.m*G/Math.pow(2,p.k);return {t:'num',q:`Ein Potenzflaschenzug hat ${p.k} lose Rollen. Die Last hat ${M('m = '+p.m+' kg')}. Berechne die Zugkraft.`,f:[{l:'F_Z ≈',a:F,u:'N',h:[[p.m*G,null,'Das ist die Gewichtskraft.'],...(p.k>2?[[p.m*G/(2*p.k),null,'Jede lose Rolle verdoppelt die Kraft: Faktoren multiplizieren.']]:[])]}],hint:HN,e:`${M(Math.pow(2,p.k)+'·F_Z = F_G')}, ${M('F_Z ≈ '+R1(F)+' N')}.`};};
+ QZ.k9.qs.push(V5('k9.1',T,[{k:2,m:40},{k:3,m:100},{k:2,m:70},{k:3,m:64},{k:2,m:110}]));}
+{const T=p=>{const s=Math.pow(2,p.k)*p.h;return {t:'num',q:`Ein Potenzflaschenzug hat ${p.k} lose Rollen. Die Last steigt um ${M(nz(p.h)+' m')}. Wie viel Seil zieht man heraus?`,f:[{l:'s =',a:s,u:'m',h:[[p.h,null,'Die Hand zieht weiter, als die Last steigt.'],...(p.k>2?[[2*p.k*p.h,null,'Die Wege verdoppeln sich von Rolle zu Rolle.']]:[])]}],hint:HN,e:`${M('s = '+Math.pow(2,p.k)+' · '+nz(p.h)+' m = '+nz(s)+' m')}.`};};
+ QZ.k9.qs.push(V5('k9.2',T,[{k:2,h:.5},{k:3,h:.25},{k:2,h:1.5},{k:3,h:.4},{k:2,h:2}]));}
+{const T=p=>{const F=(p.m-p.mg)*G/2;return {t:'num',q:`Eine Last mit ${M('m = '+p.m+' kg')} hängt an einer losen Rolle und zusätzlich an einem Seil mit einem Gegengewicht von ${M(p.mg+' kg')} (wie im Beispiel). Berechne die Zugkraft.`,f:[{l:'F_Z ≈',a:F,u:'N',h:[[p.m*G/2,null,'Das Gegengewicht hilft mit.']]}],hint:HN,e:`${M('2·F_Z = ('+p.m+' kg − '+p.mg+' kg) · 9,81 N/kg')}, ${M('F_Z ≈ '+R1(F)+' N')}.`};};
+ QZ.k9.qs.push(V5('k9.3',T,[{m:70,mg:40},{m:100,mg:60},{m:45,mg:25},{m:150,mg:100},{m:90,mg:30}]));}
+{const T=(p,i)=>{const r=(i+2)%4,L=p.o.map((x,j)=>[x,j?p.f[j-1]:'']),O=L.slice(r).concat(L.slice(0,r));return MCa(p.q,(4-r)%4,O,p.e);};
+ QZ.k9.qs.push(V5('k9.4',T,[
+  {q:'Die oberste lose Rolle eines Potenzflaschenzugs wird mit '+M('2·F_Z')+' nach oben gezogen. Was steht an den senkrechten Stücken des Seils, das an ihrem Haken beginnt?',o:[M('2·F_Z'),M('F_Z'),M('4·F_Z'),M('F_G')],f:['Das neue Seil muss die Rolle halten.','Das ist erst die Kraft an der nächsten Rolle.','Das gilt erst an der Last.'],e:'Das neue Seil zieht mit '+M('2·F_Z')+'.'},
+  {q:'Wie viele lose Rollen braucht ein Potenzflaschenzug, damit '+M('F_Z')+' ein Viertel von '+M('F_G')+' ist?',o:['2','4','3','1'],f:['Mit 4 Rollen wäre es ein Sechzehntel.','Mit 3 Rollen wäre es ein Achtel.','Mit einer Rolle wäre es die Hälfte.'],e:M('2·2 = 4')+'.'},
+  {q:'In welchem Seil eines Potenzflaschenzugs mit 3 losen Rollen ist die Kraft am größten?',o:['im untersten Seil, an dem die Last hängt','im Seil mit dem freien Ende','in allen gleich','im mittleren Seil'],f:['Dort wirkt nur '+M('F_Z')+', die kleinste Kraft.','Jedes Seil hat seine eigene Kraft.','Die Kraft wird nach unten hin größer.'],e:'Die Kräfte verdoppeln sich nach unten: '+M('F_Z')+', '+M('2·F_Z')+', '+M('4·F_Z')+'.'},
+  {q:'Ein Aufzug hat ein Gegengewicht, das so schwer ist wie die leere Kabine. Was muss der Motor beim gleichmäßigen Heben nur noch aufbringen?',o:['die Gewichtskraft der Fahrgäste','die Gewichtskraft von Kabine und Fahrgästen','die doppelte Gewichtskraft der Kabine','gar keine Kraft'],f:['Das Gegengewicht trägt die Kabine.','Das Gegengewicht hilft nicht nach unten.','Die Fahrgäste müssen gehoben werden.'],e:'Das Gegengewicht gleicht die Kabine aus, übrig bleiben die Fahrgäste.'},
+  {q:'Ein Seil beginnt am Haken einer losen Rolle, die von zwei Seilstücken mit je '+M('3·F_Z')+' gehalten wird. Welche Kraft wirkt im neuen Seil?',o:[M('6·F_Z'),M('3·F_Z'),M('F_Z'),M('9·F_Z')],f:['Die Rolle wird von zwei Seilstücken gehalten.','Das ist die Kraft im Seil darüber.','Die Kräfte werden addiert, nicht multipliziert.'],e:'Zwei Seilstücke mit je '+M('3·F_Z')+': '+M('6·F_Z')+'.'}]));}
+
 /* ================= Kursabzeichen (Freigabe Stefan 21.12.2026) und Kursverzierung „Seil über Rollen“ ================= */
 const GR=g=>Object.keys(META).filter(k=>META[k].gr===g);
 const KD='rgba(0,0,0,.22)';
@@ -2409,13 +2525,13 @@ const KABZ=[
 const VERZ={jeSeite:3,kachel:'<circle cx="0" cy=".7" r="1.9"/><circle cx="0" cy=".7" r=".4"/><path d="M-6.8 -1.2 H6.8" stroke-width="1.6"/>'};
 
 /* Abschnitt jeder Übung und jedes Kurztests */
-const QSEC={u2:'2',u2w:'2',k2:'2',u3:'3',u3w:'3',k3:'3',u4:'4',u4w:'4',k4:'4',u5:'5',u5w:'5',k5:'5',u6:'6',u6w:'6',k6:'6',u7:'7',u7w:'7',k7:'7',u8:'8',u8w:'8',k8:'8'};
+const QSEC={u2:'2',u2w:'2',k2:'2',u3:'3',u3w:'3',k3:'3',u4:'4',u4w:'4',k4:'4',u5:'5',u5w:'5',k5:'5',u6:'6',u6w:'6',k6:'6',u7:'7',u7w:'7',k7:'7',u8:'8',u8w:'8',k8:'8',u9:'9',u9w:'9',k9:'9'};
 const TITEL=(id,j)=>{const Z=QZ[id],t=Z.title.replace(/^Übungen? · /,'');return 'Abschnitt '+QSEC[id]+' · '+t+(Z.qs.length>1||qOff(id)?', Aufgabe '+(j+1+qOff(id)):'');};
 const PRG=[
- {t:'Fit-Check und Kurztests',n:'Für die PDF-Zusammenfassung muss jeder Kurztest bestanden sein (ab 75 %).',r:[['Fit-Check','fit'],['Kurztest 2 · Arbeit in der Physik','k2'],['Kurztest 3 · Arbeit als Fläche','k3'],['Kurztest 4 · Hubarbeit und Reibungsarbeit','k4'],['Kurztest 5 · Beschleunigungsarbeit','k5'],['Kurztest 6 · Schiefe Ebene als Kraftwandler','k6'],['Kurztest 7 · Rechnen an der schiefen Ebene','k7'],['Kurztest 8 · Rollen und Flaschenzug','k8']]},
- {t:'Übungen (Basis)',r:[['Abschnitt 2 · Arbeit in der Physik','u2'],['Abschnitt 3 · Arbeit als Fläche','u3'],['Abschnitt 4 · Hubarbeit und Reibungsarbeit','u4'],['Abschnitt 5 · Beschleunigungsarbeit','u5'],['Abschnitt 6 · Schiefe Ebene','u6'],['Abschnitt 7 · Rechnen an der schiefen Ebene','u7'],['Abschnitt 8 · Rollen und Flaschenzug','u8']]},
- {t:'Weitere Übungen · Vertiefung',f:1,r:[['Abschnitt 2 · Arbeit in der Physik','u2w'],['Abschnitt 3 · Arbeit als Fläche','u3w'],['Abschnitt 4 · Hubarbeit und Reibungsarbeit','u4w'],['Abschnitt 5 · Beschleunigungsarbeit','u5w'],['Abschnitt 6 · Schiefe Ebene','u6w'],['Abschnitt 7 · Rechnen an der schiefen Ebene','u7w'],['Abschnitt 8 · Rollen und Flaschenzug','u8w']]}];
-const CHK=['im Alltag und in der Physik zwischen „arbeiten“ und Arbeit im physikalischen Sinn unterscheiden.','begründen, warum eine Kraft keine Arbeit verrichtet: kein Weg oder Kraft senkrecht zum Weg.','die Arbeit als Fläche unter dem Graphen im Kraft-Weg-Diagramm erkennen und bestimmen.','die Arbeit bei konstanter Kraft mit '+M('W = F·s')+' berechnen und in J und kJ angeben.','die Hubarbeit mit '+M('W_H = m·g·h')+' und die Reibungsarbeit mit '+M('W_R = F_R·s')+' berechnen, auch rückwärts und durch Hochrechnen.','die Beschleunigungsarbeit mit '+M('W_B = '+fr('1','2')+'·m·v²')+' berechnen und nach '+M('v')+' oder '+M('m')+' umstellen.','an der schiefen Ebene Zugkraft, Weg und Arbeit berechnen und begründen, warum sie ohne Reibung keine Arbeit spart.','mit der Steigung in Prozent rechnen und die Arbeit an der schiefen Ebene mit Reibung bestimmen.','bei Rollen und Flaschenzügen am Seil entlang die Zugkraft und den Weg der Hand bestimmen.'];
+ {t:'Fit-Check und Kurztests',n:'Für die PDF-Zusammenfassung muss jeder Kurztest bestanden sein (ab 75 %).',r:[['Fit-Check','fit'],['Kurztest 2 · Arbeit in der Physik','k2'],['Kurztest 3 · Arbeit als Fläche','k3'],['Kurztest 4 · Hubarbeit und Reibungsarbeit','k4'],['Kurztest 5 · Beschleunigungsarbeit','k5'],['Kurztest 6 · Schiefe Ebene als Kraftwandler','k6'],['Kurztest 7 · Rechnen an der schiefen Ebene','k7'],['Kurztest 8 · Rollen und Flaschenzug','k8'],['Kurztest 9 · Mehrere Seile','k9']]},
+ {t:'Übungen (Basis)',r:[['Abschnitt 2 · Arbeit in der Physik','u2'],['Abschnitt 3 · Arbeit als Fläche','u3'],['Abschnitt 4 · Hubarbeit und Reibungsarbeit','u4'],['Abschnitt 5 · Beschleunigungsarbeit','u5'],['Abschnitt 6 · Schiefe Ebene','u6'],['Abschnitt 7 · Rechnen an der schiefen Ebene','u7'],['Abschnitt 8 · Rollen und Flaschenzug','u8'],['Abschnitt 9 · Mehrere Seile','u9']]},
+ {t:'Weitere Übungen · Vertiefung',f:1,r:[['Abschnitt 2 · Arbeit in der Physik','u2w'],['Abschnitt 3 · Arbeit als Fläche','u3w'],['Abschnitt 4 · Hubarbeit und Reibungsarbeit','u4w'],['Abschnitt 5 · Beschleunigungsarbeit','u5w'],['Abschnitt 6 · Schiefe Ebene','u6w'],['Abschnitt 7 · Rechnen an der schiefen Ebene','u7w'],['Abschnitt 8 · Rollen und Flaschenzug','u8w'],['Abschnitt 9 · Mehrere Seile','u9w']]}];
+const CHK=['im Alltag und in der Physik zwischen „arbeiten“ und Arbeit im physikalischen Sinn unterscheiden.','begründen, warum eine Kraft keine Arbeit verrichtet: kein Weg oder Kraft senkrecht zum Weg.','die Arbeit als Fläche unter dem Graphen im Kraft-Weg-Diagramm erkennen und bestimmen.','die Arbeit bei konstanter Kraft mit '+M('W = F·s')+' berechnen und in J und kJ angeben.','die Hubarbeit mit '+M('W_H = m·g·h')+' und die Reibungsarbeit mit '+M('W_R = F_R·s')+' berechnen, auch rückwärts und durch Hochrechnen.','die Beschleunigungsarbeit mit '+M('W_B = '+fr('1','2')+'·m·v²')+' berechnen und nach '+M('v')+' oder '+M('m')+' umstellen.','an der schiefen Ebene Zugkraft, Weg und Arbeit berechnen und begründen, warum sie ohne Reibung keine Arbeit spart.','mit der Steigung in Prozent rechnen und die Arbeit an der schiefen Ebene mit Reibung bestimmen.','bei Rollen und Flaschenzügen am Seil entlang die Zugkraft und den Weg der Hand bestimmen.','Flaschenzüge mit mehreren Seilen und mit Gegengewicht am Seil entlang berechnen.'];
 Object.keys(QZ).forEach(id=>{if(/^u/.test(id))QZ[id].lvl=/w$/.test(id)?'Vertiefung':'Basis';});
 const more=id=>`<details class="more"><summary><span class="plus"></span>Weitere Übungen · Vertiefung</summary>${quiz(id)}</details>`;
 
@@ -2626,7 +2742,19 @@ const SECS=[
  ${ZETTEL}
  ${quiz('u8')}${more('u8w')}
  ${quiz('k8')}`},
- ...[[9,'Mehrere Seile',35],[10,'Goldene Regel',30],[11,'Exkurse',20]].map(([n,t,m])=>({t:n+' '+t,min:m,h:()=>`<h2>${n} · ${t}</h2>${BAU(n)}`})),
+ {t:'9 Mehrere Seile',q:'k9',min:35,h:()=>`
+ <h2>9 · Flaschenzüge mit mehreren Seilen</h2>
+ <p>Bisher lief ein einziges Seil durch den ganzen Flaschenzug. Es geht auch mit mehreren Seilen: Dann hängt zum Beispiel eine lose Rolle am Haken einer anderen losen Rolle. Das Verfahren „am Seil entlang“ funktioniert auch hier. Du brauchst nur eine Regel mehr.</p>
+ ${quiz('v9')}
+ ${merke('Neues Seil',`<p>Beginnt am Haken einer losen Rolle ein <strong>neues Seil</strong>, dann zählst du, wie viele ${M(cc(2,'F_Z'))} oberhalb an dieser Rolle nach oben ziehen. Diese Kraft, zum Beispiel ${M('2·'+cc(2,'F_Z'))}, steht dann an allen senkrechten Stücken des neuen Seils.</p><p>Am Schluss zählst du wie immer an der Last.</p>`)}
+ ${wid('pot9','Mehrere Seile: am Seil entlang')}
+ <p>Ein Flaschenzug, bei dem jede lose Rolle an ihrem eigenen Seil hängt, heißt <strong>Potenzflaschenzug</strong>. Mit jeder losen Rolle verdoppelt sich die Kraft im nächsten Seil, mit 3 losen Rollen braucht man nur ein Achtel der Gewichtskraft. Dafür verdoppelt sich mit jeder Rolle auch der Weg der Hand.</p>
+ ${box('plain','Kraft mal Weg bleibt gleich',`<p>Beim Potenzflaschenzug mit 2 losen Rollen braucht Ben ${M(cc(2,'F_Z')+' = '+fr(cc(1,'F_G'),'4'))} und zieht ${M(cc(2,'s')+' = 4·'+cc(1,'h'))}. Also ${M(cc(2,'F_Z')+'·'+cc(2,'s')+' = '+cc(1,'F_G')+'·'+cc(1,'h'))}: wieder dieselbe Arbeit wie beim Heben. Beim Gegengewicht verrichtet zusätzlich die Gewichtskraft des sinkenden Gegengewichts Arbeit.</p>`)}
+ <h3>Übungen</h3>
+ ${ZETTEL}
+ ${quiz('u9')}${more('u9w')}
+ ${quiz('k9')}`},
+ ...[[10,'Goldene Regel',30],[11,'Exkurse',20]].map(([n,t,m])=>({t:n+' '+t,min:m,h:()=>`<h2>${n} · ${t}</h2>${BAU(n)}`})),
 
 {t:'Zusammenfassung',fin:()=>fin(),h:()=>`
  <h2>Zusammenfassung und Ergebnisprotokoll</h2>
@@ -2637,7 +2765,8 @@ const SECS=[
   <li><strong>Beschleunigungsarbeit:</strong> ${M('W_B = '+fr('1','2')+'·m·v²')} (aus dem Stand, ${M('v')} in m/s): doppelte Geschwindigkeit, vierfache Arbeit.</li>
   <li><strong>Schiefe Ebene (ohne Reibung):</strong> ${M('F_Z = F_G·'+fr('h','s'))}, ${M('F_Z·s = F_G·h')}: Sie spart Kraft, aber keine Arbeit. Mit Reibung kommt ${M('F_R·s')} dazu.</li>
   <li><strong>Steigung und Reibung:</strong> Steigung ${M('= '+fr('h','b')+' = tan(α)')} (z. B. ${M('12 %')}); mit Reibung ${M('W = F_G·h + F_R·s')}.</li>
-  <li><strong>Rollen und Flaschenzug:</strong> Feste Rolle lenkt nur um. Am Seil entlang: ${M('F_Z')} an jedes senkrechte Seilstück, das die untere Flasche nach oben zieht, dann zählen, z. B. ${M('4·F_Z = F_G')} und ${M('s = 4·h')}.</li></ul>`)}
+  <li><strong>Rollen und Flaschenzug:</strong> Feste Rolle lenkt nur um. Am Seil entlang: ${M('F_Z')} an jedes senkrechte Seilstück, das die untere Flasche nach oben zieht, dann zählen, z. B. ${M('4·F_Z = F_G')} und ${M('s = 4·h')}.</li>
+  <li><strong>Mehrere Seile:</strong> Beginnt am Haken einer losen Rolle ein neues Seil, steht an allen seinen senkrechten Stücken die Kraft, die diese Rolle nach oben zieht. Potenzflaschenzug mit 2 losen Rollen: ${M('4·F_Z = F_G')}.</li></ul>`)}
  <h3>Checkliste: Das kann ich …</h3>
  <div id="chk"></div>
  <h3>Deine Ergebnisse</h3>
