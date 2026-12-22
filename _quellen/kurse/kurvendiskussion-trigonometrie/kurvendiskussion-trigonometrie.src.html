@@ -382,6 +382,7 @@ table.res{margin-bottom:6px;table-layout:fixed}table.res th:first-child{width:55
 .steps .bsp{font-weight:600;margin-right:.35em}
 .zwr{display:flex;align-items:center;gap:18px}.zwr p{flex:1;margin:0}.zwr figure{margin:0;flex:0 0 auto}.zwr svg{width:100px;height:auto;display:block}
 @media (max-width:640px){.zwr svg{width:72px}}
+.t-au{color:#14946a}.t-in{color:#2a6fdb}
 </style>
 <style id="sbfix"></style>
 <style id="lp-abzeichen"></style>
@@ -1327,7 +1328,7 @@ const SECS=[
   [`<span class="v5 a">${M("f'(x) = "+AU('3·(')+IN('2x + 1')+AU(')²')+' · 2')}</span><span class="v5 b">${M("f'(x) = "+AU('3·(')+IN('2x + 1')+AU(')²')+' · '+f1('2'))}</span><span class="v5 c">${M("f'(x) = "+AU('3·(')+IN('2x + 1')+AU(')²')+' · '+IN('2'))}</span>`,'Die grünen Terme sind die Ableitung der äußeren Funktion ('+M(AU('v(x) = x³')+' ⇒ '+AU("v'(x) = 3x²"))+'). Die innere Funktion bleibt dabei eingesetzt.'],
   ['<p class="stx">Doch woher kommt die zusätzliche 2?</p>','','voll'],
   [IN('u(x) = 2x + 1')+' ⇒ '+IN("u'(x) = 2"),'Wir betrachten die innere Funktion und ihre Ableitung: Der Faktor 2 ist genau die Ableitung der inneren Funktion.'],
-  ['<p class="stx">Verkettete Funktionen werden nach diesem Schema abgeleitet: <strong>Ableitung der äußeren Funktion</strong> (grün) <strong>mal Ableitung der inneren Funktion</strong> (blau). Wichtig: Die innere Funktion bleibt in der äußeren eingesetzt.</p>','','voll']],'ket')}
+  ['<p class="stx">Verkettete Funktionen werden nach diesem Schema abgeleitet: <strong class="t-au">Ableitung der äußeren Funktion</strong> <strong>mal</strong> <strong class="t-in">Ableitung der inneren Funktion</strong>. Wichtig: Die innere Funktion bleibt in der äußeren eingesetzt.</p>','','voll']],'ket')}
  <p>Warum gerade die Ableitung der inneren Funktion als Faktor dazukommt, zeigt die Grafik.</p>
  ${wid('stauch','anschaulich am Sinus erklärt')}
  ${box('merke','Merke – Kettenregel',`<p>Für eine verkettete Funktion ${M('f(x) = '+AU('v(')+IN('u(x)')+AU(')'))} gilt:</p><p class="ctr big">${M("f'(x) = "+AU("v'(")+IN('u(x)')+AU(')')+' · '+IN("u'(x)"))}</p><p><strong>Ableitung der Äußeren</strong> (das Innere bleibt unverändert stehen) <strong>mal Ableitung der Inneren</strong>.</p><p>Beispiel: ${M("(sin("+IN('3x − 1')+"))′ = "+AU('cos(')+IN('3x − 1')+AU(')')+' · '+IN('3')+' = 3·cos(3x − 1)')}</p>`)}
@@ -1339,7 +1340,7 @@ const SECS=[
  <h4>Schale für Schale ableiten</h4>
  <div class="zwr"><p>Stell dir die Funktion wie eine Zwiebel vor: Außen liegt die äußere Funktion, darin die innere. Man leitet von außen nach innen ab; jede Schale liefert einen Faktor.</p><figure>${ZWIEBEL}</figure></div>
  ${wid('schalen','Schalen von außen nach innen')}
- ${box('merke','Merke – Kettenregel mit beliebiger innerer Funktion',`<ul><li>Auch hier gilt: <strong>Ableitung der Äußeren</strong> (grün) <strong>mal Ableitung der Inneren</strong> (blau).</li><li>Die innere Ableitung kann ein Term sein: ${M("(sin("+IN('x²')+"))′ = "+AU('cos(')+IN('x²')+AU(')')+' · '+IN('2x'))}.</li><li>Ist sie eine Summe, kommt sie in Klammern: ${M("("+AU('(')+IN('x² − 3x')+AU(')⁴')+")′ = "+AU('4·(')+IN('x² − 3x')+AU(')³')+' · '+IN('(2x − 3)'))}.</li><li>Potenzen von Winkelfunktionen: ${M("("+AU('(')+IN('sin(x)')+AU(')²')+")′ = "+AU('2·')+IN('sin(x)')+' · '+IN('cos(x)'))}.</li><li>Mehrere Schalen: von außen nach innen ableiten, jede Schale liefert einen Faktor.</li></ul>`)}
+ ${box('merke','Merke – Kettenregel mit beliebiger innerer Funktion',`<ul><li>Auch hier gilt: <strong class="t-au">Ableitung der Äußeren</strong> <strong>mal</strong> <strong class="t-in">Ableitung der Inneren</strong>.</li><li>Die innere Ableitung kann ein Term sein: ${M("(sin("+IN('x²')+"))′ = "+AU('cos(')+IN('x²')+AU(')')+' · '+IN('2x'))}.</li><li>Ist sie eine Summe, kommt sie in Klammern: ${M("("+AU('(')+IN('x² − 3x')+AU(')⁴')+")′ = "+AU('4·(')+IN('x² − 3x')+AU(')³')+' · '+IN('(2x − 3)'))}.</li><li>Potenzen von Winkelfunktionen: ${M("("+AU('(')+IN('sin(x)')+AU(')²')+")′ = "+AU('2·')+IN('sin(x)')+' · '+IN('cos(x)'))}.</li><li>Mehrere Schalen: von außen nach innen ableiten, jede Schale liefert einen Faktor.</li></ul>`)}
  <h3>Beispiele</h3>
  <p>a) ${M('f(x) = cos(x³)')} &nbsp; b) ${M('g(x) = sin³(x)')} &nbsp; c) ${M('h(x) = tan(x² − 4x)')}</p>
  ${steps([['<span class="bsp">a)</span> '+M("f'(x) = "+AU('−sin(')+IN('x³')+AU(')')+' · '+IN('3x²')+' = −3x²·sin(x³)'),'außen cos, innen '+M('x³')],['<span class="bsp">b)</span> '+M("g'(x) = "+AU('3·(')+IN('sin(x)')+AU(')²')+' · '+IN('cos(x)')+' = 3·sin²(x)·cos(x)'),M('sin³(x) = (sin(x))³')+': außen die Potenz, innen der Sinus'],['<span class="bsp">c)</span> '+M("h'(x) = "+AU('(1 + tan²(')+IN('x² − 4x')+AU('))')+' · '+IN('(2x − 4)')),'innere Ableitung als Summe in Klammern']])}
